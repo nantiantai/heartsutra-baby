@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MP3 音量工具（臨時）</title>
+<!-- og:start -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="心經講記">
+<meta property="og:title" content="MP3 音量工具（臨時）">
+<meta property="og:description" content="南天台般若精舍　上開下心法師主講・影片與文字稿同步，聽到哪裡，讀到哪裡">
+<meta property="og:url" content="https://nantiantai.github.io/heartsutra-baby/zz-volume-tool.html">
+<meta property="og:image" content="https://nantiantai.github.io/heartsutra-baby/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="南天台般若精舍　上開下心法師主講・影片與文字稿同步，聽到哪裡，讀到哪裡">
+<!-- og:end -->
+<style>
+body{font-family:-apple-system,"PingFang TC","Heiti TC","Noto Sans TC",sans-serif;background:#f3eadb;color:#2c2a26;margin:0;padding:24px 16px 60px;line-height:1.7}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 .3em}
+.sub{color:#6b6458;margin:0 0 1.2em}
+ol.steps{background:#fbf6ec;border:1px solid #e0d4bd;border-radius:12px;padding:14px 18px 14px 40px;margin:0 0 18px}
+ol.steps li{margin:.25em 0}
+.drop{border:2px dashed #b9a57e;border-radius:14px;padding:26px 16px;text-align:center;background:#fbf6ec}
+.drop.over{background:#efe2c6}
+button,.btn{font:inherit;font-size:1.05rem;padding:.55em 1.2em;border-radius:10px;border:1px solid #9c7d3c;background:#b8913f;color:#fff;cursor:pointer}
+button.sec{background:#fbf6ec;color:#6d5320}
+button:disabled{opacity:.45;cursor:default}
+#bar{height:10px;background:#e6dac3;border-radius:6px;overflow:hidden;margin:14px 0 4px;display:none}
+#bar i{display:block;height:100%;width:0;background:#b8913f;transition:width .2s}
+#msg{min-height:1.5em;color:#6b6458}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem;background:#fffaf1}
+th,td{border-bottom:1px solid #e6dac3;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#efe4cf;font-weight:600}
+td.n{white-space:nowrap}
+.down{color:#9a4a1c;font-weight:600}
+.ok{color:#3d6b35}
+.err{color:#b02a2a}
+#actions{display:none;gap:10px;flex-wrap:wrap;margin:10px 0}
+.note{font-size:.92rem;color:#6b6458}
+</style>
+</head>
+<body>
+<main>
+<h1>MP3 音量工具（臨時）</h1>
+<p class="sub">把太大聲的 MP3 調到和 YouTube 一樣的音量。小聲的不動。不重新壓縮，長度、音質、逐字幕時間都不變。檔案只在你的電腦上處理，不會傳到網路。</p>
+
+<ol class="steps">
+<li>把要處理的 MP3 放在電腦上（例如從雲端硬碟把「心經70問答」資料夾下載下來，點兩下解開）。</li>
+<li>按下面的「選擇 MP3」，可以一次全選；或把檔案直接拖進虛線框。</li>
+<li>等它量完。表格會寫每個檔要不要調、調多少。</li>
+<li>按「全部存成一個 zip」。下載好後點兩下解開，裡面的檔名和原來一樣，把這些檔傳到 R2 就好。</li>
+</ol>
+
+<div class="drop" id="drop">
+  <p style="margin:0 0 10px">把 MP3 拖到這裡，或</p>
+  <button id="pick">選擇 MP3</button>
+  <input type="file" id="file" accept=".mp3,audio/mpeg" multiple hidden>
+</div>
+
+<div id="bar"><i></i></div>
+<div id="msg"></div>
+
+<div id="actions">
+  <button id="zip">全部存成一個 zip</button>
+  <button id="onlyChanged" class="sec">只下載有調的檔</button>
+</div>
+
+<table id="tbl" hidden>
+<thead><tr><th>檔名</th><th>量到的音量</th><th>處理</th></tr></thead>
+<tbody></tbody>
+</table>
+
+<p class="note">標準：YouTube 會把比 −14 LUFS 大聲的影片調小，小聲的不調大。這裡也一樣，只調小，每一級 1.5 分貝。</p>
+</main>
+
+<script>
+(()=>{
+const TARGET=-14;
+const STEP=1.5;
+const $=s=>document.querySelector(s);
+const rows=[];
+let busy=false;
+
+const BR1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320];
+const BR2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160];
+const SR={3:[44100,48000,32000],2:[22050,24000,16000],0:[11025,12000,8000]};
+function id3len(b){
+  if(b.length>10&&b[0]==0x49&&b[1]==0x44&&b[2]==0x33){
+    return 10+((b[6]<<21)|(b[7]<<14)|(b[8]<<7)|b[9])+((b[5]&0x10)?10:0);
+  }return 0;
+}
+function frameAt(b,i){
+  if(i+4>b.length||b[i]!==0xFF||(b[i+1]&0xE0)!==0xE0)return null;
+  const ver=(b[i+1]>>3)&3,lay=(b[i+1]>>1)&3,prot=b[i+1]&1;
+  const bri=b[i+2]>>4,sri=(b[i+2]>>2)&3,pad=(b[i+2]>>1)&1,mode=b[i+3]>>6;
+  if(ver===1||lay!==1||bri===0||bri===15||sri===3)return null;
+  const m1=ver===3,sr=SR[ver][sri],br=(m1?BR1:BR2)[bri]*1000;
+  const len=Math.floor((m1?144:72)*br/sr)+pad;
+  if(len<20)return null;
+  return {len,m1,mono:mode===3,prot};
+}
+function* frames(b){
+  let i=id3len(b);
+  while(i+4<=b.length){
+    const f=frameAt(b,i);
+    if(f&&(i+f.len>=b.length||frameAt(b,i+f.len))){f.pos=i;yield f;i+=f.len;}
+    else i++;
+  }
+}
+function isInfoFrame(b,f){
+  const si=f.pos+4+(f.prot?0:2);
+  const sil=f.m1?(f.mono?17:32):(f.mono?9:17);
+  const t=String.fromCharCode(b[si+sil],b[si+sil+1],b[si+sil+2],b[si+sil+3]);
+  return t==='Xing'||t==='Info';
+}
+function applyGain(src,steps){
+  const b=new Uint8Array(src);
+  for(const f of frames(b)){
+    if(isInfoFrame(b,f))continue;
+    const nch=f.mono?1:2,si=f.pos+4+(f.prot?0:2);
+    const base=f.m1?(f.mono?18:20):(f.mono?9:10),ngr=f.m1?2:1,glen=f.m1?59:63;
+    for(let g=0;g<ngr;g++)for(let ch=0;ch<nch;ch++){
+      const off=base+(g*nch+ch)*glen+21,by=si+(off>>3),bit=off&7;
+      if(by+1>=b.length)continue;
+      let w=(b[by]<<8)|b[by+1];
+      let v=(w>>(8-bit))&0xFF;
+      v=Math.max(0,Math.min(255,v+steps));
+      w=(w&~(0xFF<<(8-bit)))|(v<<(8-bit));
+      b[by]=(w>>8)&0xFF;b[by+1]=w&0xFF;
+    }
+  }
+  return b;
+}
+
+const K1={b:[1.53512485958697,-2.69169618940638,1.19839281085285],a:[-1.69065929318241,0.73248077421585]};
+const K2={b:[1,-2,1],a:[-1.99004745483398,0.99007225036621]};
+let actx=null;
+function getCtx(){
+  if(!actx){const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;actx=new C(1,48000,48000);}
+  return actx;
+}
+function decode(ab){
+  const c=getCtx();
+  return new Promise((res,rej)=>{
+    try{const p=c.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej);}catch(e){rej(e);}
+  });
+}
+async function measure(buf,onProg){
+  const b=new Uint8Array(buf);
+  const list=[...frames(b)];
+  if(!list.length)throw new Error('不是 MP3 檔');
+  const mono=list[0].mono;
+  const chunks=[];let start=list[0].pos,acc=0;
+  for(let k=0;k<list.length;k++){
+    acc+=list[k].len;
+    if(acc>4e6||k===list.length-1){const end=list[k].pos+list[k].len;chunks.push([start,end]);start=end;acc=0;}
+  }
+  const st=[];
+  const sub=[];
+  let subAcc=0,subN=0;
+  for(let c=0;c<chunks.length;c++){
+    const piece=buf.slice(chunks[c][0],chunks[c][1]);
+    let ab;
+    try{ab=await decode(piece);}catch(e){continue;}
+    const nch=ab.numberOfChannels,len=ab.length;
+    const data=[];for(let ch=0;ch<nch;ch++){data.push(ab.getChannelData(ch));if(!st[ch])st[ch]=[0,0,0,0,0,0,0,0];}
+    const wMono=(nch===1)?2:1;
+    for(let n=0;n<len;n++){
+      let e=0;
+      for(let ch=0;ch<nch;ch++){
+        const s=st[ch],x=data[ch][n];
+        const y1=K1.b[0]*x+K1.b[1]*s[0]+K1.b[2]*s[1]-K1.a[0]*s[2]-K1.a[1]*s[3];
+        s[1]=s[0];s[0]=x;s[3]=s[2];s[2]=y1;
+        const y2=K2.b[0]*y1+K2.b[1]*s[4]+K2.b[2]*s[5]-K2.a[0]*s[6]-K2.a[1]*s[7];
+        s[5]=s[4];s[4]=y1;s[7]=s[6];s[6]=y2;
+        e+=y2*y2;
+      }
+      subAcc+=e*wMono;
+      if(++subN===4800){sub.push(subAcc);subAcc=0;subN=0;}
+    }
+    onProg&&onProg((c+1)/chunks.length);
+    await new Promise(r=>setTimeout(r,0));
+  }
+  const blocks=[];
+  for(let i=0;i+4<=sub.length;i++){
+    const ms=(sub[i]+sub[i+1]+sub[i+2]+sub[i+3])/19200;
+    blocks.push(ms);
+  }
+  const L=ms=>-0.691+10*Math.log10(ms);
+  let g=blocks.filter(ms=>ms>0&&L(ms)>-70);
+  if(!g.length)return -Infinity;
+  const rel=L(g.reduce((a,x)=>a+x,0)/g.length)-10;
+  g=g.filter(ms=>L(ms)>rel);
+  return L(g.reduce((a,x)=>a+x,0)/g.length);
+}
+
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRCT[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function dosTime(d){
+  return {t:(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),
+          d:((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate()};
+}
+async function buildZip(items,onProg){
+  const enc=new TextEncoder(),parts=[],central=[];let off=0;const dt=dosTime(new Date());
+  for(let k=0;k<items.length;k++){
+    const it=items[k],name=enc.encode(it.name),data=await it.data();
+    const crc=crc32(data),size=data.length;
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+    h.setUint16(10,dt.t,true);h.setUint16(12,dt.d,true);h.setUint32(14,crc,true);
+    h.setUint32(18,size,true);h.setUint32(22,size,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+    parts.push(h.buffer,name,new Blob([data]));
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);
+    c.setUint16(10,0,true);c.setUint16(12,dt.t,true);c.setUint16(14,dt.d,true);c.setUint32(16,crc,true);
+    c.setUint32(20,size,true);c.setUint32(24,size,true);c.setUint16(28,name.length,true);
+    c.setUint32(42,off,true);
+    central.push(c.buffer,name);
+    off+=30+name.length+size;
+    onProg&&onProg((k+1)/items.length);
+    await new Promise(r=>setTimeout(r,0));
+  }
+  const cdSize=central.reduce((a,x)=>a+(x.byteLength!==undefined?x.byteLength:x.length),0);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,items.length,true);e.setUint16(10,items.length,true);
+  e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...central,e.buffer],{type:'application/zip'});
+}
+
+function setBar(p){$('#bar').style.display='block';$('#bar i').style.width=(p*100).toFixed(1)+'%';}
+function fmt(x){return (x>=0?'+':'−')+Math.abs(x).toFixed(1);}
+function save(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},60000);
+}
+function addRow(file){
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td class="n"></td><td>等待中</td><td></td>';
+  tr.children[0].textContent=file.name;
+  $('#tbl tbody').appendChild(tr);$('#tbl').hidden=false;
+  const r={file,name:file.name,el:tr};rows.push(r);return r;
+}
+async function run(files){
+  files=[...files].filter(f=>/\.mp3$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant',{numeric:true}));
+  if(!files.length){$('#msg').textContent='沒有找到 MP3 檔。';return;}
+  if(busy)return;busy=true;$('#pick').disabled=true;$('#actions').style.display='none';
+  const todo=files.map(addRow);
+  for(let k=0;k<todo.length;k++){
+    const r=todo[k];
+    r.el.children[1].textContent='量音量中…';
+    $('#msg').textContent=`第 ${k+1} / ${todo.length} 個：${r.name}`;
+    try{
+      const buf=await r.file.arrayBuffer();
+      const lufs=await measure(buf,p=>setBar((k+p)/todo.length));
+      r.lufs=lufs;
+      const over=lufs-TARGET;
+      r.steps=over>STEP/2?-Math.round(over/STEP):0;
+      const diff=lufs-TARGET;
+      r.el.children[1].textContent=isFinite(lufs)?`${lufs.toFixed(1)} LUFS（比 YouTube 標準${diff>=0?'大':'小'}聲 ${Math.abs(diff).toFixed(1)} 分貝）`:'沒有聲音';
+      if(r.steps<0){r.el.children[2].innerHTML=`<span class="down">調小 ${(-r.steps*STEP).toFixed(1)} 分貝</span>`;}
+      else r.el.children[2].innerHTML='<span class="ok">不用調</span>';
+    }catch(e){
+      r.err=true;r.el.children[1].innerHTML='<span class="err">讀不到這個檔</span>';r.el.children[2].textContent='略過';
+    }
+  }
+  setBar(1);
+  const n=rows.filter(r=>r.steps<0).length,ok=rows.filter(r=>!r.err).length;
+  $('#msg').textContent=`量完了：共 ${ok} 個檔，其中 ${n} 個要調小。`;
+  $('#actions').style.display='flex';
+  $('#onlyChanged').disabled=n===0;
+  busy=false;$('#pick').disabled=false;
+}
+function itemsFor(list){
+  return list.map(r=>({name:r.name,data:async()=>{
+    const buf=await r.file.arrayBuffer();
+    return r.steps<0?applyGain(buf,r.steps):new Uint8Array(buf);
+  }}));
+}
+$('#zip').onclick=async()=>{
+  const list=rows.filter(r=>!r.err);if(!list.length)return;
+  $('#zip').disabled=true;$('#msg').textContent='正在做 zip…';
+  const total=list.reduce((a,r)=>a+r.file.size,0);
+  if(total>3.9e9){$('#msg').textContent='檔案太多（超過 4GB），請分幾次做。';$('#zip').disabled=false;return;}
+  const blob=await buildZip(itemsFor(list),p=>setBar(p));
+  save(blob,'調好音量的MP3.zip');
+  $('#msg').textContent='zip 已存好（在「下載項目」裡）。點兩下解開，把裡面的檔傳到 R2。';
+  $('#zip').disabled=false;
+};
+$('#onlyChanged').onclick=async()=>{
+  const list=rows.filter(r=>r.steps<0&&!r.err);
+  for(const it of itemsFor(list)){save(new Blob([await it.data()],{type:'audio/mpeg'}),it.name);await new Promise(r=>setTimeout(r,800));}
+  $('#msg').textContent=`已下載 ${list.length} 個調好的檔（在「下載項目」裡）。`;
+};
+$('#pick').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{run(e.target.files);e.target.value='';};
+const d=$('#drop');
+d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over');});
+d.addEventListener('dragleave',()=>d.classList.remove('over'));
+d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');run(e.dataTransfer.files);});
+window.__vt={measure,applyGain,rows};
+})();
+</script>
+</body>
+</html>

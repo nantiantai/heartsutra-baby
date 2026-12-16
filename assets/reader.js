@@ -1,0 +1,2442 @@
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='343',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl')||document.documentElement.hasAttribute('data-xj-saved'))return;var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}})})();
+(function(){var de=document.documentElement,F=document.fonts;
+  if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
+  var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
+  if(!F||!F.load){kai();return;}
+  var b=document.body,u=b?Array.from(new Set((b.textContent||'').replace(/\s+/g,''))).join(''):'';
+  Promise.all([F.load('17px "TW-Kai Pg"',u),F.load('17px "TW-Kai Web"',u)]).then(kai,function(){});
+})();
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+function mX(x, w) {
+  const t = $('calb') && $('calb').parentElement, b = t && t.getBoundingClientRect();
+  let lo = 8, hi = innerWidth - w - 8;
+  if (b && b.width >= w) { lo = Math.max(lo, b.left); hi = Math.min(hi, b.right - w); }
+  return Math.max(lo, Math.min(hi, x));
+}
+function mY(btn, menu) {
+  const bar = btn.closest('.bar') || btn, b = bar.getBoundingClientRect();
+  menu.style.maxHeight = ''; menu.style.overflowY = '';
+  const sk = bar !== btn && $('seek') && $('seek').parentElement, st = sk && sk.offsetHeight ? Math.min(b.top, sk.getBoundingClientRect().top) : b.top;
+  const h = menu.offsetHeight, w = menu.offsetWidth, below = innerHeight - b.bottom - 14, above = st - 14;
+  const side = bar !== btn && bar.closest('.side'), sr = side && side.getBoundingClientRect();
+  const lim = px => { menu.style.maxHeight = px + 'px'; menu.style.overflowY = 'auto'; };
+  let top;
+  if (h <= below) top = b.bottom + 6;
+  else if (sr && sr.left - 16 >= w) {
+    menu.style.left = (sr.left - w - 8) + 'px';
+    if (h > innerHeight - 16) lim(innerHeight - 16);
+    top = Math.max(8, Math.min(b.bottom, innerHeight - 8) - Math.min(h, innerHeight - 16));
+  }
+  else if (below >= 150 || below >= above) { lim(below); top = b.bottom + 6; }
+  else if (h <= above) top = st - 6 - h;
+  else { lim(above); top = 8; }
+  menu.style.top = top + 'px';
+  menu.scrollTop = 0;
+  if (menu.style.maxHeight && menu.classList.contains('lym') && !menu.querySelector('.ly-dir')) { const c = menu.querySelector('.lh-g [aria-checked="true"]'); menu.scrollTop = c ? Math.max(0, c.offsetTop - (menu.clientHeight - c.offsetHeight) / 2) : 0; }
+  menu._mY = () => mY(btn, menu);
+}
+function qTip(menu, head) {
+  const tip = menu.querySelector(':scope > .thm-tip'); if (!tip || !head || head.querySelector('.qt-b')) return;
+  tip.classList.add('t2-help'); tip.hidden = true;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 't2-q qt-b'; b.textContent = '?';
+  b.setAttribute('aria-label', '說明'); b.setAttribute('aria-expanded', 'false');
+  head.classList.add('qt-h'); head.appendChild(b);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.qt-b'); if (!b) return;
+  e.stopPropagation();
+  const m = b.closest('.thm'), t = m && m.querySelector(':scope > .t2-help'); if (!t) return;
+  const on = t.hidden; t.hidden = !on; b.setAttribute('aria-expanded', on);
+  if (m._mY) m._mY(); else { const r = m.getBoundingClientRect(); if (r.bottom > innerHeight - 8) m.style.top = Math.max(8, innerHeight - 8 - m.offsetHeight) + 'px'; }
+}, true);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fn0 = s => (D.notes && D.notes.length) ? esc(s).replace(/[①②③④⑤⑥⑦⑧⑨]/g, m => `<a class="fn" href="#n${'①②③④⑤⑥⑦⑧⑨'.indexOf(m)+1}">${m}</a>`) : esc(s);
+const fn = s => D.bio ? fn0(s).replace(/[\u3400-\u4DBF]/g, m => `<span class="rare">${m}</span>`).replace(/（音[^）]{1,12}）/g, m => `<small class="yin">${m}</small>`) : fn0(s);
+const fmt = t => { if (!isFinite(t)) return '--:--'; t = Math.max(0, Math.floor(t)); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), s = String(t%60).padStart(2,'0'); return h ? `${h}:${String(m).padStart(2,'0')}:${s}` : `${m}:${s}`; };
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
+const VT = !!D.vt, isVt = () => VT && document.documentElement.classList.contains('vt'); if (VT && store.get('xj-vt') === '1') document.documentElement.classList.add('vt');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('disc').textContent = D.disclaimer || '';
+$('disc').style.setProperty('--dn', [...(D.disclaimer || '')].length);
+$('ytl').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(D.video);
+const cnum = k => { const d = '〇一二三四五六七八九'; if (k <= 10) return k === 10 ? '十' : d[k]; if (k < 20) return '十' + d[k - 10]; if (k < 100) return d[Math.floor(k / 10)] + '十' + (k % 10 ? d[k % 10] : ''); return String(k); };
+const range = r => { const a = r[0].match(/(\d+)頁\s*(\d+)行/), b = r[1].match(/(\d+)頁\s*(\d+)行/); if (!a || !b) return ''; return a[1] === b[1] ? `${a[1]}頁 ${+a[2]}–${+b[2]}行` : `${a[1]}頁${+a[2]}行–${b[1]}頁${+b[2]}行`; };
+const wt = s => s.replace(/[\s─━│┃┌┐└┘├┤┬┴┼═║╔╗╚╝]/g, '').length + (s.match(/（……）/g) || []).length * 12;
+const W = []; const toc = []; let html = '', n = 0, nb = 0, qaDone = false, inPoem = false;
+const BXC = { '─': 'xh', '━': 'xh', '│': 'xv', '┃': 'xv', '┌': 'xdr', '┐': 'xdl', '└': 'xur', '┘': 'xul', '├': 'xvr', '┤': 'xvl', '┼': 'xvh', '┬': 'xhd', '┴': 'xhu', '║': 'xvv' };
+const gfmt = s => [...String(s)].map(c => c === ' ' ? '<i class="hs"> </i>' : /[0-9.\-]/.test(c) ? `<i class="hw">${c}</i>` : BXC[c] ? `<i class="bx ${BXC[c]}">${c}</i>` : esc(c)).join('');
+const spans = list => list.map(s => { W.push(wt(s)); return `<span class="seg" data-i="${n++}" tabindex="0">${fn(s)}</span>`; }).join('');
+const vbr = (h, hd) => h.replace(/>([^<]+)</g, (m, t) => '>' + (hd ? t.replace(/\s*[:：]\s*/, x => `<span class="hc">${x}</span><span class="hg"></span>`) : t).replace(/[【】]/g, '<span class="vbr">$&</span>') + '<');
+const spansV = list => list.map(s => { W.push(wt(s)); return `<span class="seg" data-i="${n++}" tabindex="0">${s.split(/( +)/).map(x => !x ? '' : x[0] === ' ' ? x : `<span class="vc">${fn(x)}</span>`).join('')}</span>`; }).join('');
+for (const b of D.blocks) {
+  if (b.t === 'text' || b.t === 'ben') {
+    nb++; const id = 'b' + nb;
+    toc.push([id, `本文${cnum(nb)}`]);
+    let inner;
+    if (b.t === 'text') inner = b.ref.map(x => `<p>${esc(x.split('｜')[0])}</p>`).join('');
+    else inner = b.items.map(it => {
+      if (it.k === 'img') return `<figure class="bimg"><a href="${esc(it.src)}" target="_blank" rel="noopener" title="點開看大圖"><img src="${esc(it.src)}" alt="${esc(it.alt || '')}" loading="lazy"${it.w ? ` width="${it.w}" height="${it.h}"` : ''}></a>${it.alt ? `<figcaption>${esc(it.alt)}（點圖可放大）</figcaption>` : ''}</figure>`;
+      if (it.k === 'tbl') { W.push(wt(it.text)); return `<div class="tbl seg" data-i="${n++}" tabindex="0">${esc(it.text)}</div>`; }
+      if (it.k === 'grid') {
+        const base = n; it.segs.forEach(s => W.push(wt(s))); n += it.segs.length;
+        const part = x => typeof x === 'number' ? `<span class="seg gs" data-i="${base + x}" tabindex="0">${gfmt(it.segs[x])}</span>` : gfmt(x);
+        return `<div class="grid" style="--gw:${it.gw || 24}">` + it.lines.map(L => `<div class="gl"><span class="gl-a">${L.a.map(part).join('')}</span>${L.b.length ? `<span class="gl-b">${L.b.map(part).join('')}</span>` : ''}</div>`).join('') + `</div>`;
+      }
+      return `<p class="bp">${spans(it.segs)}</p>`;
+    }).join('');
+    html += `<section class="ben${b.t === 'ben' ? ' timed' : ''}" id="${id}"><div class="ben-h">本文${D.benSource ? ` <span class="src">出自${esc(D.benSource).replace('斌宗法師述', '<sup>上</sup>斌<sup>下</sup>宗法師<span class="gap"></span>述')}</span>` : ''} <span>${esc(range(b.ref))}</span></div>${inner}</section>`;
+    continue;
+  }
+  if (b.t === 'hr') { if (inPoem) { html += '</div></div>'; inPoem = false; } if (!D.vt) html += '<hr class="sep">'; continue; }
+  if (b.t === 'sig') { html += `<p class="sig">${b.lines.map(x => `<span>${esc(x)}</span>`).join('')}</p>`; continue; }
+  if (b.t === 'img') { html += `<figure class="dx"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" decoding="sync"${b.w ? ` width="${b.w}" height="${b.h}"` : ''}>${b.cap ? `<figcaption>${esc(b.cap).replace(/\^(.)\^/g, '<sup>$1</sup>')}</figcaption>` : ''}</figure>`; continue; }
+  if (b.t === 'v') { html += `<p class="para verse${b.sp ? ' vsp' : ''}">${b.sp ? (D.vt ? vbr(spansV(b.segs)) : spansV(b.segs)) : spans(b.segs)}</p>`; continue; }
+  if (b.t === 'note') { html += `<p class="enote">${esc(b.text)}</p>`; continue; }
+  if (b.t === 'h') {
+    const id = 'sec' + (toc.length + 1); toc.push([id, b.segs.join('').replace(/[【】]/g, '')]);
+    if (D.vt) { if (inPoem) html += '</div></div>'; html += '<div class="poem">'; }
+    html += `<h3 class="sec" id="${id}">${D.vt ? vbr(spans(b.segs), 1) : spans(b.segs)}</h3>`;
+    if (D.vt) { html += '<div class="pb">'; inPoem = true; }
+    continue;
+  }
+  const segs = spans(b.segs);
+  if (b.t === 'p') html += `<p class="para">${segs}</p>`;
+  else {
+    let cls = b.t, id = '';
+    if (b.t === 'q' && !qaDone) { qaDone = true; cls += ' qa0'; id = ' id="qa"'; toc.push(['qa', '問答']); }
+    html += `<p class="${cls}"${id}><b class="lb">${b.t === 'q' ? '問' : '答'}</b><span>${segs}</span></p>`;
+  }
+}
+if (inPoem) html += '</div></div>';
+if (D.notes && D.notes.length) {
+  toc.push(['notes', '附註']);
+  html += `<section class="notes" id="notes"><h2>附註</h2>${D.notes.map((x,i) => `<p id="n${i+1}">${esc(x)}</p>`).join('')}</section>`;
+}
+$('body').innerHTML = html;
+const tocHtml = toc.map(([id, l]) => `<a href="#${id}" data-go="${id}">${esc(l)}</a>`).join('');
+$('toc1').innerHTML = tocHtml;
+$('toc2').innerHTML = D.bio && toc.length > 24 ? `<details class="tocd"><summary>目錄<small>共 ${toc.length} 首</small><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="tocl">${tocHtml}</div></details>` : tocHtml;
+const segs = [...document.querySelectorAll('.seg')].sort((a, b) => a.dataset.i - b.dataset.i);
+const N = segs.length;
+const cum = [0]; for (let i = 0; i < N; i++) cum.push(cum[i] + W[i]);
+const PARAS = [...$('body').children].filter(el => el.matches('p.para, p.q, p.a')).map(el => {
+  const box = el.matches('.para') ? el : el.querySelector(':scope > span');
+  const at = [...box.querySelectorAll(':scope > .seg')].map(e => +e.dataset.i);
+  return { el, box, type: el.matches('.para') ? 'p' : el.matches('.q') ? 'q' : 'a', at, first: at[0] };
+}).filter(P => P.at.length);
+PARAS.forEach((P, n) => { P.n = n; P.adj = n > 0 && P.el.previousElementSibling === PARAS[n - 1].el; });
+const PARA_OF = {}; PARAS.forEach(P => P.at.forEach(k => { PARA_OF[k] = P; }));
+let pm = new Set(), mv = {};
+let ps = new Set(D.ps || []);
+const canSplit = k => { const P = PARA_OF[k]; return !!P && P.type === 'p' && segs[k].parentElement && segs[k].parentElement.firstElementChild !== segs[k]; };
+const canMerge = k => { const P = PARA_OF[k]; return !!P && P.first === k && P.type === 'p' && P.adj; };
+const linked = x => !!PARA_OF[x] && !!PARA_OF[x + 1] && (PARA_OF[x] === PARA_OF[x + 1] || PARA_OF[x + 1].adj);
+function applyMerges() {
+  let tgt = null;
+  for (const P of PARAS) {
+    if (tgt && pm.has(P.first) && canMerge(P.first)) { P.at.forEach(k => tgt.box.appendChild(segs[k])); P.el.style.display = 'none'; }
+    else { P.at.forEach(k => P.box.appendChild(segs[k])); P.el.style.display = ''; tgt = P; }
+  }
+  document.querySelectorAll('p.psplit').forEach(e => { if (!e.children.length) e.remove(); });
+  for (const k of [...ps].sort((a, b) => a - b)) {
+    const el = segs[k] && segs[k].parentElement; if (!el || el.firstElementChild === segs[k]) continue;
+    const np = document.createElement('p'); np.className = 'para psplit';
+    let n = segs[k]; while (n) { const nx = n.nextSibling; np.appendChild(n); n = nx; }
+    el.after(np);
+  }
+  try { if (book && book.active()) book.relayout(); } catch (e) {}
+}
+
+const KEY = 'xj-sync-' + (D.video || `nov-${D.series}-${D.volName || D.vol}`) + (D.segVer ? '-v' + D.segVer : '');
+let anchors = Object.assign({}, D.sync || {});
+let joins = new Set(D.joins || []);
+let excl = new Set(D.excl || []);
+const isX = i => excl.has(head[i] ?? i);
+const orig = segs.map(e => e.textContent);
+let edits = {};
+const BASE = JSON.stringify(D.sync || {});
+if (D.m3 && D.segVer >= 4 && !store.get(KEY)) try {
+  const old = JSON.parse(store.get(KEY.replace(/-v(\d+)$/, (_, n) => '-v' + (n - 1))) || 'null');
+  if (old) {
+    const add = new Map(D.m3.map(([i, n]) => [i, n]));
+    const M = i => { let k = i; for (const [j, n] of add) if (j < i) k += n - 1; return k; };
+    const a = {}; for (const [k, v] of Object.entries(old.a || {})) a[M(+k)] = v;
+    const j = new Set((old.j || []).map(k => M(+k)));
+    const st = new Set(D.m3s || []);
+    for (const [i, n] of add) for (let q = 1; q < n; q++) if (!st.has(M(i) + q)) j.add(M(i) + q);
+    const t = {};
+    for (const [k, v] of Object.entries(old.t || {})) {
+      const i = +k, n = add.get(i) || 1, b = M(i);
+      if (n === 1) { t[b] = v; continue; }
+      const parts = []; let rest = v[0];
+      for (let q = 0; q < n; q++) parts.push(orig[b + q]);
+      if (parts.join('') !== v[0]) continue;
+      t[b] = [orig[b], v[1]]; for (let q = 1; q < n; q++) t[b + q] = [orig[b + q], ''];
+    }
+    store.set(KEY, JSON.stringify({ v: old.v, base: '', a, j: [...j].sort((x, y) => x - y), t }));
+  }
+} catch (e) {}
+try {
+  const s = JSON.parse(store.get(KEY) || 'null');
+  if (s && Array.isArray(s.j)) joins = new Set(s.j.map(Number));
+  if (s && Array.isArray(s.x)) { excl = new Set(s.x.map(Number).filter(k => k >= 0 && k < N)); const xb = new Set((s.xb || []).map(Number)); for (const k of D.excl || []) if (!xb.has(k)) excl.add(k); }
+  if (s && s.t && typeof s.t === 'object') edits = validEdits(s.t);
+  if (s && Array.isArray(s.pm)) pm = new Set(s.pm.map(Number).filter(canMerge));
+  if (s && Array.isArray(s.ps)) { ps = new Set(s.ps.map(Number).filter(k => k > 0 && k < N)); const pb = new Set((s.psb || []).map(Number)); for (const k of D.ps || []) if (!pb.has(k)) ps.add(k); }
+  if (s && s.mv && typeof s.mv === 'object') mv = s.mv;
+  if (s && s.a) {
+    const loc = Object.fromEntries(Object.entries(s.a).map(([k,v]) => [+k, +v]));
+    if (s.base === BASE) anchors = loc;
+    else {
+      const baked = Object.fromEntries(Object.entries(D.sync || {}).map(([k,v]) => [+k, +v]));
+      const lk = Object.keys(loc).map(Number);
+      anchors = Object.assign({}, loc);
+      for (const [k, v] of Object.entries(baked)) {
+        const i = +k; if (i in loc) continue;
+        if (lk.every(j => (j < i && loc[j] < v) || (j > i && loc[j] > v))) anchors[i] = v;
+      }
+    }
+  }
+} catch(e) {}
+function validEdits(t) {
+  const out = {};
+  for (const [k, v] of Object.entries(t || {})) {
+    const i = +k; if (!(i >= 0 && i < N) || !Array.isArray(v) || v[0] !== orig[i] || typeof v[1] !== 'string' || v[1] === v[0]) continue;
+    out[i] = v[1];
+  }
+  return out;
+}
+function setText(i, t) { segs[i].innerHTML = segs[i].classList.contains('tbl') ? esc(t) : segs[i].classList.contains('gs') ? gfmt(t) : fn(t); }
+function applyTexts() {
+  for (let i = 0; i < N; i++) {
+    const want = i in edits ? edits[i] : orig[i];
+    if (segs[i].textContent !== want) setText(i, want);
+    segs[i].classList.toggle('edt', i in edits);
+  }
+}
+applyTexts(); applyMerges();
+const head = [], ord = []; let dur = NaN, S = [], cur = -1, player = null, ready = false, lastUser = 0, hist = [];
+const estDur = () => isFinite(dur) && dur > 0 ? dur : cum[N] / 3.2;
+function compute() {
+  for (let i = 0; i < N; i++) head[i] = (i > 0 && joins.has(i)) ? head[i-1] : i;
+  for (const k of [...excl]) if (head[k] !== k) excl.delete(k);
+  for (const k of Object.keys(anchors).map(Number)) if (isX(k)) delete anchors[k];
+  const cum = [0]; for (let i = 0; i < N; i++) cum.push(cum[i] + (isX(i) ? 0 : W[i]));
+  const keys = Object.keys(anchors).map(Number).filter(k => k >= 0 && k < N).sort((a,b) => a - b);
+  if (D.auto && D.auto.length === N) {
+    const off = (D.audioDur && dur > 0 && dur - D.audioDur > 3 && dur - D.audioDur < 900) ? dur - D.audioDur : 0;
+    const B = D.auto.concat([D.autoEnd]).map(x => x + off);
+    if (!keys.length) for (let k = 0; k < N; k++) S[k] = B[k];
+    else {
+      const a0 = keys[0], aL = keys[keys.length-1];
+      for (let k = 0; k < a0; k++) S[k] = B[k] + anchors[a0] - B[a0];
+      for (let p = 0; p < keys.length - 1; p++) {
+        const a = keys[p], b = keys[p+1], ta = anchors[a], tb = anchors[b], span = (B[b] - B[a]) || 1;
+        for (let k = a; k < b; k++) S[k] = ta + (tb - ta) * (B[k] - B[a]) / span;
+      }
+      for (let k = aL; k < N; k++) S[k] = B[k] + anchors[aL] - B[aL];
+    }
+  } else {
+    const pts = []; if (keys[0] !== 0) pts.push([0, 0]);
+    for (const k of keys) pts.push([k, anchors[k]]);
+    const end = estDur(); pts.push([N, Math.max(end, pts[pts.length-1][1] + 1)]);
+    for (let p = 0; p < pts.length - 1; p++) {
+      const [a, ta] = pts[p], [b, tb] = pts[p+1], span = (cum[b] - cum[a]) || 1;
+      for (let k = a; k < b; k++) S[k] = ta + (tb - ta) * (cum[k] - cum[a]) / span;
+    }
+  }
+  for (let i = 0; i < N; i++) { head[i] = (i > 0 && joins.has(i)) ? head[i-1] : i; if (head[i] !== i) S[i] = S[head[i]]; }
+  segs.forEach((el, i) => { el.classList.toggle('jn', head[i] !== i); el.classList.toggle('nx', isX(i)); });
+  { let n = 0; for (let i = 0; i < N; i++) { if (head[i] === i && !isX(i)) n++; ord[i] = n; } }
+  segs.forEach((el, i) => { el.dataset.t = isX(i) ? '不計時' : fmt1(S[i]); el.classList.toggle('anc', i in anchors); });
+  const c = Object.keys(anchors).length;
+  $('est').hidden = c >= Math.min(20, N / 4);
+  $('est').textContent = '部分段落的時間是自動推估，反白可能稍早或稍晚。';
+  const ne = new Set(Object.keys(edits).map(k => head[+k] ?? +k)).size;
+  $('cnt').textContent = `已校對 ${c} / ${ord[N-1]} 句` + (ne ? `，改字 ${ne} 句` : '');
+}
+const editsOut = () => Object.fromEntries(Object.entries(edits).map(([i, t]) => [i, [orig[i], t]]));
+function save() { const o = { v: D.video, base: BASE, a: anchors, j: [...joins].sort((a,b) => a - b), t: editsOut() }; if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (Object.keys(mv).length) o.mv = mv; if (excl.size) o.x = [...excl].sort((a,b) => a - b); else if (D.excl && D.excl.length) o.x = []; if (ps.size) o.ps = [...ps].sort((a,b) => a - b); else if (D.ps && D.ps.length) o.ps = []; if (o.x && D.excl) o.xb = D.excl; if (o.ps && D.ps) o.psb = D.ps; store.set(KEY, JSON.stringify(o)); try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {} }
+function snap() { return JSON.stringify({ a: anchors, j: [...joins], e: edits, pm: [...pm], mv, x: [...excl], ps: [...ps] }); }
+function fromStored(s) {
+  const o = { a: {}, j: [...(D.joins || [])], e: {}, pm: [], mv: {}, x: [...(D.excl || [])], ps: [...(D.ps || [])] };
+  if (!s || typeof s !== 'object') { o.a = Object.assign({}, D.sync || {}); return o; }
+  if (Array.isArray(s.j)) o.j = s.j.map(Number);
+  if (Array.isArray(s.x)) { const x = new Set(s.x.map(Number).filter(k => k >= 0 && k < N)), xb = new Set((s.xb || []).map(Number)); for (const k of D.excl || []) if (!xb.has(k)) x.add(k); o.x = [...x]; }
+  if (s.t && typeof s.t === 'object') o.e = validEdits(s.t);
+  if (Array.isArray(s.pm)) o.pm = s.pm.map(Number).filter(canMerge);
+  if (Array.isArray(s.ps)) { const q = new Set(s.ps.map(Number).filter(k => k > 0 && k < N)), pb = new Set((s.psb || []).map(Number)); for (const k of D.ps || []) if (!pb.has(k)) q.add(k); o.ps = [...q]; }
+  if (s.mv && typeof s.mv === 'object') o.mv = s.mv;
+  const loc = Object.fromEntries(Object.entries(s.a || {}).map(([k,v]) => [+k, +v]));
+  if (s.base === BASE) o.a = loc;
+  else {
+    const baked = Object.fromEntries(Object.entries(D.sync || {}).map(([k,v]) => [+k, +v])), lk = Object.keys(loc).map(Number);
+    o.a = Object.assign({}, loc);
+    for (const [k, v] of Object.entries(baked)) { const i = +k; if (i in loc) continue; if (lk.every(j => (j < i && loc[j] < v) || (j > i && loc[j] > v))) o.a[i] = v; }
+  }
+  return o;
+}
+addEventListener('xj-cs-applied', e => {
+  const ks = (e.detail && e.detail.keys) || [];
+  if (!ks.includes('cal:' + KEY.slice('xj-sync-'.length))) return;
+  try {
+    const now = JSON.parse(store.get(KEY) || 'null');
+    const was = snap(); restore(JSON.stringify(fromStored(now)));
+    if (snap() === was) return;
+    compute(); cur = -1;
+    if (typeof ed !== 'undefined' && !ed.hidden && edI >= 0) openEd(edI);
+    let bk = false; try { bk = Date.now() - (JSON.parse(store.get(KEY.replace('xj-sync-', 'xj-calbak-')) || 'null') || {}).at < 15000; } catch (x) {}
+    flash(bk ? '已換上另一台裝置的校對（這台原本的已備份）' : '已換上另一台裝置的校對');
+  } catch (x) {}
+});
+function restore(s) { const o = JSON.parse(s); const a = o.a; anchors = Object.fromEntries(Object.entries(a || {}).map(([k,v]) => [+k, +v])); joins = new Set((o.j || []).map(Number)); edits = o.e || {}; pm = new Set((o.pm || []).map(Number)); mv = o.mv || {}; excl = new Set((o.x || []).map(Number)); ps = new Set((o.ps || []).map(Number)); applyTexts(); applyMerges(); }
+function setAnchor(i, t) {
+  hist.push(snap()); if (hist.length > 200) hist.shift();
+  t = Math.max(0, Math.round(t * 10) / 10);
+  for (const k of Object.keys(anchors).map(Number)) if ((k < i && anchors[k] >= t) || (k > i && anchors[k] <= t)) delete anchors[k];
+  anchors[i] = t; compute(); save(); cur = -1;
+}
+function idxAt(t) { let lo = 0, hi = N - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (S[m] <= t + 0.15) { r = m; lo = m + 1; } else hi = m - 1; } while (r > 0 && isX(r)) r--; return r; }
+
+const side = $('side');
+const WIDE = '(min-width:900px) and (min-height:541px)';
+const phoneW = () => !matchMedia(WIDE).matches;
+const vidH = () => { const v = document.querySelector('.vid'); return v ? v.offsetHeight : 0; };
+const isImm = () => document.body.classList.contains('imm') && !document.body.classList.contains('calmode');
+const syncAll = () => document.body.classList.toggle('immall', !!D.video && document.body.classList.contains('imm') && document.body.classList.contains('v-hide'));
+const allOff = () => { const b = $('imma'); return !!b && getComputedStyle(b).display !== 'none'; };
+const stick = () => (!phoneW() && !document.body.classList.contains('lay-top')) ? 0
+  : allOff() ? 0
+  : side.getBoundingClientRect().height - (document.body.classList.contains('v-hide') ? vidH() : 0);
+const sideRO = new ResizeObserver(() => document.documentElement.style.setProperty('--stick', stick() + 'px'));
+sideRO.observe(side);
+const FOLLOW = [['scroll', '反白，畫面跟著捲動', '跟著捲動'], ['plain', '畫底線，畫面跟著捲動', '底線捲動'], ['bare', '不反白，畫面跟著捲動', '只捲動'], ['hl', '只反白，畫面不動', '只反白'], ['ul', '畫底線，畫面不動', '只底線'], ['off', '不反白，畫面也不動', '不反白'], ['shu', '反白加底線，畫面跟著捲動', '反白底線捲動'], ['hu', '反白加底線，畫面不動', '反白底線']];
+const M2F = { scroll: 'sh', plain: 'su', bare: 's', hl: 'h', ul: 'u', off: '', shu: 'shu', hu: 'hu' };
+const F2M = Object.fromEntries(Object.entries(M2F).map(([m, f]) => [f, m]));
+const ULC = [['gold', '金色'], ['amber', '琥珀'], ['rose', '豆沙紅'], ['green', '草綠'], ['teal', '湖水綠'], ['sky', '天藍'], ['lav', '薰衣草紫']];
+let ulc = store.get('xj-ulc'); if (!ULC.some(c => c[0] === ulc)) ulc = 'gold';
+document.documentElement.dataset.ulc = ulc;
+const HLC = [['gold', '淡金黃'], ['peach', '杏桃'], ['rose', '淡粉'], ['green', '嫩綠'], ['mint', '薄荷'], ['blue', '淡藍'], ['lav', '淡紫']];
+let hlc = store.get('xj-hlc'); if (!HLC.some(c => c[0] === hlc)) hlc = 'gold';
+document.documentElement.dataset.hlc = hlc;
+const SCROLLS = m => M2F[m] != null && M2F[m].includes('s');
+let fmodeR = store.get('xj-follow'); if (!FOLLOW.some(f => f[0] === fmodeR)) fmodeR = 'scroll';
+const fm = () => fmodeR;
+let followShow = () => {};
+let pageOn = store.get('xj-page') !== '0';
+let dtOn = false, dtShow = () => {};
+let dtStick = false;
+const dtUse = () => { if (dtOn && !dtStick && !calOn()) { dtOn = false; dtShow(); } };
+let book = null;
+document.body.dataset.follow = fmodeR;
+function inView(el) { if (book && book.active()) return book.inView(el); const r = el.getBoundingClientRect(), top = stick(); return r.bottom > top + 8 && r.top < innerHeight - 8; }
+function follow(el, force) {
+  if (!force && (!SCROLLS(fm()) || Date.now() - lastUser < 6000)) return;
+  const h = head[+el.dataset.i] ?? +el.dataset.i;
+  let rt = Infinity, rb = -Infinity;
+  for (const k of (isFinite(h) ? group(h) : [])) { const e = segs[k]; if (!e) continue; const r = e.getBoundingClientRect(); if (r.height) { rt = Math.min(rt, r.top); rb = Math.max(rb, r.bottom); } }
+  if (!isFinite(rt)) { const r = el.getBoundingClientRect(); rt = r.top; rb = r.bottom; }
+  const pane = document.querySelector('.ed'), top = stick(), bot = innerHeight - (pane && !pane.hidden ? pane.offsetHeight : 0);
+  if (book && book.active()) { book.show(el, force); return; }
+  let want = top + (bot - top) * 0.3;
+  if (want + (rb - rt) > bot - 12) want = bot - 12 - (rb - rt);
+  if (want < top + 12) want = top + 12;
+  const dy = rt - want;
+  if (!force && Math.abs(dy) < 24) return;
+  window.scrollTo({ top: scrollY + dy, behavior: reduced ? 'auto' : 'smooth' });
+}
+function group(h) { const g = [h]; while (g[g.length-1] + 1 < N && head[g[g.length-1] + 1] === h) g.push(g[g.length-1] + 1); return g; }
+function setCur(i) {
+  i = head[i] ?? i;
+  if (i === cur) return;
+  document.querySelectorAll('.seg.cur').forEach(e => e.classList.remove('cur', 'cur-s', 'cur-e'));
+  const g = group(i); cur = i; g.forEach(k => segs[k].classList.add('cur'));
+  segs[g[0]].classList.add('cur-s'); segs[g[g.length - 1]].classList.add('cur-e');
+  follow(segs[i]);
+  let sec = null; for (const [id] of toc) { const e = $(id); if (e && e.compareDocumentPosition(segs[i]) & Node.DOCUMENT_POSITION_FOLLOWING || e === segs[i]) sec = id; }
+  document.querySelectorAll('.toc a').forEach(a => a.classList.toggle('on', a.dataset.go === sec));
+}
+['wheel','touchmove'].forEach(ev => addEventListener(ev, () => { lastUser = Date.now(); }, { passive: true }));
+addEventListener('keydown', e => { if (/Arrow|Page|Home|End/.test(e.key)) lastUser = Date.now(); });
+const playing = () => ready && player.getPlayerState && player.getPlayerState() === 1;
+const nowT = () => ready && player.getCurrentTime ? player.getCurrentTime() : 0;
+const tl = document.createElement('div'); tl.className = 'tl';
+tl.innerHTML = '<input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="播放進度"><button class="btn tlb" id="vhb" type="button"></button><button class="btn tlb tli" id="immb" type="button" aria-label="收起工具列" title="收起工具列（影片照常顯示）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l5-5 5 5M7 18l5-5 5 5"/></svg></button><div class="tl-tip" id="tip" hidden></div>';
+document.querySelector('.vid').after(tl);
+const seek = $('seek'), tip = $('tip'); let seeking = false, tipT = 0;
+{
+  const IC = {
+    ul: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14" stroke-width="1.8"/><path d="M5 15h14" stroke-width="3"/></svg>',
+    bare: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 11h7" stroke-dasharray="2 3"/><path d="M17 5v13"/><path d="M13.5 14.5 17 18l3.5-3.5"/></svg>',
+    plain: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9" stroke-width="1.6"/><path d="M4 12.5h9" stroke-width="2.6"/><path d="M17 5v13"/><path d="M13.5 14.5 17 18l3.5-3.5"/></svg>',
+    scroll: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 11h7"/><path d="M17 5v13"/><path d="M13.5 14.5 17 18l3.5-3.5"/></svg>',
+    hl: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><rect x="2.5" y="9" width="19" height="6.5" rx="1.5" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M5 12.2h14"/><path d="M4 19.5h11"/></svg>',
+    off: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 14h9"/><path d="M4 4l16 16"/></svg>' };
+  IC.shu = IC.scroll; IC.hu = IC.hl;
+  const CK = '<span class="ckb" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  const FL = [['s', '逐字幕自動捲動', IC.bare], ['h', '逐字幕反白', IC.hl], ['u', '逐字幕加底線', IC.ul]];
+  const fb = document.createElement('button'); fb.className = 'btn tlf'; fb.id = 'flb'; fb.type = 'button';
+  fb.setAttribute('aria-haspopup', 'true'); fb.setAttribute('aria-expanded', 'false'); fb.title = '逐字幕：播放時的逐字幕要不要捲動、反白或加底線';
+  $('vhb').before(fb);
+  const menu = document.createElement('div'); menu.className = 'thm flm'; menu.hidden = true; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', '播放時的逐字幕');
+  const ckb = ([f, name, ic]) => `<button type="button" role="menuitemcheckbox" class="fck" data-f="${f}">${CK}${ic}${name}</button>`;
+  menu.innerHTML = '<p class="thm-tt">播放時的逐字幕</p>' + ckb(FL[0]) + ckb(FL[1])
+    + '<div class="ulc-row fc-h"><span>反白顏色</span><div class="ulc-sw">' + HLC.map(([k, name]) => `<button type="button" class="ulc hlc" data-h="${k}" aria-label="反白：${name}" title="${name}"><i></i></button>`).join('') + '</div></div>'
+    + ckb(FL[2])
+    + '<div class="ulc-row fc-u"><span>底線顏色</span><div class="ulc-sw">' + ULC.map(([k, name]) => `<button type="button" class="ulc" data-c="${k}" aria-label="底線：${name}" title="${name}"><i></i></button>`).join('') + '</div></div>'
+    + `<button type="button" role="menuitemcheckbox" class="fck fcs-b">${CK}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16" opacity=".35"/><path d="M4 12h16"/><path d="M4 18h16" opacity=".35"/></svg>突顯逐字幕段落</button>`
+    + '<p class="thm-tip">沒勾「逐字幕自動捲動」時，可以自己慢慢往下讀，畫面不會被拉回去。勾「突顯逐字幕段落」，播放時只有正在講的那段最清楚。</p>';
+  document.body.appendChild(menu);
+  qTip(menu, menu.querySelector('.thm-tt'));
+  const markC = () => { menu.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === ulc)); menu.querySelectorAll('[data-h]').forEach(b => b.setAttribute('aria-pressed', b.dataset.h === hlc)); };
+  const show = () => {
+    const m = fm(), f = FOLLOW.find(x => x[0] === m);
+    fb.innerHTML = '<span class="fl-t" aria-hidden="true">逐字幕</span>'; fb.setAttribute('aria-label', '逐字幕：' + f[1]); fb.title = '逐字幕：' + f[1];
+    const fl = M2F[m];
+    menu.querySelectorAll('button[data-f]').forEach(b => b.setAttribute('aria-checked', fl.includes(b.dataset.f)));
+    menu.querySelector('.fcs-b').setAttribute('aria-checked', document.body.classList.contains('fcs'));
+    menu.querySelector('.fc-h').hidden = !fl.includes('h'); menu.querySelector('.fc-u').hidden = !fl.includes('u'); markC();
+    document.body.dataset.follow = m;
+  };
+  const close = () => { menu.hidden = true; fb.setAttribute('aria-expanded', 'false'); };
+  fb.onclick = e => {
+    e.stopPropagation();
+    if (!menu.hidden) return close();
+    show(); menu.hidden = false; fb.setAttribute('aria-expanded', 'true');
+    const r = fb.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.left = mX(r.right - w, w) + 'px';
+    mY(fb, menu);
+  };
+  menu.onclick = e => {
+    const hb = e.target.closest('[data-h]');
+    if (hb) { hlc = hb.dataset.h; store.set('xj-hlc', hlc); document.documentElement.dataset.hlc = hlc; markC(); return; }
+    const c = e.target.closest('[data-c]');
+    if (c) { ulc = c.dataset.c; store.set('xj-ulc', ulc); document.documentElement.dataset.ulc = ulc; markC(); return; }
+    if (e.target.closest('.fcs-b')) { const on = !document.body.classList.contains('fcs'); document.body.classList.toggle('fcs', on); store.set('xj-focus', on ? '1' : '0'); show(); return; }
+    const b = e.target.closest('button[data-f]'); if (!b) return;
+    const was = M2F[fm()], fl = 'shu'.split('').filter(x => x === b.dataset.f ? !was.includes(x) : was.includes(x)).join(''), k = F2M[fl];
+    fmodeR = k; store.set('xj-follow', fmodeR);
+    show();
+    if (SCROLLS(fm()) && cur >= 0) { lastUser = 0; follow(segs[cur], true); }
+  };
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && e.target !== fb) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); fb.focus(); } });
+  document.body.classList.toggle('fcs', store.get('xj-focus') === '1');
+  show(); followShow = show;
+}
+{
+  const mq = matchMedia('(max-width:899px),(max-height:540px)');
+  const arrange = () => {
+    const fb = $('flb'), now = $('now'), seekEl = $('seek'), bar = document.querySelector('.bar');
+    if (!fb || !now || !seekEl || !bar) return;
+    if ($('ppb')) { seekEl.after($('ppb')); $('ppb').after(now); } else seekEl.after(now); now.classList.add('now-tl'); fb.classList.add('flb-bar');
+    const ORDER = [bar.querySelector('.homeb'), $('ffb'), $('lhb'), fb, $('dtb'), $('thb'), $('rateb'), $('pgb'), $('bmb'), $('layb'), $('colb'), $('fsb'), $('calb'), $('immb')];
+    ORDER.forEach(e => { if (e && e.parentElement) bar.appendChild(e); });
+    fb.classList.remove('ico');
+    bar.classList.remove('two', 'split'); bar.style.removeProperty('--cols');
+    [...bar.children].forEach(e => { if (e.dataset.aw) { e.style.removeProperty('width'); delete e.dataset.aw; } });
+    if (mq.matches && !matchMedia('(orientation:landscape) and (max-height:540px)').matches) {
+      const vis = [...bar.children].filter(e => e.offsetWidth), n = vis.length;
+      if (n > 1 && n * 50 + (n - 1) * 6 > bar.clientWidth) {
+        bar.classList.add('two');
+        const a = vis.indexOf($('dtb')) + 1, b = n - a;
+        if (a >= 3 && b >= 2) {
+          bar.classList.add('split');
+          vis.forEach((e, i) => { const k = i < a ? a : b; e.style.width = `calc((100% - ${(k - 1) * 8}px) / ${k} - .5px)`; e.dataset.aw = '1'; });
+        } else bar.style.setProperty('--cols', Math.ceil(n / 2));
+        return;
+      }
+    }
+    if (mq.matches) { const it = [...bar.children].filter(e => e.offsetWidth); if (new Set(it.map(e => Math.round(e.getBoundingClientRect().bottom / 8))).size > 1) fb.classList.add('ico'); }
+  };
+  setTimeout(arrange, 0);
+  mq.addEventListener ? mq.addEventListener('change', arrange) : mq.addListener(arrange);
+  addEventListener('resize', () => { if (mq.matches) arrange(); });
+  if (window.ResizeObserver) { const bar0 = document.querySelector('.bar'); let lw = -1; if (bar0) new ResizeObserver(() => { const w = bar0.clientWidth; if (w && w !== lw) { lw = w; arrange(); } }).observe(bar0); }
+  { let cal = document.body.classList.contains('calmode');
+    new MutationObserver(() => { const c = document.body.classList.contains('calmode'); if (c !== cal) { cal = c; arrange(); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] }); }
+  window.__arrangeTl = arrange;
+}
+const paint = () => { const m = +seek.max || 1; seek.style.setProperty('--p', (100 * seek.value / m) + '%'); };
+function updSeek(t) { if (dur > 0 && +seek.max !== Math.round(dur * 10) / 10) seek.max = Math.round(dur * 10) / 10; if (!seeking) { seek.value = t; paint(); } }
+seek.addEventListener('input', () => {
+  seeking = true; paint(); clearTimeout(tipT);
+  const v = +seek.value, i = head[idxAt(v)] ?? idxAt(v);
+  const tx = i >= 0 && segs[i] ? group(i).map(k => segs[k].textContent).join('') : '';
+  tip.textContent = `${fmt(v)}　${tx.length > 28 ? tx.slice(0, 28) + '…' : tx}`; tip.hidden = false;
+});
+seek.addEventListener('change', () => {
+  if (ready) { player.seekTo(+seek.value, true); lastUser = 0; }
+  seeking = false; tipT = setTimeout(() => { tip.hidden = true; }, 1500);
+});
+{
+  const vb = $('vhb'), root = document.documentElement;
+  const setVid = () => { root.style.setProperty('--vidh', vidH() + 'px'); root.style.setProperty('--stick', stick() + 'px'); };
+  const vidRO = new ResizeObserver(setVid); vidRO.observe(document.querySelector('.vid'));
+  const applyV = () => {
+    const on = store.get('xj-vhide') === '1';
+    document.body.classList.toggle('v-hide', on);
+    vb.innerHTML = on ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>顯影'
+                      : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>收影';
+    vb.setAttribute('aria-pressed', on ? 'true' : 'false'); vb.setAttribute('aria-label', on ? '顯示影片' : '收起影片');   syncAll(); setVid();
+  };
+  vb.onclick = () => { store.set('xj-vhide', store.get('xj-vhide') === '1' ? '0' : '1'); applyV(); if (cur >= 0 && !(book && book.active() && !playing())) setTimeout(() => { lastUser = 0; follow(segs[cur], true); }, 200); };
+  applyV();
+}
+{
+  const ib = $('immb'), hb = document.createElement('button');
+  hb.type = 'button'; hb.className = 'btn tlb tli imm-x'; hb.id = 'immh'; hb.hidden = true; hb.setAttribute('aria-label', '展開工具列'); hb.title = '展開工具列';
+  hb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5l6.5 6 6.5-6M5.5 12.5l6.5 6 6.5-6"/></svg>';
+  if (D.video) tl.appendChild(hb); else { hb.className = 'imm-h'; document.body.appendChild(hb); }
+  const ab = document.createElement('button');
+  ab.type = 'button'; ab.className = 'imm-h imm-a'; ab.id = 'imma'; ab.setAttribute('aria-label', '展開影片和工具列'); ab.title = '展開影片和工具列';
+  ab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5l7 7 7-7"/></svg>';
+  if (D.video) document.body.appendChild(ab);
+  const applyI = () => {
+    const on = store.get('xj-imm') === '1';
+    document.body.classList.toggle('imm', on); hb.hidden = !on; syncAll();
+    document.documentElement.style.setProperty('--stick', stick() + 'px');
+  };
+  const openAll = () => { if (document.body.classList.contains('v-hide')) $('vhb').click(); setImm(false); };
+  const setImm = v => { keepPlace(() => { store.set('xj-imm', v ? '1' : '0'); applyI(); }); if (v && +(store.get('xj-imm-tip2') || 0) < 2) setTimeout(() => { if (isImm()) { store.set('xj-imm-tip2', String(+(store.get('xj-imm-tip2') || 0) + 1)); toast('<span>' + (allOff() ? '已收起影片和工具列。要展開時，點畫面右上角圓形向下的鍵' : D.video ? '已收起工具列，影片和進度列照常顯示。要用工具時，點進度列最右邊向下的雙箭頭' : '已收起工具列。要用工具時，點畫面右上角向下的雙箭頭') + (book && book.active() ? '，或點書頁正中間' : '') + '。</span>', 5000); } }, 60); else if (!v) setTimeout(() => $('immb').focus({ preventScroll: true }), 60); else setTimeout(() => (allOff() ? ab : hb).focus({ preventScroll: true }), 60); };
+  window.__imm = v => (!v && allOff()) ? openAll() : setImm(v);
+  ib.onclick = () => setImm(true);
+  hb.onclick = e => { e.preventDefault(); e.stopPropagation(); setImm(false); };
+  ab.onclick = e => { e.preventDefault(); e.stopPropagation(); openAll(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && isImm() && !document.querySelector('.thm:not([hidden])')) window.__imm(false); });
+  applyI();
+}
+let twApi = null;
+{
+  const TW = [600, 680, 760, 840, 920, 1000, 1100, 1200, 1300, 1400, 1600, 1800], FULL = 0;
+  const mk = (id, cls, html, label) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'btn ' + cls; e.id = id; e.innerHTML = html; if (label) { e.setAttribute('aria-label', label); e.title = label; } return e; };
+  const lb = mk('layb', 'wide-only lay-b', ''), cb = mk('colb', 'wide-only lay-b', '');
+  lb.setAttribute('aria-haspopup', 'true'); lb.setAttribute('aria-expanded', 'false');
+  const LAY_TOP = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3" width="17" height="9" rx="1.6" fill="currentColor" fill-opacity=".28"/><path d="M4 16h16M4 20h16"/></svg>';
+  const LAY_SIDE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="9" height="14" rx="1.6" fill="currentColor" fill-opacity=".28"/><path d="M14.5 7h7M14.5 12h7M14.5 17h7"/></svg>';
+  const LAY_RS = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h7M2.5 12h7M2.5 17h7"/><rect x="12.5" y="5" width="9" height="14" rx="1.6" fill="currentColor" fill-opacity=".28"/></svg>';
+  const LAYS = [['top', '上下排版', '影片在上、文字在下', LAY_TOP], ['side', '左右排版', '影片在左、文字在右', LAY_SIDE], ['rside', '右左排版', '文字在左、影片在右', LAY_RS]];
+  const lay = () => { if (!D.video) return 'top';
+    const v = store.get('xj-layout'); return LAYS.some(l => l[0] === v) ? v : 'side'; };
+  const VS = sign => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="16" height="11.5" rx="1.8"/><path d="M8.3 7.4v5.2l4.2-2.6z" fill="currentColor" stroke="none"/><circle cx="18" cy="17.6" r="4.8" style="fill:var(--bg)"/><path d="M15.7 17.6h4.6${sign ? 'M18 15.3v4.6' : ''}"/></svg>`;
+  $('fsm').before(lb, cb);
+  const wide = matchMedia(WIDE);
+  const isTop = () => !D.video || store.get('xj-layout') === 'top';
+  const key = () => !wide.matches ? 'xj-tw-n' : isTop() ? 'xj-tw-top' : 'xj-tw-side';
+  const dflt = () => !wide.matches ? FULL : isTop() ? 1100 : 920;
+  const getTw = () => { const r = store.get(key()); const v = r == null ? NaN : +r; return v === FULL || TW.includes(v) ? v : dflt(); };
+  const room = () => {
+    const pad = 2 * Math.max(16, innerWidth * (wide.matches ? .02 : .04));
+    if (wide.matches && !isTop()) { const sd = document.querySelector('.side'); return innerWidth - pad - (sd ? sd.offsetWidth : 400) - 40; }
+    return innerWidth - pad;
+  };
+  const apply = () => {
+    const top = isTop(), small = store.get('xj-vsmall') === '1', tw = getTw();
+    document.body.classList.toggle('lay-top', top); document.body.classList.toggle('v-small', small);
+    if (wide.matches) document.documentElement.style.setProperty('--tw', (tw === FULL ? 9999 : tw) + 'px');
+    else document.documentElement.style.removeProperty('--tw');
+    document.documentElement.style.setProperty('--twn', !wide.matches && tw !== FULL ? tw + 'px' : 'none');
+    const L = LAYS.find(l => l[0] === lay()); document.body.classList.toggle('lay-rs', L[0] === 'rside');
+    lb.innerHTML = L[3]; lb.setAttribute('aria-label', '排版：' + L[1]); lb.title = '排版：' + L[1] + '（' + L[2] + '）';
+    cb.innerHTML = VS(small); const cl = small ? '放大影片' : '縮小影片'; cb.setAttribute('aria-label', cl); cb.title = cl;
+    document.documentElement.style.setProperty('--stick', stick() + 'px');
+    if (cur >= 0 && !(book && book.active() && !playing())) setTimeout(() => { lastUser = 0; follow(segs[cur], true); }, 350);
+  };
+  {
+    const lm = document.createElement('div'); lm.className = 'thm laym'; lm.hidden = true; lm.setAttribute('role', 'menu'); lm.setAttribute('aria-label', '排版');
+    lm.innerHTML = '<p class="thm-tt">排版</p>' + LAYS.map(([k, n, d, ic]) => `<button role="menuitemradio" data-l="${k}">${ic}<span>${n}<small>${d}</small></span></button>`).join('');
+    document.body.appendChild(lm);
+    const lclose = () => { lm.hidden = true; lb.setAttribute('aria-expanded', 'false'); };
+    lb.onclick = e => {
+      e.stopPropagation();
+      if (!lm.hidden) return lclose();
+      lm.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-checked', b.dataset.l === lay()));
+      lm.hidden = false; lb.setAttribute('aria-expanded', 'true');
+      const r = lb.getBoundingClientRect(), w = lm.offsetWidth;
+      lm.style.left = mX(r.left, w) + 'px';
+      mY(lb, lm);
+    };
+    lm.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; store.set('xj-layout', b.dataset.l); lclose(); apply(); };
+    document.addEventListener('click', e => { if (!lm.hidden && !lm.contains(e.target) && !lb.contains(e.target)) lclose(); });
+    addEventListener('scroll', () => { if (!lm.hidden) lclose(); }, { passive: true });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !lm.hidden) { lclose(); lb.focus(); } });
+  }
+  cb.onclick = () => { store.set('xj-vsmall', store.get('xj-vsmall') === '1' ? '0' : '1'); apply(); };
+  const narrow = matchMedia('(max-width:599px)');
+  twApi = {
+    ok: () => !narrow.matches && TW.some(v => v < room() - 20),
+    html: () => {
+      const max = room(), opts = TW.filter(v => v < max - 20), cur0 = getTw(), d = dflt();
+      const dk = d === FULL ? '全' : String(opts.indexOf(d) + 1);
+      return '<div class="ly-r" role="group" aria-label="欄寬"><p class="thm-tt">欄寬' + (d === FULL || opts.includes(d) ? `<span class="dfl">預設 ${dk}</span>` : '') + '</p>' + opts.map((v, k) => `<button role="menuitemradio" data-w="${v}" aria-checked="${v === cur0}" aria-label="欄寬第 ${k + 1} 級，約畫面的 ${Math.round(v / max * 100)}%${v === d ? '（預設）' : ''}"><span class="tw-n${v === d ? ' is-d' : ''}">${k + 1}</span><i class="tw-bar" style="width:${Math.max(14, Math.round(v / max * 96))}px"></i></button>`).join('')
+        + `<button role="menuitemradio" data-w="0" aria-checked="${cur0 === FULL || (cur0 >= max - 20)}" aria-label="欄寬填滿畫面${d === FULL ? '（預設）' : ''}"><span class="tw-n${d === FULL ? ' is-d' : ''}">全</span><i class="tw-bar" style="width:96px"></i></button></div>`;
+    },
+    pick: v => { store.set(key(), v); keepPlace(apply); }
+  };
+  (wide.addEventListener ? wide.addEventListener('change', () => keepPlace(apply)) : wide.addListener(() => keepPlace(apply)));
+  apply();
+}
+setInterval(() => {
+  if (!ready) return;
+  const d = player.getDuration && player.getDuration();
+  if (d && d > 0 && Math.abs(d - (dur || 0)) > 1) { dur = d; compute(); }
+  if (jumpTo) {
+    if (!(dur > 0)) return;
+    const target = jumpTo.s != null ? S[jumpTo.s] : jumpTo.t;
+    if (jumpTo.s != null) { hold = { i: jumpTo.s, t: target }; parked = jumpTo.s; }
+    jumpTo = null; lastUser = 0; player.seekTo(Math.max(0, target - PRE), true);
+    return;
+  }
+  const t = nowT();
+  $('now').innerHTML = `<b>${fmt(t)}</b><span class="tot"> / ${fmt(dur)}</span>`;
+  updSeek(t);
+  if (hold && !(t < hold.t && t > hold.t - PRE - 1.5)) hold = null;
+  setCur(hold ? hold.i : parked != null && !playing() ? parked : idxAt(t));
+  if (playing() && !AUD.fgVol() && Date.now() - lastSaved > 5000) {
+    lastSaved = Date.now();
+    const h = head[idxAt(t)] ?? idxAt(t), tx = group(h).map(k => segs[k].textContent).join('');
+    store.set('xj-last', JSON.stringify({ p: PAGE, n: `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`, t: Math.floor(t), s: tx.slice(0, 40), at: Date.now() }));
+  }
+  $('backb').hidden = !(playing() && cur >= 0 && fm() !== 'off' && !inView(segs[cur]));
+}, 250);
+$('backb').onclick = () => { lastUser = 0; if (cur >= 0) follow(segs[cur], true); };
+
+const PRE = 0.9;
+let hold = null;
+function calOn() { return document.body.classList.contains('calmode'); }
+function tap(el) {
+  const i = head[+el.dataset.i] ?? +el.dataset.i;
+  if (!calOn() && isX(i)) return;
+  if (calOn()) {
+    if (isX(i)) { openEd(i); return; }
+    if (ready && playing()) applyTime(i, nowT() - 0.4, store.get('xj-shiftall') === '1');
+    openEd(i); return;
+  }
+  playFrom(i);
+}
+function playFrom(i) {
+  if (!ready) return false;
+  i = head[i] ?? i; while (i < N - 1 && isX(i)) i++;
+  let t = S[i]; for (let j = i; !isFinite(t) && j > 0;) t = S[--j]; if (!isFinite(t)) t = 0;
+  parked = null; lastUser = 0; hold = { i, t }; player.seekTo(Math.max(0, t - PRE), true); player.playVideo(); setCur(i);
+  return true;
+}
+function fmt1(t) { if (!isFinite(t)) return ''; t = Math.max(0, Math.round(t * 10) / 10); const m = Math.floor(t / 60), s = (t - m * 60).toFixed(1).padStart(4, '0'); return `${m}:${s}`; }
+const parseT = s => { s = String(s).trim().replace(/：/g, ':').replace(/[^\d:.]/g, ''); if (!s) return NaN; const p = s.split(':').map(Number); if (p.some(x => !isFinite(x))) return NaN; return p.reduce((a, x) => a * 60 + x, 0); };
+const ed = document.createElement('div');
+ed.className = 'ed'; ed.hidden = true;
+ed.innerHTML = `<div class="ed-in">
+  <div class="ed-h"><b id="edn"></b><span class="ed-q" id="edq"></span><button class="btn sm" id="edx" aria-label="關閉">✕</button></div>
+  <div class="ed-row"><input id="edt" inputmode="decimal" autocomplete="off" aria-label="開始時間" placeholder="12:34.5"><button class="btn sm" id="edm">−0.4秒</button><button class="btn sm" id="edp">＋0.4秒</button><button class="btn sm" id="eds">儲存</button><button class="btn sm" id="edplay" aria-label="從這裡播放">▶</button><span class="ed-br"></span><button class="btn sm" id="edc" title="用目前播放時間（直接存）">用目前時間</button><label class="ed-chk" title="之後全部一起移動"><input type="checkbox" id="edall">全移</label></div>
+  <div class="ed-row"><button class="btn sm" id="edd">刪除校對點</button><button class="btn sm" id="edjp">併到前一句</button><button class="btn sm" id="edjn">併入後一句</button><button class="btn sm" id="edmh">開頭移到上一句</button><button class="btn sm" id="edmt">結尾移到下一句</button><button class="btn sm" id="edun">分回兩段</button><button class="btn sm" id="edtx">修改文字</button><button class="btn sm" id="edtr">還原原文</button><button class="btn sm" id="edxs" title="把這句移出逐字幕（沒有時間、不反白、不能點讀）">刪幕</button><button class="btn sm" id="edps" title="從這一句前面分成新的一段（兩段中間空一行）">分段</button></div>
+  <div class="ed-cf" id="edcf" hidden><p id="edcfm"></p><div class="ed-row"><button class="btn sm pri" id="edcfy">合併成一段</button><button class="btn sm" id="edcfn">取消</button></div></div>
+  <div class="ed-mv" id="edmv" hidden>
+    <p class="mv-h" id="edmvh"></p>
+    <div class="mv-t" id="edmvt"></div>
+    <p class="mv-p" id="edmvp"></p>
+    <div class="ed-row"><button class="btn sm pri" id="edmvs">移過去</button><button class="btn sm" id="edmvc">取消</button></div>
+  </div>
+  <div class="ed-txt" id="edtxa" hidden>
+    <textarea id="edta" rows="3" aria-label="這一句的文字" spellcheck="false"></textarea>
+    <div class="ed-row"><button class="btn sm pri" id="edts">儲存文字</button><button class="btn sm" id="edtc">取消</button></div>
+  </div>
+  <div class="ed-cut" id="edcut"></div>
+</div>`;
+document.body.appendChild(ed);
+let edI = -1;
+let fitR2 = () => {}, cutOpen = false, cutI = -1;
+function openEd(i) {
+  document.querySelectorAll('.seg.sel').forEach(e => e.classList.remove('sel'));
+  edI = i; const g = group(i); g.forEach(k => segs[k].classList.add('sel'));
+  const cut = $('edcut'), can = g.length >= 2; if (i !== cutI) cutOpen = false; cutI = i;
+  cut.hidden = !(can && cutOpen);
+  if ($('cutb')) { $('cutb').disabled = !can; $('cutb').setAttribute('aria-pressed', String(can && cutOpen)); }
+  if (g.length > 1) cut.innerHTML = g.map((k, n) => (n && segs[k].textContent ? `<button class="cut" data-k="${k}" aria-label="從這裡拆開">✂</button>` : '') + `<span>${esc(segs[k].textContent)}</span>`).join(''); $('edjp').hidden = i === 0; $('edjn').hidden = g[g.length-1] + 1 >= N;
+  $('edn').textContent = isX(i) ? '已移出逐字幕' : `第 ${ord[i]} 句` + (i in anchors ? '（已校）' : '（推估）');
+  { const pb = $('edps'), on = ps.has(i); pb.textContent = on ? '合段' : '分段'; pb.title = on ? '取消分段：這一句和上一段合回同一段' : '從這一句前面分成新的一段（兩段中間空一行）'; pb.setAttribute('aria-label', pb.title); pb.classList.toggle('on', on); }
+  { const xb = $('edxs'), x = isX(i); xb.textContent = x ? '回幕' : '刪幕'; xb.title = x ? '把這句加回逐字幕' : '把這句移出逐字幕（沒有時間、不反白、不能點讀）'; xb.setAttribute('aria-label', xb.title); xb.classList.toggle('on', x); }
+  const tx = group(i).map(k => segs[k].textContent).join(''); $('edq').textContent = tx;
+  $('edt').value = fmt1(S[i]); $('edall').checked = store.get('xj-shiftall') === '1'; $('edd').hidden = !(i in anchors);
+  $('edtxa').hidden = true; $('edtr').hidden = !group(i).some(k => k in edits);
+  const len = g.map(k => segs[k].textContent).join('').length, last = g[g.length - 1];
+  $('edmh').hidden = !(i > 0 && linked(i - 1) && len >= 2);
+  $('edmt').hidden = !(last + 1 < N && linked(last) && len >= 2);
+  $('edun').hidden = !g.some(k => pm.has(k));
+  $('edmv').hidden = true; $('edcf').hidden = true;
+  ed.hidden = false; fitR2(); edRoom(); keepVisible();
+}
+function edRoom() { document.body.style.paddingBottom = ed.hidden ? '' : (ed.offsetHeight + 16) + 'px'; }
+function keepVisible() {
+  const el = document.querySelector('.seg.sel'); if (!el || ed.hidden) return;
+  const last = [...document.querySelectorAll('.seg.sel')].pop().getBoundingClientRect();
+  const limit = innerHeight - ed.offsetHeight - 12;
+  if (last.bottom > limit) window.scrollBy({ top: last.bottom - limit, behavior: 'auto' });
+}
+function placeEd() {
+  const side = $('side'), txt = $('txt');
+  const two = innerWidth >= 900 && !document.body.classList.contains('lay-top') && side && txt;
+  ed.classList.toggle('ed-r', !!two);
+  const rs = two && document.body.classList.contains('lay-rs'), sr = two ? side.getBoundingClientRect() : null;
+  ed.style.left = two ? (rs ? '0px' : Math.max(0, sr.right + 12) + 'px') : '';
+  ed.style.right = rs ? Math.max(0, innerWidth - sr.left + 12) + 'px' : '';
+}
+addEventListener('resize', placeEd);
+if (window.ResizeObserver) { new ResizeObserver(edRoom).observe(ed); const ro = new ResizeObserver(placeEd); ['side', 'txt'].forEach(id => $(id) && ro.observe($(id))); }
+new MutationObserver(placeEd).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+placeEd();
+function closeEd() { ed.hidden = true; edRoom(); document.querySelectorAll('.seg.sel').forEach(e => e.classList.remove('sel')); edI = -1; }
+const sameP = (a, b) => segs[a].parentElement === segs[b].parentElement;
+function afterJoin(h, msg) { compute(); save(); cur = -1; flash(msg); openEd(h); }
+const bump = d => { const v = parseT($('edt').value); $('edt').value = fmt1(Math.max(0, Math.round(((isFinite(v) ? v : S[edI]) + d) * 10) / 10)); };
+$('edx').onclick = closeEd;
+$('edm').onclick = () => bump(-0.4);
+$('edp').onclick = () => bump(0.4);
+$('edc').onclick = () => { if (!ready || edI < 0) return; applyTime(edI, nowT() - (playing() ? 0.4 : 0), $('edall').checked); openEd(edI); };
+$('edplay').onclick = () => { const v = parseT($('edt').value); if (ready && isFinite(v)) { player.seekTo(Math.max(0, v - PRE), true); player.playVideo(); } };
+function applyTime(i, v, all) {
+  if (isX(i)) { flash('這句已移出逐字幕，要先按「回幕」才能校時間'); return; }
+  if (all) {
+    const d = Math.round((v - S[i]) * 10) / 10;
+    hist.push(snap());
+    const next = {};
+    for (const [k, t] of Object.entries(anchors)) { const j = +k; if (j < i) next[j] = t; else if (j > i) next[j] = Math.max(0, Math.round((t + d) * 10) / 10); }
+    for (const k of Object.keys(next).map(Number)) if (k < i && next[k] >= v) delete next[k];
+    next[i] = Math.round(v * 10) / 10;
+    anchors = next; compute(); save(); cur = -1;
+    flash(`第 ${ord[i]} 句改為 ${fmt1(v)}，之後全部${d >= 0 ? '延後' : '提前'} ${Math.abs(d)} 秒`);
+  } else { setAnchor(i, v); flash(`第 ${ord[i]} 句改為 ${fmt1(v)}`); }
+}
+$('edall').onchange = () => store.set('xj-shiftall', $('edall').checked ? '1' : '0');
+$('eds').onclick = () => {
+  const v = parseT($('edt').value);
+  if (!isFinite(v)) return flash('時間格式看不懂，請輸入像 12:34.5');
+  applyTime(edI, v, $('edall').checked);
+  closeEd();
+};
+let cfK = -1, cfHead = -1;
+function askMerge(k, keepHead) {
+  if (ps.has(k)) { hist.push(snap()); ps.delete(k); joins.add(k); for (const x of group(k)) delete anchors[x]; applyMerges(); return afterJoin(keepHead, '已合回同一段，兩句也併成一句'); }
+  const P = PARA_OF[k];
+  if (!P || !PARA_OF[k - 1]) return flash('這裡不是講記的段落，不能合併');
+  if (P.type !== 'p') return flash('「問」「答」各自是一段，不能合併');
+  if (!P.adj) return flash('兩段中間隔著分隔線或標題，不能合併');
+  cfK = k; cfHead = keepHead;
+  $('edcfm').textContent = `第 ${ord[k - 1]} 句和第 ${ord[k]} 句在不同段落。要把這兩段合併成一段，兩句併成一句嗎？（Word 也會一起合併成一段）`;
+  $('edmv').hidden = true; $('edcut').hidden = true; $('edcf').hidden = false; edRoom(); keepVisible();
+}
+$('edcfn').onclick = () => { $('edcf').hidden = true; cutBack(); edRoom(); };
+$('edcfy').onclick = () => {
+  const k = cfK, gk = group(k); if (k < 0) return;
+  hist.push(snap()); pm.add(k); joins.add(k); for (const x of gk) delete anchors[x];
+  applyMerges(); cfK = -1; $('edcf').hidden = true;
+  afterJoin(cfHead, '兩段已合併成一段，兩句也併成一句（匯出時會一起帶出）');
+};
+$('edun').onclick = () => {
+  const i = edI, k = group(i).find(x => pm.has(x)); if (k === undefined) return;
+  hist.push(snap()); pm.delete(k); joins.delete(k); applyMerges();
+  compute(); save(); cur = -1; flash('已分回兩段'); openEd(i);
+};
+$('edjp').onclick = () => {
+  const i = edI; if (i <= 0) return;
+  if (!sameP(i, i - 1)) return askMerge(i, head[i - 1]);
+  hist.push(snap()); joins.add(i); delete anchors[i];
+  afterJoin(head[i - 1], `第 ${ord[i]} 句已併到前一句`);
+};
+$('edjn').onclick = () => {
+  const i = edI, g = group(i), nx = g[g.length-1] + 1; if (nx >= N) return;
+  if (!sameP(nx, nx - 1)) return askMerge(nx, i);
+  hist.push(snap()); joins.add(nx); for (const k of group(nx)) delete anchors[k];
+  afterJoin(i, `後一句已併進第 ${ord[i]} 句`);
+};
+$('edcut').addEventListener('click', e => {
+  const c = e.target.closest('.cut'); if (!c) return;
+  const k = +c.dataset.k, h = edI; hist.push(snap()); joins.delete(k);
+  afterJoin(h, `已拆開成兩句`);
+});
+let mvMode = '', mvCut = -1, mvCh = [];
+const mvPunct = /[，、；：。！？」』）〕…]/;
+const short = t => t.length > 12 ? t.slice(0, 12) + '…' : t;
+function openMove(mode) {
+  const g = group(edI); mvCh = Array.from(g.map(k => segs[k].textContent).join('')); const L = mvCh.length;
+  if (L < 2) return;
+  mvMode = mode;
+  if (mode === 'tail') { let q = -1; for (let x = L - 2; x >= 0; x--) if (mvPunct.test(mvCh[x])) { q = x + 1; break; } mvCut = q > 0 && L - q <= 40 ? q : Math.max(1, L - 10); }
+  else { let r = -1; for (let x = 0; x <= L - 2; x++) if (mvPunct.test(mvCh[x])) { r = x; break; } mvCut = r >= 0 && r <= 40 ? r : Math.min(L - 2, 9); }
+  $('edmvh').textContent = mode === 'tail' ? '點一下要從哪個字開始搬：那個字和後面的字（紅底）會移到下一句的開頭。' : '點一下要搬到哪個字為止：那個字和前面的字（紅底）會移到上一句的結尾。';
+  $('edmvt').innerHTML = mvCh.map((c, n) => `<span data-n="${n}">${esc(c)}</span>`).join('');
+  $('edcf').hidden = true; $('edtxa').hidden = true; $('edcut').hidden = true; $('edmv').hidden = false; mvPaint(); edRoom();
+  const on = $('edmvt').querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+}
+function mvPaint() {
+  const ch = $('edmvt').children, tail = mvMode === 'tail';
+  for (let n = 0; n < ch.length; n++) ch[n].classList.toggle('on', tail ? n >= mvCut : n <= mvCut);
+  const g = group(edI), last = g[g.length - 1];
+  const moved = (tail ? mvCh.slice(mvCut) : mvCh.slice(0, mvCut + 1)).join('');
+  const other = tail ? last + 1 : edI - 1, cross = !sameP(tail ? last : edI - 1, other);
+  const where = tail ? `下一句（第 ${ord[edI] + 1} 句${cross ? '，在下一段' : ''}）的開頭` : `上一句（第 ${ord[edI] - 1} 句${cross ? '，在上一段' : ''}）的結尾`;
+  $('edmvp').textContent = `這 ${[...moved].length} 個字「${short(moved)}」會移到${where}。` + (cross ? 'Word 會記成：這段刪掉、那段加上。' : '');
+}
+$('edmvt').addEventListener('click', e => {
+  const sp = e.target.closest('span[data-n]'); if (!sp) return;
+  const n = +sp.dataset.n, L = mvCh.length;
+  mvCut = mvMode === 'tail' ? Math.max(1, n) : Math.min(L - 2, n); mvPaint();
+});
+const cutBack = () => { $('edcut').hidden = edI < 0 || group(edI).length < 2; };
+$('edmvc').onclick = () => { $('edmv').hidden = true; cutBack(); edRoom(); };
+$('edmh').onclick = () => openMove('head');
+$('edmt').onclick = () => openMove('tail');
+function putEdit(k, t, tag) { if (t === orig[k]) delete edits[k]; else edits[k] = t; (mv[k] = mv[k] || []).push(tag); }
+function finishMove(h, est, msg) {
+  $('edmv').hidden = true; compute(); save(); cur = -1; openEd(h);
+  if (isFinite(est)) $('edt').value = fmt1(Math.max(0, est));
+  flash(msg);
+}
+$('edmvs').onclick = () => {
+  const i = edI, g = group(i), last = g[g.length - 1];
+  const tx = g.map(k => segs[k].textContent), all = tx.join(''), L = all.length;
+  const offs = []; { let o = 0; for (const c of mvCh) { offs.push(o); o += c.length; } offs.push(o); }
+  const at = q => { let acc = 0; for (let c = 0; c < g.length; c++) { if (q < acc + tx[c].length) return [c, q - acc]; acc += tx[c].length; } return [g.length - 1, tx[g.length - 1].length]; };
+  const S0 = S.slice(), tag = Date.now();
+  hist.push(snap()); if (hist.length > 200) hist.shift();
+  if (mvMode === 'tail') {
+    const p = offs[mvCut], T = all.slice(p), nb = last + 1;
+    const [c, off] = at(p);
+    if (off === 0 && c > 0 && sameP(last, nb)) {
+      const k = g[c]; joins.delete(k); joins.add(nb); delete anchors[nb];
+      return finishMove(k, NaN, `已把「${short(T)}」移到下一句。請播放確認這一句的開始時間`);
+    }
+    putEdit(g[c], tx[c].slice(0, off), tag);
+    for (let x = c + 1; x < g.length; x++) putEdit(g[x], '', tag);
+    putEdit(nb, T + segs[nb].textContent, tag);
+    applyTexts();
+    const est = S0[nb] - (S0[nb] - S0[i]) * T.length / L;
+    return finishMove(nb, est, `已把「${short(T)}」移到下一句的開頭。開始時間先估成 ${fmt1(est)}，播放確認後按「儲存」`);
+  }
+  const q = offs[mvCut + 1], H = all.slice(0, q), pa = i - 1;
+  const after = last + 1 < N ? S0[last + 1] : S0[i] + L / 3.2;
+  const [c, off] = at(q);
+  if (off === 0 && c > 0 && sameP(pa, i)) {
+    const k = g[c]; joins.add(i); joins.delete(k); delete anchors[i];
+    return finishMove(k, NaN, `已把「${short(H)}」移到上一句。請播放確認這一句的開始時間`);
+  }
+  putEdit(pa, segs[pa].textContent + H, tag);
+  for (let x = 0; x < c; x++) putEdit(g[x], '', tag);
+  putEdit(g[c], tx[c].slice(off), tag);
+  applyTexts();
+  const est = S0[i] + (after - S0[i]) * H.length / L;
+  return finishMove(i, est, `已把「${short(H)}」移到上一句的結尾。這一句的開始時間先估成 ${fmt1(est)}，播放確認後按「儲存」`);
+};
+$('edtx').onclick = () => {
+  const g = group(edI); $('edta').value = g.map(k => segs[k].textContent).join('');
+  $('edtxa').hidden = false; $('edta').focus();
+  if (ready && playing() && player.pauseVideo) player.pauseVideo();
+};
+$('edtc').onclick = () => { $('edtxa').hidden = true; };
+function splitEdit(g, newG) {
+  const old = g.map(k => segs[k].textContent), oldG = old.join('');
+  let p = 0; while (p < oldG.length && p < newG.length && oldG[p] === newG[p]) p++;
+  let s = 0; while (s < oldG.length - p && s < newG.length - p && oldG[oldG.length - 1 - s] === newG[newG.length - 1 - s]) s++;
+  const end = oldG.length - s, mid = newG.slice(p, newG.length - s);
+  let startK = g.length - 1;
+  for (let n = 0, acc = 0; n < g.length; acc += old[n].length, n++) if (p < acc + old[n].length) { startK = n; break; }
+  const out = [];
+  for (let n = 0, o = 0; n < g.length; o += old[n].length, n++) {
+    const L = old[n].length, a = Math.min(Math.max(p - o, 0), L), b = Math.min(Math.max(end - o, 0), L);
+    out.push(old[n].slice(0, a) + (n === startK ? mid : '') + old[n].slice(b));
+  }
+  return out;
+}
+$('edts').onclick = () => {
+  const h = edI, g = group(h), isTbl = segs[h].classList.contains('tbl');
+  let v = $('edta').value; if (!isTbl) v = v.replace(/\r?\n/g, '');
+  if (!v.trim()) return flash('不能把整句刪空；要刪除整句請告訴心經寶寶');
+  const cur0 = g.map(k => segs[k].textContent).join('');
+  if (v === cur0) { $('edtxa').hidden = true; return; }
+  hist.push(snap());
+  splitEdit(g, v).forEach((t, n) => { const k = g[n]; if (t === orig[k]) delete edits[k]; else edits[k] = t; });
+  applyTexts(); compute(); save(); cur = -1;
+  flash(`第 ${ord[h]} 句的文字已修改（匯出時會一起帶出）`); openEd(h);
+};
+$('edtr').onclick = () => {
+  const h = edI; hist.push(snap());
+  const set = new Set(group(h)), todo = [...set];
+  while (todo.length) { const k = todo.pop(); for (const t of (mv[k] || [])) for (const [j, ts] of Object.entries(mv)) if (ts.includes(t) && !set.has(+j)) { set.add(+j); todo.push(+j); } }
+  const more = set.size > group(h).length;
+  set.forEach(k => { delete edits[k]; delete mv[k]; });
+  if (more) { applyTexts(); compute(); save(); cur = -1; flash('已還原：移過的字也放回原處了'); return openEd(h); }
+  applyTexts(); compute(); save(); cur = -1; flash(`第 ${ord[h]} 句已還原成原文`); openEd(h);
+};
+$('edxs').onclick = () => {
+  const h = edI; if (h < 0) return; hist.push(snap());
+  if (isX(h)) { excl.delete(h); compute(); save(); cur = -1; flash(`這句已加回逐字幕（第 ${ord[h]} 句，可按復原）`); }
+  else { excl.add(h); group(h).forEach(k => delete anchors[k]); compute(); save(); cur = -1; flash('這句已移出逐字幕（可按復原）'); }
+  openEd(h);
+};
+$('edps').onclick = () => {
+  const h = edI; if (h < 0) return;
+  if (ps.has(h)) { hist.push(snap()); ps.delete(h); applyMerges(); compute(); save(); cur = -1; flash('已合回上一段（可按復原）'); return openEd(h); }
+  if (!PARA_OF[h] || PARA_OF[h].type !== 'p') return flash('只有講記的一般段落可以分段');
+  if (!canSplit(h)) return flash('這一句已經是段落的開頭');
+  hist.push(snap()); ps.add(h); applyMerges(); compute(); save(); cur = -1; flash('已從這一句分成新的一段（可按復原）'); openEd(h);
+};
+$('edd').onclick = () => { if (edI in anchors) { hist.push(snap()); delete anchors[edI]; compute(); save(); cur = -1; flash(`已刪除第 ${ord[edI]} 句的校對點`); } closeEd(); };
+$('body').addEventListener('click', e => { if (e.target.closest('a')) return; const el = e.target.closest('.seg'); if (el && (dtOn || calOn())) { tap(el); dtUse(); } });
+$('body').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('seg') && (dtOn || calOn())) { e.preventDefault(); tap(e.target); dtUse(); } });
+document.querySelectorAll('.toc').forEach(t => t.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+  const dd = a.closest('details'); if (dd) dd.open = false;
+  lastUser = Date.now(); const el = $(a.dataset.go), top = stick();
+  if (book && book.active()) return book.show(el, true);
+  window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - top - 12, behavior: reduced ? 'auto' : 'smooth' });
+}));
+
+let msgT = 0;
+function flash(s) { $('msg').textContent = s; clearTimeout(msgT); msgT = setTimeout(() => $('msg').textContent = '', 3500); }
+if (location.hash === '#edit') store.set('xj-edit', '1');
+if (location.hash === '#noedit') store.set('xj-edit', '0');
+const EDIT = store.get('xj-edit') === '1';
+if (!EDIT) { $('calb').hidden = true; $('cal').hidden = true; $('calx').hidden = true; }
+if (D.doc && $('calx')) {
+  const dp = document.createElement('p'); dp.className = 'docp';
+  dp.innerHTML = `改字會存回這份 Word：<b>${esc(D.doc.path)}</b>` + (D.doc.folder ? `　<a href="${esc(D.doc.folder)}" target="_blank" rel="noopener">在 Google 雲端硬碟開啟資料夾</a>` : '');
+  $('calx').prepend(dp);
+}
+{
+  const hb = document.createElement('a'); hb.className = 'btn homeb'; hb.href = '../'; hb.title = '回到目錄'; hb.setAttribute('aria-label', '回到目錄');
+  hb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.2 12 3.6l9.5 7.6"/><path d="M5 9.6v11h5.2v-6.2h3.6v6.2H19v-11"/></svg>';
+  $('now').before(hb);
+  $('now').innerHTML = '<b>0:00</b><span class="tot"> / --:--</span>';
+}
+$('calb').textContent = '校'; $('calb').setAttribute('aria-label', '校對');
+$('calb').onclick = () => { const on = !calOn(); if (!on) closeEd(); if (on) unmarkHits(); document.body.classList.toggle('calmode', on); $('cal').hidden = !on; $('calx').hidden = !on; $('calb').setAttribute('aria-pressed', on); followShow();
+  if (on && ed.hidden) { const c = cur >= 0 ? (head[cur] ?? cur) : 0; openEd(c); } };
+$('nextb').onclick = () => {
+  if (!ready) return flash('影片還沒載入');
+  const t = nowT() - (playing() ? 0.4 : 0);
+  const done = Object.keys(anchors).map(Number).filter(k => anchors[k] <= t);
+  let i = done.length ? Math.max(...done) + 1 : 0;
+  while (i < N && (head[i] !== i || isX(i))) i++;
+  if (i >= N) return flash('已經是最後一段');
+  applyTime(i, t, $('edall').checked);
+  openEd(i);
+};
+{
+  const jb = document.createElement('button'); jb.className = 'btn'; jb.id = 'jumpb'; jb.textContent = '至未校'; jb.title = '跳到第一句還沒校對的'; jb.setAttribute('aria-label', jb.title);
+  $('back5').before(jb);
+  jb.onclick = () => {
+    let i = 0;
+    while (i < N && (head[i] !== i || i in anchors || isX(i))) i++;
+    if (i >= N) return flash('全部都校對過了');
+    lastUser = 0; follow(segs[i], true);
+    openEd(i);
+    if (ready) player.seekTo(Math.max(0, S[i] - 3), true);
+    flash(`第 ${ord[i]} 句，推估 ${fmt1(S[i])}，影片從前 3 秒開始`);
+  };
+}
+if (EDIT) {
+  const bar = $('calb').parentElement; bar.classList.add('has-cal'); let at = $('calb');
+  $('back5').hidden = true;
+  const nb = $('nextb'), ub = $('undo'), cb = $('edc'), ck = $('edall').closest('.ed-chk');
+  const row1 = $('edt').closest('.ed-row'), row2 = $('edd').closest('.ed-row'), top = document.createElement('div');
+  top.className = 'ed-top'; row1.classList.add('r1'); row2.classList.add('r2');
+  const tr = $('edtr'); tr.className = 'btn';
+  row1.before(top); nb.className = 'btn'; cb.className = 'btn'; const xs = $('edxs'), psb = $('edps'); xs.className = 'btn'; psb.className = 'btn'; top.append(row1, cb, nb, row2, ck, ub, xs, psb, tr);
+  const jb = $('jumpb'); jb.className = 'btn sm'; $('eds').after(jb);
+  const kb = document.createElement('button'); kb.className = 'btn sm'; kb.id = 'cutb'; kb.type = 'button'; kb.title = '拆開這一句（顯示可拆的位置）'; kb.setAttribute('aria-label', kb.title);
+  kb.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg>';
+  $('edplay').before(kb);
+  kb.onclick = () => { cutOpen = !cutOpen; openEd(edI); };
+  const SHORT = { edm: '−0.4', edp: '＋0.4', edd: '刪校對點', edjp: '併前句', edjn: '併後句', edmh: '頭移上句', edmt: '尾移下句', edun: '分回', edtx: '改字' };
+  for (const id in SHORT) { const e = $(id); if (e) { e.dataset.l = e.textContent; e.dataset.s = SHORT[id]; if (!e.title) e.title = e.textContent; } }
+  const wide = matchMedia('(min-width:760px)'), lab = r => [...r.children].filter(e => e.dataset.l);
+  const layTop = () => {
+    top.style.gridTemplateColumns = '';
+    if (!wide.matches || !top.offsetWidth) return;
+    const kids = [...row2.children], was = kids.map(e => e.hidden), trWas = tr.hidden;
+    try {
+      kids.forEach(e => e.hidden = false); tr.hidden = false;
+      top.style.gridTemplateColumns = 'max-content max-content max-content max-content max-content max-content';
+      row1.style.width = row2.style.width = 'max-content';
+      const w = (r, k) => { lab(r).forEach(e => e.textContent = e.dataset[k]); return r.getBoundingClientRect().width; };
+      const r1 = w(row1, 'l'), r1s = w(row1, 's'), r2 = w(row2, 'l'), r2s = w(row2, 's');
+      const gap = parseFloat(getComputedStyle(top).columnGap) || 0;
+      const rest = top.clientWidth - Math.max(cb.offsetWidth, ck.offsetWidth) - Math.max(nb.offsetWidth, ub.offsetWidth) - tr.offsetWidth - xs.offsetWidth - psb.offsetWidth - 5 * gap;
+      const col = [Math.max(r1, r2), Math.max(r1, r2s), Math.max(r1s, r2s)].find(x => x <= rest) ?? rest;
+      top.style.gridTemplateColumns = `${Math.max(0, Math.ceil(col))}px max-content max-content max-content max-content max-content`;
+    } finally {
+      row1.style.width = row2.style.width = '';
+      kids.forEach((e, n) => e.hidden = was[n]); tr.hidden = trWas;
+    }
+  };
+  if (window.ResizeObserver) { let lw = 0; new ResizeObserver(() => { if (top.offsetWidth && top.offsetWidth !== lw) { lw = top.offsetWidth; fitR2(); } }).observe(top); }
+  if (document.fonts) document.fonts.ready.then(() => { if (!ed.hidden) fitR2(); });
+  fitR2 = () => {
+    layTop();
+    for (const row of [row1, row2]) {
+      const bs = [...row.children].filter(e => e.dataset.l);
+      bs.forEach(e => e.textContent = e.dataset.l);
+      const vis = [...row.children].filter(e => e.offsetWidth); if (!vis.length) continue;
+      if (new Set(vis.map(e => e.offsetTop)).size > 1) bs.forEach(e => e.textContent = e.dataset.s);
+    }
+  };
+  addEventListener('resize', () => { if (!ed.hidden) fitR2(); });
+}
+{
+  const bar = $('calb').parentElement;
+  const fit = () => {
+    bar.classList.remove('fill');
+    const it = [...bar.children].filter(e => e.offsetWidth);
+    if (!it.length) return;
+    const top = Math.max(...it.map(e => e.offsetTop)), last = it.filter(e => Math.abs(e.offsetTop - top) < 4);
+    const used = last.reduce((w, e) => w + e.offsetWidth, 0) + 6 * (last.length - 1);
+    bar.classList.toggle('fill', last.length > 1 && used > bar.clientWidth * 0.7);
+  };
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(bar);
+  new MutationObserver(fit).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  fit();
+}
+$('back5').onclick = () => { if (ready) player.seekTo(Math.max(0, nowT() - 5), true); };
+{
+  const STEP = 5;
+  addEventListener('blur', () => setTimeout(() => { const a = document.activeElement; if (a && a.tagName === 'IFRAME') a.blur(); }, 0));
+  addEventListener('keydown', e => {
+    if (!ready || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target, tag = t && t.tagName;
+    if (tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable) || (tag === 'INPUT' && t.type !== 'range' && !(e.key === ' ' && playing()))) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault(); lastUser = 0;
+      player.seekTo(Math.max(0, nowT() + (e.key === 'ArrowRight' ? STEP : -STEP)), true);
+    } else if (e.key === ' ' && playing()) {
+      e.preventDefault(); spaceEat = true; player.pauseVideo();
+    } else if (e.key === ' ' && (tag === 'BODY' || tag === 'HTML' || tag === 'IFRAME')) {
+      e.preventDefault(); player.playVideo();
+    }
+  });
+  let spaceEat = false;
+  addEventListener('keyup', e => { if (e.key === ' ' && spaceEat) { e.preventDefault(); spaceEat = false; } }, true);
+}
+$('undo').onclick = () => { if (!hist.length) return flash('沒有可以復原的步驟'); restore(hist.pop()); compute(); save(); cur = -1; flash('已復原'); if (!ed.hidden && edI >= 0) openEd(edI); };
+const exportText = () => { const o = { v: D.video, a: anchors, j: [...joins].sort((a,b) => a - b) }; if (Object.keys(edits).length) o.t = editsOut(); if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (excl.size) o.x = [...excl].sort((a,b) => a - b); if (ps.size) o.ps = [...ps].sort((a,b) => a - b); return JSON.stringify(o); };
+$('exp').onclick = () => { $('io').hidden = false; $('iot').value = exportText(); flash('時間表在下面，可以按「複製」傳給心經寶寶'); };
+$('imp').onclick = () => { $('io').hidden = false; $('iot').value = ''; $('iot').focus(); flash('把時間表貼進框裡，再按「套用」'); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('iot').value); flash('已複製'); } catch(e) { $('iot').select(); flash('請長按框內文字手動複製'); } };
+$('apply').onclick = () => {
+  try { const o = JSON.parse($('iot').value); if (!o || typeof o.a !== 'object') throw 0; hist.push(snap()); if (Array.isArray(o.j)) joins = new Set(o.j.map(Number)); if (o.t) { edits = validEdits(o.t); applyTexts(); } if (Array.isArray(o.pm)) { pm = new Set(o.pm.map(Number).filter(canMerge)); applyMerges(); } if (Array.isArray(o.x)) excl = new Set(o.x.map(Number).filter(k => k >= 0 && k < N)); if (Array.isArray(o.ps)) { ps = new Set(o.ps.map(Number).filter(k => k > 0 && k < N)); applyMerges(); } anchors = Object.fromEntries(Object.entries(o.a).map(([k,v]) => [+k, +v]).filter(([k,v]) => k >= 0 && k < N && isFinite(v))); compute(); save(); cur = -1; flash(`已套用 ${Object.keys(anchors).length} 段`); }
+  catch(e) { flash('格式不對，請貼上完整的時間表'); }
+};
+let clrArm = 0;
+$('clr').onclick = () => {
+  if (Date.now() - clrArm > 3000) { clrArm = Date.now(); $('clr').textContent = '再按一次確認'; setTimeout(() => $('clr').textContent = '全部清除', 3000); return; }
+  hist.push(snap()); anchors = Object.assign({}, D.sync || {}); compute(); save(); cur = -1; $('clr').textContent = '全部清除'; flash('已清除（可按復原）');
+};
+
+const FS = [16, 18, 20, 22, 24, 26, 28, 30, 32, 35, 38, 42, 46, 50];
+let fs = +(store.get('xj-fs') || 20); if (!(fs >= 16 && fs <= 50)) fs = 20;
+const fsl = document.createElement('span'); fsl.className = 'fsl'; fsl.id = 'fsl';
+{ const g = document.createElement('span'); g.className = 'stp fs-old'; g.title = '字級'; $('fsm').before(g); g.append($('fsm'), fsl, $('fsp')); }
+const applyFs = () => keepPlace(() => {
+  document.documentElement.style.setProperty('--fs', fs + 'px'); store.set('xj-fs', fs);
+  const i = FS.indexOf(fs); fsl.textContent = String((i < 0 ? FS.findIndex(x => x >= fs) : i) + 1); fsl.title = `字級 ${fsl.textContent}／${FS.length}`;
+  $('fsm').disabled = fs <= FS[0]; $('fsp').disabled = fs >= FS[FS.length - 1];
+  fsViews.forEach(f => f());
+});
+const fsViews = [];
+const LH = [1.5, 1.65, 1.8, 1.95, 2.1, 2.25, 2.45], lhViews = [];
+let lh = +(store.get('xj-lh2') || 0);
+if (!(lh >= 1 && lh <= LH.length)) {
+  const OLD = [1.6, 1.78, 1.95, 2.15, 2.4], o = +store.get('xj-lh');
+  lh = o >= 1 && o <= 5 ? LH.reduce((b, v, k) => Math.abs(v - OLD[o - 1]) < Math.abs(LH[b] - OLD[o - 1]) ? k : b, 0) + 1 : 4;
+}
+function lhSet(n) { keepPlace(() => { lh = Math.max(1, Math.min(LH.length, n)); document.documentElement.style.setProperty('--lh', LH[lh - 1]); store.set('xj-lh2', lh); lhViews.forEach(f => f()); }); }
+{
+  const lb = document.createElement('button'); lb.className = 'btn dt-b ly-b'; lb.id = 'lhb'; lb.type = 'button'; lb.title = '版面：行距與欄寬'; lb.setAttribute('aria-label', '版面（行距、欄寬）'); lb.setAttribute('aria-haspopup', 'true'); lb.setAttribute('aria-expanded', 'false');
+  lb.innerHTML = '<span class="dt-t" aria-hidden="true">版面</span>';
+  ($('fzb') || $('fsp').closest('.stp')).after(lb);
+  const menu = document.createElement('div'); menu.className = 'thm lym'; menu.hidden = true; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', '版面');
+  document.body.appendChild(menu);
+  const mark = () => menu.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-checked', +b.dataset.n === lh));
+  lhViews.push(mark);
+  const build = () => {
+    const tw = !!(twApi && twApi.ok());
+    menu.classList.toggle('one', !tw);
+    const vt = document.documentElement.classList.contains('vt');
+    menu.innerHTML = (VT ? `<div class="ly-dir" role="group" aria-label="文字方向"><p class="thm-tt">文字方向</p><div class="dir-g"><button role="menuitemradio" data-d="h" aria-checked="${!vt}">橫排</button><button role="menuitemradio" data-d="v" aria-checked="${vt}">直排</button></div></div>` : '') + '<div class="ly-cols"><div class="ly-l" role="group" aria-label="行距"><p class="thm-tt">行距<span class="dfl">預設 4</span></p><div class="lh-g">'
+      + LH.map((v, k) => `<button role="menuitemradio" data-n="${k + 1}" aria-label="行距 ${k + 1}${k + 1 === 4 ? '（預設）' : ''}"><span class="lh-n${k + 1 === 4 ? ' is-d' : ''}">${k + 1}</span></button>`).join('')
+      + '</div></div>' + (tw ? twApi.html() : '') + '</div>'
+      + '<p class="thm-tip">' + (tw ? '只調講記文字，記在這台裝置上（欄寬：橫放直放、左右上下排版各記各的）。' : '只調講記文字的行距，記在這台裝置上。') + '</p>';
+    { const hs = menu.querySelectorAll('.thm-tt'); qTip(menu, hs[hs.length - 1]); }
+    mark();
+  };
+  const close = () => { menu.hidden = true; lb.setAttribute('aria-expanded', 'false'); };
+  lb.onclick = e => {
+    e.stopPropagation();
+    if (!menu.hidden) return close();
+    build(); menu.hidden = false; lb.setAttribute('aria-expanded', 'true');
+    const r = lb.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.left = mX(r.left, w) + 'px';
+    mY(lb, menu);
+  };
+  menu.onclick = e => {
+    const d = e.target.closest('[data-d]'); if (d) { const v = d.dataset.d === 'v'; close(); if (v !== document.documentElement.classList.contains('vt')) keepPlace(() => { document.documentElement.classList.toggle('vt', v); store.set('xj-vt', v ? '1' : '0'); }); return; }
+    const w = e.target.closest('[data-w]'); if (w) { if (twApi) twApi.pick(+w.dataset.w); close(); return; }
+    const b = e.target.closest('[data-n]'); if (!b) return; lhSet(+b.dataset.n); close();
+  };
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !lb.contains(e.target)) close(); });
+  addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); lb.focus(); } });
+}
+{
+  const FONTS = [
+    ['kai', '標楷體', '預設，端正的楷書', '', null],
+    ['wk', '霞鶩文楷', '楷書，筆畫圓潤柔和', '"LXGW WenKai TC","DFKai-SB","BiauKai",serif', 'LXGW+WenKai+TC:wght@400;700'],
+    ['ians', '芫荽', '手寫楷書，清爽好認', '"Iansui","LXGW WenKai TC",serif', 'Iansui'],
+    ['ming', '思源宋體', '書本明體，適合長篇閱讀', '"Noto Serif TC","PMingLiU","Songti TC",serif', 'Noto+Serif+TC:wght@400;700'],
+    ['hei', '思源黑體', '筆畫均勻，字小也清楚', '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', 'Noto+Sans+TC:wght@400;700'],
+    ['round', '昭源圓體', '圓角黑體，柔和不刺眼', '"Chiron GoRound TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', 'Chiron+GoRound+TC:wght@400;700'],
+    ['yuan', '粉圓體', '圓體，字形親切', '"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', 'Huninn'] ];
+  const de = document.documentElement, loaded = new Set();
+  const load = f => { if (!f[4] || loaded.has(f[0])) return; loaded.add(f[0]); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${f[4]}&display=swap`; document.head.appendChild(l); };
+  let cur = store.get('xj-font'); if (!FONTS.some(f => f[0] === cur)) cur = 'kai';
+  const apply = () => { const f = FONTS.find(x => x[0] === cur); load(f); if (f[3]) de.style.setProperty('--tf', f[3]); else de.style.removeProperty('--tf'); };
+  apply();
+  const fb = document.createElement('button'); fb.className = 'btn ff-b'; fb.id = 'ffb'; fb.type = 'button'; fb.title = '字型與字級'; fb.setAttribute('aria-label', '字型與字級'); fb.setAttribute('aria-haspopup', 'true');
+  fb.innerHTML = '<span class="ff-ic" aria-hidden="true">字</span>';
+  ($('lhb') || $('fsp').closest('.stp')).after(fb);
+  const menu = document.createElement('div'); menu.className = 'thm ffm'; menu.hidden = true; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', '字型與字級');
+  menu.innerHTML = '<div class="ff-cols"><div class="ff-l"><p class="thm-tt">字型</p>' + FONTS.map(f => `<button role="menuitemradio" data-f="${f[0]}"><span class="ff-n"${f[3] ? ` style='font-family:${f[3]}'` : ''}>${f[1]}</span><small>${f[2]}</small></button>`).join('')
+    + '</div><div class="ffz" role="group" aria-label="字級"><p class="thm-tt">字級</p><div class="fz-g">' + FS.map((v, k) => `<button role="menuitemradio" data-z="${v}" aria-label="字級 ${k + 1}">${k + 1}</button>`).join('') + '</div></div></div>'
+    + '<p class="thm-tip">字級的數字越大，字越大。只換講記文字；字型和字級都記在這台裝置上。沒有內建標楷體的手機，用數位發展部「全字庫正楷體」。</p>';
+  document.body.appendChild(menu);
+  qTip(menu, menu.querySelector('.ff-l .thm-tt'));
+  fsViews.push(() => menu.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-checked', +b.dataset.z === fs)));
+  const mark = () => menu.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-checked', b.dataset.f === cur));
+  const close = () => { menu.hidden = true; fb.setAttribute('aria-expanded', 'false'); };
+  fb.onclick = e => {
+    e.stopPropagation();
+    if (!menu.hidden) return close();
+    setTimeout(() => FONTS.forEach(load), 80);
+    mark(); fsViews.forEach(f => f()); menu.hidden = false; fb.setAttribute('aria-expanded', 'true');
+    const r = fb.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.left = mX(r.left, w) + 'px';
+    mY(fb, menu);
+  };
+  menu.onclick = e => {
+    const z = e.target.closest('[data-z]'); if (z) { fs = +z.dataset.z; applyFs(); close(); return; }
+    const b = e.target.closest('[data-f]'); if (!b) return; cur = b.dataset.f; store.set('xj-font', cur); keepPlace(apply); mark(); close();
+  };
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !fb.contains(e.target)) close(); });
+  addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); fb.focus(); } });
+}
+if (D.video) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn dt-b'; b.id = 'dtb';
+  b.innerHTML = '<span class="dt-t" aria-hidden="true">點讀</span>';
+  b.title = '點讀：按一下，再點一句，影片就從那句開始播；連點兩下會一直開著'; b.setAttribute('aria-label', '點讀');
+  const show = () => {
+    if (!dtOn) dtStick = false;
+    b.setAttribute('aria-pressed', dtOn ? 'true' : 'false'); b.classList.toggle('dt-stick', dtOn && dtStick);
+    b.setAttribute('aria-label', dtOn && dtStick ? '點讀（一直開著）' : '點讀');
+    document.body.classList.toggle('dt-on', dtOn);
+  };
+  dtShow = show;
+  let lastOn = 0;
+  b.onclick = () => {
+    const now = Date.now();
+    if (!dtStick && dtOn && now - lastOn < 450) {
+      dtStick = true; lastOn = 0; show();
+      toast('<span>點讀一直開著：點哪一句，影片就從那句開始播，方便核對時間。要關掉，再按一次點讀。</span>', 5000);
+      return;
+    }
+    if (dtOn) { dtOn = false; lastOn = 0; show(); toast('<span>已關掉點讀。</span>', 2500); return; }
+    dtOn = true; lastOn = now; show();
+    toast('<span>請點一句，影片就從那句開始播；點完點讀會自動關掉。連點兩下點讀，就會一直開著。</span>', 4000);
+  };
+  b.addEventListener('dblclick', e => e.preventDefault());
+  ($('ffb') || $('thb')).after(b); show();
+}
+$('fsm').onclick = () => { fs = [...FS].reverse().find(x => x < fs) ?? FS[0]; applyFs(); };
+$('fsp').onclick = () => { fs = FS.find(x => x > fs) ?? FS[FS.length - 1]; applyFs(); };
+{
+  const THEMES = [['sepia', '米色護眼', '#f5ecd9'], ['black', '黑底白字', '#000'], ['gray', '灰底白字', '#202124'], ['light', '白底黑字', '#fff'], ['auto', '自動（白天米色，晚上灰底）', 'linear-gradient(135deg,#f5ecd9 50%,#202124 50%)']];
+  const de = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+  const resolve = k => k === 'auto' ? (dark.matches ? 'gray' : 'sepia') : (k || 'sepia');
+  const cur = () => store.get('xj-theme') === 'auto' ? 'auto' : de.dataset.theme || 'sepia';
+  const onDark = () => { if (store.get('xj-theme') === 'auto') de.dataset.theme = resolve('auto'); };
+  dark.addEventListener ? dark.addEventListener('change', onDark) : dark.addListener(onDark);
+  const tb = document.createElement('button'); tb.className = 'btn thm-b'; tb.id = 'thb'; tb.title = '底色'; tb.setAttribute('aria-label', '底色'); tb.setAttribute('aria-haspopup', 'true');
+  tb.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>';
+  ($('twb') || $('ffb') || $('lhb') || $('fsp').closest('.stp')).after(tb);
+  const menu = document.createElement('div'); menu.className = 'thm'; menu.hidden = true; menu.setAttribute('role', 'menu');
+  if (window.xjEye && xjEye.themeHtml) { menu.classList.add('thm2'); menu.innerHTML = xjEye.themeHtml(); } else
+  menu.innerHTML = THEMES.map(([k, name, sw]) => `<button role="menuitemradio" data-k="${k}"><span class="sw" style="background:${sw}"></span>${name}</button>`).join('') + '<button type="button" class="thm-ct" role="switch" aria-checked="false"><span class="tsw" aria-hidden="true"><span class="tsw-k"></span></span>字更清楚（加強對比）</button><p class="thm-tip">晚上建議黑底或灰底；白天光線亮時可用米色。選「自動」會跟著手機的深色模式切換。看不清楚小字時，可以打開「字更清楚」。</p>' + (window.xjEye ? xjEye.html() : '');
+  document.body.appendChild(menu);
+  const ct = menu.querySelector('.thm-ct');
+  lhSet(lh);
+  const mark = () => { menu.querySelectorAll('button[data-k]').forEach(b => b.setAttribute('aria-checked', b.dataset.k === cur())); ct.setAttribute('aria-checked', de.dataset.contrast === 'hi'); if (window.xjEye) xjEye.mark(menu); };
+  const close = () => { menu.hidden = true; tb.setAttribute('aria-expanded', 'false'); };
+  tb.onclick = e => {
+    e.stopPropagation();
+    if (!menu.hidden) return close();
+    mark(); menu.hidden = false; tb.setAttribute('aria-expanded', 'true');
+    const r = tb.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.left = mX(r.right - w, w) + 'px';
+    mY(tb, menu);
+  };
+  menu.onclick = e => {
+    if (window.xjEye && xjEye.click(menu, e.target)) return;
+    const b = e.target.closest('button'); if (!b) return;
+    if (b === ct) { const on = de.dataset.contrast !== 'hi'; if (on) de.dataset.contrast = 'hi'; else delete de.dataset.contrast; store.set('xj-contrast', on ? 'hi' : ''); ct.setAttribute('aria-checked', on); return; }
+    const k = b.dataset.k;
+    de.dataset.theme = resolve(k);
+    store.set('xj-theme', k); close();
+  };
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) close(); });
+  addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
+}
+{
+  const de = document.documentElement;
+  const canFs = (document.fullscreenEnabled || document.webkitFullscreenEnabled) && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
+  const fb = document.createElement('button'); fb.className = 'btn'; fb.id = 'fsb'; fb.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9V3.5H9M20.5 9V3.5H15M3.5 15v5.5H9M20.5 15v5.5H15"/></svg>'; fb.setAttribute('aria-label', '全螢幕'); fb.title = '全螢幕'; fb.hidden = !canFs;
+  ($('layb') || $('calb')).after(fb);
+  const isFs = () => document.fullscreenElement || document.webkitFullscreenElement;
+  fb.onclick = () => {
+    try {
+      if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else { const r = (de.requestFullscreen || de.webkitRequestFullscreen).call(de); if (r && r.catch) r.catch(() => {}); }
+    } catch (e) {}
+  };
+  const upd = () => { const on = !!isFs(); fb.innerHTML = on ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5V9H3.5M15 3.5V9h5.5M9 20.5V15H3.5M15 20.5V15h5.5"/></svg>' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9V3.5H9M20.5 9V3.5H15M3.5 15v5.5H9M20.5 15v5.5H15"/></svg>'; fb.title = on ? '離開全螢幕' : '全螢幕'; fb.setAttribute('aria-label', fb.title); };
+  document.addEventListener('fullscreenchange', upd); document.addEventListener('webkitfullscreenchange', upd);
+}
+applyFs(); compute();
+const PAGE = location.pathname.split('/').slice(-2).join('/');
+let lastSaved = 0, jumpTo = null;
+let hitI = -1, hitQs = null, hitT0 = 0, hitStop = false, hitAt = null;
+['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, e => { if (hitI >= 0 && e.isTrusted && Date.now() - hitT0 > 300) hitStop = true; }, { capture: true, passive: true }));
+function hitFind(h, qs) {
+  const at = []; let tx = '';
+  for (const k of group(h)) {
+    const w = document.createTreeWalker(segs[k], NodeFilter.SHOW_TEXT); let n, off = 0;
+    while ((n = w.nextNode())) { for (let j = 0; j < n.length; j++) { if (!/\s/.test(n.data[j])) { at.push([n, j, k, off + j]); tx += n.data[j]; } } off += n.length; }
+  }
+  const out = [];
+  for (const q0 of qs || []) {
+    const q = String(q0).replace(/\s+/g, ''); if (!q) continue;
+    for (let p = tx.indexOf(q); p >= 0; p = tx.indexOf(q, p + q.length)) {
+      const parts = [];
+      for (let z = p; z < p + q.length; z++) { const [n, j] = at[z], L = parts[parts.length - 1]; if (L && L[0] === n && L[2] === j) L[2] = j + 1; else parts.push([n, j, j + 1]); }
+      out.push({ k: at[p][2], o: at[p][3], parts, p });
+    }
+  }
+  return out.sort((x, y) => x.p - y.p);
+}
+const hitMarks = () => [...document.querySelectorAll('mark.xj-hit')];
+function unmarkHits() { hitMarks().forEach(m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); m.remove(); p.normalize(); }); }
+function markHits(hs) {
+  const all = hs.flatMap(h => h.parts);
+  all.sort((x, y) => x[0] === y[0] ? y[1] - x[1] : (x[0].compareDocumentPosition(y[0]) & Node.DOCUMENT_POSITION_FOLLOWING ? 1 : -1));
+  for (const [n, a, b] of all) { try { const t = a ? n.splitText(a) : n; if (b - a < t.length) t.splitText(b - a); const m = document.createElement('mark'); m.className = 'xj-hit'; t.parentNode.insertBefore(m, t); m.append(t); } catch (e) {} }
+}
+function landHit() {
+  if (hitI < 0 || !segs[hitI]) return;
+  if (hitQs && !hitMarks().length) {
+    const hs = hitFind(hitI, hitQs);
+    if (hs.length) { hitAt = { i: hs[0].k, o: hs[0].o }; markHits(hs); group(hitI).forEach(k => segs[k].classList.remove('sel')); }
+  }
+  if (hitStop || Date.now() - hitT0 > 9000) return;
+  const f = hitMarks()[0];
+  if (book && book.active()) {
+    if (!(f && hitAt && book.pin(hitAt))) book.show(segs[hitI], true);
+    return;
+  }
+  const top = stick(), r = (f || segs[hitI]).getBoundingClientRect();
+  if (!r.height && !r.width) return;
+  const want = top + Math.max(12, (innerHeight - top) * 0.3);
+  window.scrollTo(0, Math.max(0, scrollY + r.top - want));
+}
+{
+  const m = location.hash.match(/^#(s|t)=(\d+(?:\.\d+)?)((?:&[a-z]+=[^&]*)*)$/);
+  if (m) {
+    if (m[1] === 's') {
+      const i = head[+m[2]] ?? +m[2];
+      if (segs[i]) {
+        let qs = null; try { const q = new URLSearchParams(m[3].slice(1)).get('q'); if (q) qs = q.split(',').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }).filter(Boolean); } catch (e) {}
+        jumpTo = { s: i }; hitI = i; hitQs = qs; hitT0 = Date.now(); lastUser = hitT0;
+        const R = document.documentElement; R.classList.add('xj-land');
+        let shown = false;
+        const reveal = () => { if (shown) return; shown = true; landHit(); R.classList.remove('xj-land'); R.classList.add('xj-in'); setTimeout(() => R.classList.remove('xj-in'), 400); };
+        const settle = () => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(reveal)), 30);
+        if (document.fonts && document.fonts.ready && document.fonts.status !== 'loaded') document.fonts.ready.then(settle); else settle();
+        setTimeout(reveal, 1500);
+        setCur(i); landHit();
+        if (!hitMarks().length) { group(i).forEach(k => segs[k].classList.add('sel')); setTimeout(() => { if (ed.hidden) group(i).forEach(k => segs[k].classList.remove('sel')); }, 6000); }
+        requestAnimationFrame(() => requestAnimationFrame(landHit));
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(landHit));
+        addEventListener('load', () => requestAnimationFrame(landHit));
+        [400, 1000, 2000, 3500].forEach(t => setTimeout(landHit, t));
+      }
+    }
+    else jumpTo = { t: +m[2] };
+  }
+  if (!D.bio) try { const seen = new Set(JSON.parse(store.get('xj-seen') || '[]')); seen.add(PAGE); store.set('xj-seen', JSON.stringify([...seen])); } catch (e) {}
+  setTimeout(() => { try { const o = jobj('xj-log')[PAGE]; logRead(o ? o.i : 0); } catch (e) {} }, 0);
+}
+
+function topSeg() {
+  if (!N) return null;
+  if (book && book.active()) return book.first();
+  const top = stick() + 4;
+  let lo = 0, hi = N - 1, r = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1, b = segs[m].getBoundingClientRect(); if (b.height && b.bottom > top) { r = m; hi = m - 1; } else lo = m + 1; }
+  return r < 0 ? null : { i: r, el: segs[r] };
+}
+function fixVt() {
+  if (!VT) return;
+  document.querySelectorAll('.para.vsp .seg.full').forEach(x => x.classList.remove('full'));
+  if (!isVt()) { document.querySelectorAll('.poem').forEach(p => { p.style.width = ''; }); return; }
+  const over = [...document.querySelectorAll('.para.vsp .seg')].filter(x => x.scrollHeight > x.clientHeight + 2);
+  over.forEach(x => x.classList.add('full'));
+  const ps = [...document.querySelectorAll('.poem')];
+  ps.forEach(p => { p.style.width = ''; });
+  const ws = ps.map(p => {
+    if (p.classList.contains('big')) return 0;
+    const em = parseFloat(getComputedStyle(p).fontSize) || 16, h = p.querySelector('h3'), par = p.parentElement, pcs = getComputedStyle(par);
+    const bw = x => x.getBoundingClientRect().width;
+    let need = (h ? bw(h) : 0) + 0.9 * em + 6;
+    p.querySelectorAll('.para.vsp').forEach(q => { need += 0.9 * em; q.querySelectorAll('.seg').forEach(x => { need += bw(x) + 0.15 * em + 0.5; }); });
+    const cw = parseFloat(pcs.columnWidth), avail = (par.classList.contains('bk-body') && cw > 0 ? cw : par.clientWidth - (parseFloat(pcs.paddingLeft) || 0) - (parseFloat(pcs.paddingRight) || 0)) - 2 * em;
+    return Math.max(0, Math.ceil(Math.min(need, avail)));
+  });
+  ps.forEach((p, i) => { if (ws[i]) p.style.width = ws[i] + 'px'; });
+}
+if (VT) { let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fixVt, 120); }); if (document.fonts) document.fonts.ready.then(fixVt); requestAnimationFrame(fixVt); }
+function keepPlace(fn) {
+  if (book && book.active()) { fn(); fixVt(); book.relayout(); return; }
+  const a = scrollY > 40 ? topSeg() : null, y0 = a ? a.el.getBoundingClientRect().top : 0;
+  fn(); fixVt();
+  if (!a) return;
+  const fix = () => { const dy = a.el.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) window.scrollTo(0, scrollY + dy); };
+  fix(); requestAnimationFrame(fix);
+}
+const toastEl = document.createElement('div'); toastEl.className = 'rtoast'; toastEl.hidden = true; toastEl.setAttribute('role', 'status');
+document.body.appendChild(toastEl);
+let toastT = 0;
+function posToast() { if (toastEl.hidden) return; const f = document.body.classList.contains('bk-on') && document.querySelector('.bk-ft'), r = f && f.getBoundingClientRect(); toastEl.style.bottom = r && r.height && r.top < innerHeight && r.bottom > 0 ? Math.max(18, innerHeight - r.top + 10) + 'px' : '';
+  const b = parseFloat(getComputedStyle(toastEl).bottom) || 18; toastEl.style.setProperty('--tmax', Math.max(80, innerHeight - b - 12) + 'px'); }
+addEventListener('scroll', posToast, { passive: true }); addEventListener('resize', posToast);
+let toastY = 0;
+let toastAt = 0;
+function toast(html, ms) { toastEl.innerHTML = html; toastEl.hidden = false; toastY = scrollY; toastAt = Date.now();
+  posToast();
+  clearTimeout(toastT); toastT = setTimeout(() => { toastEl.hidden = true; }, ms || 6000); }
+function hideToast() { if (!toastEl.hidden) { toastEl.hidden = true; clearTimeout(toastT); } }
+addEventListener('scroll', () => { if (!toastEl.hidden && !document.body.classList.contains('bk-on') && Math.abs(scrollY - toastY) > Math.max(160, innerHeight * 0.35)) hideToast(); }, { passive: true });
+toastEl.addEventListener('click', e => { const a = e.target.closest('a,button'); if (!a || a.matches('[data-x]')) hideToast(); });
+document.addEventListener('pointerdown', e => { if (toastEl.hidden || toastEl.contains(e.target) || Date.now() - toastAt < 400) return; hideToast(); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape') hideToast(); });
+
+const POSK = 'xj-pos';
+const jobj = k => { try { const v = JSON.parse(store.get(k) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } };
+let parked = null;
+const CONT = (() => { try { const o = JSON.parse(sessionStorage.getItem('xj-cont') || 'null'); sessionStorage.removeItem('xj-cont'); return o && o.p === PAGE && Date.now() - o.at < 600000 ? o : null; } catch (e) { return null; } })();
+function savePos(i, o) {
+  try {
+    const m = jobj(POSK);
+    if (i > 0) { m[PAGE] = { i, at: Date.now() }; if (o > 0) m[PAGE].o = o; } else delete m[PAGE];
+    const ks = Object.keys(m); if (ks.length > 400) ks.sort((a, b) => m[a].at - m[b].at).slice(0, ks.length - 400).forEach(k => delete m[k]);
+    store.set(POSK, JSON.stringify(m));
+  } catch (e) {}
+  logRead(i);
+}
+function logRead(i) {
+  if (D.bio) return;
+  try {
+    const L = jobj('xj-log'), o = (L[PAGE] && typeof L[PAGE] === 'object') ? L[PAGE] : {}, h = Math.max(0, i || 0);
+    L[PAGE] = { at: Date.now(), i: h, n: N, mx: Math.max(o.mx || 0, h) };
+    const ks = Object.keys(L); if (ks.length > 300) ks.sort((a, b) => L[a].at - L[b].at).slice(0, ks.length - 300).forEach(k => delete L[k]);
+    store.set('xj-log', JSON.stringify(L));
+  } catch (e) {}
+}
+function saveLast(i, reading) {
+  if (D.bio) return;
+  const h = head[i] ?? i, tx = group(h).map(k => segs[k].textContent).join('');
+  const o = { p: PAGE, n: `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`, t: Math.floor(S[h] || 0), s: tx.slice(0, 40), at: Date.now() };
+  if (reading) o.r = 1;
+  store.set('xj-last', JSON.stringify(o));
+}
+{
+  let posT = 0;
+  addEventListener('scroll', () => {
+    clearTimeout(posT);
+    posT = setTimeout(() => {
+      if (playing()) return;
+      if (book && book.active()) return;
+      const a = scrollY < 60 ? null : topSeg();
+      const i = a ? (head[a.i] ?? a.i) : 0;
+      savePos(i); if (i > 0) saveLast(i, true);
+    }, 700);
+  }, { passive: true });
+  setInterval(() => { if (playing() && cur >= 0) savePos(cur); }, 5000);
+  const saveNow = () => {
+    try {
+      if (playing() && cur >= 0) return savePos(cur);
+      const bp = book && book.active() ? book.pos() : null;
+      if (bp) { const i = head[bp.i] ?? bp.i; savePos(bp.i, bp.o); if (i > 0) saveLast(i, true); return; }
+      const a = book && book.active() ? book.top() : (scrollY < 60 ? null : topSeg());
+      const i = a ? (head[a.i] ?? a.i) : 0;
+      savePos(i); if (i > 0) saveLast(i, true);
+    } catch (e) {}
+  };
+  addEventListener('pagehide', saveNow);
+  document.addEventListener('click', e => { if (e.target.closest('a.vn,a.bk-vol')) saveNow(); }, true);
+  const m = (() => { try { return JSON.parse(store.get(POSK) || '{}')[PAGE]; } catch (e) { return null; } })();
+  if (D.bio && m && !(m.at > Date.parse('2026-12-12T05:18:00Z'))) { try { const M = JSON.parse(store.get(POSK) || '{}'); delete M[PAGE]; store.set(POSK, JSON.stringify(M)); } catch (e) {} }
+  else if (!location.hash && !CONT && m && m.i > 2 && segs[m.i]) {
+    const i = head[m.i] ?? m.i;
+    parked = i;
+    const go = () => { if (book && book.active()) { if (book.showPos({ i: m.i, o: m.o || 0 })) return; return book.show(segs[i], true); } const r = segs[i].getBoundingClientRect(), top = stick(); window.scrollTo(0, Math.max(0, scrollY + r.top - top - Math.min(120, (innerHeight - top) * 0.2))); };
+    const t0 = Date.now(); lastUser = t0;
+    setCur(i);
+    requestAnimationFrame(go);
+    if (document.fonts) document.fonts.ready.then(() => { if (lastUser <= t0) go(); });
+    toast(`<span>已回到上次讀到的地方</span><button type="button" class="rt-x" id="rtop">從頭開始</button>`, 7000);
+    $('rtop').onclick = () => { parked = null; savePos(0); toastEl.hidden = true; if (book && book.active()) book.go(0); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); cur = -1; setCur(0); };
+  }
+}
+
+let nextVol = null, prevVol = null, onVols = () => {};
+let serList = null;
+const volEnt = (s, v) => v ? { href: '../' + v.p, p: v.p, n: v.n, series: s.name, name: `${s.name} ${typeof v.n === 'number' ? `第${v.n}卷` : v.n}` } : null;
+const nextOfP = p => { if (!serList) return null; const k = serList.vols.findIndex(v => v.p === p); return k < 0 ? null : volEnt(serList, serList.vols[k + 1]); };
+{
+  const vname = n => typeof n === 'number' ? `第${n}卷` : n;
+  if (!D.bio) fetch('../', { credentials: 'same-origin' }).then(r => r.ok ? r.text() : '').then(html => {
+    const m = html.match(/<script id="catalog" type="application\/json">([\s\S]*?)<\/script>/); if (!m) return;
+    const C = JSON.parse(m[1]);
+    for (const s of C.series) {
+      const k = s.vols.findIndex(v => v.p === PAGE); if (k < 0) continue;
+      const pv = s.vols[k - 1], nv = s.vols[k + 1];
+      const card = (v, cls, lab) => v ? `<a class="vn ${cls}" href="../${esc(v.p)}"><small>${lab}</small><b>${esc(vname(v.n))}</b></a>` : `<span class="vn ${cls} vn-none"></span>`;
+      const nav = document.createElement('nav'); nav.className = 'vnav'; nav.setAttribute('aria-label', '上一卷、下一卷');
+      nav.innerHTML = `<p class="vn-h">${esc(s.name)}　${esc(vname(s.vols[k].n))}　讀完了</p><div class="vn-row">${card(pv, 'prev', '‹ 上一卷')}<a class="vn home" href="../"><small>回到</small><b>目錄</b></a>${card(nv, 'next', '下一卷 ›')}</div>`;
+      $('txt').appendChild(nav);
+      serList = s; if (nv) nextVol = volEnt(s, nv);
+      if (pv) prevVol = { href: '../' + pv.p, name: `${s.name} ${vname(pv.n)}` };
+      onVols();
+      break;
+    }
+  }).catch(() => {});
+}
+
+let rate = +(store.get('xj-rate') || 1); if (!(rate > 0)) rate = 1;
+rate = [0.75, 1, 1.25, 1.5].reduce((a, x) => Math.abs(x - rate) < Math.abs(a - rate) ? x : a, 1);
+let sleepAt = 0, sleepEnd = false;
+if (CONT && CONT.sl > Date.now()) sleepAt = CONT.sl;
+const applyRate = () => { if (ready && player.setPlaybackRate) try { player.setPlaybackRate(rate); } catch (e) {} };
+let syncRateBtn = () => {};
+const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001) { rate = r; store.set('xj-rate', rate); syncRateBtn(); } };
+{
+  const RATES = [0.75, 1, 1.25, 1.5];
+  const SLEEP = [0, 15, 30, 45, 60, -1];
+  const rl = r => r < 0.95 ? '慢' : r <= 1.05 ? '正常' : r <= 1.3 ? '快' : '最快';
+  const rn = r => (Math.round(r * 100) / 100) + '×';
+  const rs = r => r <= 1.05 && r >= 0.95 ? '' : rl(r);
+  const HEAD = '<svg class="rt-h" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.2" y="14" width="4.6" height="6.6" rx="1.6" fill="currentColor" fill-opacity=".22"/><rect x="16.2" y="14" width="4.6" height="6.6" rx="1.6" fill="currentColor" fill-opacity=".22"/></svg>';
+  const b = document.createElement('button'); b.className = 'btn rt-b'; b.id = 'rateb'; b.type = 'button'; b.title = '收聽：播放速度、定時停止'; b.setAttribute('aria-label', '收聽：播放速度、定時停止'); b.setAttribute('aria-haspopup', 'true');
+  ($('thb') || $('calb')).after(b);
+  const MOON = '<svg class="rt-m" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+  const PLAY = '<svg class="rt-p" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4a.9.9 0 0 0 1.4.75l10.3-6.7a.9.9 0 0 0 0-1.5L9.4 4.55A.9.9 0 0 0 8 5.3z"/></svg>';
+  let starting = 0;
+  const going = () => { try { const st = ready && player.getPlayerState(); return st === 1 || st === 3; } catch (e) { return false; } };
+  const PAUSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1"/><rect x="13.8" y="5" width="4.2" height="14" rx="1"/></svg>';
+  const pp = document.createElement('button'); pp.className = 'btn ppb'; pp.id = 'ppb'; pp.type = 'button';
+  $('seek').after(pp);
+  const showPP = () => {
+    const on = going() || Date.now() - starting < 2500;
+    const lab = on ? '暫停' : (book && book.active() ? '從這一頁第一句開始播放' : '播放');
+    pp.innerHTML = on ? PAUSE : PLAY; pp.title = lab; pp.setAttribute('aria-label', lab); pp.classList.toggle('on', on);
+  };
+  const show = () => {
+    showPP();
+    const sm = rs(rate);
+    b.innerHTML = HEAD + (sm ? `<span class="rt-v">${sm}</span>` : '') + (sleepAt || sleepEnd ? MOON : '');
+    b.title = '收聽（' + rl(rate) + ' ' + rn(rate) + (sleepAt ? '，定時停止' : sleepEnd ? '，播完本卷就停' : '，播完接著播下一卷') + '）'; b.setAttribute('aria-label', b.title);
+    fit();
+  };
+  function fit() { requestAnimationFrame(() => {
+    b.style.fontSize = ''; const w = b.clientWidth; if (!w) return;
+    const need = [...b.children].reduce((t, e) => t + e.getBoundingClientRect().width, 0) + 2 * (b.children.length - 1);
+    const room = w - Math.max(8, w * .16);
+    if (need > room) b.style.fontSize = Math.max(10, parseFloat(getComputedStyle(b).fontSize) * room / need).toFixed(1) + 'px';
+  }); }
+  addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+  if (window.ResizeObserver) setTimeout(() => { if (b.parentElement) new ResizeObserver(fit).observe(b.parentElement); }, 0);
+  const menu = document.createElement('div'); menu.className = 'thm rtm'; menu.hidden = true; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', '收聽');
+  document.body.appendChild(menu);
+  const left = () => Math.max(1, Math.ceil((sleepAt - Date.now()) / 60000));
+  const paint = () => {
+    let avail = RATES;
+    try { const a = ready && player.getAvailablePlaybackRates && player.getAvailablePlaybackRates(); if (a && a.length) { const f = RATES.filter(r => a.includes(r)); if (f.length >= 2) avail = f; } } catch (e) {}
+    menu.innerHTML = '<p class="rt-ttl">' + HEAD + '收聽</p><p class="thm-tt">播放速度</p><div class="rt-g rt-g2 rt-sp">' + avail.map(r => `<button role="menuitemradio" data-r="${r}" aria-checked="${Math.abs(r - rate) < 0.01}" aria-label="${rl(r)} ${rn(r)}"><b>${rl(r)}</b><small>${rn(r)}</small></button>`).join('') + '</div>'
+      + '<p class="thm-tt">定時停止播放' + (sleepAt ? `<span class="dfl">還有約 ${left()} 分</span>` : sleepEnd ? '<span class="dfl">播完這卷就停</span>' : '<span class="dfl">播完接著播下一卷</span>') + '</p><div class="rt-g">' + SLEEP.map(m => `<button role="menuitemradio" data-s="${m}" aria-checked="${m < 0 ? String(sleepEnd) : m ? 'false' : String(!sleepAt && !sleepEnd)}">${m < 0 ? '本卷' : m ? m + '分' : '不定時'}</button>`).join('') + '</div>'
+      + (AUD.avail ? `<p class="thm-tt">播放方式</p><div class="rt-g rt-g2 rt-md"><button role="menuitemradio" data-a="0" aria-checked="${!AUD.on()}">看影片</button><button role="menuitemradio" data-a="1" aria-checked="${AUD.on()}">只聽聲音</button></div>` : '')
+      + (AUD.avail ? `<p class="thm-tt">離線收聽</p><div class="rt-g rt-g2 dl-g">${AUD.dlHTML()}</div>` : '')
+      + '<p class="thm-tip">「不定時」：一卷播完會自動接著播下一卷。「本卷」：播完這一卷就停。選分鐘：時間到會自動暫停，睡前聽經時可以設定。放慢一點，台語比較聽得清楚。' + (AUD.avail ? '看影片時關掉螢幕或切到別的 App，聲音會繼續播。<br>「只聽聲音」：不載入影片，比較省網路流量，換到別卷也一樣，直到改回「看影片」。<br>「下載這卷離線聽」：先在有網路時下載，之後沒有網路也能聽這一卷的聲音、看逐字幕（影片要有網路）。每台裝置要各自下載。iPhone、iPad 太久沒打開這個網站，可能會自動清掉下載；把網站「加入主畫面」再用，比較不會被清掉。' : '') + '</p>';
+    qTip(menu, menu.querySelector('.thm-tt'));
+  };
+  const close = () => { menu.hidden = true; b.setAttribute('aria-expanded', 'false'); };
+  b.onclick = e => {
+    e.stopPropagation();
+    if (!menu.hidden) return close();
+    paint(); menu.hidden = false; b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.left = mX(r.right - w, w) + 'px';
+    mY(b, menu);
+  };
+  pp.onclick = e => {
+    e.stopPropagation(); close();
+    if (going() || Date.now() - starting < 2500) { try { player.pauseVideo(); } catch (x) {} starting = 0; show(); return; }
+    if (book && book.active()) { startPage(); return; }
+    if (!ready || !player.playVideo) { toast('<span>影片還在載入，請稍等一下再按 ▶。</span>', 4000); return; }
+    lastUser = 0; player.playVideo();
+  };
+  function startPage() {
+      if (!ready || !player.playVideo) { toast('<span>影片還在載入，請稍等一下再按 ▶。</span>', 4000); return; }
+      const si = book.startIdx(); starting = Date.now(); playFrom(si); parked = si; show();
+      setTimeout(() => {
+        starting = 0; show();
+        let st = -1; try { st = player.getPlayerState(); } catch (x) {}
+        if (st !== 1 && st !== 3) {
+          hold = null; setCur(si);
+          if (AUD.avail) { toast('<span>沒有開始播放，請再按一次 ▶。</span>', 6000); return; }
+          if (document.body.classList.contains('v-hide') && $('vhb')) $('vhb').click();
+          toast('<span>影片沒有開始播放（有些手機要先在影片上按一次）。請按一下上方影片裡的播放鍵，會從這一頁第一句開始；之後就可以直接用 ▶ 鍵了。</span>', 9000);
+        }
+      }, 2600);
+  }
+  menu.onclick = e => {
+    const x = e.target.closest('button'); if (!x) return;
+    if (x.dataset.r) { rate = +x.dataset.r; store.set('xj-rate', rate); applyRate(); }
+    else if (x.dataset.a != null) { close(); AUD.set(x.dataset.a === '1'); return; }
+    else if (x.dataset.d) { close(); AUD.dl(x.dataset.d); return; }
+    else if (x.dataset.s != null) { const m = +x.dataset.s; sleepEnd = m < 0; sleepAt = m > 0 ? Date.now() + m * 60000 : 0; if (m > 0) toast(`<span>${m} 分鐘後自動暫停播放</span>`, 3500); else if (m < 0) toast('<span>會播到這一卷最後，然後停止</span>', 3500); else toast('<span>這一卷播完，會接著播下一卷</span>', 3500); }
+    show(); close();
+  };
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !b.contains(e.target)) close(); });
+  addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); b.focus(); } });
+  setInterval(() => {
+    if (!sleepAt || Date.now() < sleepAt) return;
+    sleepAt = 0; show();
+    if (playing()) { player.pauseVideo(); toast('<span>定時到了，已暫停播放</span>', 60000); }
+  }, 1000);
+  show(); syncRateBtn = show;
+}
+let wakeL = null;
+const wake = on => {
+  try {
+    if (on && !wakeL && navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { wakeL = l; l.addEventListener('release', () => { if (wakeL === l) wakeL = null; }); }).catch(() => {});
+    else if (!on && wakeL) { wakeL.release().catch(() => {}); wakeL = null; }
+  } catch (e) {}
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden && playing() && !AUD.on()) wake(true); });
+function onState(e) {
+  document.body.classList.toggle('xj-pl', e.data === 1);
+  const pl = e.data === 1; document.body.classList.toggle('pl', pl); window.__xjPlaying = pl; wake(pl && !AUD.on()); syncRateBtn();
+  if (e.data === 1) {
+    applyRate();
+    if (parked != null) {
+      const i = parked; parked = null;
+      if (nowT() < 3 && S[i] > 3) { hold = { i, t: S[i] }; lastUser = 0; player.seekTo(Math.max(0, S[i] - PRE), true); }
+    }
+  } else if (e.data === 0) {
+    const fgv = AUD.fgVol(), nv = fgv ? nextOfP(fgv.p) : nextVol;
+    if (sleepEnd || calOn()) {
+      if (sleepEnd) { sleepEnd = false; syncRateBtn(); }
+      if (nv) toast(`<span>這一卷播完了</span><a class="rt-x rt-go" href="${esc(nv.href)}">下一卷 ›</a>`, 600000);
+    } else goNext(nv);
+  }
+}
+
+function goNext(nv) {
+  if (!serList && !nv) { toast('<span>這一卷播完了</span>', 8000); return; }
+  if (!nv) { toast('<span>這個系列的最後一卷播完了</span>', 600000); return; }
+  if (AUD.fgNext(nv)) return;
+  let dl = false; try { dl = !!JSON.parse(store.get('xj-dl') || '{}')[new URL(nv.href, location.href).pathname]; } catch (e) {}
+  if (navigator.onLine === false && !dl) { toast(`<span>這一卷播完了。下一卷沒有下載到這台裝置，連上網路才能接著播。</span><a class="rt-x rt-go" href="${esc(nv.href)}">下一卷 ›</a>`, 600000); return; }
+  try { sessionStorage.setItem('xj-cont', JSON.stringify({ p: nv.p, at: Date.now(), sl: sleepAt, go: 1 })); } catch (e) {}
+  toast(`<span>接著播下一卷：${esc(nv.name)}</span>`, 5000);
+  if (document.hidden) location.href = nv.href; else setTimeout(() => { location.href = nv.href; }, 1200);
+}
+if (CONT) {
+  let tries = 0;
+  const vn = `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`;
+  let waits = 0;
+  const ask = () => {
+    if (playing()) return;
+    try { if (player.getPlayerState() === 3 && ++waits < 6) { setTimeout(ask, 1500); return; } } catch (e) {}
+    toast(`<span>接著播：${esc(vn)}</span><button type="button" class="rt-x rt-go" id="ctgo">▶ 繼續播放</button>`, 600000);
+    const g = $('ctgo'); if (g) g.onclick = () => { if (ready) { if (CONT.t > 0 && AUD.avail && player === AUD.ad) AUD.seekA(CONT.t); player.playVideo(); } };
+  };
+  const start = () => {
+    if (!ready || !player || !player.playVideo) { if (++tries < 60) setTimeout(start, 250); else ask(); return; }
+    if (CONT.t > 0 && AUD.avail && player === AUD.ad) AUD.seekA(CONT.t);
+    if (CONT.go) { try { player.playVideo(); } catch (e) {} setTimeout(ask, 2500); }
+  };
+  setTimeout(start, 300);
+}
+
+{ const a = store.get('xj-acc'); if (/^(pink|amber|gold|green|teal|blue|lav)$/.test(a || '')) document.documentElement.dataset.acc = a; }
+
+document.addEventListener('click', e => {
+  const open = [...document.querySelectorAll('.thm:not([hidden])')];
+  if (!open.length || open.some(m => m.contains(e.target))) return;
+  const op = e.target.closest('[aria-haspopup][aria-expanded]');
+  if (op && op.getAttribute('aria-expanded') === 'true') return;
+  open.forEach(m => { m.hidden = true; });
+  document.querySelectorAll('[aria-haspopup][aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  if (e.target.closest('main') && !e.target.closest('a,button,input,textarea,select,summary,label')) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+
+let ytP = null, ytReady = false;
+const AUD = (() => {
+  const N70 = ['70-01觀自在菩薩','70-02行深般若波羅密多時','70-03照見五蘊皆空','70-04照見五蘊皆空','70-05照見五蘊皆空','70-06照見五蘊皆空','70-07照見五蘊皆空','70-08照見五蘊皆空','70-09照見五蘊皆空-度一切苦厄','70-10度一切苦厄',
+    '70-11度一切苦厄','70-12色空','70-13色空','70-14色空','70-15色空','70-16色空','70-17色空','70-18色空','70-19色空','70-20色空',
+    '70-21色空-諸法空相','70-22諸法空相','70-23諸法空相-諸法空相,五蘊,十二入','70-24十二入','70-25十二入','70-26十八界','70-27十八界','70-28十八界','70-29十二因緣','70-30十二因緣',
+    '70-31十二因緣','70-32十二因緣','70-33十二因緣','70-34十二因緣','70-35十二因緣','70-36十二因緣','70-37十二因緣','70-38四聖諦','70-39四聖諦','70-40四聖諦',
+    '70-41四聖諦','70-42四聖諦','70-43四聖諦','70-44四聖諦','70-45無智亦無得','70-46無智亦無得','70-47無智亦無得','70-48無智亦無得','70-49無智亦無得','70-50無所得故','70-51無所得故-罣礙,恐怖','70-52恐怖-遠離顛倒夢想','70-53遠離顛倒夢想','70-54涅槃','70-55涅槃','70-56涅槃','70-57涅槃','70-58涅槃-三世諸佛','70-59三世諸佛','70-60三世諸佛','70-61三世諸佛','70-62三世諸佛.三菩提','70-63三世諸佛.三菩提','70-64三世諸佛.三菩提','70-65三世諸佛.三菩提','70-66密說般若.出名嘆益','70-67密說般若.出名嘆益','70-68密說般若. 正說咒語','70-69結論','70-70結論'];
+  const MP3_46 = true;
+  const QF = {'qf85/02-23':'07_開心法師－台北請法85-02-23','qf85/02-25':'08_開心法師－台北請法85-02-25','qf85/03-08':'09_開心法師－台北請法85-03-08','qf85/03-10':'10_開心法師－台北請法85-03-10','qf85/03-22':'11_開心法師－台北請法85-03-22','qf85/03-24':'13_開心法師－台北請法85-03-24','qf85/04-07':'14_開心法師－台北請法85-04-07','qf85/04-19':'15_開心法師－台北請法85-04-19','qf85/08-31':'16_開心法師－台北請法85-08-31','qf85/11-02':'17_開心法師－台北請法85-11-02','qf85/11-29':'18_開心法師－台北請法85-11-29','qf85/12-13':'19_開心法師－台北請法85-12-13','qf85/12-29':'20_開心法師－台北請法85-12-29','qf86/01-24':'22_開心法師－台北請法86-01-24','qf86/02-28':'23_開心法師－台北請法86-02-28','qf86/05-02':'24_開心法師－台北請法86-05-02','qf86/05-23':'25_開心法師－台北請法86-05-23','qf86/06-06':'26_開心法師－台北請法86-06-06','qf86/06-20':'27_開心法師－台北請法86-06-20','qf86/07-11':'28_開心法師－台北請法86-07-11','qf86/07-25':'29_開心法師－台北請法86-07-25','qf86/08-13':'30_開心法師－台北請法86-08-13','qf86/09-05':'31_開心法師－台北請法86-09-05','qf86/09-19':'32_開心法師－台北請法86-09-19','qf86/10-11':'33_開心法師－台北請法86-10-11','qf86/10-24':'34_開心法師－台北請法86-10-24','qf86/11-07':'35_開心法師－台北請法86-11-07','qf86/11-21':'36_開心法師－台北請法86-11-21','qf86/12-05':'37_開心法師－台北請法86-12-05','qf86/12-19':'38_開心法師－台北請法86-12-19','qf87/01-02':'39_開心法師－台北請法87-01-02','qf87/01-16':'40_開心法師－台北請法87-01-16','qf87/02-06':'41_開心法師－台北請法87-02-06','qf87/02-20':'42_開心法師－台北請法87-02-20','qf87/03-06':'43_開心法師－台北請法87-03-06','qf87/04-03':'44_開心法師－台北請法87-04-03','qf87/04-24':'45_開心法師－台北請法87-04-24','qf87/05-15':'46_開心法師－台北請法87-05-15','qf87/05-29':'47_開心法師－台北請法87-05-29','qf87/06-12':'48_開心法師－台北請法87-06-12','qf87/06-26':'49_開心法師－台北請法87-06-26','qf87/07-10':'50_開心法師－台北請法87-07-10','qf87/07-31':'51_開心法師－台北請法87-07-31','qf87/08-28':'52_開心法師－台北請法87-08-28','qf87/09-11':'53_開心法師－台北請法87-09-11','qf87/10-09':'54_開心法師－台北請法87-10-09','qf87/10-23':'55_開心法師－台北請法87-10-23','qf87/11-27':'56_開心法師－台北請法87-11-27','qf87/12-25':'57_開心法師－台北請法87-12-25','qf88/01-22':'58_開心法師－台北請法88-01-22','qf88/02-26':'59_開心法師－台北請法88-02-26','qf88/03-12':'60_開心法師－台北請法88-03-12','qf88/04-09':'61_開心法師－台北請法88-04-09','qf88/05-01':'62_開心法師－台北請法88-05-01','qf88/05-17':'63_開心法師－台北請法88-05-17','qf88/06-04':'64_開心法師－台北請法88-06-04','qf88/06-25':'65_開心法師－台北請法88-06-25','qf88/07-16':'66_開心法師－台北請法88-07-16','qf88/08-06':'67_開心法師－台北請法88-08-06','qftn/01':'68_開心法師－台南請法－第1集','qftn/02':'69_開心法師－台南請法－第2集','qftn/03':'70_開心法師－台南請法－第3集','qftn/04':'71_開心法師－台南請法－第4集','qftn/05':'72_開心法師－台南請法－第5集','qftn/06':'73_開心法師－台南請法－第6集','qftn/07':'74_開心法師－台南請法－第7集','qftn/08':'75_開心法師－台南請法－第8集','qftn/09':'76_開心法師－台南請法－第9集','qftn/10':'77_開心法師－台南請法－第10集','qftn/11':'78_開心法師－台南請法－第11集','qftn/12':'79_開心法師－台南請法－第12集','qftn/13':'80_開心法師－台南請法－第13集','qftn/14':'81_開心法師－台南請法－第14集','qftn/15':'82_開心法師－台南請法－第15集','qftn/16':'83_開心法師－台南請法－第16集'};
+  const nameFor = (ser, vol, p) => p && QF[String(p).replace(/\.html$/, '')] ? QF[String(p).replace(/\.html$/, '')] + '.mp3'
+    : ser === '心經70問答' && vol >= 1 && vol <= N70.length ? N70[vol - 1] + ' 1.mp3'
+    : MP3_46 && ser === '心經46卷' && vol >= 1 && vol <= 46 ? String(vol).padStart(2, '0') + '_開心法師－心經46卷－第' + vol + '集.mp3'
+    : ser === '心經38卷' && vol >= 1 && vol <= 38 && vol !== 21 ? '心經38_' + String(vol).padStart(2, '0') + '.mp3'
+    : ser === '心經71卷' && vol >= 1 && vol <= 71 ? '心經71_' + String(vol).padStart(2, '0') + '.mp3'
+    : ser === '心經77卷' && vol >= 1 && vol <= 77 ? '心經77_' + String(vol).padStart(2, '0') + '.mp3'
+    : ser === '金剛經8卷' && vol >= 1 && vol <= 8 ? '金剛經8_' + String(vol).padStart(2, '0') + '.mp3' : '';
+  const name = !D.video ? '' : nameFor(D.series, D.vol, PAGE);
+  const A = { avail: !!name, on: () => false, set: () => {}, ad: null, yt: () => {}, ytReady: () => {}, dlHTML: () => '', dl: () => {}, offt: false, fgVol: () => null, fgNext: () => false, seekA: () => {} };
+  if (!name) return A;
+  const urlFor = nm => 'https://heartsutra-baby-audio.ixjnpapa.workers.dev/' + encodeURIComponent(nm);
+  const URLA = urlFor(name);
+  const dlKey = nm => new URL('../__dl/' + encodeURIComponent(nm), location.href).href;
+  const DLC = 'xj-dl-v1', DLK = dlKey(name);
+  const hasC = typeof caches !== 'undefined' && !!window.fetch;
+  const OFFT = /[?&]offtest/.test(location.search), isOff = () => OFFT || navigator.onLine === false;
+  A.offt = OFFT;
+  const VDK = 'xj-vd-' + D.video;
+  let dlURL = '', dlSize = 0, dlBusy = null;
+  const au = document.createElement('audio'); au.preload = 'none'; au.setAttribute('playsinline', ''); au.setAttribute('webkit-playsinline', '');
+  if (store.get('xj-aud') === '1') store.set('xj-aud', '0');
+  let on = store.get('xj-aud2') === '1', linked = true, loaded = false, waiting = false, pend = null, wantPlay = false, unlocked = false;
+  let ytCmd = 0, visAt = 0, sysTry = 0, samp = null;
+  let fg = null, fgT = 0, nxt = null, pendA = null;
+  let endT = /[?&]endtest/.test(location.search); const BGT = /[?&]bgtest/.test(location.search);
+  const DBG = /[?&]log/.test(location.search);
+  let logEl = null;
+  const lg = m => { if (!DBG) return; try {
+    if (!logEl) { logEl = document.createElement('pre'); logEl.style.cssText = 'position:fixed;left:4px;right:4px;bottom:4px;max-height:34vh;overflow:auto;z-index:99999;margin:0;padding:6px;font:11px/1.35 monospace;background:rgba(0,0,0,.85);color:#9f9;border-radius:6px;white-space:pre-wrap;pointer-events:auto'; document.body.appendChild(logEl); }
+    const d = new Date(), ts = d.toTimeString().slice(0, 8) + '.' + String(d.getMilliseconds()).padStart(3, '0');
+    const line = ts + ' ' + m + ' [hid=' + (document.hidden ? 1 : 0) + ' au=' + (au.paused ? 'P' : 'play') + ' t=' + (au.currentTime || 0).toFixed(1) + ']';
+    const k = 'xj-audlog', old = (store.get(k) || '').split('\n').slice(-80); old.push(line); store.set(k, old.join('\n'));
+    logEl.textContent = old.slice().reverse().join('\n');
+  } catch (e) {} };
+  if (DBG) { setTimeout(() => lg('page load'), 0); ['pagehide', 'pageshow', 'freeze', 'resume'].forEach(n => (n === 'freeze' || n === 'resume' ? document : window).addEventListener(n, () => lg(n))); window.addEventListener('blur', () => lg('blur')); window.addEventListener('focus', () => lg('focus')); }
+  const nearVis = () => document.hidden || Date.now() - visAt < 3000;
+  const t0 = Date.now();
+  const load = () => { if (!loaded) { loaded = true; au.preload = 'metadata'; au.src = dlURL || URLA; try { au.load(); } catch (e) {} } };
+  const vDur = () => {
+    try { const d = ytReady && ytP.getDuration(); if (d > 0) { if (Math.abs(d - (+store.get(VDK) || 0)) > 0.5) store.set(VDK, String(d)); return d; } } catch (e) {}
+    const s = +store.get(VDK); return s > 0 ? s : NaN;
+  };
+  const off = () => { if (D.series !== '心經70問答') return 0; const d = vDur(); return (D.audioDur && d > 0 && d - D.audioDur > 3 && d - D.audioDur < 900) ? d - D.audioDur : 0; };
+  const metaOK = () => au.readyState >= 1 && isFinite(au.duration);
+  function ytLoad() { if (OFFT || window.YT || document.querySelector('script[data-yt]')) return; const s2 = document.createElement('script'); s2.src = 'https://www.youtube.com/iframe_api'; s2.dataset.yt = '1'; document.head.appendChild(s2); }
+  A.ytLoad = ytLoad;
+  if (on && D.series === '心經70問答' && !(+store.get(VDK) > 0) && window.fetch) fetch(new URL('../assets/vdur.json', location.href).href).then(r => r.json()).then(j => { if (j && j[D.video] > 0 && !(+store.get(VDK) > 0)) store.set(VDK, String(j[D.video])); }).catch(() => {});
+  const doSeek = t => { const a = Math.max(0, t - off()); if (metaOK()) { try { au.currentTime = Math.min(a, au.duration - 0.2); pend = null; return; } catch (e) {} } pend = t; };
+  const aT = () => pend != null ? pend : pendA != null ? pendA + off() : au.currentTime + off();
+  const V = f => { if (linked && !on && !fg && ytP && ytReady) try { ytCmd = Date.now(); f(ytP); } catch (e) {} };
+  const vidPlay = () => { if (document.hidden || au.paused) return; V(p => { p.mute(); const t = aT(); if (Math.abs((p.getCurrentTime() || 0) - t) > 0.6) p.seekTo(t, true); try { p.setPlaybackRate(au.playbackRate || 1); } catch (e) {} p.playVideo(); samp = null; }); };
+  const vidPause = () => V(p => { const st = p.getPlayerState(); if (st === 1 || st === 3) p.pauseVideo(); });
+  const vidSeek = t => V(p => { p.seekTo(t, true); samp = null; });
+  const ytRates = () => { try { const a = ytReady && ytP.getAvailablePlaybackRates(); if (a && a.length) return a; } catch (e) {} return null; };
+  const ad = {
+    getPlayerState: () => au.ended ? 0 : !au.paused ? (waiting ? 3 : 1) : 2,
+    getCurrentTime: () => fg ? fgT : aT(),
+    seekTo: t => { if (fg) leaveFg(); load(); t = +t || 0; pendA = null; doSeek(t); vidSeek(t); },
+    playVideo: () => {
+      load(); au.preload = 'auto'; wantPlay = true;
+      const p = au.play();
+      if (p && p.then) p.then(() => { unlocked = true; }, () => { wantPlay = false; ev(2); });
+      else { unlocked = true; }
+    },
+    pauseVideo: () => { wantPlay = false; au.pause(); vidPause(); },
+    setPlaybackRate: r => { au.playbackRate = r; au.defaultPlaybackRate = r; V(p => p.setPlaybackRate(r)); },
+    getAvailablePlaybackRates: () => (!on && linked && ytRates()) || [0.75, 1, 1.25, 1.5],
+    getDuration: () => { const d = vDur(); if (d > 0) return d; if ((Date.now() - t0 < 6000 && !(on && !ytP && D.series !== '心經70問答')) || !metaOK()) return NaN; return au.duration; }
+  };
+  A.ad = ad;
+  const ev = s => { if (player === ad) onState({ data: s }); };
+  au.addEventListener('loadedmetadata', () => { if (endT && !fg) { endT = false; try { au.currentTime = au.duration - 6; } catch (e) {} return; } if (pendA != null) { try { au.currentTime = Math.min(pendA, au.duration - 0.2); } catch (e) {} pendA = null; } else if (pend != null) doSeek(pend); });
+  au.addEventListener('playing', () => { lg('au playing'); waiting = false; if (!document.hidden) sysTry = 0; ev(1); ms(); vidPlay(); prep(); });
+  au.addEventListener('waiting', () => { waiting = true; ev(3); vidPause(); });
+  const pausedNow = () => { if (!au.ended) ev(2); ms(); vidPause(); };
+  au.addEventListener('pause', () => {
+    lg('au pause want=' + (wantPlay ? 1 : 0));
+    if (au.ended || !wantPlay) { pausedNow(); return; }
+    setTimeout(() => {
+      if (!au.paused || !wantPlay) return;
+      if (nearVis() && sysTry < 4) {
+        sysTry++; lg('retry play #' + sysTry);
+        const p = au.play();
+        if (p && p.then) p.then(() => lg('retry ok'), e => { lg('retry fail ' + (e && e.name)); wantPlay = false; pausedNow(); });
+        return;
+      }
+      wantPlay = false; pausedNow();
+    }, 250);
+  });
+  au.addEventListener('ended', () => { ev(0); vidPause(); });
+  au.addEventListener('timeupdate', () => { if (!nxt && au.duration - au.currentTime < 300) prep(); });
+  function prep() {
+    const nv = nextOfP(fg ? fg.p : PAGE); if (!nv) return;
+    if (nxt && nxt.nv.p === nv.p) return;
+    const nm = nameFor(nv.series, nv.n, nv.p);
+    nxt = { nv, src: nm ? urlFor(nm) : '', nm, dl: false };
+    if (nm && hasC) { const me = nxt; caches.open(DLC).then(c => c.match(dlKey(nm))).then(r => r ? r.blob() : null).then(b => { if (b && b.size && nxt === me) { me.src = URL.createObjectURL(b); me.dl = true; } }).catch(() => {}); }
+  }
+  A.fgNext = nv => {
+    if ((!document.hidden && !BGT) || player !== ad || !nxt || nxt.nv.p !== nv.p || !nxt.src) return false;
+    if (!nxt.dl && navigator.onLine === false) return false;
+    const n = nxt; nxt = null;
+    if (!fg) fgT = aT();
+    fg = n.nv; pend = null; pendA = null;
+    lg('fg next ' + fg.p);
+    au.src = n.src; try { au.load(); } catch (e) {}
+    wantPlay = true;
+    const p = au.play();
+    if (p && p.then) p.then(() => {}, () => { lg('fg play fail'); wantPlay = false; try { sessionStorage.setItem('xj-cont', JSON.stringify({ p: fg.p, at: Date.now(), sl: sleepAt, go: 1 })); } catch (e) {} location.href = fg.href; });
+    msSet = false; ms(); fgBar();
+    return true;
+  };
+  A.fgVol = () => fg;
+  A.seekA = t => { load(); t = Math.max(0, +t || 0); pend = null; if (metaOK()) { try { au.currentTime = Math.min(t, au.duration - 0.2); } catch (e) {} pendA = null; } else pendA = t; };
+  const fgEl = document.createElement('div'); fgEl.className = 'rtoast fg-bar'; fgEl.hidden = true; fgEl.setAttribute('role', 'status');
+  document.body.appendChild(fgEl);
+  function fgBar() {
+    fgEl.hidden = !fg;
+    if (!fg) return;
+    fgEl.innerHTML = `<span>現在播的是：${esc(fg.name)}</span><a class="rt-x rt-go" href="${esc(fg.href)}">看這卷逐字幕 ›</a>`;
+    fgEl.querySelector('a').onclick = () => { try { sessionStorage.setItem('xj-cont', JSON.stringify({ p: fg.p, at: Date.now(), sl: sleepAt, t: au.currentTime || 0, go: au.paused ? 0 : 1 })); } catch (e) {} };
+  }
+  function leaveFg() { fg = null; nxt = null; au.src = dlURL || URLA; try { au.load(); } catch (e) {} msSet = false; fgBar(); }
+  au.addEventListener('seeked', () => { ms(); if (!au.paused) V(p => { if (Math.abs((p.getCurrentTime() || 0) - aT()) > 0.6) { p.seekTo(aT(), true); samp = null; } }); });
+  au.addEventListener('ratechange', () => { if (player === ad) onRate({ data: au.playbackRate }); });
+  au.addEventListener('error', () => {
+    if (!loaded) return;
+    if (fg) { wantPlay = false; ev(2); toast('<span>下一卷的聲音載入不成功，請檢查網路。</span>', 8000); return; }
+    if (dlURL && au.src !== dlURL) { const t = aT(), go = wantPlay; au.src = dlURL; try { au.load(); } catch (e) {} pend = null; doSeek(t); if (go) ad.playVideo(); return; }
+    if (!dlURL && isOff()) { wantPlay = false; ev(2); toast('<span>現在沒有網路。這一卷還沒有下載到這台裝置，要連上網路才能播。</span>', 8000); return; }
+    if (!on && linked) unlink();
+    else if (player === ad) toast('<span>音檔載入不成功，請檢查網路後再按 ▶。</span>', 8000);
+  });
+  function unlink() {
+    const t = aT(), go = wantPlay;
+    linked = false; wantPlay = false; try { au.pause(); } catch (e) {}
+    player = ytP; ready = ytReady;
+    if (ytReady) try { ytP.unMute(); ytP.seekTo(t, true); if (go) ytP.playVideo(); applyRate(); } catch (e) {}
+    if (MS) try { MS.playbackState = 'none'; } catch (e) {}
+    toast('<span>音檔載入不成功，先改用影片的聲音播放（這時關掉螢幕，聲音會停）。</span>', 7000);
+    syncRateBtn();
+  }
+  A.yt = s => {
+    lg('yt state ' + s);
+    if (!linked || on || !ytReady) return;
+    const self = Date.now() - ytCmd < 1500, vis = !document.hidden && Date.now() - visAt > 2500;
+    if (s === 1) {
+      try { ytP.mute(); } catch (e) {}
+      if (A.covOn && A.covOn()) { clearTimeout(A.cvF); A.cvF = setTimeout(() => A.cover(false), 3000); }
+      if (au.paused && !self && vis) { try { doSeek(ytP.getCurrentTime()); } catch (e) {} ad.playVideo(); }
+    } else if (s === 2 && !self && vis && !au.paused) {
+      setTimeout(() => {
+        if (nearVis()) { lg('yt pause ignored (bg)'); return; }
+        let st = -1; try { st = ytP.getPlayerState(); } catch (e) {}
+        if (st === 2 && !au.paused) { lg('yt pause → au pause'); wantPlay = false; au.pause(); }
+      }, 700);
+    }
+  };
+  A.ytReady = () => {
+    if (A.offUI) A.offUI();
+    if (!linked) { player = ytP; ready = true; try { ytP.unMute(); } catch (e) {} applyRate(); return; }
+    try { if (!on) ytP.mute(); } catch (e) {}
+    if (!on) { if (!au.paused) vidPlay(); else if (loaded || pend != null) V(p => p.seekTo(aT(), true)); }
+    syncRateBtn();
+  };
+  document.addEventListener('visibilitychange', () => { visAt = Date.now(); lg('visibility ' + document.visibilityState); if (!document.hidden && linked && !on && !fg && !au.paused && A.cover) A.cover(true); if (!document.hidden) fgBar(); if (!document.hidden) setTimeout(() => { if (!au.paused && !waiting) vidPlay(); }, 400); });
+  setInterval(() => {
+    if (!linked || on || fg || document.hidden || !ytReady || player !== ad) { samp = null; return; }
+    try {
+      const st = ytP.getPlayerState(), yt = ytP.getCurrentTime() || 0, now = Date.now();
+      if (!ytP.isMuted()) ytP.mute();
+      const prev = samp; samp = { y: yt, at: now };
+      if (prev && now - ytCmd > 2500) {
+        const el = (now - prev.at) / 1000, mv = yt - prev.y;
+        if (mv < -1.5 || mv > el * Math.max(au.playbackRate || 1, 1) + 2) {
+          lg('yt jump ' + prev.y.toFixed(1) + '→' + yt.toFixed(1));
+          if (Math.abs(yt - aT()) > 1) doSeek(yt);
+          return;
+        }
+      }
+      if (au.paused || waiting) {
+        if (st === 1 && now - ytCmd > 1500 && au.paused) { doSeek(yt); ad.playVideo(); }
+        return;
+      }
+      if (st !== 1 && st !== 3) { if (now - ytCmd > 2500) vidPlay(); return; }
+      if (st !== 1) return;
+      if (Math.abs(yt - aT()) > 0.6 && now - ytCmd > 4000) { vidSeek(aT() + 0.15); }
+    } catch (e) {}
+  }, 1000);
+  const MS = navigator.mediaSession;
+  let msSet = false;
+  function ms() {
+    if (!MS || player !== ad) return;
+    try {
+      if (!msSet) {
+        msSet = true;
+        MS.metadata = new MediaMetadata({ title: fg ? fg.name : `${D.series} 第${D.vol}卷`, artist: '上開下心法師主講', album: '心經寶寶',
+          artwork: [{ src: new URL('../icons/icon-192.png', location.href).href, sizes: '192x192', type: 'image/png' }, { src: new URL('../icons/apple-touch-icon.png', location.href).href, sizes: '180x180', type: 'image/png' }] });
+        const h = (a, f) => { try { MS.setActionHandler(a, f); } catch (e) {} };
+        h('play', () => ad.playVideo()); h('pause', () => ad.pauseVideo());
+        h('seekbackward', d => { au.currentTime = Math.max(0, au.currentTime - ((d && d.seekOffset) || 10)); });
+        h('seekforward', d => { au.currentTime = Math.min(au.duration || 1e9, au.currentTime + ((d && d.seekOffset) || 10)); });
+        h('seekto', d => { if (d && isFinite(d.seekTime)) au.currentTime = d.seekTime; });
+      }
+      MS.playbackState = au.paused ? 'paused' : 'playing';
+      if (MS.setPositionState && metaOK()) MS.setPositionState({ duration: au.duration, playbackRate: au.playbackRate || 1, position: Math.min(au.currentTime, au.duration) });
+    } catch (e) {}
+  }
+  const vid = document.querySelector('.vid');
+  const tapL = document.createElement('button'); tapL.type = 'button'; tapL.className = 'aud-tap'; tapL.setAttribute('aria-label', '播放／暫停');
+  if (vid) vid.appendChild(tapL);
+  const cvEl = document.createElement('span'); cvEl.className = 'aud-cv';
+  try { if (D.video) cvEl.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + encodeURIComponent(D.video) + '/hqdefault.jpg")'; } catch (e) {}
+  tapL.appendChild(cvEl);
+  let cvT = 0;
+  const cover = v => { clearTimeout(cvT); tapL.classList.toggle('cov', v); if (v) cvT = setTimeout(() => cover(false), 9000); };
+  A.cover = cover; A.covOn = () => tapL.classList.contains('cov');
+  tapL.onclick = e => { e.stopPropagation(); const pp = $('ppb'); if (pp) pp.click(); else ad.playVideo(); };
+  const ov = document.createElement('div'); ov.className = 'aud-ov'; ov.hidden = true;
+  ov.innerHTML = '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></svg><p><b>只聽聲音</b><br><span class="nw">不載入影片，</span><span class="nw">比較省網路流量</span></p><button type="button" class="btn aud-bk">改回看影片</button>';
+  if (vid) vid.appendChild(ov);
+  ov.querySelector('.aud-bk').onclick = e => { e.stopPropagation(); set(false); };
+  function set(v, quiet) {
+    v = !!v;
+    const was = on; on = v; store.set('xj-aud2', v ? '1' : '0');
+    document.body.classList.toggle('aud', v); ov.hidden = !v;
+    if (was === v && quiet == null) return;
+    let t = 0, go = false;
+    try { if (player && quiet !== 'init') { t = player.getCurrentTime() || 0; const st = player.getPlayerState(); go = st === 1 || st === 3; } } catch (e) {}
+    if (!linked) {
+      linked = true;
+      try { ytP.pauseVideo(); ytP.mute(); } catch (e) {}
+      player = ad; ready = true; doSeek(t); if (go) ad.playVideo();
+    }
+    player = ad; ready = true;
+    if (v) {
+      if (ytP && ytReady) try { const st = ytP.getPlayerState(); if (st === 1 || st === 3) { ytCmd = Date.now(); ytP.pauseVideo(); } } catch (e) {}
+      wake(false); tapL.hidden = true;
+    } else {
+      tapL.hidden = false;
+      ytLoad();
+      const yr = ytRates(); if (yr && !yr.includes(rate)) { rate = yr.reduce((a, x) => Math.abs(x - rate) < Math.abs(a - rate) ? x : a, 1); store.set('xj-rate', rate); applyRate(); }
+      if (!au.paused) { vidPlay(); wake(true); } else V(p => p.seekTo(aT(), true));
+    }
+    if (quiet !== 'init') toast(v ? '<span>已改成只聽聲音：不載入影片，比較省網路流量。換到別卷也一樣，要看影片再選「看影片」。</span>' : '<span>已改回看影片。</span>', v ? 6000 : 2500);
+    syncRateBtn();
+  }
+  const mb = b => (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB';
+  const dlIdx = () => { try { return JSON.parse(store.get('xj-dl') || '{}') || {}; } catch (e) { return {}; } };
+  const dlMark = v => { const o = dlIdx(); if (v) o[location.pathname] = v; else delete o[location.pathname]; store.set('xj-dl', JSON.stringify(o)); };
+  const useDl = () => { if (fg || !dlURL || !loaded || !au.paused || au.src === dlURL) return; const t = aT(); au.src = dlURL; try { au.load(); } catch (e) {} pend = null; doSeek(t); };
+  const setBlob = b => { if (dlURL && au.src !== dlURL) try { URL.revokeObjectURL(dlURL); } catch (e) {} dlSize = b.size; dlURL = URL.createObjectURL(b); useDl(); offUI(); };
+  const ofl = document.createElement('div'); ofl.className = 'aud-ov aud-ofl'; ofl.hidden = true;
+  if (vid) vid.appendChild(ofl);
+  function offUI() {
+    const off = isOff() && !ytReady && !on;
+    ofl.hidden = !off;
+    if (off) ofl.innerHTML = dlURL ? '<p><b>沒有網路</b><br>這一卷已下載，可以聽聲音、看逐字幕<br>（影片要有網路才能看）</p>' : (dlIdx()[location.pathname] ? '<p><b>沒有網路</b><br>這一卷只下載了文字，<br>聲音和影片要連上網路才能播放</p>' : '<p><b>沒有網路</b><br>這一卷沒有下載到這台裝置，<br>連上網路才能播放</p>');
+  }
+  addEventListener('offline', offUI);
+  addEventListener('online', () => {
+    offUI();
+    if (!on) ytLoad();
+  });
+  let pill = null;
+  const dlShow = () => {
+    if (!dlBusy) { if (pill) pill.hidden = true; return; }
+    if (!pill) {
+      pill = document.createElement('div'); pill.className = 'dl-pill'; pill.setAttribute('role', 'status');
+      pill.innerHTML = '<span class="dl-t"></span><i class="dl-bar"><b></b></i><button type="button" class="dl-x" aria-label="取消下載">取消</button>';
+      pill.querySelector('.dl-x').onclick = e => { e.stopPropagation(); dlCancel(); };
+      document.body.appendChild(pill);
+    }
+    pill.hidden = false;
+    pill.querySelector('.dl-t').textContent = '下載這一卷 ' + (dlBusy.total ? dlBusy.pct + '%' : mb(dlBusy.got));
+    pill.querySelector('.dl-bar b').style.width = (dlBusy.total ? dlBusy.pct : 0) + '%';
+  };
+  const dlCancel = () => { if (!dlBusy) return; dlBusy.stop = true; try { dlBusy.ac && dlBusy.ac.abort(); } catch (e) {} };
+  async function savePage(c) {
+    const root = new URL('../', location.href).href, seen = new Set();
+    const add = u => { try { const x = new URL(u, location.href); x.hash = ''; if (x.origin !== location.origin || !x.href.startsWith(root) || /\/sw\.js$|\/__dl\//.test(x.pathname)) return; seen.add(x.href); } catch (e) {} };
+    add(location.pathname);
+    document.querySelectorAll('script[src],link[href]').forEach(el => add(el.src || el.href));
+    try { performance.getEntriesByType('resource').forEach(r => add(r.name)); } catch (e) {}
+    ['../icons/icon-192.png', '../icons/apple-touch-icon.png', '../index.html', '../'].forEach(add);
+    await Promise.all([...seen].map(u => fetch(u, { credentials: 'same-origin' }).then(r => r && r.ok ? c.put(u, r) : 0).catch(() => {})));
+    try {
+      const ks = await c.keys(), best = {};
+      ks.forEach(q => { const u = new URL(q.url), v = u.searchParams.get('v'); if (v && (!best[u.pathname] || +v > +best[u.pathname])) best[u.pathname] = v; });
+      await Promise.all(ks.filter(q => { const u = new URL(q.url), v = u.searchParams.get('v'); return v && v !== best[u.pathname]; }).map(q => c.delete(q)));
+    } catch (e) {}
+  }
+  async function dlStart() {
+    if (dlBusy || dlURL) return;
+    if (!hasC) { toast('<span>這個瀏覽器不能下載離線收聽，請改用 Safari 或 Chrome。</span>', 7000); return; }
+    if (isOff()) { toast('<span>現在沒有網路，連上網路後再下載。</span>', 5000); return; }
+    const ac = window.AbortController ? new AbortController() : null;
+    dlBusy = { pct: 0, got: 0, total: 0, ac, stop: false }; dlShow();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+    try {
+      try { const d = vDur(); if (d > 0) store.set(VDK, String(d)); } catch (e) {}
+      const res = await fetch(URLA, { mode: 'cors', credentials: 'omit', cache: 'no-store', signal: ac ? ac.signal : undefined });
+      if (!res.ok) throw new Error('http ' + res.status);
+      const total = +res.headers.get('Content-Length') || 0; dlBusy.total = total;
+      if (total && navigator.storage && navigator.storage.estimate) {
+        let est = null; try { est = await navigator.storage.estimate(); } catch (e) {}
+        if (est && est.quota && est.quota - (est.usage || 0) < total * 1.15 + 5e6) { try { ac && ac.abort(); } catch (e) {} throw Object.assign(new Error('space'), { name: 'QuotaExceededError' }); }
+      }
+      let blob;
+      const rd = res.body && res.body.getReader ? res.body.getReader() : null;
+      if (rd) {
+        const parts = []; let last = 0;
+        for (;;) {
+          const { done, value } = await rd.read();
+          if (done) break;
+          if (dlBusy.stop) { try { rd.cancel(); } catch (e) {} throw Object.assign(new Error('stop'), { name: 'AbortError' }); }
+          parts.push(value); dlBusy.got += value.length;
+          if (total) dlBusy.pct = Math.min(99, Math.floor(dlBusy.got * 100 / total));
+          if (Date.now() - last > 250) { last = Date.now(); dlShow(); }
+        }
+        blob = new Blob(parts, { type: 'audio/mpeg' }); parts.length = 0;
+      } else blob = await res.blob();
+      if (dlBusy.stop) throw Object.assign(new Error('stop'), { name: 'AbortError' });
+      if (!blob.size || (total && blob.size !== total)) throw new Error('short');
+      dlBusy.pct = 99; dlShow();
+      const c = await caches.open(DLC);
+      await c.put(DLK, new Response(blob, { headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(blob.size) } }));
+      await savePage(c);
+      dlMark({ s: blob.size, t: Date.now(), n: D.series + ' 第' + D.vol + '卷', a: name });
+      dlBusy = null; dlShow();
+      setBlob(blob);
+      toast('<span>這一卷已下載到這台裝置（' + mb(blob.size) + '），沒有網路也能聽。</span>', 7000);
+    } catch (e) {
+      const stop = dlBusy && dlBusy.stop;
+      dlBusy = null; dlShow();
+      if (stop || (e && e.name === 'AbortError')) toast('<span>已取消下載。</span>', 3000);
+      else if (e && e.name === 'QuotaExceededError') toast('<span>這台裝置的空間不夠，沒辦法下載這一卷。可以先刪掉其他下載過的卷，或清出一些手機空間。</span>', 9000);
+      else toast('<span>下載沒有完成，請確認網路後再試一次。</span>', 7000);
+    }
+  }
+  async function dlDel() {
+    try { const c = await caches.open(DLC); await c.delete(DLK); } catch (e) {}
+    dlMark(null);
+    if (au.src !== dlURL && dlURL) try { URL.revokeObjectURL(dlURL); } catch (e) {}
+    dlURL = ''; dlSize = 0; offUI();
+    toast('<span>已刪除這一卷的下載。</span>', 3500);
+  }
+  A.dlHTML = () => dlBusy ? `<button role="menuitem" data-d="x" class="dl-wide">下載中 ${dlBusy.total ? dlBusy.pct + '%' : ''}・按這裡取消</button>`
+    : dlURL ? `<button role="menuitem" data-d="i" class="dl-ok">已下載 ✓ ${mb(dlSize)}</button><button role="menuitem" data-d="del">刪除下載</button>`
+    : `<button role="menuitem" data-d="go" class="dl-wide">下載這卷離線聽</button>`;
+  A.offUI = offUI;
+  A.dl = k => { if (k === 'go') dlStart(); else if (k === 'x') dlCancel(); else if (k === 'del') dlDel(); else if (k === 'i') toast('<span>這一卷已下載到這台裝置，沒有網路也能聽聲音、看逐字幕。</span>', 5000); };
+  const rdDl = () => caches.open(DLC).then(c => c.match(DLK)).then(r => r ? r.blob() : null).then(b => { if (b && b.size) { setBlob(b); const e = dlIdx()[location.pathname]; if (e && e.a !== name) dlMark(Object.assign({}, e, { a: name, s: b.size })); } else { const e = dlIdx()[location.pathname]; if (e && !e.x) { const o = Object.assign({}, e, { x: 1 }); delete o.a; dlMark(o); } offUI(); } }).catch(() => offUI());
+  if (hasC) requestAnimationFrame(() => setTimeout(rdDl, 500));
+  else offUI();
+  A.on = () => on; A.set = set;
+  player = ad; ready = true; tapL.hidden = on;
+  if (on) set(true, 'init');
+  return A;
+})();
+if (!D.video) {
+  document.body.classList.add('novid');
+  if (D.bio) document.body.classList.add('bio');
+  document.body.classList.remove('v-hide', 'v-small');
+  $('vmsg').innerHTML = '這一場目前沒有影片，可以直接閱讀文字稿。';
+  ['calb', 'now'].forEach(id => { if ($(id)) $(id).hidden = true; });
+  const ft = document.querySelector('.ft p'); if (ft) ft.textContent = '這一場目前沒有影片。';
+}
+if (D.video) {
+window.onYouTubeIframeAPIReady = () => {
+  ytP = new YT.Player('yt', {
+    videoId: D.video,
+    playerVars: AUD.avail ? { playsinline: 1, rel: 0, modestbranding: 1, controls: 0, fs: 0, disablekb: 1, iv_load_policy: 3 } : { playsinline: 1, rel: 0, modestbranding: 1 },
+    events: {
+      onReady: () => { ytReady = true; $('vmsg').remove(); if (!AUD.avail) { ready = true; applyRate(); } else AUD.ytReady(); },
+      onStateChange: e => { if (player === ytP) onState(e); else AUD.yt(e.data); },
+      onPlaybackRateChange: e => { if (player === ytP) onRate(e); },
+      onError: () => { $('vmsg').innerHTML = `影片無法在此播放，<a href="${esc($('ytl').href)}">改到 YouTube 觀看</a>`; }
+    }
+  });
+  if (!AUD.avail) player = ytP;
+};
+}
+{
+{
+  const BOOK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 5 7 4.5 3 5v13.2c4-.5 7 0 9 1.6 2-1.6 5-2.1 9-1.6V5c-4-.5-7 0-9 1.6z"/><path d="M12 6.6v13.2"/><path d="M6 9.3c1.3 0 2.4.2 3.4.6M6 12.8c1.3 0 2.4.2 3.4.6M18 9.3c-1.3 0-2.4.2-3.4.6M18 12.8c-1.3 0-2.4.2-3.4.6"/></svg>';
+  const IC1 = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 21.5H7.2a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2h9.6a2 2 0 0 1 2 2v8.9"/><path d="M18.8 13.4c-3.7-.4-6 .9-6.2 3.6-.1 1.5 0 3 0 4.5 2.5-1.7 4.8-4.4 6.2-8.1z"/><path d="M8.6 7.5h6.8M8.6 11h4.2"/></svg>';
+  const ICS = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.2" y="2.5" width="13.6" height="19" rx="2"/><path d="M12 6.8v10.4M9.4 9.4 12 6.8l2.6 2.6M9.4 14.6 12 17.2l2.6-2.6"/></svg>';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn pg-b'; b.id = 'pgb'; b.innerHTML = BOOK;
+  b.setAttribute('aria-label', '翻頁模式'); b.title = '翻頁模式：像書一樣一頁一頁讀';
+  ($('rateb') || $('calb')).after(b);
+  const txt = $('txt'), body = $('body');
+  const bk = document.createElement('div'); bk.className = 'book';
+  const vp = document.createElement('div'); vp.className = 'bk-vp';
+  const ft = document.createElement('div'); ft.className = 'bk-ft';
+  const SV = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I_PVOL = SV('<path d="M19 4.5v7a3.5 3.5 0 0 1-3.5 3.5H6"/><path d="M10 11l-4 4 4 4"/>');
+  const I_NVOL = SV('<path d="M5 4.5v7A3.5 3.5 0 0 0 8.5 15H18"/><path d="M14 11l4 4-4 4"/>');
+  const I_FIRST = SV('<path d="M5.5 5v14"/><path d="M19 12H9.5"/><path d="M13.5 7.5L9 12l4.5 4.5"/>');
+  const I_LAST = SV('<path d="M18.5 5v14"/><path d="M5 12h9.5"/><path d="M10.5 7.5L15 12l-4.5 4.5"/>');
+  const I_PV = SV('<path d="M19 12H5.5"/><path d="M10.5 7L5.5 12l5 5"/>');
+  const I_NX = SV('<path d="M5 12h13.5"/><path d="M13.5 7l5 5-5 5"/>');
+  ft.innerHTML = `<a class="btn bk-vol bk-pvol" style="visibility:hidden" aria-label="上一卷" title="上一卷">${I_PVOL}</a>`
+    + `<span class="bk-mid"><button type="button" class="btn bk-first" aria-label="至首頁（第 1 頁）" title="至首頁（第 1 頁）">${I_FIRST}</button><button type="button" class="btn bk-pv" aria-label="上一頁" title="上一頁">${I_PV}</button><span class="bk-n" aria-live="polite"></span><button type="button" class="btn bk-nx" aria-label="下一頁" title="下一頁">${I_NX}</button><button type="button" class="btn bk-last" aria-label="至末頁" title="至末頁">${I_LAST}</button></span>`
+    + `<a class="btn bk-vol bk-nvol" style="visibility:hidden" aria-label="下一卷" title="下一卷">${I_NVOL}</a>`;
+  const pv = ft.querySelector('.bk-pv'), nx = ft.querySelector('.bk-nx'), num = ft.querySelector('.bk-n'), fb = ft.querySelector('.bk-first'), lb2 = ft.querySelector('.bk-last');
+  const pvol = ft.querySelector('.bk-pvol'), nvol = ft.querySelector('.bk-nvol');
+  onVols = () => {
+    for (const [el, v, lab] of [[pvol, prevVol, '上一卷'], [nvol, nextVol, '下一卷']]) {
+      if (!v) continue; el.href = v.href; el.style.visibility = ''; el.title = `${lab}：${v.name}`; el.setAttribute('aria-label', `${lab}：${v.name}`);
+    }
+  };
+  onVols();
+  let pp = store.get('xj-pp') === '2' ? 2 : 1;
+  let on = false, per = 1, P = 22, G = 44, pw = 300, IW = 300, H = 400, step = 344, cols = 1, spreads = 1, s = 0;
+  let pool = null, poolT = 0, anim = null, animEnd = null, sig = '', rq = 0, curA = null;
+  const show = () => {
+    b.setAttribute('aria-pressed', pageOn ? 'true' : 'false'); document.body.classList.toggle('pg-on', pageOn);
+    const k = !pageOn ? 0 : pp === 2 && (!on || per === 2) ? 2 : 1, nm = ['不翻頁', '翻頁・一頁', '翻頁・兩頁'][k];
+    if (b.dataset.k === String(k)) return; b.dataset.k = k;
+    b.innerHTML = [ICS, IC1, BOOK][k]; b.setAttribute('aria-label', '閱讀方式：' + nm); b.title = '閱讀方式：' + nm;
+  };
+  const want = () => pageOn && !calOn();
+  const xL = (r, b0) => isVt() ? b0.right - r.right : r.left - b0.left, xR = (r, b0) => isVt() ? b0.right - r.left : r.right - b0.left, sg = () => isVt() ? 1 : -1;
+  const colOf = el => { const r = el.getClientRects()[0] || el.getBoundingClientRect(), b0 = body.getBoundingClientRect(); return Math.max(0, Math.floor((xL(r, b0) + 2) / (pw + G))); };
+  const first = () => {
+    if (!segs.length) return null;
+    const c0 = s * per; let lo = 0, hi = segs.length - 1, r = -1;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (!segs[m].getClientRects().length) { lo = m + 1; continue; } if (colOf(segs[m]) >= c0) { r = m; hi = m - 1; } else lo = m + 1; }
+    return r < 0 ? null : { i: r, el: segs[r] };
+  };
+  const textPos = (el, k) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { if (k < n.length) return [n, k]; k -= n.length; }
+    return null;
+  };
+  const colOfK = (el, k) => {
+    const p = textPos(el, k); if (!p) return -1;
+    try { const r = document.createRange(); r.setStart(p[0], p[1]); r.setEnd(p[0], Math.min(p[0].length, p[1] + 1)); const q = r.getClientRects()[0]; if (!q) return -1; return Math.max(0, Math.floor((xL(q, body.getBoundingClientRect()) + 2) / (pw + G))); } catch (e) { return -1; }
+  };
+  const posTop = () => {
+    if (!segs.length) return null;
+    const c0 = s * per; let lo = 0, hi = segs.length - 1, r = -1;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (!segs[m].getClientRects().length) { hi = m - 1; continue; } if (colOf(segs[m]) < c0) { r = m; lo = m + 1; } else hi = m - 1; }
+    if (r >= 0) {
+      const el = segs[r]; let a = 0, b = el.textContent.length - 1, k = -1;
+      while (a <= b) { const m = (a + b) >> 1, c = colOfK(el, m); if (c >= c0) { k = m; b = m - 1; } else a = m + 1; }
+      if (k >= 0) return { i: r, o: k };
+    }
+    for (let j = r + 1; j < segs.length; j++) if (segs[j].getClientRects().length) return { i: j, o: 0 };
+    return r >= 0 ? { i: r, o: 0 } : null;
+  };
+  const colOfPos = p => p && p.start ? 0 : p && segs[p.i] && segs[p.i].isConnected ? (p.o > 0 ? colOfK(segs[p.i], p.o) : colOf(segs[p.i])) : -1;
+  let curP = null;
+  const START = { i: 0, o: 0, start: true };
+  let pin = null;
+  let lk = 1;
+  const metrics = () => { const cs = getComputedStyle(body), fs = parseFloat(cs.fontSize) || 20, l = parseFloat(cs.lineHeight); return { fs, lh: l ? Math.round(l / (on ? lk : 1) * 4) / 4 : fs * 1.95, ff: cs.fontFamily }; };
+  const place = () => {
+    body.style.transform = `translate3d(${sg() * s * step}px,0,0)`;
+    const a = s * per + 1, z = Math.min(cols, a + per - 1);
+    num.textContent = (z > a ? `${a}–${z}` : `${a}`) + ` / ${cols} 頁`;
+    pv.disabled = s <= 0; fb.disabled = s <= 0; lb2.disabled = s >= spreads - 1; nx.disabled = false; nx.classList.toggle('end', s >= spreads - 1);
+    nx.setAttribute('aria-label', s >= spreads - 1 ? (D.bio ? '已經是最後一頁' : '這一卷讀完了') : '下一頁');
+    curA = first(); curP = s === 0 ? START : posTop();
+    posToast(); nudgeImg();
+  };
+  const nudgeImg = () => {
+    const ims = body.querySelectorAll('.dx img'); if (!ims.length) return;
+    requestAnimationFrame(() => { ims.forEach(im => { if (Math.floor(colOf(im) / per) === s) im.style.opacity = '.995'; }); requestAnimationFrame(() => ims.forEach(im => { im.style.opacity = ''; })); });
+  };
+  const align = () => { const dy = bk.getBoundingClientRect().top - stick() - 8; if (Math.abs(dy) > 2) window.scrollTo(0, Math.max(0, scrollY + dy)); };
+  const dropPool = () => { clearTimeout(poolT); if (pool) { if (pool.A) pool.A.remove(); pool.leaf.remove(); } pool = null; };
+  const layout = () => {
+    const { fs, lh, ff } = metrics();
+    P = Math.round(Math.max(14, Math.min(34, fs * 1.15)));
+    if (innerWidth < 600 || innerHeight < 541) P = Math.round(Math.max(12, Math.min(20, fs * 0.8)));
+    { const r0 = innerHeight - stick() - 8 - (ft.offsetHeight || 48) - 10; if (r0 - 2 * P < lh * 6) P = Math.max(8, Math.min(P, Math.floor((r0 - lh * 4) / 2))); }
+    G = 2 * P;
+    bk.style.setProperty('--bkp', P + 'px');
+    const inner = Math.max(120, bk.clientWidth - 2 * P);
+    per = pp === 2 && !isVt() && inner >= 2 * 16 * fs + G ? 2 : 1; show();
+    pw = per === 2 ? Math.floor((inner - G) / 2) : Math.floor(inner);
+    IW = per * pw + (per - 1) * G; step = IW + G;
+    const ftH = ft.offsetHeight || 48, room = innerHeight - stick() - 8 - ftH - 10;
+    const avail = room - 2 * P;
+    let n = Math.max(3, Math.floor(avail / lh)), k = (avail - 1) / (n * lh);
+    if (avail >= 4 * lh) { const k2 = (avail - 1) / ((n + 1) * lh); if (k2 >= 0.95) { n++; k = k2; } }
+    k = Math.max(0.9, Math.min(1.12, k)); lk = k;
+    bk.style.setProperty('--lk', k.toFixed(4));
+    H = Math.ceil(n * lh * k) + 1;
+    bk.style.setProperty('--bkpy', (P + Math.max(0, Math.floor((avail - H) / 2))) + 'px');
+    bk.style.setProperty('--pw', pw + 'px'); bk.style.setProperty('--iw', IW + 'px'); bk.style.setProperty('--bh', H + 'px'); bk.style.setProperty('--g', G + 'px');
+    if (VT) { const ps = body.querySelectorAll('.poem'); ps.forEach(p => p.classList.remove('big')); fixVt(); if (isVt()) { const big = [...ps].filter(p => p.offsetHeight > H), hw = big.map(p => { const h = p.querySelector('h3'); return h ? h.offsetWidth + (parseFloat(getComputedStyle(h).marginLeft) || 0) : 0; }); big.forEach((p, i) => { p.style.setProperty('--hw', hw[i] + 'px'); p.classList.add('big'); }); fixVt(); } }
+    { const h = !isVt(); body.querySelectorAll('.poem').forEach(p => p.classList.toggle('tall', h && [...p.getClientRects()].reduce((a, r) => a + r.height, 0) > H)); }
+    bk.classList.toggle('noind', pw < 20 * fs);
+    bk.classList.toggle('two', per === 2);
+    const b0 = body.getBoundingClientRect(), last = segs.length ? segs[segs.length - 1] : body.lastElementChild;
+    let ext = body.scrollWidth;
+    if (last) { const rs = last.getClientRects(); if (rs.length) ext = Math.max(ext, xR(rs[rs.length - 1], b0)); }
+    cols = Math.max(1, Math.round((ext + G) / (pw + G)));
+    spreads = Math.ceil(cols / per);
+    sig = [bk.clientWidth, stick(), innerHeight, fs, lh, ff, pp].join('|');
+    dropPool(); poolT = setTimeout(build, 500);
+  };
+  const mkFace = withText => {
+    const f = document.createElement('div'); f.className = 'bk-face'; f.setAttribute('aria-hidden', 'true'); f.inert = true;
+    if (withText) {
+      const k = document.createElement('div'); k.className = 'bk-clip';
+      const c = body.cloneNode(true); c.removeAttribute('id'); c.style.transform = '';
+      c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+      c.querySelectorAll('.cur,[tabindex]').forEach(e => { e.classList.remove('cur', 'cur-s', 'cur-e'); e.removeAttribute('tabindex'); });
+      k.append(c); f.append(k); f._c = c;
+    }
+    return f;
+  };
+  const build = () => {
+    if (pool || !on) return; clearTimeout(poolT);
+    const A = per === 2 ? mkFace(true) : null, B = mkFace(true), C = mkFace(per === 2), leaf = document.createElement('div');
+    leaf.className = 'bk-leaf'; B.classList.add('bk-front'); C.classList.add('bk-back'); leaf.append(B, C);
+    if (A) bk.append(A); bk.append(leaf);
+    const b0 = body.getBoundingClientRect(), cw = pw + G, cl = r => Math.max(0, Math.floor((xL(r, b0) + 2) / cw));
+    const rng = [...body.children].map(e => { const rs = e.getClientRects(); if (!rs.length) return null; let lo = 1e9, hi = -1; for (const r of rs) { lo = Math.min(lo, cl(r)); hi = Math.max(hi, Math.floor((xR(r, b0) - 2) / cw)); } return [lo, Math.max(lo, hi)]; });
+    pool = { A, B, C, leaf, rng };
+  };
+  const setCol = (f, col) => {
+    if (!f._c) return; f._c.style.transform = `translate3d(${sg() * col * (pw + G)}px,0,0)`;
+    const rng = pool && pool.rng, ch = f._c.children; if (!rng) return;
+    (f._v || []).forEach(k => { if (ch[k]) ch[k].classList.remove('fv'); });
+    const v = []; rng.forEach((r, k) => { if (r && r[0] <= col && r[1] >= col && ch[k]) { ch[k].classList.add('fv'); v.push(k); } });
+    f._v = v; f._c.classList.add('fvon');
+  };
+  const cancelAnim = () => { if (!anim) return; const a = anim, f = animEnd; anim = null; animEnd = null; try { a.cancel(); } catch (e) {} f(); };
+  const syncFx = () => {
+    if (!pool || !document.body.classList.contains('fcs')) return;
+    const src = body.querySelectorAll('p,.gl');
+    [pool.A, pool.B, pool.C].forEach(f => { if (f && f._c) f._c.querySelectorAll('p,.gl').forEach((e, k) => e.classList.toggle('fcx', !!(src[k] && src[k].querySelector('.seg.cur')))); });
+  };
+  const flip = (from, d) => {
+    build(); const { A, B, C, leaf } = pool; if (!leaf.animate) return false; syncFx();
+    const sp = pw + 2 * P; let kf, defer = false;
+    if (per === 2) {
+      const L = from * 2, R = L + 1;
+      if (d > 0) { setCol(A, L); A.style.transform = 'translate3d(0,0,0)'; setCol(B, R); setCol(C, R + 1); leaf.style.transformOrigin = 'left center';
+        const x = `translate3d(${sp}px,0,0)`; kf = [{ transform: x + ' rotateY(0deg)' }, { transform: x + ' rotateY(-180deg)' }]; }
+      else { setCol(A, R); A.style.transform = `translate3d(${sp}px,0,0)`; setCol(B, L); setCol(C, L - 1); leaf.style.transformOrigin = 'right center';
+        kf = [{ transform: 'translate3d(0,0,0) rotateY(0deg)' }, { transform: 'translate3d(0,0,0) rotateY(180deg)' }]; }
+      A.classList.add('show');
+    } else {
+      leaf.style.transformOrigin = 'left center';
+      if (d > 0) { setCol(B, from); kf = [{ transform: 'rotateY(0deg)', opacity: 1 }, { transform: 'rotateY(-118deg)', opacity: 0 }]; }
+      else { setCol(B, from - 1); defer = true; kf = [{ transform: 'rotateY(-118deg)', opacity: 0 }, { transform: 'rotateY(0deg)', opacity: 1 }]; }
+    }
+    leaf.classList.add('show', d > 0 ? 'fwd' : 'bwd'); leaf.classList.remove(d > 0 ? 'bwd' : 'fwd');
+    const a = leaf.animate(kf, { duration: per === 2 ? 620 : 440, easing: 'cubic-bezier(.4,.1,.3,1)' });
+    anim = a; animEnd = () => { leaf.classList.remove('show'); if (A) A.classList.remove('show'); if (defer) place(); };
+    a.onfinish = () => { if (anim !== a) return; const f = animEnd; anim = null; animEnd = null; f(); };
+    return defer;
+  };
+  const startIdx = () => {
+    const a = first();
+    if (a) for (let j = a.i; j < segs.length; j++) {
+      if ((head[j] ?? j) !== j || !segs[j].getClientRects().length) continue;
+      if (Math.floor(colOf(segs[j]) / per) !== s) break;
+      return j;
+    }
+    const p = posTop(); return p ? (head[p.i] ?? p.i) : 0;
+  };
+  const moved = () => {};
+  const afterTurn = () => {
+    if (playing()) return;
+    if (s === 0) { savePos(0); return; }
+    const p = curP || posTop(); if (!p) return; const i = head[p.i] ?? p.i; savePos(p.i, p.o); if (i > 0) saveLast(i, true);
+  };
+  const go = (n, how, keep) => {
+    if (!on) return; if (!keep) pin = null; n = Math.max(0, Math.min(spreads - 1, n));
+    cancelAnim();
+    if (n === s) { place(); align(); return; }
+    const from = s, d = n > from ? 1 : -1; s = n;
+    const defer = how === 'flip' && !reduced && Math.abs(n - from) === 1 ? flip(from, d) : false;
+    if (!defer) place();
+    if (how === 'fade' && !reduced && vp.animate) vp.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+    align(); afterTurn();
+  };
+  const turn = d => {
+    if (!on) return; lastUser = Date.now();
+    if (d > 0 && s >= spreads - 1) {
+      if (nextVol) { nvol.classList.remove('pulse'); void nvol.offsetWidth; nvol.classList.add('pulse'); }
+      toast(`<span>${D.bio ? '已經是最後一頁了。' : nextVol ? '這一卷讀完了。要繼續讀，請按右下角的「下一卷」鍵。' : '這一卷讀完了，這是這個系列的最後一卷。'}</span>`, 6000);
+      return;
+    }
+    if (d < 0 && s <= 0) { align(); return; }
+    hideToast(); go(s + d, 'flip'); moved();
+  };
+  const relayout = a => {
+    if (!on) return; cancelAnim();
+    const p = a ? null : (pin || curP);
+    a = a || (curA && curA.el.isConnected ? curA : null) || first(); layout();
+    const n = p ? colOfPos(p) : -1;
+    s = n >= 0 ? Math.min(spreads - 1, Math.floor(n / per)) : a ? Math.min(spreads - 1, Math.floor(colOf(a.el) / per)) : Math.min(s, spreads - 1);
+    place(); if (n >= 0 && p !== pin) curP = p;
+    align();
+  };
+  const enable = () => {
+    const a = topSeg();
+    body.before(bk); vp.append(body); bk.append(vp); bk.after(ft);
+    body.classList.add('bk-body'); on = true; document.body.classList.add('bk-on');
+    layout(); s = a && a.i > 0 ? Math.min(spreads - 1, Math.floor(colOf(a.el) / per)) : 0; place(); align();
+  };
+  const disable = () => {
+    const a = (curA && curA.el.isConnected) ? curA : first(); cancelAnim(); dropPool(); on = false; curA = null; curP = null; pin = null;
+    bk.before(body); bk.remove(); ft.remove(); body.classList.remove('bk-body'); body.style.transform = '';
+    document.body.classList.remove('bk-on');
+    if (a) window.scrollTo(0, Math.max(0, scrollY + a.el.getBoundingClientRect().top - stick() - 12));
+  };
+  const sync = () => { const w = want(); if (w && !on) enable(); else if (!w && on) disable(); syncRateBtn(); };
+  const sched = () => { if (!on || rq) return; rq = requestAnimationFrame(() => { rq = 0; if (!on) return; const { fs, lh, ff } = metrics(); if ([bk.clientWidth, stick(), innerHeight, fs, lh, ff, pp].join('|') !== sig) relayout(); }); };
+  book = {
+    active: () => on,
+    first,
+    inView: el => on && Math.floor(colOf(el) / per) === s,
+    show: (el, force) => { if (!on || !el) return; const n = Math.floor(colOf(el) / per); if (n === s) { if (force) align(); return; } go(n, Math.abs(n - s) === 1 ? 'flip' : 'fade'); },
+    relayout,
+    go: n => go(n, 'fade'),
+    top: () => on ? ((curA && curA.el.isConnected) ? curA : first()) : null,
+    pos: () => on ? (s === 0 ? { i: 0, o: 0 } : (curP || posTop())) : null,
+    startIdx,
+    showPos: p => { if (!on) return false; const n = colOfPos(p); if (n < 0) return false; go(Math.floor(n / per), 'none'); return true; },
+    pin: p => { if (!on) return false; const n = colOfPos(p); if (n < 0) return false; pin = p; go(Math.floor(n / per), 'none', true); return true; },
+  };
+  b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
+  const PGS = [['off', '不翻頁', '往下滑著讀', ICS], ['1', '翻頁・一頁', '一次看一頁，點兩側或左右滑翻頁', IC1], ['2', '翻頁・兩頁', '像書本左右兩頁，點兩側或左右滑翻頁', BOOK]];
+  const pm = document.createElement('div'); pm.className = 'thm laym pgm'; pm.hidden = true; pm.setAttribute('role', 'menu'); pm.setAttribute('aria-label', '閱讀方式');
+  document.body.appendChild(pm);
+  const fits2 = () => { if (isVt()) return false; const { fs } = metrics(), w = (on ? bk.clientWidth : txt.clientWidth) - 2 * P; return w >= 2 * 16 * fs + 2 * P; };
+  const pclose = () => { pm.hidden = true; b.setAttribute('aria-expanded', 'false'); };
+  const cur0 = () => !pageOn ? 'off' : String(pp);
+  b.onclick = e => {
+    e.stopPropagation();
+    if (!pm.hidden) return pclose();
+    if (!fits2()) { const was = pageOn; pmSet(was ? 'off' : String(pp), true); return; }
+    const f2 = fits2(), c0 = cur0() === '2' && !f2 ? '1' : cur0();
+    pm.innerHTML = '<p class="thm-tt">閱讀方式</p>' + PGS.filter(([k]) => k !== '2' || f2).map(([k, n, d, ic]) => `<button role="menuitemradio" data-p="${k}" aria-checked="${k === c0}">${ic}<span>${n}<small>${d}</small></span></button>`).join('');
+    pm.hidden = false; b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect(), w = pm.offsetWidth;
+    pm.style.left = mX(r.left, w) + 'px';
+    mY(b, pm);
+  };
+  const pmSet = (k, quick) => {
+    const was = pageOn;
+    if (k === 'off') pageOn = false; else { pageOn = true; pp = +k; store.set('xj-pp', k); }
+    store.set('xj-page', pageOn ? '1' : '0'); show(); sync(); if (on) relayout();
+    if (quick) return toast(pageOn ? '<span>已切換：翻頁・一頁。點右邊或往左滑翻下一頁；再按一下這個鍵回到不翻頁。</span>' : '<span>已切換：不翻頁，往下滑著讀。再按一下這個鍵回到翻頁。</span>', 3500);
+    if (pageOn && !was) toast('<span>翻頁模式：像書一樣一頁一頁讀。點右邊或往左滑翻下一頁，點左邊或往右滑翻上一頁。點書頁正中間可以收起或叫出工具列。' + (D.video ? '想聽講經，按進度條旁的 ▶ 鍵，會從這一頁第一句開始播，講到下一頁會自動翻過去。' : '') + '</span>', 7000);
+  };
+  pm.onclick = e => {
+    const c = e.target.closest('[data-p]'); if (!c) return;
+    pclose(); pmSet(c.dataset.p);
+  };
+  addEventListener('scroll', () => { if (!pm.hidden) pclose(); }, { passive: true });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !pm.hidden) { pclose(); b.focus(); } });
+  const jump = (n, msg) => {
+    if (!on) return; n = Math.max(0, Math.min(spreads - 1, n)); if (n === s) return; lastUser = Date.now();
+    const a = first(), from = s * per + 1; go(n, 'fade'); moved();
+    toast(`<span>${msg}</span><button type="button" class="rt-x" id="bkback">回到第 ${from} 頁</button>`, 8000);
+    $('bkback').onclick = () => { toastEl.hidden = true; lastUser = Date.now(); if (a && on) { go(Math.floor(colOf(a.el) / per), 'fade'); moved(); } };
+  };
+  fb.onclick = () => jump(0, '已到第 1 頁');
+  lb2.onclick = () => jump(spreads - 1, '已到最後一頁');
+  pv.onclick = () => turn(-1); nx.onclick = () => turn(1);
+  let swT = 0;
+  txt.addEventListener('click', e => {
+    if (!on || e.button || !bk.contains(e.target)) return;
+    if (e.target.closest('a,button,input,textarea,select,summary,label')) return;
+    const sel = getSelection && getSelection(); if (sel && !sel.isCollapsed && String(sel).trim()) return;
+    if (Date.now() - swT < 450) { e.preventDefault(); e.stopPropagation(); return; }
+    if (dtOn && e.target.closest('.seg')) return;
+    e.preventDefault(); e.stopPropagation();
+    const ae = document.activeElement; if (ae && ae !== document.body && bk.contains(ae)) ae.blur();
+    const r = bk.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    if (x > 0.35 && x < 0.65 && window.__imm) { window.__imm(!isImm()); return; }
+    turn(x < 0.35 ? -1 : 1);
+  }, true);
+  let tx = 0, ty = 0, tt = 0;
+  bk.addEventListener('touchstart', e => { if (e.touches.length !== 1) { tt = 0; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); }, { passive: true });
+  bk.addEventListener('touchend', e => {
+    if (!on || !tt || !e.changedTouches.length) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tt = 0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { swT = Date.now(); turn(dx < 0 ? 1 : -1); }
+  }, { passive: true });
+  let wAcc = 0, wLock = 0, wLast = 0;
+  bk.addEventListener('wheel', e => {
+    if (!on || e.ctrlKey) return; e.preventDefault();
+    const now = Date.now(), v = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (now - wLast > 250) wAcc = 0; wLast = now;
+    if (now < wLock) return;
+    wAcc += v; if (Math.abs(wAcc) > 45) { turn(wAcc > 0 ? 1 : -1); wAcc = 0; wLock = now + 550; }
+  }, { passive: false });
+  vp.addEventListener('scroll', () => { vp.scrollLeft = 0; vp.scrollTop = 0; });
+  addEventListener('keydown', e => {
+    if (!on || e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'PageDown' && e.key !== 'PageUp')) return;
+    const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault(); turn(e.key === 'PageDown' ? 1 : -1);
+  });
+  addEventListener('resize', sched);
+  new ResizeObserver(sched).observe(side); new ResizeObserver(sched).observe(txt);
+  new MutationObserver(() => { sync(); sched(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(sched).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class', 'data-font'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (on) relayout(); });
+  show(); sync();
+  if (pageOn && store.get('xj-page') === null && !store.get('xj-pg-tip') && !calOn()) { store.set('xj-pg-tip', '1'); setTimeout(() => toast('<span>現在是翻頁模式：點右邊或往左滑翻下一頁，點左邊或往右滑翻上一頁。' + (D.video ? '想聽講經，按進度條旁的 ▶ 鍵，會從這一頁第一句開始播。' : '') + '想上下捲動，可按閱讀方式鍵改成「不翻頁」。</span>', 8000), 900); }
+}
+{
+  const BMK = 'xj-bm';
+  const NC = [['gold', '金色'], ['amber', '琥珀'], ['pink', '粉紅'], ['green', '竹綠'], ['teal', '湖水綠'], ['blue', '天藍'], ['lav', '柔和紫']];
+  const ncOk = c => NC.some(x => x[0] === c) ? c : 'gold';
+  let nc = 'gold';
+  const ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.6V2.6M7.8 6.8 12 2.6l4.2 4.2"/><path d="M8.6 9.6H6.6a1.6 1.6 0 0 0-1.6 1.6v8.6a1.6 1.6 0 0 0 1.6 1.6h10.8a1.6 1.6 0 0 0 1.6-1.6v-8.6a1.6 1.6 0 0 0-1.6-1.6h-2"/></svg>';
+  const all = () => { try { const o = JSON.parse(store.get(BMK) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+  const txt = h => group(h).map(k => segs[k].textContent).join('');
+  const snip = (s, n) => s.length > n ? s.slice(0, n) + '…' : s;
+  const fix = b => {
+    const h = head[b.i] ?? b.i;
+    if (segs[h] && (!b.s || txt(h).startsWith(b.s.slice(0, 8)))) return h;
+    const k = b.s ? segs.findIndex((e, j) => head[j] === undefined || head[j] === j ? txt(j).startsWith(b.s.slice(0, 8)) : false) : -1;
+    return k >= 0 ? k : (segs[h] ? h : -1);
+  };
+  const list = () => (all()[PAGE] || []).map(b => ({ ...b, i: fix(b) })).filter(b => b.i >= 0).sort((a, b) => a.i - b.i);
+  const save = L => {
+    const o = all();
+    if (L.length) o[PAGE] = L.map(b => ({ i: b.i, s: txt(b.i).slice(0, 40), n: b.n || '', ...(b.c && b.c !== 'gold' ? { c: b.c } : {}), at: b.at || Date.now(), name: `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}` }));
+    else delete o[PAGE];
+    store.set(BMK, JSON.stringify(o)); marks(L);
+    try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {}
+    try { if (L.length && navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}); } catch (e) {}
+  };
+  const marks = L => {
+    segs.forEach(e => e.classList.remove('bm', 'bm-n'));
+    (L || list()).forEach(b => group(b.i).forEach(k => { segs[k].classList.add('bm'); if (b.n) segs[k].classList.add('bm-n'); }));
+  };
+  const vis = el => { if (!el) return false; if (book && book.active()) return book.inView(el); const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > stick() && r.top < innerHeight; };
+  const pick = () => { if (cur >= 0 && segs[cur] && (playing() || vis(segs[cur]))) return head[cur] ?? cur; const a = topSeg(); return a ? (head[a.i] ?? a.i) : 0; };
+  const go = i => {
+    const h = head[i] ?? i; if (!segs[h]) return;
+    if (!calOn() && ready && playing()) tap(segs[h]);
+    else {
+      parked = h; lastUser = Date.now(); setCur(h);
+      if (book && book.active()) book.show(segs[h], true);
+      else { const r = segs[h].getBoundingClientRect(); window.scrollTo({ top: Math.max(0, scrollY + r.top - stick() - Math.min(120, innerHeight * .2)), behavior: reduced ? 'auto' : 'smooth' }); }
+    }
+    group(h).forEach(k => segs[k].classList.add('sel')); setTimeout(() => group(h).forEach(k => segs[k].classList.remove('sel')), 3000);
+  };
+  const share = i => {
+    const url = location.origin + location.pathname + '#s=' + i;
+    const name = `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`.trim();
+    const q = snip(txt(i), 80), text = `${q.startsWith('「') ? q : `「${q}」`}\n——${name}`;
+    const copy = async () => { try { await navigator.clipboard.writeText(text + '\n' + url); toast('已複製這一句和連結，可以貼到 LINE 給同修', 3500); } catch (e) { prompt('請複製這個連結', url); } };
+    if (navigator.share) navigator.share({ title: document.title, text, url }).catch(err => { if (!err || err.name !== 'AbortError') copy(); });
+    else copy();
+  };
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn bm-b'; b.id = 'bmb'; b.innerHTML = ICON;
+  b.title = '分享與書籤'; b.setAttribute('aria-label', '分享與書籤'); b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
+  ($('pgb') || $('rateb') || $('flb')).after(b);
+  const menu = document.createElement('div'); menu.className = 'thm bmm'; menu.hidden = true; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', '分享與書籤');
+  menu.innerHTML = `<p class="thm-tt">分享與書籤</p>
+    <div class="bm-cur"><div class="bm-nav"><button type="button" class="bm-pv" aria-label="上一句">‹</button><q class="bm-q"></q><button type="button" class="bm-nx" aria-label="下一句">›</button></div>
+    <textarea class="bm-t" rows="2" maxlength="500" placeholder="筆記（可以不寫）" aria-label="這一句的筆記"></textarea>
+    <div class="bm-nc" role="radiogroup" aria-label="筆記顏色"><span>筆記顏色</span>${NC.map(([k, nm]) => `<button type="button" class="acc-sw" role="radio" data-a="${k}" data-n="${k}" aria-label="筆記顏色：${nm}" title="${nm}"><i></i></button>`).join('')}</div>
+    <div class="bm-act"><button type="button" class="bm-add">加書籤</button><button type="button" class="bm-del">刪除書籤</button><button type="button" class="bm-sh">分享這一句</button></div></div>
+    <p class="thm-tt bm-lt"></p><ol class="bm-l"></ol>
+    <p class="thm-tip">讀到那一句（或開著點讀時點一句），再按這顆分享鍵；用 ‹ › 可以換前後句。「分享這一句」會把這句和連結傳給別人，對方點開就跳到這一句，按播放從這裡聽。首頁「書籤與筆記」可看所有卷的書籤。<span class="bm-cs"></span></p>`;
+  document.body.appendChild(menu);
+  qTip(menu, menu.querySelector('.thm-tt'));
+  { const cs = menu.querySelector('.bm-cs'), on = /^[A-Z2-9]{12}$/.test(store.get('xj-cs') || '');
+    if (cs) cs.textContent = on ? '已開啟跨裝置同步，書籤和筆記會自動同步到你其他的裝置。' : '書籤只記在這台裝置上；想在手機、電腦、平板互通，可以到首頁「跨裝置同步」打開。'; }
+  addEventListener('xj-cs-applied', e => { const ks = (e.detail && e.detail.keys) || []; if (ks.some(k => k.startsWith('bm:' + PAGE + ':'))) { marks(); if (!menu.hidden) show(); } });
+  const q = menu.querySelector('.bm-q'), ta = menu.querySelector('.bm-t'), add = menu.querySelector('.bm-add'), del = menu.querySelector('.bm-del');
+  let at = 0;
+  const show = () => {
+    const L = list(), m = L.find(x => x.i === at);
+    q.textContent = snip(txt(at), 60); q.classList.toggle('nq', /^[「『]/.test(q.textContent));
+    if (document.activeElement !== ta) ta.value = m ? m.n || '' : '';
+    nc = m ? ncOk(m.c) : nc; menu.querySelectorAll('[data-n]').forEach(e => e.setAttribute('aria-checked', e.dataset.n === nc)); ta.dataset.nc = nc;
+    add.textContent = m ? '儲存筆記' : '加書籤'; del.hidden = !m;
+    menu.querySelector('.bm-lt').textContent = L.length ? `這一卷的書籤（${L.length}）` : '這一卷還沒有書籤';
+    menu.querySelector('.bm-l').innerHTML = L.map(x => `<li><button type="button" data-i="${x.i}"${x.i === at ? ' aria-current="true"' : ''}><span class="bm-s">${esc(snip(txt(x.i), 30))}</span>${x.n ? `<span class="bm-nt" data-nc="${ncOk(x.c)}">${esc(snip(x.n, 40))}</span>` : ''}</button></li>`).join('');
+  };
+  const place = () => {
+    const r = b.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.left = mX(r.right - w, w) + 'px';
+    mY(b, menu);
+  };
+  const close = () => { menu.hidden = true; b.setAttribute('aria-expanded', 'false'); };
+  b.onclick = e => {
+    e.stopPropagation();
+    if (!menu.hidden) return close();
+    at = pick(); nc = 'gold'; show(); menu.hidden = false; b.setAttribute('aria-expanded', 'true'); place();
+  };
+  const step = d => { let j = at; do { j += d; } while (j > 0 && j < N && head[j] !== undefined && head[j] !== j); if (j >= 0 && j < N) { at = head[j] ?? j; ta.value = ''; nc = 'gold'; show(); } };
+  menu.onclick = e => {
+    const t = e.target;
+    const sw = t.closest('[data-n]');
+    if (sw) {
+      const v = ta.value; nc = ncOk(sw.dataset.n); const L = list(), m = L.find(x => x.i === at);
+      if (m) { m.c = nc; save(L); }
+      show(); ta.value = v; return;
+    }
+    if (t.closest('.bm-pv')) return step(-1);
+    if (t.closest('.bm-nx')) return step(1);
+    if (t.closest('.bm-add')) {
+      const L = list(), m = L.find(x => x.i === at), n = ta.value.trim();
+      if (m) { m.n = n; m.c = nc; } else L.push({ i: at, n, c: nc, at: Date.now() });
+      save(L); ta.blur(); show(); toast(m ? '筆記已儲存' : '已加書籤', 2500); return;
+    }
+    if (t.closest('.bm-del')) { save(list().filter(x => x.i !== at)); ta.value = ''; show(); toast('已刪除書籤', 2500); return; }
+    if (t.closest('.bm-sh')) return share(at);
+    const it = t.closest('[data-i]'); if (it) { close(); go(+it.dataset.i); }
+  };
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !b.contains(e.target)) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); b.focus(); } });
+  addEventListener('resize', () => { if (!menu.hidden && document.activeElement !== ta) place(); });
+  marks();
+}
+if (D.video) {
+if (AUD.ytLoad) { if (!AUD.on()) AUD.ytLoad(); }
+else if (!AUD.offt) { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.dataset.yt = '1'; document.head.appendChild(s); }
+setTimeout(() => { if (!ready && $('vmsg')) $('vmsg').innerHTML = `影片載入不了（這個檔案要放到網站上才能播放）。<br>文字稿仍可閱讀，或<a href="${esc($('ytl').href)}">到 YouTube 觀看</a>`; }, 9000);
+}
+}
+}
+
