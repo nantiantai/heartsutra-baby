@@ -63,7 +63,9 @@
   const offset = () => +ls.get(K.off) || 0;
   function changes(F, base, first) {
     const pend = jget(K.pend, {}), now = Date.now() + offset(), ch = {}, np = {};
-    const own = (k, v) => v && (/^(pos|log):/.test(k) || k === 'last' || (first && /^bm:/.test(k))) && +v.at > 0 ? Math.min(+v.at + offset(), now) : 0;
+    const lastAt = +ls.get(K.at) || 0;
+    const calT = (k, v) => +v.at > 0 ? Math.min(+v.at + offset(), now) : (k in base && lastAt ? Math.min(lastAt + offset(), now) : 1);
+    const own = (k, v) => !v ? 0 : k.startsWith('cal:') ? calT(k, v) : (/^(pos|log):/.test(k) || k === 'last' || (first && /^bm:/.test(k))) && +v.at > 0 ? Math.min(+v.at + offset(), now) : 0;
     const keys = new Set([...Object.keys(F), ...Object.keys(base)]);
     keys.forEach(k => {
       if (noCal() && k.startsWith('cal:')) return;
@@ -95,7 +97,6 @@
   function sync(why) {
     if (running) return running.then(() => sync(why));
     const c = code(); if (!c) return Promise.resolve(false);
-    if (navigator.onLine === false) { st.err = 'offline'; emit(); return Promise.resolve(false); }
     running = (async () => {
       st.busy = true; emit();
       try {
@@ -143,7 +144,7 @@
         if (touched.length) try { dispatchEvent(new CustomEvent('xj-cs-applied', { detail: { keys: touched } })); } catch (e) {}
         return true;
       } catch (e) {
-        st.err = e.code === 'nocode' ? 'nocode' : (navigator.onLine === false ? 'offline' : 'net');
+        st.err = e.code === 'nocode' ? 'nocode' : (!e.code && navigator.onLine === false ? 'offline' : 'net');
         return false;
       } finally { st.busy = false; running = null; emit(); }
     })();
@@ -256,7 +257,7 @@
     const run = async (fn, okMsg) => {
       busyUI = true; render();
       try { await fn(); mode = ''; pendingJoin = '-'; msg = okMsg; }
-      catch (err) { msg = err.code === 'nocode' ? '找不到這組同步碼，請再確認一次' : err.code === 'format' ? '同步碼是 12 個英文字母和數字，請再確認一次' : navigator.onLine === false ? '現在沒有網路，請連上網路再試' : '連線不成功，請稍後再試'; }
+      catch (err) { msg = err.code === 'nocode' ? '找不到這組同步碼，請再確認一次' : err.code === 'format' ? '同步碼是 12 個英文字母和數字，請再確認一次' : !err.code && navigator.onLine === false ? '現在沒有網路，請連上網路再試' : '連線不成功，請稍後再試'; }
       busyUI = false; render();
     };
     if (a === 'new') return run(create, '已開啟同步。到其他裝置輸入上面這組同步碼就能互通。');
