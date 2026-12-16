@@ -151,6 +151,24 @@ body:not(.calmode) .calonly{display:none}
 span.seg.cur,.ben.cur{background:var(--hl)}
 .ben.cur{border-color:color-mix(in srgb,var(--hl) 60%,var(--acc))}
 .fn{color:var(--acc);text-decoration:none;font-size:.75em;vertical-align:.4em}
+.fn.rn::before{content:attr(data-n)}
+.fn.rn .fni{display:none}
+.notes .nt-ops{display:none;gap:6px;justify-content:flex-end;margin-top:4px}
+body.calmode .notes .nt-ops{display:flex}
+.ed-fn{margin-top:8px;display:grid;gap:6px}
+.ed-fn[hidden]{display:none}
+.ed-fn label{display:grid;gap:3px;font-size:14px;color:var(--mute)}
+.ed-fn input,.ed-fn textarea{font-size:16px;line-height:1.5;font-family:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.ed-fn textarea{resize:vertical;min-height:3em}
+.fn-hint{margin:0;font-size:14px;color:var(--acc)}
+.fn-pv{margin:0;font-size:14px;color:var(--ink);white-space:pre-line}
+.ed-txt .ed-row[hidden]{display:none}
+.ed-fl{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:14px;color:var(--mute)}
+.ed-fl[hidden]{display:none}
+.fl-i{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+.fl-i .fl-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-i .btn{flex:none}
+.fl-i b{color:var(--acc);font-weight:600}
 .notes{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:16px;line-height:1.7;color:var(--mute)}
 .notes h2{font-size:17px;margin:0 0 6px;color:var(--ink)}
 .notes p{margin:0 0 8px}

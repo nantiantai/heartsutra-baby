@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='356',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl')||document.documentElement.hasAttribute('data-xj-saved'))return;var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}})})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='357',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl')||document.documentElement.hasAttribute('data-xj-saved'))return;var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}})})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -52,7 +52,12 @@ document.addEventListener('click', e => {
   if (m._mY) m._mY(); else { const r = m.getBoundingClientRect(); if (r.bottom > innerHeight - 8) m.style.top = Math.max(8, innerHeight - 8 - m.offsetHeight) + 'px'; }
 }, true);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fn0 = s => (D.notes && D.notes.length) ? esc(s).replace(/[①②③④⑤⑥⑦⑧⑨]/g, m => `<a class="fn" href="#n${'①②③④⑤⑥⑦⑧⑨'.indexOf(m)+1}">${m}</a>`) : esc(s);
+const MKS = [...'①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵㊶㊷㊸㊹㊺㊻㊼㊽㊾㊿'], MKRE = /[\u2460-\u2473\u3251-\u325f\u32b1-\u32bf]/g, MKT = /[\u2460-\u2473\u3251-\u325f\u32b1-\u32bf]/;
+const NB = {}; (D.notes || []).forEach((x, i) => { const m = /^([\u2460-\u2473\u3251-\u325f\u32b1-\u32bf])\s*[：:]\s*([\s\S]*)$/.exec(String(x)); if (m && !(m[1] in NB)) NB[m[1]] = m[2]; else if (MKS[i] && !(MKS[i] in NB)) NB[MKS[i]] = String(x); });
+let nts = {}, NUM = {}; Object.keys(NB).forEach(c => { NUM[c] = MKS.indexOf(c) + 1; });
+const isMk = c => c in NB || c in nts;
+const noteBody = c => c in nts ? nts[c] : c in NB ? NB[c] : '';
+const fn0 = s => { s = esc(s); if (!Object.keys(NB).length && !Object.keys(nts).length) return s; return s.replace(MKRE, m => { if (!isMk(m)) return m; const k = NUM[m] || 0, d = MKS[k - 1] || m; return d === m ? `<a class="fn" href="#n${k}">${m}</a>` : `<a class="fn rn" href="#n${k}" data-n="${d}"><span class="fni">${m}</span></a>`; }); };
 const fn = s => D.bio ? fn0(s).replace(/[\u3400-\u4DBF]/g, m => `<span class="rare">${m}</span>`).replace(/（音[^）]{1,12}）/g, m => `<small class="yin">${m}</small>`) : fn0(s);
 const fmt = t => { if (!isFinite(t)) return '--:--'; t = Math.max(0, Math.floor(t)); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), s = String(t%60).padStart(2,'0'); return h ? `${h}:${String(m).padStart(2,'0')}:${s}` : `${m}:${s}`; };
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
@@ -184,6 +189,7 @@ try {
   if (s && Array.isArray(s.j)) joins = new Set(s.j.map(Number));
   if (s && Array.isArray(s.x)) { excl = new Set(s.x.map(Number).filter(k => k >= 0 && k < N)); const xb = new Set((s.xb || []).map(Number)); for (const k of D.excl || []) if (!xb.has(k)) excl.add(k); }
   if (s && s.t && typeof s.t === 'object') edits = validEdits(s.t);
+  if (s && s.n && typeof s.n === 'object') nts = validNotes(s.n);
   if (s && Array.isArray(s.pm)) pm = new Set(s.pm.map(Number).filter(canMerge));
   if (s && Array.isArray(s.ps)) { ps = new Set(s.ps.map(Number).filter(k => k > 0 && k < N)); const pb = new Set((s.psb || []).map(Number)); for (const k of D.ps || []) if (!pb.has(k)) ps.add(k); }
   if (s && s.mv && typeof s.mv === 'object') mv = s.mv;
@@ -209,6 +215,24 @@ function validEdits(t) {
   }
   return out;
 }
+function validNotes(n) { const out = {}; for (const [c, v] of Object.entries(n || {})) if (MKS.includes(c) && typeof v === 'string' && v.trim()) out[c] = v; return out; }
+let nSig = '';
+function refreshNotes(force) {
+  const ks = new Set([...Object.keys(NB), ...Object.keys(nts)]), order = [], num = {};
+  if (ks.size) for (let i = 0; i < N; i++) for (const c of (i in edits ? edits[i] : orig[i])) if (ks.has(c) && !(c in num)) num[c] = order.push(c);
+  const sig = JSON.stringify([order, order.map(noteBody)]);
+  if (sig === nSig && !force) return order;
+  nSig = sig; NUM = num;
+  for (let i = 0; i < N; i++) { const t = i in edits ? edits[i] : orig[i]; if (MKT.test(t)) setText(i, t); }
+  let sec = $('notes');
+  if (!order.length) { if (sec) sec.hidden = true; return order; }
+  if (!sec) { sec = document.createElement('section'); sec.className = 'notes'; sec.id = 'notes'; $('body').appendChild(sec); }
+  sec.hidden = false;
+  const canEd = store.get('xj-edit') === '1';
+  sec.innerHTML = '<h2>附註</h2>' + order.map((c, k) => `<p id="n${k + 1}" data-c="${c}">${esc(MKS[k] + '：' + noteBody(c))}${canEd ? `<span class="nt-ops"><button type="button" class="btn sm" data-ne="${c}">修改</button><button type="button" class="btn sm" data-nd="${c}">刪除</button></span>` : ''}</p>`).join('');
+  try { if (book && book.active()) book.relayout(); } catch (e) {}
+  return order;
+}
 function setText(i, t) { segs[i].innerHTML = segs[i].classList.contains('tbl') ? esc(t) : segs[i].classList.contains('gs') ? gfmt(t) : fn(t); }
 function applyTexts() {
   for (let i = 0; i < N; i++) {
@@ -216,6 +240,7 @@ function applyTexts() {
     if (segs[i].textContent !== want) setText(i, want);
     segs[i].classList.toggle('edt', i in edits);
   }
+  refreshNotes();
 }
 applyTexts(); applyMerges();
 const head = [], ord = []; let dur = NaN, S = [], cur = -1, player = null, ready = false, lastUser = 0, hist = [];
@@ -259,10 +284,10 @@ function compute() {
   $('cnt').textContent = `已校對 ${c} / ${ord[N-1]} 句` + (ne ? `，改字 ${ne} 句` : '');
 }
 const editsOut = () => Object.fromEntries(Object.entries(edits).map(([i, t]) => [i, [orig[i], t]]));
-function save() { const o = { v: D.video, base: BASE, a: anchors, j: [...joins].sort((a,b) => a - b), t: editsOut() }; if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (Object.keys(mv).length) o.mv = mv; if (excl.size) o.x = [...excl].sort((a,b) => a - b); else if (D.excl && D.excl.length) o.x = []; if (ps.size) o.ps = [...ps].sort((a,b) => a - b); else if (D.ps && D.ps.length) o.ps = []; if (o.x && D.excl) o.xb = D.excl; if (o.ps && D.ps) o.psb = D.ps; const js = JSON.stringify(o); let pv = null; try { pv = JSON.parse(store.get(KEY) || 'null'); } catch (e) {} if (pv && typeof pv === 'object') { delete pv.at; if (JSON.stringify(pv) === js) return; } o.at = Date.now(); store.set(KEY, JSON.stringify(o)); try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {} }
-function snap() { return JSON.stringify({ a: anchors, j: [...joins], e: edits, pm: [...pm], mv, x: [...excl], ps: [...ps] }); }
+function save() { const o = { v: D.video, base: BASE, a: anchors, j: [...joins].sort((a,b) => a - b), t: editsOut() }; if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (Object.keys(mv).length) o.mv = mv; if (excl.size) o.x = [...excl].sort((a,b) => a - b); else if (D.excl && D.excl.length) o.x = []; if (ps.size) o.ps = [...ps].sort((a,b) => a - b); else if (D.ps && D.ps.length) o.ps = []; if (o.x && D.excl) o.xb = D.excl; if (o.ps && D.ps) o.psb = D.ps; if (Object.keys(nts).length) o.n = nts; const js = JSON.stringify(o); let pv = null; try { pv = JSON.parse(store.get(KEY) || 'null'); } catch (e) {} if (pv && typeof pv === 'object') { delete pv.at; if (JSON.stringify(pv) === js) return; } o.at = Date.now(); store.set(KEY, JSON.stringify(o)); try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {} }
+function snap() { return JSON.stringify({ a: anchors, j: [...joins], e: edits, pm: [...pm], mv, x: [...excl], ps: [...ps], n: nts }); }
 function fromStored(s) {
-  const o = { a: {}, j: [...(D.joins || [])], e: {}, pm: [], mv: {}, x: [...(D.excl || [])], ps: [...(D.ps || [])] };
+  const o = { a: {}, j: [...(D.joins || [])], e: {}, pm: [], mv: {}, x: [...(D.excl || [])], ps: [...(D.ps || [])], n: {} };
   if (!s || typeof s !== 'object') { o.a = Object.assign({}, D.sync || {}); return o; }
   if (Array.isArray(s.j)) o.j = s.j.map(Number);
   if (Array.isArray(s.x)) { const x = new Set(s.x.map(Number).filter(k => k >= 0 && k < N)), xb = new Set((s.xb || []).map(Number)); for (const k of D.excl || []) if (!xb.has(k)) x.add(k); o.x = [...x]; }
@@ -270,6 +295,7 @@ function fromStored(s) {
   if (Array.isArray(s.pm)) o.pm = s.pm.map(Number).filter(canMerge);
   if (Array.isArray(s.ps)) { const q = new Set(s.ps.map(Number).filter(k => k > 0 && k < N)), pb = new Set((s.psb || []).map(Number)); for (const k of D.ps || []) if (!pb.has(k)) q.add(k); o.ps = [...q]; }
   if (s.mv && typeof s.mv === 'object') o.mv = s.mv;
+  if (s.n && typeof s.n === 'object') o.n = validNotes(s.n);
   const loc = Object.fromEntries(Object.entries(s.a || {}).map(([k,v]) => [+k, +v]));
   if (s.base === BASE) o.a = loc;
   else {
@@ -292,7 +318,7 @@ addEventListener('xj-cs-applied', e => {
     flash(bk ? '已換上另一台裝置的校對（這台原本的已備份）' : '已換上另一台裝置的校對');
   } catch (x) {}
 });
-function restore(s) { const o = JSON.parse(s); const a = o.a; anchors = Object.fromEntries(Object.entries(a || {}).map(([k,v]) => [+k, +v])); joins = new Set((o.j || []).map(Number)); edits = o.e || {}; pm = new Set((o.pm || []).map(Number)); mv = o.mv || {}; excl = new Set((o.x || []).map(Number)); ps = new Set((o.ps || []).map(Number)); applyTexts(); applyMerges(); }
+function restore(s) { const o = JSON.parse(s); const a = o.a; anchors = Object.fromEntries(Object.entries(a || {}).map(([k,v]) => [+k, +v])); joins = new Set((o.j || []).map(Number)); edits = o.e || {}; pm = new Set((o.pm || []).map(Number)); mv = o.mv || {}; excl = new Set((o.x || []).map(Number)); ps = new Set((o.ps || []).map(Number)); nts = o.n || {}; applyTexts(); applyMerges(); }
 function setAnchor(i, t) {
   hist.push(snap()); if (hist.length > 200) hist.shift();
   t = Math.max(0, Math.round(t * 10) / 10);
@@ -631,7 +657,7 @@ ed.className = 'ed'; ed.hidden = true;
 ed.innerHTML = `<div class="ed-in">
   <div class="ed-h"><b id="edn"></b><span class="ed-q" id="edq"></span><button class="btn sm" id="edx" aria-label="關閉">✕</button></div>
   <div class="ed-row"><input id="edt" inputmode="decimal" autocomplete="off" aria-label="開始時間" placeholder="12:34.5"><button class="btn sm" id="edm">−0.4秒</button><button class="btn sm" id="edp">＋0.4秒</button><button class="btn sm" id="eds">儲存</button><button class="btn sm" id="edplay" aria-label="從這裡播放">▶</button><span class="ed-br"></span><button class="btn sm" id="edc" title="用目前播放時間（直接存）">用目前時間</button><label class="ed-chk" title="之後全部一起移動"><input type="checkbox" id="edall">全移</label></div>
-  <div class="ed-row"><button class="btn sm" id="edd">刪除校對點</button><button class="btn sm" id="edjp">併到前一句</button><button class="btn sm" id="edjn">併入後一句</button><button class="btn sm" id="edmh">開頭移到上一句</button><button class="btn sm" id="edmt">結尾移到下一句</button><button class="btn sm" id="edun">分回兩段</button><button class="btn sm" id="edtx">修改文字</button><button class="btn sm" id="edtr">還原原文</button><button class="btn sm" id="edxs" title="把這句移出逐字幕（沒有時間、不反白、不能點讀）">刪幕</button><button class="btn sm" id="edps" title="從這一句前面分成新的一段（兩段中間空一行）">分段</button></div>
+  <div class="ed-row"><button class="btn sm" id="edd">刪除校對點</button><button class="btn sm" id="edjp">併到前一句</button><button class="btn sm" id="edjn">併入後一句</button><button class="btn sm" id="edmh">開頭移到上一句</button><button class="btn sm" id="edmt">結尾移到下一句</button><button class="btn sm" id="edun">分回兩段</button><button class="btn sm" id="edtx">修改文字</button><button class="btn sm" id="edfn" title="在這一句加附註（編號會自動排）">加附註</button><button class="btn sm" id="edtr">還原原文</button><button class="btn sm" id="edxs" title="把這句移出逐字幕（沒有時間、不反白、不能點讀）">刪幕</button><button class="btn sm" id="edps" title="從這一句前面分成新的一段（兩段中間空一行）">分段</button></div>
   <div class="ed-cf" id="edcf" hidden><p id="edcfm"></p><div class="ed-row"><button class="btn sm pri" id="edcfy">合併成一段</button><button class="btn sm" id="edcfn">取消</button></div></div>
   <div class="ed-mv" id="edmv" hidden>
     <p class="mv-h" id="edmvh"></p>
@@ -643,6 +669,15 @@ ed.innerHTML = `<div class="ed-in">
     <textarea id="edta" rows="3" aria-label="這一句的文字" spellcheck="false"></textarea>
     <div class="ed-row"><button class="btn sm pri" id="edts">儲存文字</button><button class="btn sm" id="edtc">取消</button></div>
   </div>
+  <div class="ed-fn" id="edfa" hidden>
+    <p class="fn-hint" id="edfh"></p>
+    <label>要註解的詞<input id="edfw" autocomplete="off" placeholder="例如：無法度"></label>
+    <label>說明<textarea id="edfx" rows="2" placeholder="例如：沒辦法、沒能力。"></textarea></label>
+    <label>出處（可不填）<input id="edfs" autocomplete="off" placeholder="例如：教育部臺灣台語常用詞辭典"></label>
+    <p class="fn-pv" id="edfp"></p>
+    <div class="ed-row"><button class="btn sm pri" id="edfok">儲存附註</button><button class="btn sm" id="edfc">取消</button></div>
+  </div>
+  <div class="ed-fl" id="edfl" hidden></div>
   <div class="ed-cut" id="edcut"></div>
 </div>`;
 document.body.appendChild(ed);
@@ -660,7 +695,7 @@ function openEd(i) {
   { const xb = $('edxs'), x = isX(i); xb.textContent = x ? '回幕' : '刪幕'; xb.title = x ? '把這句加回逐字幕' : '把這句移出逐字幕（沒有時間、不反白、不能點讀）'; xb.setAttribute('aria-label', xb.title); xb.classList.toggle('on', x); }
   const tx = group(i).map(k => segs[k].textContent).join(''); $('edq').textContent = tx;
   $('edt').value = fmt1(S[i]); $('edall').checked = store.get('xj-shiftall') === '1'; $('edd').hidden = !(i in anchors);
-  $('edtxa').hidden = true; $('edtr').hidden = !group(i).some(k => k in edits);
+  $('edtxa').hidden = true; fnClose(); fnList(i); $('edtr').hidden = !group(i).some(k => k in edits);
   const len = g.map(k => segs[k].textContent).join('').length, last = g[g.length - 1];
   $('edmh').hidden = !(i > 0 && linked(i - 1) && len >= 2);
   $('edmt').hidden = !(last + 1 < N && linked(last) && len >= 2);
@@ -830,11 +865,99 @@ $('edmvs').onclick = () => {
   return finishMove(i, est, `已把「${short(H)}」移到上一句的結尾。這一句的開始時間先估成 ${fmt1(est)}，播放確認後按「儲存」`);
 };
 $('edtx').onclick = () => {
-  const g = group(edI); $('edta').value = g.map(k => segs[k].textContent).join('');
+  fnClose(); const g = group(edI); $('edta').value = g.map(k => segs[k].textContent).join('');
   $('edtxa').hidden = false; $('edta').focus();
   if (ready && playing() && player.pauseVideo) player.pauseVideo();
 };
 $('edtc').onclick = () => { $('edtxa').hidden = true; };
+let fnMode = '', fnC = '', fnSel = null, fnAuto = '';
+const curT = k => k in edits ? edits[k] : orig[k];
+const fnAt = c => { for (let i = 0; i < N; i++) if (curT(i).includes(c)) return i; return -1; };
+const fnNew = () => { const used = new Set([...Object.keys(NB), ...Object.keys(nts)]); for (let i = 0; i < N; i++) for (const c of curT(i)) if (MKS.includes(c)) used.add(c); return MKS.find(c => !used.has(c)) || ''; };
+const fnLive = () => Object.fromEntries(Object.entries(nts).filter(([c]) => fnAt(c) >= 0));
+function fnClose() { fnMode = ''; fnC = ''; fnSel = null; $('edfa').hidden = true; $('edts').parentElement.hidden = false; }
+function fnList(i) {
+  const box = $('edfl'), cs = [];
+  for (const k of group(i)) for (const c of curT(k)) if (isMk(c) && !cs.includes(c)) cs.push(c);
+  box.hidden = !cs.length;
+  box.innerHTML = cs.map(c => { const b = noteBody(c); return `<span class="fl-i"><b>附註${MKS[(NUM[c] || 1) - 1]}</b><span class="fl-t">${esc(b.length > 16 ? b.slice(0, 16) + '…' : b)}</span><button type="button" class="btn sm" data-ne="${c}">修改</button><button type="button" class="btn sm" data-nd="${c}">刪除</button></span>`; }).join('');
+}
+const fnBody = () => {
+  const w = $('edfw').value.trim().replace(/^「+|」+$/g, ''), so = $('edfs').value.trim().replace(/^（?\s*出處\s*[：:]\s*/, '').replace(/）$/, '');
+  let x = $('edfx').value.replace(/\r?\n/g, '').trim(); if (x && !/[。！？」』）]$/.test(x)) x += '。';
+  return x ? (w ? `「${w}」：` : '') + x + (so ? `（出處：${so}）` : '') : '';
+};
+const fnPos = () => { if (!fnSel) return -1; const v = $('edta').value; let p = fnSel[1]; while (p < v.length && '」』）】'.includes(v[p])) p++; return p; };
+function fnNumAt(g0, before) {
+  const ks = new Set([...Object.keys(NB), ...Object.keys(nts)]), seen = new Set();
+  for (let i = 0; i < g0; i++) for (const c of curT(i)) if (ks.has(c)) seen.add(c);
+  for (const c of before) if (ks.has(c)) seen.add(c);
+  return seen.size + 1;
+}
+function fnPv() {
+  const b = fnBody(), pv = $('edfp');
+  if (fnMode === 'edit') { pv.textContent = `${MKS[(NUM[fnC] || 1) - 1]}：${b || '（請填寫說明）'}`; return; }
+  const p = fnPos();
+  if (p < 0) { pv.textContent = '（還沒選位置）'; return; }
+  const v = $('edta').value, k = fnNumAt(group(edI)[0], v.slice(0, p)), tot = Object.keys(NUM).length;
+  pv.textContent = `位置：…${v.slice(Math.max(0, p - 8), p)}${MKS[k - 1]}${v.slice(p, p + 6)}…\n成為 ${MKS[k - 1]}：${b || '（請填寫說明）'}` + (k <= tot ? `\n原本的${MKS[k - 1]}起，編號會自動往後挪一號` : '');
+}
+const fnTrack = () => { if (fnMode !== 'add') return; const ta = $('edta'); fnSel = [ta.selectionStart, ta.selectionEnd]; const w = ta.value.slice(fnSel[0], fnSel[1]).replace(/^[\s「『（(]+|[\s」』）)，、；：。！？]+$/g, ''); if (w && (!$('edfw').value || $('edfw').value === fnAuto)) { $('edfw').value = w; fnAuto = w; } fnPv(); };
+['select', 'keyup', 'mouseup', 'touchend', 'click', 'input'].forEach(ev => $('edta').addEventListener(ev, () => setTimeout(fnTrack, 0)));
+document.addEventListener('selectionchange', () => { if (fnMode === 'add' && document.activeElement === $('edta')) fnTrack(); });
+['edfw', 'edfx', 'edfs'].forEach(id => $(id).addEventListener('input', fnPv));
+$('edfn').onclick = () => {
+  if (edI < 0) return;
+  const g = group(edI); $('edta').value = g.map(k => segs[k].textContent).join('');
+  $('edtxa').hidden = false; $('edts').parentElement.hidden = true;
+  fnMode = 'add'; fnC = ''; fnSel = null; fnAuto = '';
+  $('edfw').value = ''; $('edfx').value = ''; $('edfs').value = '';
+  $('edfh').textContent = '先在上面的文字裡點一下要加附註的地方（或選取要註解的詞），再填下面的說明。';
+  $('edfa').hidden = false; fnPv(); edRoom();
+  if (ready && playing() && player.pauseVideo) player.pauseVideo();
+};
+$('edfc').onclick = () => { const was = fnMode; fnClose(); if (was === 'add') $('edtxa').hidden = true; edRoom(); };
+function fnEdit(c) {
+  const k = fnAt(c); if (k < 0) return;
+  if (!calOn()) $('calb').click();
+  openEd(head[k] ?? k);
+  fnMode = 'edit'; fnC = c;
+  const b = noteBody(c), sm = /（出處[：:]([^）]*)）$/.exec(b), rest = sm ? b.slice(0, sm.index) : b, wm = /^「([^」]+)」[：:]/.exec(rest);
+  $('edfw').value = wm ? wm[1] : ''; $('edfx').value = wm ? rest.slice(wm[0].length) : rest; $('edfs').value = sm ? sm[1] : '';
+  $('edfh').textContent = `修改附註${MKS[(NUM[c] || 1) - 1]}`;
+  $('edfa').hidden = false; fnPv(); edRoom(); keepVisible();
+}
+function fnDel(c) {
+  const k = fnAt(c); if (k < 0) return;
+  if (!confirm(`要刪除附註${MKS[(NUM[c] || 1) - 1]}嗎？後面的附註會自動往前補號（之後可按「復原」）。`)) return;
+  hist.push(snap());
+  const t = curT(k).replace(c, ''); if (t === orig[k]) delete edits[k]; else edits[k] = t;
+  delete nts[c];
+  applyTexts(); compute(); save(); cur = -1;
+  flash('附註已刪除，後面的編號已自動調整（可按復原）');
+  if (!ed.hidden && edI >= 0) openEd(edI);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-ne],[data-nd]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  if (b.dataset.ne) fnEdit(b.dataset.ne); else fnDel(b.dataset.nd);
+}, true);
+$('edfok').onclick = () => {
+  const body = fnBody(); if (!body) return flash('請填寫附註的說明');
+  if (fnMode === 'edit') {
+    const c = fnC; hist.push(snap());
+    if (c in NB && NB[c] === body) delete nts[c]; else nts[c] = body;
+    refreshNotes(); save(); const h = edI; fnClose(); flash(`附註${MKS[(NUM[c] || 1) - 1]}已修改（匯出時會一起帶出）`); if (h >= 0) openEd(h); return;
+  }
+  const p = fnPos(); if (p < 0) return flash('請先在上面的文字裡點一下要加附註的位置');
+  const c = fnNew(); if (!c) return flash('這一卷的附註已經太多，沒辦法再加了');
+  const h = edI, g = group(h), isTbl = segs[h].classList.contains('tbl'), raw = $('edta').value;
+  let v = raw.slice(0, p) + c + raw.slice(p); if (!isTbl) v = v.replace(/\r?\n/g, '');
+  hist.push(snap()); nts[c] = body;
+  splitEdit(g, v).forEach((t, n) => { const k = g[n]; if (t === orig[k]) delete edits[k]; else edits[k] = t; });
+  applyTexts(); compute(); save(); cur = -1; fnClose();
+  flash(`已加上附註${MKS[(NUM[c] || 1) - 1]}，其他附註的編號已自動調整（匯出時會一起帶出）`); openEd(h);
+};
 function splitEdit(g, newG) {
   const old = g.map(k => segs[k].textContent), oldG = old.join('');
   let p = 0; while (p < oldG.length && p < newG.length && oldG[p] === newG[p]) p++;
@@ -899,6 +1022,7 @@ if (location.hash === '#edit') store.set('xj-edit', '1');
 if (location.hash === '#noedit') store.set('xj-edit', '0');
 const EDIT = store.get('xj-edit') === '1';
 if (!EDIT) { $('calb').hidden = true; $('cal').hidden = true; $('calx').hidden = true; }
+if ($('calx')) { const fp = $('calx').querySelector('p'); if (fp) { const x = document.createElement('p'); x.innerHTML = '<b>加附註：</b>點一句，按「加附註」，在文字裡點要加的位置（或選取那個詞），填好說明再按「儲存附註」；編號會照出現的先後自動排。最下面的附註區也可以「修改」或「刪除」。'; fp.after(x); } }
 if (D.doc && $('calx')) {
   const dp = document.createElement('p'); dp.className = 'docp';
   dp.innerHTML = `改字會存回這份 Word：<b>${esc(D.doc.path)}</b>` + (D.doc.folder ? `　<a href="${esc(D.doc.folder)}" target="_blank" rel="noopener">在 Google 雲端硬碟開啟資料夾</a>` : '');
@@ -949,7 +1073,7 @@ if (EDIT) {
   kb.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg>';
   $('edplay').before(kb);
   kb.onclick = () => { cutOpen = !cutOpen; openEd(edI); };
-  const SHORT = { edm: '−0.4', edp: '＋0.4', edd: '刪校對點', edjp: '併前句', edjn: '併後句', edmh: '頭移上句', edmt: '尾移下句', edun: '分回', edtx: '改字' };
+  const SHORT = { edm: '−0.4', edp: '＋0.4', edd: '刪校對點', edjp: '併前句', edjn: '併後句', edmh: '頭移上句', edmt: '尾移下句', edun: '分回', edtx: '改字', edfn: '附註' };
   for (const id in SHORT) { const e = $(id); if (e) { e.dataset.l = e.textContent; e.dataset.s = SHORT[id]; if (!e.title) e.title = e.textContent; } }
   const wide = matchMedia('(min-width:760px)'), lab = r => [...r.children].filter(e => e.dataset.l);
   const layTop = () => {
@@ -1019,12 +1143,12 @@ $('back5').onclick = () => { if (ready) player.seekTo(Math.max(0, nowT() - 5), t
   addEventListener('keyup', e => { if (e.key === ' ' && spaceEat) { e.preventDefault(); spaceEat = false; } }, true);
 }
 $('undo').onclick = () => { if (!hist.length) return flash('沒有可以復原的步驟'); restore(hist.pop()); compute(); save(); cur = -1; flash('已復原'); if (!ed.hidden && edI >= 0) openEd(edI); };
-const exportText = () => { const o = { v: D.video, a: anchors, j: [...joins].sort((a,b) => a - b) }; if (Object.keys(edits).length) o.t = editsOut(); if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (excl.size) o.x = [...excl].sort((a,b) => a - b); if (ps.size) o.ps = [...ps].sort((a,b) => a - b); return JSON.stringify(o); };
+const exportText = () => { const o = { v: D.video, a: anchors, j: [...joins].sort((a,b) => a - b) }; if (Object.keys(edits).length) o.t = editsOut(); if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (excl.size) o.x = [...excl].sort((a,b) => a - b); if (ps.size) o.ps = [...ps].sort((a,b) => a - b); const nn = fnLive(); if (Object.keys(nn).length) o.n = nn; return JSON.stringify(o); };
 $('exp').onclick = () => { $('io').hidden = false; $('iot').value = exportText(); flash('時間表在下面，可以按「複製」傳給心經寶寶'); };
 $('imp').onclick = () => { $('io').hidden = false; $('iot').value = ''; $('iot').focus(); flash('把時間表貼進框裡，再按「套用」'); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('iot').value); flash('已複製'); } catch(e) { $('iot').select(); flash('請長按框內文字手動複製'); } };
 $('apply').onclick = () => {
-  try { const o = JSON.parse($('iot').value); if (!o || typeof o.a !== 'object') throw 0; hist.push(snap()); if (Array.isArray(o.j)) joins = new Set(o.j.map(Number)); if (o.t) { edits = validEdits(o.t); applyTexts(); } if (Array.isArray(o.pm)) { pm = new Set(o.pm.map(Number).filter(canMerge)); applyMerges(); } if (Array.isArray(o.x)) excl = new Set(o.x.map(Number).filter(k => k >= 0 && k < N)); if (Array.isArray(o.ps)) { ps = new Set(o.ps.map(Number).filter(k => k > 0 && k < N)); applyMerges(); } anchors = Object.fromEntries(Object.entries(o.a).map(([k,v]) => [+k, +v]).filter(([k,v]) => k >= 0 && k < N && isFinite(v))); compute(); save(); cur = -1; flash(`已套用 ${Object.keys(anchors).length} 段`); }
+  try { const o = JSON.parse($('iot').value); if (!o || typeof o.a !== 'object') throw 0; hist.push(snap()); if (Array.isArray(o.j)) joins = new Set(o.j.map(Number)); if (o.t) { edits = validEdits(o.t); applyTexts(); } if (Array.isArray(o.pm)) { pm = new Set(o.pm.map(Number).filter(canMerge)); applyMerges(); } if (Array.isArray(o.x)) excl = new Set(o.x.map(Number).filter(k => k >= 0 && k < N)); if (Array.isArray(o.ps)) { ps = new Set(o.ps.map(Number).filter(k => k > 0 && k < N)); applyMerges(); } if (o.n && typeof o.n === 'object') { nts = validNotes(o.n); refreshNotes(); } anchors = Object.fromEntries(Object.entries(o.a).map(([k,v]) => [+k, +v]).filter(([k,v]) => k >= 0 && k < N && isFinite(v))); compute(); save(); cur = -1; flash(`已套用 ${Object.keys(anchors).length} 段`); }
   catch(e) { flash('格式不對，請貼上完整的時間表'); }
 };
 let clrArm = 0;
