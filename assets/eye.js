@@ -1,5 +1,5 @@
 (function () {
-  if (/[?&]perf\b/.test(location.search) && document.currentScript) { const s = document.createElement('script'); s.src = new URL('perf.js?v=351', document.currentScript.src).href; document.head.appendChild(s); }
+  if (/[?&]perf\b/.test(location.search) && document.currentScript) { const s = document.createElement('script'); s.src = new URL('perf.js?v=352', document.currentScript.src).href; document.head.appendChild(s); }
   const ls = {
     get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -95,7 +95,7 @@
       if (Date.now() - (+ls.get('xj-dl-chk') || 0) < gap) return;
       if (window.XJDL) { window.XJDL.run(); return; }
       if (loading) return; loading = true;
-      const s = document.createElement('script'); s.src = new URL('dlsync.js?v=351', me).href; s.async = true; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = new URL('dlsync.js?v=352', me).href; s.async = true; document.head.appendChild(s);
     };
     addEventListener('load', () => setTimeout(() => go(30 * 60e3), 10000));
     addEventListener('online', () => setTimeout(() => go(5 * 60e3), 3000));
@@ -112,7 +112,7 @@
       if (!p || !p.id || p.ps) return;
       if (window.XJSDL) { window.XJSDL.drive(); return; }
       if (loading) return; loading = true;
-      const s = document.createElement('script'); s.src = new URL('seriesdl.js?v=351', me).href; s.async = true; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = new URL('seriesdl.js?v=352', me).href; s.async = true; document.head.appendChild(s);
     };
     addEventListener('load', () => setTimeout(go, 4000));
     addEventListener('online', () => setTimeout(go, 2000));
@@ -126,7 +126,7 @@
       if (window.XJCS) return;
       const home = !!document.getElementById('csb'), on = /^[A-Z2-9]{12}$/.test(ls.get('xj-cs') || '');
       if (!home && !on) return;
-      const s = document.createElement('script'); s.src = new URL('csync.js?v=351', me).href; s.async = true; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = new URL('csync.js?v=352', me).href; s.async = true; document.head.appendChild(s);
     };
     const later = () => setTimeout(go, document.getElementById('csb') ? 400 : 1500);
     if (document.readyState === 'complete') later(); else addEventListener('load', later);
