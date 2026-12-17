@@ -1,5 +1,5 @@
 (function () {
-  if (/[?&]perf\b/.test(location.search) && document.currentScript) { const s = document.createElement('script'); s.src = new URL('perf.js?v=358', document.currentScript.src).href; document.head.appendChild(s); }
+  if (/[?&]perf\b/.test(location.search) && document.currentScript) { const s = document.createElement('script'); s.src = new URL('perf.js?v=359', document.currentScript.src).href; document.head.appendChild(s); }
   const ls = {
     get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -95,7 +95,7 @@
       if (Date.now() - (+ls.get('xj-dl-chk') || 0) < gap) return;
       if (window.XJDL) { window.XJDL.run(); return; }
       if (loading) return; loading = true;
-      const s = document.createElement('script'); s.src = new URL('dlsync.js?v=358', me).href; s.async = true; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = new URL('dlsync.js?v=359', me).href; s.async = true; document.head.appendChild(s);
     };
     addEventListener('load', () => setTimeout(() => go(30 * 60e3), 10000));
     addEventListener('online', () => setTimeout(() => go(5 * 60e3), 3000));
@@ -112,7 +112,7 @@
       if (!p || !p.id || p.ps) return;
       if (window.XJSDL) { window.XJSDL.drive(); return; }
       if (loading) return; loading = true;
-      const s = document.createElement('script'); s.src = new URL('seriesdl.js?v=358', me).href; s.async = true; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = new URL('seriesdl.js?v=359', me).href; s.async = true; document.head.appendChild(s);
     };
     addEventListener('load', () => setTimeout(go, 4000));
     addEventListener('online', () => setTimeout(go, 2000));
@@ -126,9 +126,69 @@
       if (window.XJCS) return;
       const home = !!document.getElementById('csb'), on = /^[A-Z2-9]{12}$/.test(ls.get('xj-cs') || '');
       if (!home && !on) return;
-      const s = document.createElement('script'); s.src = new URL('csync.js?v=358', me).href; s.async = true; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = new URL('csync.js?v=359', me).href; s.async = true; document.head.appendChild(s);
     };
     const later = () => setTimeout(go, document.getElementById('csb') ? 400 : 1500);
+    if (document.readyState === 'complete') later(); else addEventListener('load', later);
+  })();
+
+  (() => {
+    const me = document.currentScript && document.currentScript.src;
+    if (!me || typeof FontFace === 'undefined' || !document.fonts || !document.fonts.forEach) return;
+    let rs = null, js = 0, q = new Set(), t = 0;
+    const seen = new Set();
+    const build = () => {
+      rs = [];
+      document.fonts.forEach(f => {
+        if (!/^TW-Kai (Web|Pg)$/.test(f.family.replace(/["']/g, ''))) return;
+        (f.unicodeRange || '').split(',').forEach(p => {
+          const m = /U\+([0-9a-f?]+)(?:-([0-9a-f]+))?/i.exec(p.trim());
+          if (!m) return;
+          const a = parseInt(m[1].replace(/\?/g, '0'), 16), b = m[2] ? parseInt(m[2], 16) : parseInt(m[1].replace(/\?/g, 'f'), 16);
+          if (b - a < 4096) rs.push([a, b]);
+        });
+      });
+      rs.sort((x, y) => x[0] - y[0]);
+    };
+    const has = u => {
+      let lo = 0, hi = rs.length - 1;
+      while (lo <= hi) { const m = (lo + hi) >> 1; if (rs[m][1] < u) lo = m + 1; else if (rs[m][0] > u) hi = m - 1; else return true; }
+      return false;
+    };
+    const flush = () => {
+      if (!q.size) return;
+      if (window.XJKA) { const l = [...q]; q = new Set(); window.XJKA.need(l); return; }
+      if (js) return; js = 1;
+      const s = document.createElement('script'); s.src = new URL('kaiall.js?v=359', me).href; s.async = true;
+      s.onload = () => { if (window.XJKA) { const l = [...q]; q = new Set(); window.XJKA.need(l); } };
+      document.head.appendChild(s);
+    };
+    const scan = str => {
+      if (!str || !rs) return;
+      for (const c of str) {
+        const u = c.codePointAt(0);
+        if (u < 0x2010 || seen.has(c)) continue;
+        seen.add(c);
+        if ((u >= 0xe000 && u <= 0xf8ff) || (u >= 0xfe00 && u <= 0xfe0f) || u === 0xfeff || (u >= 0xd800 && u <= 0xdfff)) continue;
+        if (!has(u)) q.add(c);
+      }
+      if (q.size && !t) t = setTimeout(() => { t = 0; flush(); }, 300);
+    };
+    const start = () => {
+      build();
+      if (!rs.length || !document.body) return;
+      scan(document.body.textContent);
+      new MutationObserver(ms => {
+        for (const m of ms) {
+          if (m.type === 'characterData') scan(m.target.data);
+          else m.addedNodes.forEach(n => scan(n.textContent));
+        }
+      }).observe(document.body, { childList: true, characterData: true, subtree: true });
+      const iv = e => { const x = e.target; if (x && typeof x.value === 'string') scan(x.value); };
+      document.addEventListener('input', iv, true);
+      document.addEventListener('focusin', iv, true);
+    };
+    const later = () => setTimeout(start, 1200);
     if (document.readyState === 'complete') later(); else addEventListener('load', later);
   })();
 

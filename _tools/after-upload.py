@@ -1,4 +1,4 @@
-import json, math, pathlib, re, subprocess, sys, tempfile
+import json, math, pathlib, re, subprocess, sys, tempfile, unicodedata
 
 TOOLS = pathlib.Path(__file__).resolve().parent
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -122,6 +122,10 @@ else:
         if r.returncode:
             sys.exit(f'{pathlib.Path(cmd[3]).name} 失敗：' + r.stderr[-800:])
         notes.append(f'{pathlib.Path(cmd[3]).name}：' + r.stdout.strip().splitlines()[-1] if r.stdout.strip() else pathlib.Path(cmd[3]).name + '：完成')
+    r = subprocess.run(['python3', '-I', '-B', str(TOOLS / 'make-kai-all.py'), str(site), str(TOOLS / 'TW-Kai.ttf')], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit('make-kai-all.py 失敗：' + r.stderr[-800:])
+    notes.append('make-kai-all.py：' + (r.stdout.strip().splitlines() or ['完成'])[-1])
 
     vt = site / 'version.txt'
     old = vt.read_text().strip()
@@ -147,6 +151,38 @@ else:
         if "var V='" + new + "'" not in (site / f).read_text(encoding='utf-8'):
             problems.append(f'{f} 的 var V= 沒有改到 {new}')
     notes.append(f'版本號已加一（改了 {n} 個檔）')
+
+sys.path.insert(0, str(TOOLS))
+import kai_subset as K
+kcm = K.cmap_map(K.tables((TOOLS / 'TW-Kai.ttf').read_bytes())['cmap'])
+css = (site / 'assets/reader.css').read_text(encoding='utf-8')
+kb = css[css.find('/* KAI-FONT'):css.find('/* KAI-FONT-END */')]
+cov = set()
+for a, b in re.findall(r'U\+([0-9A-Fa-f]+)(?:-([0-9A-Fa-f]+))?', kb):
+    cov.update(range(int(a, 16), int(b or a, 16) + 1))
+lack, odd = {}, {}
+for p in sorted(site.rglob('*')):
+    if p.suffix not in ('.html', '.js', '.json', '.txt') or 'fonts' in p.parts or '_tools' in p.parts or '.git' in p.parts:
+        continue
+    try:
+        t = p.read_text(encoding='utf-8')
+    except Exception:
+        continue
+    for c in set(t):
+        u = ord(c)
+        if u < 0x80 or 0xFE00 <= u <= 0xFE0F or u == 0xFEFF or c in '\n\r':
+            continue
+        if u in kcm:
+            if u not in cov:
+                lack.setdefault(c, p.relative_to(site).as_posix())
+        elif 0xE000 <= u <= 0xF8FF or u > 0xFFFF and unicodedata.category(c) in ('Co', 'Cn'):
+            odd.setdefault(c, []).append(p.relative_to(site).as_posix())
+if lack:
+    problems.append(f'網站有 {len(lack)} 個字還沒有楷體字檔（會用別的字型顯示），要跑 after-upload.py（不加 --check）：' + ''.join(sorted(lack))[:80])
+if not (site / 'assets/kaiall.js').exists():
+    problems.append('assets/kaiall.js 不存在（手機上打的少見字不會變楷體），要跑 after-upload.py（不加 --check）')
+for c, ps in sorted(odd.items()):
+    notes.append(f'U+{ord(c):04X} 是 Word 的造字或亂碼，任何字型都沒有，在這些檔裡會顯示成怪符號，請在原稿改成正確的字：' + '、'.join(sorted(set(ps))[:6]))
 
 print('\n'.join('・' + x for x in notes) or '・沒有要改的')
 if problems:
