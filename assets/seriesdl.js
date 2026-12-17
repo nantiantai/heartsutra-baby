@@ -43,9 +43,9 @@
     if (nameFor) return nameFor;
     const r = await fetch(ROOT + 'assets/reader.js' + (ver ? '?v=' + ver : ''), { credentials: 'same-origin' });
     const t = await r.text();
-    const m = /\/\*AUD-NAMES\{\*\/([\s\S]*?)\/\*\}AUD-NAMES\*\//.exec(t);
-    if (!m) throw new Error('names');
-    const f = new Function(m[1] + '\nreturn nameFor;')();
+    const a = t.indexOf('const N70 = ['), b = a < 0 ? -1 : t.indexOf('const name = !D.video', a);
+    if (b < 0) throw new Error('names');
+    const f = new Function(t.slice(a, b) + '\nreturn nameFor;')();
     nameFor = (s, v) => { if (v.nv) return ''; try { return f(s.name, v.n, v.p) || ''; } catch (e) { return ''; } };
     return nameFor;
   }
