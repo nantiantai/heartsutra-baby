@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='360',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl')||document.documentElement.hasAttribute('data-xj-saved'))return;var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}})})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='361',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl')||document.documentElement.hasAttribute('data-xj-saved'))return;var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}})})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -1381,6 +1381,7 @@ function landHit() {
   const want = top + Math.max(12, (innerHeight - top) * 0.3);
   window.scrollTo(0, Math.max(0, scrollY + r.top - want));
 }
+const SHA = 'https://heartsutra-baby-sync.ixjnpapa.workers.dev', shOk = k => /^[A-HJKMNP-Z2-9]{8}$/.test(k || ''), shClean = s => String(s || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 600);
 function shNote(i, n, c) {
   const el = document.createElement('div'); el.className = 'shn'; el.setAttribute('role', 'note'); el.setAttribute('aria-label', '同修的筆記');
   el.innerHTML = '<div class="shn-h"><span>同修的筆記</span><button type="button" class="shn-x" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="bm-nt shn-t"></div>';
@@ -1411,8 +1412,9 @@ function shNote(i, n, c) {
     if (m[1] === 's') {
       const i = head[+m[2]] ?? +m[2];
       if (segs[i]) {
-        let qs = null, sn = '', sc = ''; try { const P = new URLSearchParams(m[3].slice(1)), q = P.get('q'); if (q) qs = q.split(',').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }).filter(Boolean); sn = (P.get('n') || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 600); sc = P.get('c') || ''; } catch (e) {}
+        let qs = null, sn = '', sc = '', sk = ''; try { const P = new URLSearchParams(m[3].slice(1)), q = P.get('q'); if (q) qs = q.split(',').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }).filter(Boolean); sn = shClean(P.get('n')); sc = P.get('c') || ''; sk = (P.get('k') || '').toUpperCase(); } catch (e) {}
         if (sn) try { shNote(i, sn, sc); } catch (e) {}
+        else if (shOk(sk) && window.fetch) fetch(SHA + '/n?k=' + sk).then(r => r.ok ? r.json() : null).then(o => { const t = o && typeof o.n === 'string' ? shClean(o.n) : ''; if (t) shNote(i, t, typeof o.nc === 'string' ? o.nc : ''); }).catch(() => {});
         jumpTo = { s: i }; hitI = i; hitQs = qs; hitT0 = Date.now(); lastUser = hitT0;
         const R = document.documentElement; R.classList.add('xj-land');
         let shown = false;
@@ -2511,14 +2513,33 @@ window.onYouTubeIframeAPIReady = () => {
     group(h).forEach(k => segs[k].classList.add('sel')); setTimeout(() => group(h).forEach(k => segs[k].classList.remove('sel')), 3000);
   };
   const enc = v => encodeURIComponent(v).replace(/[!'()*~.\-_]/g, ch => '%' + ch.charCodeAt(0).toString(16).toUpperCase());
+  const shMap = () => { try { const o = JSON.parse(store.get('xj-shk') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+  const shPut = (key, k) => { const o = shMap(); delete o[key]; o[key] = k; const ks = Object.keys(o); ks.slice(0, Math.max(0, ks.length - 60)).forEach(x => delete o[x]); store.set('xj-shk', JSON.stringify(o)); };
+  let shBad = 0;
+  const shKey = (n, c) => {
+    if (!window.fetch) return Promise.resolve(null);
+    const ac = window.AbortController ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 2500);
+    return fetch(SHA + '/note', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n, nc: c }), signal: ac ? ac.signal : undefined })
+      .then(r => r.ok ? r.json() : null).then(o => { const k = o ? String(o.k || '') : ''; if (!shOk(k)) throw 0; shPut(c + '\n' + n, k); return k; })
+      .catch(() => { shBad = Date.now(); return null; }).then(k => { clearTimeout(tm); return k; });
+  };
   const share = i => {
-    const n = sn && !sn.hidden && snc.checked ? ta.value.trim().slice(0, 500) : '';
-    const url = location.origin + location.pathname + '#s=' + i + (n ? '&n=' + enc(n) + (nc !== 'gold' ? '&c=' + nc : '') : '');
+    const n = sn && !sn.hidden && snc.checked ? ta.value.trim().slice(0, 500) : '', c = n && nc !== 'gold' ? nc : '';
+    const base = location.origin + location.pathname + '#s=' + i, long = base + (n ? '&n=' + enc(n) + (c ? '&c=' + c : '') : '');
     const name = `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`.trim();
     const q = snip(txt(i), 80), text = `${q.startsWith('「') ? q : `「${q}」`}\n——${name}` + (n ? `\n\n我的筆記：${n}` : '');
-    const copy = async () => { try { await navigator.clipboard.writeText(text + '\n' + url); toast(n ? '已複製這一句、筆記和連結，可以貼到 LINE 給同修' : '已複製這一句和連結，可以貼到 LINE 給同修', 3500); } catch (e) { prompt('請複製這個連結', url); } };
-    if (navigator.share) navigator.share({ title: document.title, text, url }).catch(err => { if (!err || err.name !== 'AbortError') copy(); });
-    else copy();
+    const hit = n ? shMap()[c + '\n' + n] : '';
+    const now = !n ? long : shOk(hit) ? base + '&k=' + hit : Date.now() - shBad < 6e5 ? long : '';
+    const urlP = now ? Promise.resolve(now) : shKey(n, c).then(k => k ? base + '&k=' + k : long);
+    const done = () => toast(n ? '已複製這一句、筆記和連結，可以貼到 LINE 給同修' : '已複製這一句和連結，可以貼到 LINE 給同修', 3500);
+    const copy = async () => {
+      if (!now) try { if (!window.ClipboardItem || !navigator.clipboard.write) throw 0; await navigator.clipboard.write([new ClipboardItem({ 'text/plain': urlP.then(u => new Blob([text + '\n' + u], { type: 'text/plain' })) })]); return done(); } catch (e) {}
+      const u = await urlP;
+      try { await navigator.clipboard.writeText(text + '\n' + u); done(); } catch (e) { prompt('請複製這個連結', u); }
+    };
+    if (!navigator.share) return copy();
+    const send = url => navigator.share({ title: document.title, text, url }).catch(err => { if (err && err.name === 'AbortError') return; if (!now && err && err.name === 'NotAllowedError') return toast('連結準備好了，請再按一次「分享這一句」', 4000); copy(); });
+    if (now) send(now); else urlP.then(send);
   };
   const b = document.createElement('button'); b.type = 'button'; b.className = 'btn bm-b'; b.id = 'bmb'; b.innerHTML = ICON;
   b.title = '分享與書籤'; b.setAttribute('aria-label', '分享與書籤'); b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
