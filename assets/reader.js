@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='359',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl')||document.documentElement.hasAttribute('data-xj-saved'))return;var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}})})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='360',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl')||document.documentElement.hasAttribute('data-xj-saved'))return;var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}})})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -1381,13 +1381,38 @@ function landHit() {
   const want = top + Math.max(12, (innerHeight - top) * 0.3);
   window.scrollTo(0, Math.max(0, scrollY + r.top - want));
 }
+function shNote(i, n, c) {
+  const el = document.createElement('div'); el.className = 'shn'; el.setAttribute('role', 'note'); el.setAttribute('aria-label', '同修的筆記');
+  el.innerHTML = '<div class="shn-h"><span>同修的筆記</span><button type="button" class="shn-x" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="bm-nt shn-t"></div>';
+  const t = el.querySelector('.shn-t'); t.textContent = n;
+  if (/^(amber|pink|green|teal|blue|lav)$/.test(c || '')) t.dataset.nc = c;
+  document.body.appendChild(el);
+  const mark = on => group(i).forEach(k => segs[k] && segs[k].classList.toggle('shn-s', on));
+  const st = el.style, vid = document.querySelector('.vid');
+  const pos = () => {
+    if (!el.isConnected) return;
+    const v = vid && vid.getBoundingClientRect();
+    if (v && v.height >= 120 && v.width >= 240 && v.top > -8 && v.bottom <= innerHeight + 1) {
+      el.classList.add('shn-v'); st.top = v.top + 'px'; st.left = v.left + 'px'; st.width = v.width + 'px'; st.height = v.height + 'px'; st.bottom = ''; st.borderRadius = getComputedStyle(vid).borderRadius; return;
+    }
+    el.classList.remove('shn-v'); st.top = st.left = st.width = st.height = st.borderRadius = '';
+    const f = document.body.classList.contains('bk-on') && document.querySelector('.bk-ft'), r = f && f.getBoundingClientRect(); st.bottom = r && r.height && r.top < innerHeight && r.bottom > 0 ? Math.max(12, innerHeight - r.top + 8) + 'px' : '';
+  };
+  let raf = 0; const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pos(); }); };
+  const mo = new MutationObserver(req); mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  const ro = window.ResizeObserver && vid ? new ResizeObserver(req) : null; if (ro) ro.observe(vid);
+  addEventListener('resize', req); addEventListener('scroll', req, { passive: true, capture: true }); [0, 600, 1600].forEach(ms => setTimeout(req, ms));
+  el.querySelector('.shn-x').onclick = () => { el.remove(); mark(false); mo.disconnect(); if (ro) ro.disconnect(); removeEventListener('resize', req); removeEventListener('scroll', req, { capture: true }); };
+  mark(true);
+}
 {
   const m = location.hash.match(/^#(s|t)=(\d+(?:\.\d+)?)((?:&[a-z]+=[^&]*)*)$/);
   if (m) {
     if (m[1] === 's') {
       const i = head[+m[2]] ?? +m[2];
       if (segs[i]) {
-        let qs = null; try { const q = new URLSearchParams(m[3].slice(1)).get('q'); if (q) qs = q.split(',').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }).filter(Boolean); } catch (e) {}
+        let qs = null, sn = '', sc = ''; try { const P = new URLSearchParams(m[3].slice(1)), q = P.get('q'); if (q) qs = q.split(',').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }).filter(Boolean); sn = (P.get('n') || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 600); sc = P.get('c') || ''; } catch (e) {}
+        if (sn) try { shNote(i, sn, sc); } catch (e) {}
         jumpTo = { s: i }; hitI = i; hitQs = qs; hitT0 = Date.now(); lastUser = hitT0;
         const R = document.documentElement; R.classList.add('xj-land');
         let shown = false;
@@ -2485,11 +2510,13 @@ window.onYouTubeIframeAPIReady = () => {
     }
     group(h).forEach(k => segs[k].classList.add('sel')); setTimeout(() => group(h).forEach(k => segs[k].classList.remove('sel')), 3000);
   };
+  const enc = v => encodeURIComponent(v).replace(/[!'()*~.\-_]/g, ch => '%' + ch.charCodeAt(0).toString(16).toUpperCase());
   const share = i => {
-    const url = location.origin + location.pathname + '#s=' + i;
+    const n = sn && !sn.hidden && snc.checked ? ta.value.trim().slice(0, 500) : '';
+    const url = location.origin + location.pathname + '#s=' + i + (n ? '&n=' + enc(n) + (nc !== 'gold' ? '&c=' + nc : '') : '');
     const name = `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`.trim();
-    const q = snip(txt(i), 80), text = `${q.startsWith('「') ? q : `「${q}」`}\n——${name}`;
-    const copy = async () => { try { await navigator.clipboard.writeText(text + '\n' + url); toast('已複製這一句和連結，可以貼到 LINE 給同修', 3500); } catch (e) { prompt('請複製這個連結', url); } };
+    const q = snip(txt(i), 80), text = `${q.startsWith('「') ? q : `「${q}」`}\n——${name}` + (n ? `\n\n我的筆記：${n}` : '');
+    const copy = async () => { try { await navigator.clipboard.writeText(text + '\n' + url); toast(n ? '已複製這一句、筆記和連結，可以貼到 LINE 給同修' : '已複製這一句和連結，可以貼到 LINE 給同修', 3500); } catch (e) { prompt('請複製這個連結', url); } };
     if (navigator.share) navigator.share({ title: document.title, text, url }).catch(err => { if (!err || err.name !== 'AbortError') copy(); });
     else copy();
   };
@@ -2501,6 +2528,7 @@ window.onYouTubeIframeAPIReady = () => {
     <div class="bm-cur"><div class="bm-nav"><button type="button" class="bm-pv" aria-label="上一句">‹</button><q class="bm-q"></q><button type="button" class="bm-nx" aria-label="下一句">›</button></div>
     <textarea class="bm-t" rows="2" maxlength="500" placeholder="筆記（可以不寫）" aria-label="這一句的筆記"></textarea>
     <div class="bm-nc" role="radiogroup" aria-label="筆記顏色"><span>筆記顏色</span>${NC.map(([k, nm]) => `<button type="button" class="acc-sw" role="radio" data-a="${k}" data-n="${k}" aria-label="筆記顏色：${nm}" title="${nm}"><i></i></button>`).join('')}</div>
+    <label class="bm-sn" hidden><input type="checkbox"><span>分享時附上筆記</span></label>
     <div class="bm-act"><button type="button" class="bm-add">加書籤</button><button type="button" class="bm-del">刪除書籤</button><button type="button" class="bm-sh">分享這一句</button></div></div>
     <p class="thm-tt bm-lt"></p><ol class="bm-l"></ol>
     <p class="thm-tip">讀到那一句（或開著點讀時點一句），再按這顆分享鍵；用 ‹ › 可以換前後句。「分享這一句」會把這句和連結傳給別人，對方點開就跳到這一句，按播放從這裡聽。首頁「書籤與筆記」可看所有卷的書籤。<span class="bm-cs"></span></p>`;
@@ -2510,13 +2538,15 @@ window.onYouTubeIframeAPIReady = () => {
     if (cs) cs.textContent = on ? '已開啟跨裝置同步，書籤和筆記會自動同步到你其他的裝置。' : '書籤只記在這台裝置上；想在手機、電腦、平板互通，可以到首頁「跨裝置同步」打開。'; }
   addEventListener('xj-cs-applied', e => { const ks = (e.detail && e.detail.keys) || []; if (ks.some(k => k.startsWith('bm:' + PAGE + ':'))) { marks(); if (!menu.hidden) show(); } });
   const q = menu.querySelector('.bm-q'), ta = menu.querySelector('.bm-t'), add = menu.querySelector('.bm-add'), del = menu.querySelector('.bm-del');
+  const sn = menu.querySelector('.bm-sn'), snc = sn.querySelector('input'), snUp = () => { sn.hidden = !ta.value.trim(); };
+  snc.checked = store.get('xj-shn') !== '0'; snc.onchange = () => store.set('xj-shn', snc.checked ? '1' : '0'); ta.addEventListener('input', snUp);
   let at = 0;
   const show = () => {
     const L = list(), m = L.find(x => x.i === at);
     q.textContent = snip(txt(at), 60); q.classList.toggle('nq', /^[「『]/.test(q.textContent));
     if (document.activeElement !== ta) ta.value = m ? m.n || '' : '';
     nc = m ? ncOk(m.c) : nc; menu.querySelectorAll('[data-n]').forEach(e => e.setAttribute('aria-checked', e.dataset.n === nc)); ta.dataset.nc = nc;
-    add.textContent = m ? '儲存筆記' : '加書籤'; del.hidden = !m;
+    add.textContent = m ? '儲存筆記' : '加書籤'; del.hidden = !m; snUp();
     menu.querySelector('.bm-lt').textContent = L.length ? `這一卷的書籤（${L.length}）` : '這一卷還沒有書籤';
     menu.querySelector('.bm-l').innerHTML = L.map(x => `<li><button type="button" data-i="${x.i}"${x.i === at ? ' aria-current="true"' : ''}><span class="bm-s">${esc(snip(txt(x.i), 30))}</span>${x.n ? `<span class="bm-nt" data-nc="${ncOk(x.c)}">${esc(snip(x.n, 40))}</span>` : ''}</button></li>`).join('');
   };
