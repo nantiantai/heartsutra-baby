@@ -106,7 +106,8 @@
       if (ch) setIdx(ix);
     } catch (x) {}
     e.miss.sort((x, y) => s.vols.indexOf(x) - s.vols.indexOf(y));
-    try { if (navigator.storage && navigator.storage.estimate) { const q = await navigator.storage.estimate(); if (q && q.quota) e.free = Math.max(0, q.quota - (q.usage || 0)); } } catch (x) {}
+    try { if (navigator.storage && navigator.storage.persisted) e.per = await navigator.storage.persisted(); } catch (x) {}
+    try { if (navigator.storage && navigator.storage.estimate) { const q = await navigator.storage.estimate(); if (q && q.quota) { e.use = q.usage || 0; e.quo = q.quota; } if (q && q.quota) e.free = Math.max(0, q.quota - (q.usage || 0)); } } catch (x) {}
     e.calc = false;
     paint(s.id);
   }
@@ -515,7 +516,7 @@
     if (needT) opts += `<button type="button" class="sdl-opt" data-sdl-go="t"${tooT ? ' disabled' : ''}><b>只下載文字和逐字幕</b><span>約 ${mb(e.t)}・很快就好</span></button>`;
     if (needA) opts += `<button type="button" class="sdl-opt" data-sdl-go="a"${tooA ? ' disabled' : ''}><b>${all ? '再加上音檔' : '文字加音檔'}</b><span>${all || cnt.a ? `還有 ${left.n} 卷，` : ''}約 ${mb(all ? left.b : e.t + left.b)}・建議連上 Wi‑Fi 再下載</span></button>`;
     const missA = !e.noA && e.miss.length && (needA || needT) ? `<p class="sdl-note">${e.miss.map(vname).join('、')}沒有音檔，只下載文字。</p>` : '';
-    const lost = e.lost && needA ? `<p class="sdl-note">有 ${e.lost} 卷的音檔已經不在這台裝置上（手機空間不夠或太久沒打開時，系統可能會清掉），這幾卷會重新下載；其他已存好的不會重抓。</p>` : '';
+    const lost = e.lost && needA ? `<p class="sdl-note">有 ${e.lost} 卷的音檔已經不在這台裝置上（手機空間不夠或太久沒打開時，系統可能會清掉），這幾卷會重新下載；其他已存好的不會重抓。${e.quo ? `（這台裝置的網站資料：已用 ${mb(e.use)}，上限約 ${mb(e.quo)}${e.per === true ? '，已設為長期保存' : e.per === false ? '，系統沒有同意長期保存' : ''}）` : ''}</p>` : '';
     const noA = e.noA ? `<p class="sdl-note">這個系列的音檔還在準備中，目前只能下載文字和逐字幕。</p>` : '';
     const space = (tooT || tooA) ? `<p class="sdl-warn">這台裝置的空間${tooT ? '不夠' : '不夠下載音檔'}（還剩約 ${mb(e.free)}）。${tooT ? '請先清出一些空間。' : needT ? '可以先只下載文字，或清出一些空間。' : '清出一些空間後就能下載音檔。'}</p>` : '';
     const ios = iOS && !standalone && (needT || needA) ? `<p class="sdl-note">iPhone／iPad 提醒：在 Safari 裡下載的內容，太久沒打開這個網站可能會被清掉。建議先用分享鍵「加入主畫面」，再從主畫面打開來下載（主畫面和 Safari 是分開存的）。</p>` : '';
