@@ -155,6 +155,9 @@ span.seg.cur,.ben.cur{background:var(--hl)}
 .ben.cur{border-color:color-mix(in srgb,var(--hl) 60%,var(--acc))}
 .fn{color:var(--acc);text-decoration:none;font-size:.75em;vertical-align:.4em;padding:.3em .2em;margin:-.3em -.05em}
 .fn.rn::before{content:attr(data-n)}
+.fnb{color:var(--acc);text-decoration:none;padding:.2em .15em;margin:-.2em -.15em}
+.fn-hit{animation:fnhit 2.2s ease-out}
+@keyframes fnhit{0%,35%{background:var(--hl)}100%{background:transparent}}
 .fn.rn .fni{display:none}
 .notes .nt-ops{display:none;gap:6px;justify-content:flex-end;margin-top:4px}
 body.calmode .notes .nt-ops{display:flex}

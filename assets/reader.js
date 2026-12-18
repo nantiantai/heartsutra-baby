@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='367',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl')||document.documentElement.hasAttribute('data-xj-saved'))return;var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}})})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='368',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl')||document.documentElement.hasAttribute('data-xj-saved'))return;var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}})})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -215,6 +215,17 @@ function validEdits(t) {
   }
   return out;
 }
+const fnRef = k => { const a = document.querySelector(`a.fn[href="#n${k}"]`); return a ? (a.closest('.seg') || a) : null; };
+const fnHit = el => { el.classList.remove('fn-hit'); void el.offsetWidth; el.classList.add('fn-hit'); setTimeout(() => el.classList.remove('fn-hit'), 2200); };
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.fnb'); if (!a) return;
+  e.preventDefault();
+  const el = fnRef(a.dataset.k); if (!el) return;
+  if (book && book.active()) return;
+  e.stopPropagation(); lastUser = Date.now();
+  window.scrollTo({ top: Math.max(0, scrollY + el.getBoundingClientRect().top - stick() - innerHeight * .25), behavior: reduced ? 'auto' : 'smooth' });
+  fnHit(el);
+}, true);
 function validNotes(n, nb) { const out = {}; for (const [c, v] of Object.entries(n || {})) if (MKS.includes(c) && typeof v === 'string' && v.trim() && (nb === true || (nb && c in nb ? (NB[c] || '') === nb[c] : !(c in NB)))) out[c] = v; return out; }
 let nSig = '';
 function refreshNotes(force) {
@@ -229,7 +240,7 @@ function refreshNotes(force) {
   if (!sec) { sec = document.createElement('section'); sec.className = 'notes'; sec.id = 'notes'; $('body').appendChild(sec); }
   sec.hidden = false;
   const canEd = store.get('xj-edit') === '1';
-  sec.innerHTML = '<h2>附註</h2>' + order.map((c, k) => `<p id="n${k + 1}" data-c="${c}">${esc(MKS[k] + '：' + noteBody(c))}${canEd ? `<span class="nt-ops"><button type="button" class="btn sm" data-ne="${c}">修改</button><button type="button" class="btn sm" data-nd="${c}">刪除</button></span>` : ''}</p>`).join('');
+  sec.innerHTML = '<h2>附註</h2>' + order.map((c, k) => `<p id="n${k + 1}" data-c="${c}"><a class="fnb" href="#" data-k="${k + 1}" title="回到原文">${MKS[k]}</a>${esc('：' + noteBody(c))}${canEd ? `<span class="nt-ops"><button type="button" class="btn sm" data-ne="${c}">修改</button><button type="button" class="btn sm" data-nd="${c}">刪除</button></span>` : ''}</p>`).join('');
   try { if (book && book.active()) book.relayout(); } catch (e) {}
   return order;
 }
@@ -2429,9 +2440,11 @@ window.onYouTubeIframeAPIReady = () => {
     $('bkback').onclick = () => { toastEl.hidden = true; lastUser = Date.now(); if (a && on) { go(Math.floor(colOf(a.el) / per), 'fade'); moved(); } };
   };
   document.addEventListener('click', e => {
-    const a = on && e.target.closest && e.target.closest('a.fn'); if (!a) return;
-    const t = document.getElementById((a.getAttribute('href') || '').slice(1)); if (!t) return;
-    e.preventDefault(); e.stopPropagation(); jump(Math.floor(colOf(t) / per), '已到附註');
+    const a = on && e.target.closest && e.target.closest('a.fn,a.fnb'); if (!a) return;
+    const back = a.classList.contains('fnb'), m = back ? document.querySelector(`a.fn[href="#n${a.dataset.k}"]`) : null, t = back ? m : document.getElementById((a.getAttribute('href') || '').slice(1)); if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    if (back) { hideToast(); lastUser = Date.now(); go(Math.floor(colOf(t) / per), 'fade'); moved(); fnHit(t.closest('.seg') || t); }
+    else jump(Math.floor(colOf(t) / per), '已到附註');
   }, true);
   fb.onclick = () => jump(0, '已到第 1 頁');
   lb2.onclick = () => jump(spreads - 1, '已到最後一頁');
