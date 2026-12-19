@@ -997,6 +997,7 @@ html:not(.vt) .poem>h3.sec{line-break:strict;word-break:normal}
 .shn-x{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer}
 .shn-x:hover{background:var(--tint)}
 .shn .shn-t{min-height:0;overflow:auto;overscroll-behavior:contain;margin:2px 6px 0 0;font-size:18px;line-height:1.65}
-.shn.shn-v{transform:none;padding-top:2px;border-width:1px 0 0;box-shadow:0 -6px 18px rgb(0 0 0 / .25)}
+.shn.shn-v{transform:none;padding-top:2px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));border-width:1px 0 0;box-shadow:0 -6px 18px rgb(0 0 0 / .25)}
+.shn.shn-sm{padding-bottom:4px}.shn-sm .shn-h{font-size:13px}.shn-sm .shn-x{width:30px;height:30px}.shn-sm .shn-t{margin-top:0;font-size:16px;line-height:1.5}
 body.calmode .shn{display:none}
 body:not(.calmode) span.seg.shn-s.shn-s,body:not(.calmode) div.seg.shn-s.shn-s{background:color-mix(in srgb,var(--note) 20%,transparent);border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
