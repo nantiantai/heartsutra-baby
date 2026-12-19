@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='382',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='383',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -2262,6 +2262,8 @@ window.onYouTubeIframeAPIReady = () => {
   };
   const align = () => { const dy = bk.getBoundingClientRect().top - stick() - 8; if (Math.abs(dy) > 2) window.scrollTo(0, Math.max(0, scrollY + dy)); };
   const dropPool = () => { clearTimeout(poolT); if (pool) { if (pool.A) pool.A.remove(); pool.leaf.remove(); } pool = null; };
+  let vhW = 0, vhM = 0;
+  const VH = () => { const h = innerHeight; if (innerWidth !== vhW || !vhM) { vhW = innerWidth; vhM = h; } else if (h < vhM && vhM - h < vhM * .2) vhM = h; return vhM; };
   const layout = () => {
     const { fs, lh, ff } = metrics();
     P = Math.round(Math.max(14, Math.min(34, fs * 1.15)));
@@ -2273,7 +2275,7 @@ window.onYouTubeIframeAPIReady = () => {
     per = pp === 2 && !isVt() && inner >= 2 * 16 * fs + G ? 2 : 1; show();
     pw = per === 2 ? Math.floor((inner - G) / 2) : Math.floor(inner);
     IW = per * pw + (per - 1) * G; step = IW + G;
-    const ftH = ft.offsetHeight || 48, room = innerHeight - stick() - 8 - ftH - 10;
+    const ftH = ft.offsetHeight || 48, room = VH() - stick() - 8 - ftH - 10;
     const avail = room - 2 * P;
     let n = Math.max(3, Math.floor(avail / lh)), k = (avail - 1) / (n * lh);
     if (avail >= 4 * lh) { const k2 = (avail - 1) / ((n + 1) * lh); if (k2 >= 0.95) { n++; k = k2; } }
@@ -2291,7 +2293,7 @@ window.onYouTubeIframeAPIReady = () => {
     if (last) { const rs = last.getClientRects(); if (rs.length) ext = Math.max(ext, xR(rs[rs.length - 1], b0)); }
     cols = Math.max(1, Math.round((ext + G) / (pw + G)));
     spreads = Math.ceil(cols / per);
-    sig = [bk.clientWidth, stick(), innerHeight, fs, lh, ff, pp].join('|');
+    sig = [bk.clientWidth, stick(), VH(), fs, lh, ff, pp].join('|');
     dropPool(); poolT = setTimeout(build, 500);
   };
   const mkFace = withText => {
@@ -2405,7 +2407,7 @@ window.onYouTubeIframeAPIReady = () => {
     if (a) window.scrollTo(0, Math.max(0, scrollY + a.el.getBoundingClientRect().top - stick() - 12));
   };
   const sync = () => { const w = want(); if (w && !on) enable(); else if (!w && on) disable(); syncRateBtn(); };
-  const sched = () => { if (!on || rq) return; rq = requestAnimationFrame(() => { rq = 0; if (!on) return; const { fs, lh, ff } = metrics(); if ([bk.clientWidth, stick(), innerHeight, fs, lh, ff, pp].join('|') !== sig) relayout(); }); };
+  const sched = () => { if (!on || rq) return; rq = requestAnimationFrame(() => { rq = 0; if (!on) return; const { fs, lh, ff } = metrics(); if ([bk.clientWidth, stick(), VH(), fs, lh, ff, pp].join('|') !== sig) relayout(); }); };
   book = {
     active: () => on,
     first,
