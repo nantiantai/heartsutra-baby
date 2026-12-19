@@ -177,7 +177,8 @@ body.calmode .notes .nt-ops{display:flex}
 .fl-i b{color:var(--acc);font-weight:600}
 .notes{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:1em;line-height:inherit;color:var(--mute)}
 .notes h2{font-size:1em;margin:0 0 6px;color:var(--ink)}
-.notes p{margin:0 0 .5em;scroll-margin-top:calc(var(--stick) + 12px)}
+.notes p{margin:0 0 .5em;padding-left:2em;text-indent:-2em;scroll-margin-top:calc(var(--stick) + 12px)}
+.notes .nt-ops{text-indent:0}
 body.calmode .seg::before{content:attr(data-t);display:inline-block;font:13px/1 ui-monospace,Menlo,monospace;color:var(--mute);border:1px dashed var(--line);border-radius:5px;padding:3px 5px;margin-inline-end:4px;vertical-align:.2em}
 body.calmode .seg.anc::before{color:var(--bg);background:var(--acc);border:1px solid var(--acc)}
 .back{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--band);color:var(--bandink);font-size:16px;box-shadow:0 4px 14px rgb(0 0 0 / .25);cursor:pointer}
