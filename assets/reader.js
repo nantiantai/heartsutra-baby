@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='383',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='384',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -1363,7 +1363,7 @@ function hitFind(h, qs) {
     for (let p = tx.indexOf(q); p >= 0; p = tx.indexOf(q, p + q.length)) {
       const parts = [];
       for (let z = p; z < p + q.length; z++) { const [n, j] = at[z], L = parts[parts.length - 1]; if (L && L[0] === n && L[2] === j) L[2] = j + 1; else parts.push([n, j, j + 1]); }
-      out.push({ k: at[p][2], o: at[p][3], parts, p });
+      out.push({ k: at[p][2], o: at[p][3], parts, p, cs: at.slice(p, p + Math.min(q.length, 200)).map(a => [a[2], a[3]]) });
     }
   }
   return out.sort((x, y) => x.p - y.p);
@@ -1379,12 +1379,12 @@ function landHit() {
   if (hitI < 0 || !segs[hitI]) return;
   if (hitQs && !hitMarks().length) {
     const hs = hitFind(hitI, hitQs);
-    if (hs.length) { hitAt = { i: hs[0].k, o: hs[0].o }; markHits(hs); group(hitI).forEach(k => segs[k].classList.remove('sel')); }
+    if (hs.length) { hitAt = { i: hs[0].k, o: hs[0].o, cs: hs[0].cs }; markHits(hs); group(hitI).forEach(k => segs[k].classList.remove('sel')); }
   }
   if (hitStop || Date.now() - hitT0 > 9000) return;
   const f = hitMarks()[0];
   if (book && book.active()) {
-    if (!(f && hitAt && book.pin(hitAt))) book.show(segs[hitI], true);
+    if (!(f && hitAt && book.pin(hitAt)) && !book.pin({ i: hitI, o: 0 })) book.show(segs[hitI], true);
     return;
   }
   const top = stick(), r = (f || segs[hitI]).getBoundingClientRect();
@@ -1405,9 +1405,9 @@ function shNote(i, n, c) {
     if (!el.isConnected) return;
     const v = vid && vid.getBoundingClientRect();
     if (v && v.height >= 120 && v.width >= 240 && v.top > -8 && v.bottom <= innerHeight + 1) {
-      el.classList.add('shn-v'); st.top = v.top + 'px'; st.left = v.left + 'px'; st.width = v.width + 'px'; st.height = v.height + 'px'; st.bottom = ''; st.borderRadius = getComputedStyle(vid).borderRadius; return;
+      el.classList.add('shn-v'); st.top = ''; st.left = v.left + 'px'; st.width = v.width + 'px'; st.height = ''; st.maxHeight = Math.round(Math.max(110, v.height * .6)) + 'px'; st.bottom = Math.max(0, innerHeight - v.bottom) + 'px'; st.borderRadius = getComputedStyle(vid).borderRadius; return;
     }
-    el.classList.remove('shn-v'); st.top = st.left = st.width = st.height = st.borderRadius = '';
+    el.classList.remove('shn-v'); st.top = st.left = st.width = st.height = st.maxHeight = st.borderRadius = '';
     const f = document.body.classList.contains('bk-on') && document.querySelector('.bk-ft'), r = f && f.getBoundingClientRect(); st.bottom = r && r.height && r.top < innerHeight && r.bottom > 0 ? Math.max(12, innerHeight - r.top + 8) + 'px' : '';
   };
   let raf = 0; const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pos(); }); };
@@ -2241,7 +2241,8 @@ window.onYouTubeIframeAPIReady = () => {
     for (let j = r + 1; j < segs.length; j++) if (segs[j].getClientRects().length) return { i: j, o: 0 };
     return r >= 0 ? { i: r, o: 0 } : null;
   };
-  const colOfPos = p => p && p.start ? 0 : p && segs[p.i] && segs[p.i].isConnected ? (p.o > 0 ? colOfK(segs[p.i], p.o) : colOf(segs[p.i])) : -1;
+  const colBest = cs => { const n = {}; let bp = -1, bc = -1; for (const [i, o] of cs) { const c = segs[i] && segs[i].isConnected ? colOfK(segs[i], o) : -1; if (c < 0) continue; const g = Math.floor(c / per); n[g] = (n[g] || 0) + 1; if (n[g] > (n[bp] || 0)) { bp = g; bc = g * per; } } return bc; };
+  const colOfPos = p => p && p.cs ? colBest(p.cs) : p && p.start ? 0 : p && segs[p.i] && segs[p.i].isConnected ? (p.o > 0 ? colOfK(segs[p.i], p.o) : colOf(segs[p.i])) : -1;
   let curP = null;
   const START = { i: 0, o: 0, start: true };
   let pin = null;
