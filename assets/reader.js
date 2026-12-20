@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='389',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='390',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -54,6 +54,7 @@ document.addEventListener('click', e => {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MKS = [...'①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵㊶㊷㊸㊹㊺㊻㊼㊽㊾㊿'], MKRE = /[\u2460-\u2473\u3251-\u325f\u32b1-\u32bf]/g, MKT = /[\u2460-\u2473\u3251-\u325f\u32b1-\u32bf]/;
 const NB = {}; (D.notes || []).forEach((x, i) => { const m = /^([\u2460-\u2473\u3251-\u325f\u32b1-\u32bf])\s*[：:]\s*([\s\S]*)$/.exec(String(x)); if (m && !(m[1] in NB)) NB[m[1]] = m[2]; else if (MKS[i] && !(MKS[i] in NB)) NB[MKS[i]] = String(x); });
+const REFS = {}; let rfs = {};
 let nts = {}, NUM = {}; Object.keys(NB).forEach(c => { NUM[c] = MKS.indexOf(c) + 1; });
 const isMk = c => c in NB || c in nts;
 const noteBody = c => c in nts ? nts[c] : c in NB ? NB[c] : '';
@@ -79,7 +80,7 @@ const spansV = list => list.map(s => { W.push(wt(s)); return `<span class="seg" 
 for (const b of D.blocks) {
   if (b.t === 'text' || b.t === 'ben') {
     nb++; const id = 'b' + nb;
-    toc.push([id, `本文${cnum(nb)}`]);
+    toc.push([id, `本文${cnum(nb)}`]); REFS[nb] = b.ref;
     let inner;
     if (b.t === 'text') inner = b.ref.map(x => `<p>${esc(x.split('｜')[0])}</p>`).join('');
     else inner = b.items.map(it => {
@@ -92,7 +93,7 @@ for (const b of D.blocks) {
       }
       return `<p class="bp">${spans(it.segs)}</p>`;
     }).join('');
-    html += `<section class="ben${b.t === 'ben' ? ' timed' : ''}" id="${id}"><div class="ben-h">本文${D.benSource ? ` <span class="src">出自${esc(D.benSource).replace('斌宗法師述', '<sup>上</sup>斌<sup>下</sup>宗法師<span class="gap"></span>述')}</span>` : ''} <span>${esc(range(b.ref))}</span></div>${inner}</section>`;
+    html += `<section class="ben${b.t === 'ben' ? ' timed' : ''}" id="${id}"><div class="ben-h">本文${D.benSource ? ` <span class="src">出自${esc(D.benSource).replace('斌宗法師述', '<sup>上</sup>斌<sup>下</sup>宗法師<span class="gap"></span>述')}</span>` : ''} <span class="bref" data-b="${nb}">${esc(range(b.ref))}</span></div>${inner}</section>`;
     continue;
   }
   if (b.t === 'hr') { if (inPoem) { html += '</div></div>'; inPoem = false; } if (!D.vt) html += '<hr class="sep">'; continue; }
@@ -189,6 +190,7 @@ try {
   if (s && Array.isArray(s.j)) joins = new Set(s.j.map(Number));
   if (s && Array.isArray(s.x)) { excl = new Set(s.x.map(Number).filter(k => k >= 0 && k < N)); const xb = new Set((s.xb || []).map(Number)); for (const k of D.excl || []) if (!xb.has(k)) excl.add(k); }
   if (s && s.t && typeof s.t === 'object') edits = validEdits(s.t);
+  if (s && s.r && typeof s.r === 'object') { rfs = validRefs(s.r, s.rb || {}); applyRefs(); }
   if (s && s.n && typeof s.n === 'object') { nts = validNotes(s.n, s.nb || {}); if (Object.keys(nts).length !== Object.keys(s.n).length) setTimeout(() => { try { save(); } catch (e) {} }, 1500); }
   if (s && Array.isArray(s.pm)) pm = new Set(s.pm.map(Number).filter(canMerge));
   if (s && Array.isArray(s.ps)) { ps = new Set(s.ps.map(Number).filter(k => k > 0 && k < N)); const pb = new Set((s.psb || []).map(Number)); for (const k of D.ps || []) if (!pb.has(k)) ps.add(k); }
@@ -226,6 +228,11 @@ document.addEventListener('click', e => {
   window.scrollTo({ top: Math.max(0, scrollY + el.getBoundingClientRect().top - stick() - innerHeight * .25), behavior: reduced ? 'auto' : 'smooth' });
   fnHit(el);
 }, true);
+function refNums(r) { const a = r[0].match(/(\d+)頁\s*(\d+)行/), b = r[1].match(/(\d+)頁\s*(\d+)行/); return a && b ? [+a[1], +a[2], +b[1], +b[2]] : null; }
+function refBase(k) { return (REFS[k] || []).join('|'); }
+function rangeN(v) { return v[0] === v[2] ? `${v[0]}頁 ${v[1]}–${v[3]}行` : `${v[0]}頁${v[1]}行–${v[2]}頁${v[3]}行`; }
+function validRefs(r, rb) { const out = {}; for (const [k, v] of Object.entries(r || {})) { const o = REFS[k] && refNums(REFS[k]); if (!o || !Array.isArray(v) || v.length !== 4 || !v.every(x => Number.isInteger(x) && x > 0 && x < 10000)) continue; if (rb !== true && (rb || {})[k] !== refBase(k)) continue; if (v.join() !== o.join()) out[k] = v; } return out; }
+function applyRefs() { document.querySelectorAll('.bref').forEach(el => { const k = el.dataset.b, v = rfs[k]; el.textContent = v ? rangeN(v) : range(REFS[k]); el.classList.toggle('rf-ch', !!v); }); }
 function validNotes(n, nb) { const out = {}; for (const [c, v] of Object.entries(n || {})) if (MKS.includes(c) && typeof v === 'string' && v.trim() && (nb === true || (nb && c in nb ? (NB[c] || '') === nb[c] : !(c in NB)))) out[c] = v; return out; }
 let nSig = '';
 function refreshNotes(force) {
@@ -295,10 +302,10 @@ function compute() {
   $('cnt').textContent = `已校對 ${c} / ${ord[N-1]} 句` + (ne ? `，改字 ${ne} 句` : '');
 }
 const editsOut = () => Object.fromEntries(Object.entries(edits).map(([i, t]) => [i, [orig[i], t]]));
-function save() { const o = { v: D.video, base: BASE, a: anchors, j: [...joins].sort((a,b) => a - b), t: editsOut() }; if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (Object.keys(mv).length) o.mv = mv; if (excl.size) o.x = [...excl].sort((a,b) => a - b); else if (D.excl && D.excl.length) o.x = []; if (ps.size) o.ps = [...ps].sort((a,b) => a - b); else if (D.ps && D.ps.length) o.ps = []; if (o.x && D.excl) o.xb = D.excl; if (o.ps && D.ps) o.psb = D.ps; if (Object.keys(nts).length) { o.n = nts; o.nb = Object.fromEntries(Object.keys(nts).map(c => [c, NB[c] || ''])); } const js = JSON.stringify(o); let pv = null; try { pv = JSON.parse(store.get(KEY) || 'null'); } catch (e) {} if (pv && typeof pv === 'object') { delete pv.at; if (JSON.stringify(pv) === js) return; } o.at = Date.now(); store.set(KEY, JSON.stringify(o)); try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {} }
-function snap() { return JSON.stringify({ a: anchors, j: [...joins], e: edits, pm: [...pm], mv, x: [...excl], ps: [...ps], n: nts }); }
+function save() { const o = { v: D.video, base: BASE, a: anchors, j: [...joins].sort((a,b) => a - b), t: editsOut() }; if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (Object.keys(mv).length) o.mv = mv; if (excl.size) o.x = [...excl].sort((a,b) => a - b); else if (D.excl && D.excl.length) o.x = []; if (ps.size) o.ps = [...ps].sort((a,b) => a - b); else if (D.ps && D.ps.length) o.ps = []; if (o.x && D.excl) o.xb = D.excl; if (o.ps && D.ps) o.psb = D.ps; if (Object.keys(nts).length) { o.n = nts; o.nb = Object.fromEntries(Object.keys(nts).map(c => [c, NB[c] || ''])); } if (Object.keys(rfs).length) { o.r = rfs; o.rb = Object.fromEntries(Object.keys(rfs).map(k => [k, refBase(k)])); } const js = JSON.stringify(o); let pv = null; try { pv = JSON.parse(store.get(KEY) || 'null'); } catch (e) {} if (pv && typeof pv === 'object') { delete pv.at; if (JSON.stringify(pv) === js) return; } o.at = Date.now(); store.set(KEY, JSON.stringify(o)); try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {} }
+function snap() { return JSON.stringify({ a: anchors, j: [...joins], e: edits, pm: [...pm], mv, x: [...excl], ps: [...ps], n: nts, r: rfs }); }
 function fromStored(s) {
-  const o = { a: {}, j: [...(D.joins || [])], e: {}, pm: [], mv: {}, x: [...(D.excl || [])], ps: [...(D.ps || [])], n: {} };
+  const o = { a: {}, j: [...(D.joins || [])], e: {}, pm: [], mv: {}, x: [...(D.excl || [])], ps: [...(D.ps || [])], n: {}, r: {} };
   if (!s || typeof s !== 'object') { o.a = Object.assign({}, D.sync || {}); return o; }
   if (Array.isArray(s.j)) o.j = s.j.map(Number);
   if (Array.isArray(s.x)) { const x = new Set(s.x.map(Number).filter(k => k >= 0 && k < N)), xb = new Set((s.xb || []).map(Number)); for (const k of D.excl || []) if (!xb.has(k)) x.add(k); o.x = [...x]; }
@@ -307,6 +314,7 @@ function fromStored(s) {
   if (Array.isArray(s.ps)) { const q = new Set(s.ps.map(Number).filter(k => k > 0 && k < N)), pb = new Set((s.psb || []).map(Number)); for (const k of D.ps || []) if (!pb.has(k)) q.add(k); o.ps = [...q]; }
   if (s.mv && typeof s.mv === 'object') o.mv = s.mv;
   if (s.n && typeof s.n === 'object') o.n = validNotes(s.n, s.nb || {});
+  if (s.r && typeof s.r === 'object') o.r = validRefs(s.r, s.rb || {});
   const loc = Object.fromEntries(Object.entries(s.a || {}).map(([k,v]) => [+k, +v]));
   if (s.base === BASE) o.a = loc;
   else {
@@ -329,7 +337,7 @@ addEventListener('xj-cs-applied', e => {
     flash(bk ? '已換上另一台裝置的校對（這台原本的已備份）' : '已換上另一台裝置的校對');
   } catch (x) {}
 });
-function restore(s) { const o = JSON.parse(s); const a = o.a; anchors = Object.fromEntries(Object.entries(a || {}).map(([k,v]) => [+k, +v])); joins = new Set((o.j || []).map(Number)); edits = o.e || {}; pm = new Set((o.pm || []).map(Number)); mv = o.mv || {}; excl = new Set((o.x || []).map(Number)); ps = new Set((o.ps || []).map(Number)); nts = o.n || {}; applyTexts(); applyMerges(); }
+function restore(s) { const o = JSON.parse(s); const a = o.a; anchors = Object.fromEntries(Object.entries(a || {}).map(([k,v]) => [+k, +v])); joins = new Set((o.j || []).map(Number)); edits = o.e || {}; pm = new Set((o.pm || []).map(Number)); mv = o.mv || {}; excl = new Set((o.x || []).map(Number)); ps = new Set((o.ps || []).map(Number)); nts = o.n || {}; rfs = o.r || {}; applyRefs(); applyTexts(); applyMerges(); }
 function setAnchor(i, t) {
   hist.push(snap()); if (hist.length > 200) hist.shift();
   t = Math.max(0, Math.round(t * 10) / 10);
@@ -1017,6 +1025,27 @@ $('edps').onclick = () => {
   hist.push(snap()); ps.add(h); applyMerges(); compute(); save(); cur = -1; flash('已從這一句分成新的一段（可按復原）'); openEd(h);
 };
 $('edd').onclick = () => { if (edI in anchors) { hist.push(snap()); delete anchors[edI]; compute(); save(); cur = -1; flash(`已刪除第 ${ord[edI]} 句的校對點`); } closeEd(); };
+$('body').addEventListener('click', e => {
+  const rb = e.target.closest('.bref'); if (!rb || !calOn() || rb.closest('.book') || e.target.closest('.rf-f')) return;
+  e.stopPropagation(); const k = rb.dataset.b, o = REFS[k] && refNums(REFS[k]); if (!o) { flash('這段本文沒有頁碼行號可以改'); return; }
+  document.querySelectorAll('.rf-f').forEach(x => x.remove());
+  const v = rfs[k] || o, f = document.createElement('div'); f.className = 'rf-f';
+  const lab = ['起頁', '起行', '迄頁', '迄行'];
+  f.innerHTML = `<div class="rf-r">${lab.map((l, i) => `<label>${l}<input type="number" inputmode="numeric" min="1" value="${v[i]}"></label>`).join('')}</div><div class="rf-r"><button class="btn sm" data-rf="ok">儲存</button>${rfs[k] ? '<button class="btn sm" data-rf="undo">還原原本的</button>' : ''}<button class="btn sm" data-rf="no">取消</button></div><p class="rf-o">原本：${esc(range(REFS[k]))}</p>`;
+  rb.closest('.ben-h').after(f);
+  f.addEventListener('click', ev => {
+    ev.stopPropagation(); const w = ev.target.closest('[data-rf]'); if (!w) return;
+    if (w.dataset.rf === 'ok') {
+      const n = [...f.querySelectorAll('input')].map(x => Math.round(+x.value));
+      if (!n.every(x => Number.isInteger(x) && x > 0 && x < 10000)) { flash('頁碼和行號要填正整數'); return; }
+      if (n[2] < n[0] || (n[2] === n[0] && n[3] < n[1])) { flash('結束的位置不能在開始之前'); return; }
+      hist.push(snap()); if (n.join() === o.join()) delete rfs[k]; else rfs[k] = n;
+      applyRefs(); save(); flash(rfs[k] ? '頁碼行號已修改（匯出時會一起帶出）' : '頁碼行號和原本一樣');
+    } else if (w.dataset.rf === 'undo') { hist.push(snap()); delete rfs[k]; applyRefs(); save(); flash('頁碼行號已還原'); }
+    f.remove();
+  });
+  const i0 = f.querySelector('input'); if (i0) i0.focus({ preventScroll: true });
+}, true);
 $('body').addEventListener('click', e => { if (e.target.closest('a')) return; const el = e.target.closest('.seg'); if (el && (dtOn || calOn())) { tap(el); dtUse(); } });
 $('body').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('seg') && (dtOn || calOn())) { e.preventDefault(); tap(e.target); dtUse(); } });
 document.querySelectorAll('.toc').forEach(t => t.addEventListener('click', e => {
@@ -1033,7 +1062,7 @@ if (location.hash === '#edit') store.set('xj-edit', '1');
 if (location.hash === '#noedit') store.set('xj-edit', '0');
 const EDIT = store.get('xj-edit') === '1';
 if (!EDIT) { $('calb').hidden = true; $('cal').hidden = true; $('calx').hidden = true; }
-if ($('calx')) { const fp = $('calx').querySelector('p'); if (fp) { const x = document.createElement('p'); x.innerHTML = '<b>加附註：</b>點一句，按「加附註」，在文字裡點要加的位置（或選取那個詞），填好說明再按「儲存附註」；編號會照出現的先後自動排。最下面的附註區也可以「修改」或「刪除」。'; fp.after(x); } }
+if ($('calx')) { const fp = $('calx').querySelector('p'); if (fp) { const x = document.createElement('p'); x.innerHTML = '<b>加附註：</b>點一句，按「加附註」，在文字裡點要加的位置（或選取那個詞），填好說明再按「儲存附註」；編號會照出現的先後自動排。最下面的附註區也可以「修改」或「刪除」。'; fp.after(x);  const y = document.createElement('p'); y.innerHTML = '<b>改本文頁碼行號：</b>點本文框上方的頁碼（例如「125頁15行–126頁7行」），改好按「儲存」。'; x.after(y); } }
 if (D.doc && $('calx')) {
   const dp = document.createElement('p'); dp.className = 'docp';
   dp.innerHTML = `改字會存回這份 Word：<b>${esc(D.doc.path)}</b>` + (D.doc.folder ? `　<a href="${esc(D.doc.folder)}" target="_blank" rel="noopener">在 Google 雲端硬碟開啟資料夾</a>` : '');
@@ -1154,12 +1183,12 @@ $('back5').onclick = () => { if (ready) player.seekTo(Math.max(0, nowT() - 5), t
   addEventListener('keyup', e => { if (e.key === ' ' && spaceEat) { e.preventDefault(); spaceEat = false; } }, true);
 }
 $('undo').onclick = () => { if (!hist.length) return flash('沒有可以復原的步驟'); restore(hist.pop()); compute(); save(); cur = -1; flash('已復原'); if (!ed.hidden && edI >= 0) openEd(edI); };
-const exportText = () => { const o = { v: D.video, a: anchors, j: [...joins].sort((a,b) => a - b) }; if (Object.keys(edits).length) o.t = editsOut(); if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (excl.size) o.x = [...excl].sort((a,b) => a - b); if (ps.size) o.ps = [...ps].sort((a,b) => a - b); const nn = fnLive(); if (Object.keys(nn).length) o.n = nn; return JSON.stringify(o); };
+const exportText = () => { const o = { v: D.video, a: anchors, j: [...joins].sort((a,b) => a - b) }; if (Object.keys(edits).length) o.t = editsOut(); if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (excl.size) o.x = [...excl].sort((a,b) => a - b); if (ps.size) o.ps = [...ps].sort((a,b) => a - b); const nn = fnLive(); if (Object.keys(nn).length) o.n = nn; if (Object.keys(rfs).length) o.r = rfs; return JSON.stringify(o); };
 $('exp').onclick = () => { $('io').hidden = false; $('iot').value = exportText(); flash('時間表在下面，可以按「複製」傳給心經寶寶'); };
 $('imp').onclick = () => { $('io').hidden = false; $('iot').value = ''; $('iot').focus(); flash('把時間表貼進框裡，再按「套用」'); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('iot').value); flash('已複製'); } catch(e) { $('iot').select(); flash('請長按框內文字手動複製'); } };
 $('apply').onclick = () => {
-  try { const o = JSON.parse($('iot').value); if (!o || typeof o.a !== 'object') throw 0; hist.push(snap()); if (Array.isArray(o.j)) joins = new Set(o.j.map(Number)); if (o.t) { edits = validEdits(o.t); applyTexts(); } if (Array.isArray(o.pm)) { pm = new Set(o.pm.map(Number).filter(canMerge)); applyMerges(); } if (Array.isArray(o.x)) excl = new Set(o.x.map(Number).filter(k => k >= 0 && k < N)); if (Array.isArray(o.ps)) { ps = new Set(o.ps.map(Number).filter(k => k > 0 && k < N)); applyMerges(); } if (o.n && typeof o.n === 'object') { nts = validNotes(o.n, true); refreshNotes(); } anchors = Object.fromEntries(Object.entries(o.a).map(([k,v]) => [+k, +v]).filter(([k,v]) => k >= 0 && k < N && isFinite(v))); compute(); save(); cur = -1; flash(`已套用 ${Object.keys(anchors).length} 段`); }
+  try { const o = JSON.parse($('iot').value); if (!o || typeof o.a !== 'object') throw 0; hist.push(snap()); if (Array.isArray(o.j)) joins = new Set(o.j.map(Number)); if (o.t) { edits = validEdits(o.t); applyTexts(); } if (Array.isArray(o.pm)) { pm = new Set(o.pm.map(Number).filter(canMerge)); applyMerges(); } if (Array.isArray(o.x)) excl = new Set(o.x.map(Number).filter(k => k >= 0 && k < N)); if (Array.isArray(o.ps)) { ps = new Set(o.ps.map(Number).filter(k => k > 0 && k < N)); applyMerges(); } if (o.n && typeof o.n === 'object') { nts = validNotes(o.n, true); refreshNotes(); } if (o.r && typeof o.r === 'object') { rfs = validRefs(o.r, true); applyRefs(); } anchors = Object.fromEntries(Object.entries(o.a).map(([k,v]) => [+k, +v]).filter(([k,v]) => k >= 0 && k < N && isFinite(v))); compute(); save(); cur = -1; flash(`已套用 ${Object.keys(anchors).length} 段`); }
   catch(e) { flash('格式不對，請貼上完整的時間表'); }
 };
 let clrArm = 0;
