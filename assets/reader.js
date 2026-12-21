@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='410',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='411',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -2252,10 +2252,11 @@ window.onYouTubeIframeAPIReady = () => {
   const I_LAST = SV('<path d="M18.5 5v14"/><path d="M5 12h9.5"/><path d="M10.5 7.5L15 12l-4.5 4.5"/>');
   const I_PV = SV('<path d="M19 12H5.5"/><path d="M10.5 7L5.5 12l5 5"/>');
   const I_NX = SV('<path d="M5 12h13.5"/><path d="M13.5 7l5 5-5 5"/>');
+  const I_DN = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   ft.innerHTML = `<a class="btn bk-vol bk-pvol" style="visibility:hidden" aria-label="上一卷" title="上一卷">${I_PVOL}</a>`
-    + `<span class="bk-mid"><button type="button" class="btn bk-first" aria-label="至首頁（第 1 頁）" title="至首頁（第 1 頁）">${I_FIRST}</button><button type="button" class="btn bk-pv" aria-label="上一頁" title="上一頁">${I_PV}</button><span class="bk-n" aria-live="polite"></span><button type="button" class="btn bk-nx" aria-label="下一頁" title="下一頁">${I_NX}</button><button type="button" class="btn bk-last" aria-label="至末頁" title="至末頁">${I_LAST}</button></span>`
+    + `<span class="bk-mid"><button type="button" class="btn bk-first" aria-label="至首頁（第 1 頁）" title="至首頁（第 1 頁）">${I_FIRST}</button><button type="button" class="btn bk-pv" aria-label="上一頁" title="上一頁">${I_PV}</button><button type="button" class="bk-n bk-pj" aria-haspopup="true" aria-expanded="false"><span class="bk-nt" aria-live="polite"></span>${I_DN}</button><button type="button" class="btn bk-nx" aria-label="下一頁" title="下一頁">${I_NX}</button><button type="button" class="btn bk-last" aria-label="至末頁" title="至末頁">${I_LAST}</button></span>`
     + `<a class="btn bk-vol bk-nvol" style="visibility:hidden" aria-label="下一卷" title="下一卷">${I_NVOL}</a>`;
-  const pv = ft.querySelector('.bk-pv'), nx = ft.querySelector('.bk-nx'), num = ft.querySelector('.bk-n'), fb = ft.querySelector('.bk-first'), lb2 = ft.querySelector('.bk-last');
+  const pv = ft.querySelector('.bk-pv'), nx = ft.querySelector('.bk-nx'), num = ft.querySelector('.bk-nt'), pjb = ft.querySelector('.bk-pj'), fb = ft.querySelector('.bk-first'), lb2 = ft.querySelector('.bk-last');
   const pvol = ft.querySelector('.bk-pvol'), nvol = ft.querySelector('.bk-nvol');
   onVols = () => {
     for (const [el, v, lab] of [[pvol, prevVol, '上一卷'], [nvol, nextVol, '下一卷']]) {
@@ -2312,7 +2313,9 @@ window.onYouTubeIframeAPIReady = () => {
   const place = () => {
     body.style.transform = `translate3d(${sg() * s * step}px,0,0)`;
     const a = s * per + 1, z = Math.min(cols, a + per - 1);
-    num.textContent = (z > a ? `${a}–${z}` : `${a}`) + ` / ${cols} 頁`;
+    num.innerHTML = (z > a ? `${a}–${z}` : `${a}`) + ` / ${cols}<span class="bk-pu"> 頁</span>`;
+    pjb.setAttribute('aria-label', `第 ${z > a ? `${a}–${z}` : a} 頁，共 ${cols} 頁。點一下可以跳頁或看目錄`); pjb.title = '跳頁・目錄';
+    if (!pj.hidden) pjFill();
     pv.disabled = s <= 0; fb.disabled = s <= 0; lb2.disabled = s >= spreads - 1; nx.disabled = false; nx.classList.toggle('end', s >= spreads - 1);
     nx.setAttribute('aria-label', s >= spreads - 1 ? (D.bio ? '已經是最後一頁' : '這一卷讀完了') : '下一頁');
     curA = first(); curP = s === 0 ? START : posTop();
@@ -2355,6 +2358,7 @@ window.onYouTubeIframeAPIReady = () => {
     if (last) { const rs = last.getClientRects(); if (rs.length) ext = Math.max(ext, xR(rs[rs.length - 1], b0)); }
     cols = Math.max(1, Math.round((ext + G) / (pw + G)));
     spreads = Math.ceil(cols / per);
+    { const m = String(cols).replace(/\d/g, '8'); num.style.minWidth = ''; num.innerHTML = (per === 2 ? `${m}–${m}` : m) + ` / ${cols}<span class="bk-pu"> 頁</span>`; num.style.minWidth = num.offsetWidth + 'px'; }
     sig = [bk.clientWidth, stick(), VH(), fs, lh, ff, pp].join('|');
     dropPool(); poolT = setTimeout(build, 500);
   };
@@ -2464,7 +2468,7 @@ window.onYouTubeIframeAPIReady = () => {
   };
   const disable = () => {
     const a = (curA && curA.el.isConnected) ? curA : first(); cancelAnim(); dropPool(); on = false; curA = null; curP = null; pin = null;
-    bk.before(body); bk.remove(); ft.remove(); body.classList.remove('bk-body'); body.style.transform = '';
+    pjClose(); bk.before(body); bk.remove(); ft.remove(); body.classList.remove('bk-body'); body.style.transform = '';
     document.body.classList.remove('bk-on');
     if (a) window.scrollTo(0, Math.max(0, scrollY + a.el.getBoundingClientRect().top - stick() - 12));
   };
@@ -2527,6 +2531,65 @@ window.onYouTubeIframeAPIReady = () => {
     if (back) { hideToast(); lastUser = Date.now(); go(Math.floor(colOf(t) / per), 'fade'); moved(); fnHit(t.closest('.seg') || t); }
     else jump(Math.floor(colOf(t) / per), '已到附註');
   }, true);
+  const pj = document.createElement('div'); pj.className = 'thm pjm'; pj.hidden = true; pj.setAttribute('role', 'dialog'); pj.setAttribute('aria-label', '跳頁和目錄');
+  document.body.appendChild(pj);
+  let pjv = 1, pjT = [];
+  const pjSec = n => { let k = -1; pjT.forEach(([, , p], j) => { if (p <= n) k = j; }); return k; };
+  const pjShow = () => {
+    const r = pj.querySelector('.pj-s'); if (!r) return;
+    r.value = pjv; r.style.setProperty('--p', (cols > 1 ? (pjv - 1) / (cols - 1) * 100 : 0) + '%');
+    const k = pjSec(pjv), here = Math.floor((pjv - 1) / per) === s;
+    pj.querySelector('.pj-n').textContent = `第 ${pjv} 頁`;
+    pj.querySelector('.pj-c').textContent = `共 ${cols} 頁` + (k >= 0 ? `・${pjT[k][1]}` : '');
+    pj.querySelector('.pj-go').disabled = here;
+    pj.querySelector('.pj-m').disabled = pjv <= 1; pj.querySelector('.pj-p').disabled = pjv >= cols;
+  };
+  const pjFill = () => {
+    pjT = []; try { pjT = toc.map(([id, l]) => [$(id), l]).filter(([e]) => e && e.getClientRects().length).map(([e, l]) => [e, l, colOf(e) + 1]); } catch (e) {}
+    const now = s * per + 1, k = pjSec(now + per - 1);
+    pjv = now;
+    pj.innerHTML = `<p class="thm-tt">跳到第幾頁</p><div class="pj-v"><span class="pj-t"><b class="pj-n"></b><small class="pj-c"></small></span><button type="button" class="pj-go">跳過去</button></div>`
+      + `<div class="pj-r"><button type="button" class="pj-m" aria-label="前一頁">−</button><input type="range" class="pj-s" min="1" max="${cols}" step="1" value="${now}" aria-label="頁數"><button type="button" class="pj-p" aria-label="後一頁">＋</button></div>`
+      + (pjT.length ? `<p class="thm-tt pj-h">目錄</p><div class="pj-l">${pjT.map(([, l, p], j) => `<button type="button" data-j="${j}"${j === k ? ' aria-current="true"' : ''}><span>${esc(l)}</span><small>第 ${p} 頁</small></button>`).join('')}</div>` : '');
+    pjShow();
+  };
+  const pjClose = () => { pj.hidden = true; pjb.setAttribute('aria-expanded', 'false'); };
+  const pjPlace = () => {
+    const w = pj.offsetWidth, r = b.getBoundingClientRect();
+    if (!r.height) {
+      const f = ft.getBoundingClientRect(), top = Math.max(8, stick() + 6);
+      pj.style.left = Math.max(8, Math.min(innerWidth - w - 8, f.left + f.width / 2 - w / 2)) + 'px';
+      pj.style.maxHeight = ''; pj.style.overflowY = '';
+      const h = Math.min(pj.offsetHeight, f.top - 6 - top); if (h < pj.offsetHeight) { pj.style.maxHeight = h + 'px'; pj.style.overflowY = 'auto'; }
+      pj.style.top = (f.top - 6 - h) + 'px';
+    } else {
+      const t = (b.closest('.bar') || b).getBoundingClientRect();
+      pj.style.left = mX(t.left + t.width / 2 - w / 2, w) + 'px';
+      mY(b, pj);
+    }
+    const f = ft.getBoundingClientRect(), m = pj.getBoundingClientRect();
+    if (f.top > m.top + 120 && m.bottom > f.top - 6 && m.right > f.left && m.left < f.right) { pj.style.maxHeight = (f.top - 6 - m.top) + 'px'; pj.style.overflowY = 'auto'; }
+    const c = pj.querySelector('.pj-l [aria-current]');
+    if (c && pj.scrollHeight > pj.clientHeight) pj.scrollTop = Math.max(0, c.offsetTop - pj.clientHeight / 2);
+  };
+  pj._mY = pjPlace;
+  pjb.onclick = e => {
+    e.stopPropagation();
+    if (!pj.hidden) return pjClose();
+    document.querySelectorAll('.thm:not([hidden])').forEach(m => { if (m !== pj) m.hidden = true; });
+    document.querySelectorAll('[aria-haspopup][aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false'));
+    pjFill(); pj.hidden = false; pjb.setAttribute('aria-expanded', 'true'); pjPlace();
+  };
+  pj.addEventListener('input', e => { if (!e.target.classList.contains('pj-s')) return; pjv = Math.max(1, Math.min(cols, +e.target.value || 1)); pjShow(); });
+  pj.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.classList.contains('pj-m') || t.classList.contains('pj-p')) { pjv = Math.max(1, Math.min(cols, pjv + (t.classList.contains('pj-p') ? 1 : -1))); pjShow(); return; }
+    if (t.classList.contains('pj-go')) { pjClose(); jump(Math.floor((pjv - 1) / per), `已到第 ${pjv} 頁`); return; }
+    if (t.dataset.j != null) { const it = pjT[+t.dataset.j]; if (!it) return; pjClose(); jump(Math.floor(colOf(it[0]) / per), `已到${it[1]}`); }
+  });
+  pj.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('pj-s')) { e.preventDefault(); pj.querySelector('.pj-go').click(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !pj.hidden) { pjClose(); pjb.focus(); } });
+  addEventListener('resize', () => { if (!pj.hidden) pjClose(); });
   fb.onclick = () => jump(0, '已到第 1 頁');
   lb2.onclick = () => jump(spreads - 1, '已到最後一頁');
   pv.onclick = () => turn(-1); nx.onclick = () => turn(1);
