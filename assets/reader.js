@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='396',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='397',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -2678,6 +2678,158 @@ window.onYouTubeIframeAPIReady = () => {
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); b.focus(); } });
   addEventListener('resize', () => { if (!menu.hidden && document.activeElement !== ta) place(); });
   marks();
+}
+{
+const tlEl = document.querySelector('.tl');
+if (tlEl && $('seek') && D.video) {
+const PUNCT = /[\s，。、；：？！「」『』（）《》〈〉…—．·,.;:?!()\[\]"']/;
+const T2S = new Map(); { const m = '這这們们來来個个說说樣样無无沒没夠够對对實实為为緣缘會会師师圓圆經经種种執执麼么識识問问蘊蕴體体嗎吗徹彻講讲開开觀观論论時时現现裡里轉转業业塵尘學学別别還还滅灭當当萬万過过義义變变見见讓让薩萨眾众與与從从諦谛覺觉證证審审請请惡恶達达辦办離离聽听內内聲声惱恼隨随難难頭头脫脱礙碍應应顯显愛爱題题間间羅罗進进壞坏聖圣剛刚話话門门報报認认斷断動动漸渐觸触樂乐發发機机謂谓彌弥軀躯質质雖虽淨净語语氣气釋释異异處处態态煩烦創创殺杀諸诸遠远願愿貪贪亂乱導导輪轮將将較较滿满聞闻兩两項项東东給给則则須须絕绝癡痴稱称際际關关顛颠邊边歸归確确點点嚴严禪禅虛虚牽牵細细獄狱盡尽親亲謝谢帶带啟启攝摄華华連连錢钱總总風风習习結结靜静頓顿飛飞納纳迴回卻却極极捨舍長长漢汉屬属幾几該该並并權权憐怜係系鏡镜盜盗馬马狀状夢梦寬宽闊阔統统譯译車车類类單单環环腳脚國国緊紧錯错條条談谈簡简標标樹树溫温設设勝胜綺绮陰阴續续諒谅產产儀仪養养層层廣广徧遍罵骂爭争燒烧歲岁齊齐趕赶順顺餘余價价剎刹電电調调減减財财繫系終终兒儿掃扫決决幫帮牠它誰谁約约獨独蓋盖領领陽阳隻只議议復复靈灵強强墮堕藥药駁驳課课運运魚鱼參参壽寿顆颗計计記记淺浅討讨縱纵數数寶宝鐵铁熱热賊贼錄录搖摇慮虑貫贯違违驗验興兴傳传誘诱囉啰騙骗搶抢驅驱燈灯曉晓適适餓饿詳详團团誦诵辯辩佔占寫写舉举鈍钝輩辈眞真儘尽縛缚遊游積积戲戏雜杂讀读堅坚莊庄雙双書书詞词蟲虫讚赞爛烂塗涂號号銀银災灾歡欢輕轻裝装紅红視视訶诃懺忏頁页護护資资場场鑑鉴組组換换專专敗败雞鸡揮挥掛挂賺赚聰聪瞭了貴贵鳥鸟獲获臟脏膠胶壓压備备誤误勸劝臨临豈岂鬥斗綱纲詮诠塊块補补顧顾規规遺遗醫医艱艰誠诚飯饭買买絲丝隱隐暫暂純纯廢废軟软況况蓮莲僅仅贏赢賴赖賢贤黃黄禮礼孫孙疊叠窮穷穩稳賣卖龍龙階阶貼贴賠赔歷历製制億亿輸输織织缽钵奧奥據据畢毕貢贡殼壳鎖锁葉叶嘆叹訴诉賭赌陳陈圍围慘惨負负臥卧線线貧贫盤盘範范響响禍祸張张腦脑選选厭厌綁绑繼继奪夺衛卫準准懷怀許许鐘钟費费憂忧營营濁浊註注輛辆尋寻針针霧雾濕湿嬰婴擇择傷伤腎肾區区頂顶偉伟棄弃庫库戀恋紙纸擔担嚇吓恆恒熾炽穢秽責责駕驾舊旧餅饼啓启腸肠滾滚節节擾扰島岛債债載载爾尔唸念膽胆臺台縮缩畫画徑径獸兽礎础損损狹狭倉仓暢畅衝冲級级壯壮瘋疯祕秘橫横闡阐雲云樓楼妳你宮宫賞赏複复渦涡試试農农閃闪厲厉紀纪預预髒脏灣湾遷迁鹽盐託托陸陆膚肤毀毁繞绕彈弹湼涅練练維维險险圖图縫缝鬧闹偽伪鹹咸彎弯罰罚濃浓燭烛丟丢飲饮閻阎飽饱矯矫葷荤懼惧擺摆網网綜综虧亏躍跃媽妈廟庙驚惊斬斩纏缠攬揽慣惯豬猪勞劳殘残猶犹醜丑茲兹湧涌煙烟踴踊揚扬燙烫員员悽凄剋克烏乌沖冲髮发龜龟謗谤喩喻燄焰園园術术務务齋斋鬆松懶懒兇凶鬱郁盞盏湯汤鴨鸭嘗尝鄰邻優优幹干憶忆憑凭啞哑飄飘編编獻献檢检監监臉脸脹胀婦妇獅狮瘡疮廠厂職职寧宁滌涤淚泪溼湿墜坠敵敌騎骑鋪铺紹绍鑒鉴榮荣淪沦測测閉闭繩绳軌轨戶户嗇啬爺爷殞殒澤泽蟬蝉罷罢曆历戰战緒绪磚砖揀拣捲卷撿捡淵渊辭辞構构飢饥撈捞佈布鑽钻壇坛勢势攪搅軸轴煖暖彿佛欽钦骯肮訓训蔭荫澀涩撐撑囑嘱脅胁餃饺撥拨擁拥闆板麗丽誕诞併并灑洒慚惭煉炼薑姜償偿嚐尝燼烬貨货荊荆菴庵擠挤皰疱毘毗駛驶渾浑緯纬鍊炼牆墙悶闷麵面齣出誌志吳吴釐厘邏逻溝沟聯联蟻蚁竊窃曇昙樑梁竅窍鳩鸠綠绿蔣蒋瓔璎濟济慳悭貝贝駝驼誇夸摻掺糧粮湊凑蘭兰豐丰鍋锅獵猎脈脉麥麦頌颂輾辗礦矿穀谷銅铜倫伦潤润搥捶鷺鹭覓觅潔洁蔘参賤贱勁劲硃朱擊击窩窝聾聋銬铐滯滞亞亚賅赅喲哟訂订訪访絆绊顫颤釵钗頗颇蝦虾鯽鲫犧牺窪洼隊队銳锐槍枪屍尸藝艺貯贮詰诘鐐镣歎叹銷销薦荐謬谬貞贞腫肿閒闲齒齿謊谎姦奸訊讯貓猫淒凄叢丛釣钓糾纠頑顽贊赞枴拐軍军絡络轆辘謀谋倆俩藍蓝劇剧鑰钥錫锡誑诳冊册賜赐藹蔼曬晒褲裤閱阅鶖鹙蕩荡颱台劃划筆笔訣诀儉俭敘叙轟轰襲袭喚唤饑饥遙遥鰍鳅爐炉輭软縣县週周豎竖噴喷勵励嚀咛籠笼朶朵諍诤慶庆譽誉跡迹釘钉掙挣剝剥蘇苏譏讥鷹鹰詩诗覽览帳帐鱔鳝競竞凖准紛纷橋桥韮韭蕎荞顏颜恥耻鐡铁螞蚂濫滥踐践窯窑鉢钵隸隶詣诣澆浇攏拢趨趋諄谆療疗閑闲刼劫趙赵輯辑顚颠傾倾贍赡柺拐蠻蛮獎奖闔阖匯汇蹤踪額额擴扩蝕蚀鳴鸣寃冤餵喂漿浆盧卢砲炮憤愤紮扎鋸锯檻槛穌稣盪荡膿脓夾夹飾饰闖闯燻熏懸悬闍阇欉丛廳厅廚厨蕪芜墾垦評评鰻鳗錦锦館馆協协鈔钞嚨咙撫抚癲癫糞粪惻恻濾滤覩睹齡龄壺壶蠟蜡飼饲窺窥嶺岭韌韧櫃柜遲迟賓宾稟禀搗捣鶴鹤欄栏紗纱穏稳巒峦鴉鸦棲栖纜缆瞞瞒嘍喽攤摊劉刘髏髅鱉鳖敎教糢模採采謹谨滲渗瑪玛洩泄舖铺臍脐謾谩陣阵漁渔噓嘘蔥葱稜棱蒼苍詛诅樸朴黨党蘆芦鏈链墊垫馳驰諱讳闢辟幣币纓缨頸颈矇蒙懇恳晉晋鑄铸蘋苹韋韦蔴麻撣掸喪丧檜桧龐庞蠶蚕擱搁揹背謙谦祿禄飪饪誡诫碼码磯矶繳缴餿馊瀉泻斃毙説说鉛铅鳳凤癢痒誨诲擋挡賒赊檳槟翹翘彥彦鋼钢僱雇診诊癒愈邁迈寢寝鍵键潑泼圇囵棗枣攜携蠱蛊販贩蠅蝇睜睁峽峡譚谭嶽岳擬拟髣仿躶裸驟骤陝陕側侧悅悦蹟迹傑杰殯殡麤粗潰溃漚沤曠旷懞蒙鎮镇隣邻漥洼顙颡鵝鹅鑾銮竄窜籌筹羨羡挾挟殤殇濶阔倣仿駭骇暱昵晝昼絨绒嘩哗揑捏瀏浏昇升騷骚醬酱訖讫驕骄燜焖擯摈闇暗屆届劑剂鍼针簮簪綿绵擲掷籤签皺皱萊莱歳岁殻壳繭茧轤轳閂闩餡馅睏困賀贺狽狈憫悯櫥橱氫氢劵券紳绅寛宽籃篮儲储墳坟鴻鸿鵠鹄隕陨刋刊醃腌潛潜鯰鲇嬌娇髪发閩闽鷄鸡蘚藓飆飙撲扑汚污篩筛佇伫灘滩鈣钙稅税鮮鲜颳刮賦赋僂偻瘖喑鑼锣憚惮賬账廁厕槳桨唄呗濤涛脇胁鉗钳侷局蠍蝎帥帅諺谚証证髴佛緩缓樁桩喫吃穎颖屢屡邇迩謁谒騰腾礬矾膩腻閣阁簍篓窰窑亙亘絃弦詠咏奬奖繃绷燿耀嘷嗥詐诈鈀钯誚诮釀酿疇畴韜韬劍剑訛讹鄉乡縷缕嚙啮樞枢鷲鹫績绩銹锈綻绽澱淀搧扇韻韵瀟潇棟栋靂雳鄧邓顎颚螢萤鋤锄尷尴緻致厠厕彙汇賑赈奮奋櫓橹衞卫轎轿餾馏濘泞購购鶩鹜撢掸鏽锈遼辽憊惫釦扣瑩莹蓆席諾诺贈赠縐绉拋抛鬍胡鬚须偵侦攔拦緝缉婁娄頻频諧谐犠牺戯戏癮瘾寵宠爍烁謄誊紂纣勻匀凍冻糰团裏里着著於于後后乾干慾欲衆众鍾钟夥伙甦苏祇只麪面綫线鏟铲瞋嗔'; for (let i = 0; i + 1 < m.length; i += 2) T2S.set(m[i], m[i + 1]); }
+const norm = s => { const map = []; let out = ''; for (let i = 0; i < s.length; i++) if (!PUNCT.test(s[i])) { let c = T2S.get(s[i]) || s[i]; if (c === '蜜' && out.endsWith('罗')) c = '密'; out += c; map.push(i); } return { out, map }; };
+const sess = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+const LIM = 300, MLIM = 200;
+const ICQ = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/></svg>';
+const ICP = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+const ICX = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const ICL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const ICR = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'btn srb'; sb.id = 'srb'; sb.innerHTML = ICQ;
+sb.title = '在本卷裡找字'; sb.setAttribute('aria-label', '在本卷裡找字'); sb.setAttribute('aria-haspopup', 'true'); sb.setAttribute('aria-expanded', 'false');
+if ($('vhb') && $('vhb').parentElement === tlEl) $('vhb').before(sb); else tlEl.appendChild(sb);
+const menu = document.createElement('div'); menu.className = 'thm srm'; menu.hidden = true; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', '在本卷裡找字');
+menu.innerHTML = `<p class="thm-tt">在本卷裡找</p><div class="sr-in">${ICQ}<input type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="輸入要找的字" aria-label="要找的字"><button type="button" class="sr-cl" aria-label="清除" hidden>${ICX}</button></div>
+  <div class="sr-h"><span class="sr-c" aria-live="polite"></span><span class="sr-nv" hidden><button type="button" class="sr-pv" aria-label="上一句">${ICL}</button><span class="sr-k"></span><button type="button" class="sr-nx" aria-label="下一句">${ICR}</button></span></div>
+  <ol class="sr-l"></ol><p class="thm-tip">點一句就跳過去；按 ▶ 從那一句開始聽。空一格可以找兩組字，同一句都有才列出來。</p>`;
+document.body.appendChild(menu);
+const bar = document.createElement('div'); bar.className = 'srbar'; bar.hidden = true; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '本卷搜尋');
+bar.innerHTML = `<button type="button" class="sr-pv" aria-label="上一句">${ICL}</button><button type="button" class="sr-k" aria-label="打開搜尋結果"></button><button type="button" class="sr-nx" aria-label="下一句">${ICR}</button><button type="button" class="sr-x" aria-label="結束搜尋">${ICX}</button>`;
+document.body.appendChild(bar);
+const inp = menu.querySelector('input'), cl = menu.querySelector('.sr-cl'), ol = menu.querySelector('.sr-l'), cnt = menu.querySelector('.sr-c'), nv = menu.querySelector('.sr-nv');
+let IX = null, R = [], at = -1, lastQ = '', qT = 0, curG = [], bT = 0;
+let q0 = ''; try { q0 = hitQs && hitQs.length ? hitQs.join(' ') : sess.get('xj-vsq') || ''; } catch (e) {}
+inp.value = q0.slice(0, 60); cl.hidden = !inp.value;
+const tx = h => group(h).map(k => segs[k].textContent).join('');
+const index = () => {
+  if (IX) return IX;
+  let sec = []; try { sec = toc.map(([id, l]) => [$(id), l]).filter(([e]) => e); } catch (e) {}
+  const lab = h => { let L = ''; for (const [e, l] of sec) { if (e === segs[h] || e.contains(segs[h]) || (e.compareDocumentPosition(segs[h]) & Node.DOCUMENT_POSITION_FOLLOWING)) L = l; else break; } return L; };
+  IX = []; for (let h = 0; h < N; h++) { if ((head[h] ?? h) !== h) continue; const raw = tx(h), n = norm(raw); IX.push({ h, raw, out: n.out, map: n.map, lab: () => lab(h) }); }
+  return IX;
+};
+const clearCur = () => { curG.forEach(k => segs[k] && segs[k].classList.remove('sr-cur')); curG = []; };
+const unmark = () => { clearCur(); if (document.querySelector('mark.xj-hit')) unmarkHits(); };
+const parts = (h, rs) => {
+  const ns = []; let off = 0;
+  for (const k of group(h)) { const w = document.createTreeWalker(segs[k], NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { ns.push([n, off, k]); off += n.length; } }
+  const out = [];
+  for (const [a, b] of rs) for (const [n, s] of ns) { const e = s + n.length; if (e <= a || s >= b) continue; out.push([n, Math.max(a, s) - s, Math.min(b, e) - s]); }
+  return out;
+};
+const posOf = (h, a) => { let off = 0; for (const k of group(h)) { const L = segs[k].textContent.length; if (a < off + L) return { i: k, o: a - off }; off += L; } return { i: h, o: 0 }; };
+const run = () => {
+  const raw = inp.value.trim(); cl.hidden = !inp.value; lastQ = raw; sess.set('xj-vsq', raw);
+  unmark(); R = []; at = -1; hideBar();
+  const keys = raw.split(/\s+/).map(k => norm(k).out).filter(Boolean);
+  if (keys.length) for (const x of index()) {
+    const rs = [];
+    if (keys.every(key => { let p = x.out.indexOf(key); if (p < 0) return false; while (p >= 0) { rs.push([x.map[p], x.map[p + key.length - 1] + 1]); p = x.out.indexOf(key, p + key.length); } return true; })) R.push({ x, rs: rs.sort((a, b) => a[0] - b[0]) });
+  }
+  if (R.length && R.length <= MLIM) { try { markHits(R.map(r => ({ parts: parts(r.x.h, r.rs) }))); } catch (e) {} }
+  draw();
+};
+const snip = r => {
+  const t = r.x.raw, a0 = Math.max(0, r.rs[0][0] - 14), b0 = Math.min(t.length, a0 + 80);
+  let s = a0 > 0 ? '…' : '', p = a0;
+  for (const [a, b] of r.rs) { if (a < p || b > b0) continue; s += esc(t.slice(p, a)) + '<mark class="xj-hit">' + esc(t.slice(a, b)) + '</mark>'; p = b; }
+  return s + esc(t.slice(p, b0)) + (b0 < t.length ? '…' : '');
+};
+const draw = () => {
+  const raw = lastQ;
+  nv.hidden = !R.length;
+  cnt.textContent = !raw ? '' : R.length ? `找到 ${R.length} 句` : '這一卷沒有找到，可以換個說法，或只輸入兩三個字。';
+  ol.innerHTML = R.slice(0, LIM).map((r, n) => { const l = r.x.lab(); return `<li><button type="button" class="sr-go" data-n="${n}"${n === at ? ' aria-current="true"' : ''}>${l ? `<span class="sr-sec">${esc(l)}</span>` : ''}<span class="sr-t">${snip(r)}</span></button>${D.video ? `<button type="button" class="sr-pl" data-p="${n}" aria-label="從這一句開始播放" title="從這一句開始播放">${ICP}</button>` : ''}</li>`; }).join('')
+    + (R.length > LIM ? `<li class="sr-more">這裡只列出前 ${LIM} 句，可以多打幾個字縮小範圍；用 ‹ › 可以跳到每一句。</li>` : '');
+  syncK(); if (!menu.hidden) place();
+};
+const syncK = () => { const s = R.length ? `${at >= 0 ? at + 1 : 0} / ${R.length}` : ''; menu.querySelector('.sr-k').textContent = s; bar.querySelector('.sr-k').textContent = s; ol.querySelectorAll('[aria-current]').forEach(e => e.removeAttribute('aria-current')); const c = ol.querySelector(`[data-n="${at}"]`); if (c) c.setAttribute('aria-current', 'true'); };
+const refEl = () => { const b = document.querySelector('.side .bar'); return b && b.offsetHeight && !document.body.classList.contains('imm') ? b : tlEl.offsetHeight ? tlEl : sb; };
+const place = () => {
+  const r = refEl().getBoundingClientRect(), sd = document.querySelector('.side'), sr = sd && sd.getBoundingClientRect();
+  let w = Math.min(r.width >= 260 ? r.width : 300, 520, innerWidth - 16), x = r.left + (r.width - w) / 2, top = Math.max(8, r.bottom + 6);
+  if (sr && !phoneW() && !document.body.classList.contains('lay-top') && innerHeight - top < 380) {
+    const rt = sr.left > innerWidth / 2, room = rt ? sr.left - 24 : innerWidth - sr.right - 24;
+    if (room >= 320) { w = Math.min(520, room); x = rt ? sr.left - w - 12 : sr.right + 12; top = 12; }
+  }
+  const mh = Math.max(150, innerHeight - top - 8);
+  menu.style.width = w + 'px'; menu.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px';
+  menu.style.top = top + 'px'; menu.style.maxHeight = mh + 'px'; menu.classList.toggle('sr-sm', mh < 360);
+};
+const open = () => {
+  menu.hidden = false; sb.setAttribute('aria-expanded', 'true');
+  if (inp.value.trim() !== lastQ || !R.length && inp.value.trim()) run(); else draw();
+  place();
+  const c = ol.querySelector('[aria-current]'); if (c) ol.scrollTop = Math.max(0, c.offsetTop - ol.clientHeight / 3);
+  if (!R.length || !('ontouchstart' in window)) try { inp.focus({ preventScroll: true }); inp.select(); } catch (e) {}
+};
+const close = () => { menu.hidden = true; sb.setAttribute('aria-expanded', 'false'); };
+const placeBar = () => {
+  if (bar.hidden) return;
+  let b = 16;
+  const f = document.body.classList.contains('bk-on') && document.querySelector('.bk-ft'), fr = f && f.getBoundingClientRect();
+  if (fr && fr.height && fr.top < innerHeight && fr.bottom > 0) b = Math.max(b, innerHeight - fr.top + 8);
+  const bk = $('backb'); if (bk && !bk.hidden) { const r = bk.getBoundingClientRect(); if (r.height) b = Math.max(b, innerHeight - r.top + 8); }
+  bar.style.top = ''; bar.style.bottom = `calc(${b}px + env(safe-area-inset-bottom, 0px))`;
+  const br = bar.getBoundingClientRect(), hs = curG.flatMap(k => segs[k] ? [...segs[k].getClientRects()] : []);
+  if (hs.some(r => r.height && r.bottom > br.top - 6 && r.top < br.bottom + 6 && r.right > br.left && r.left < br.right)) {
+    const sd = document.querySelector('.side'), sr = sd && sd.getBoundingClientRect(), t = sr && phoneW() && sr.bottom > 0 ? sr.bottom + 8 : 12;
+    bar.style.bottom = 'auto'; bar.style.top = t + 'px';
+  }
+};
+const showBar = () => { bar.hidden = false; placeBar(); clearInterval(bT); bT = setInterval(placeBar, 500); };
+function hideBar() { bar.hidden = true; clearInterval(bT); }
+const go = n => {
+  if (!R.length) return;
+  at = (n + R.length) % R.length; const r = R[at], h = r.x.h;
+  clearCur(); curG = group(h); curG.forEach(k => segs[k].classList.add('sr-cur'));
+  if (!segs[h].querySelector('mark.xj-hit')) try { markHits([{ parts: parts(h, r.rs) }]); } catch (e) {}
+  lastUser = Date.now(); hitStop = true;
+  if (!playing()) { parked = h; setCur(h); }
+  if (book && book.active()) { if (!book.pin(posOf(h, r.rs[0][0]))) book.show(segs[h], true); }
+  else {
+    const m = curG.map(k => segs[k].querySelector('mark.xj-hit')).find(Boolean) || segs[h], top = stick(), rc = m.getBoundingClientRect();
+    window.scrollTo(0, Math.max(0, scrollY + rc.top - (top + Math.max(12, (innerHeight - top) * 0.3))));
+  }
+  syncK(); showBar();
+};
+const end = () => { unmark(); hideBar(); R = []; at = -1; lastQ = ''; };
+sb.onclick = e => { e.stopPropagation(); if (!menu.hidden) return close(); open(); };
+inp.addEventListener('input', () => { cl.hidden = !inp.value; clearTimeout(qT); qT = setTimeout(run, 220); });
+inp.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); clearTimeout(qT); if (inp.value.trim() !== lastQ) run(); if (R.length) { close(); go(at + 1); inp.blur(); } }
+  else if (e.key === 'Escape') { e.preventDefault(); close(); sb.focus(); }
+});
+menu.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('.sr-cl')) { inp.value = ''; run(); inp.focus(); return; }
+  if (t.closest('.sr-pv')) { close(); return go(at < 0 ? R.length - 1 : at - 1); }
+  if (t.closest('.sr-nx')) { close(); return go(at + 1); }
+  const p = t.closest('[data-p]');
+  if (p) { const n = +p.dataset.p; close(); go(n); if (!playFrom(R[n].x.h)) toast('影片還在準備中，請稍等一下再按', 3000); return; }
+  const g = t.closest('[data-n]'); if (g) { close(); go(+g.dataset.n); }
+});
+bar.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('.sr-pv')) return go(at - 1);
+  if (t.closest('.sr-nx')) return go(at + 1);
+  if (t.closest('.sr-k')) { e.stopPropagation(); return open(); }
+  if (t.closest('.sr-x')) end();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); sb.focus(); } });
+addEventListener('resize', () => { if (!menu.hidden) place(); placeBar(); });
+if ($('calb')) $('calb').addEventListener('click', () => { close(); end(); IX = null; });
+const fit = () => { tlEl.classList.remove('tl-n1', 'tl-n2'); const s = $('seek'); if (!tlEl.offsetHeight) return; if (s.offsetWidth < 72) { tlEl.classList.add('tl-n1'); if (s.offsetWidth < 56) tlEl.classList.add('tl-n2'); } };
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => fit()); [tlEl, $('now'), $('vhb'), tlEl.querySelector('.imm-x')].forEach(e => e && ro.observe(e)); }
+else { addEventListener('resize', fit); setTimeout(fit, 0); }
+}
 }
 if (D.video) {
 if (AUD.ytLoad) { if (!AUD.on()) AUD.ytLoad(); }
