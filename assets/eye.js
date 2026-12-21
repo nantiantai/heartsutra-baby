@@ -1,5 +1,5 @@
 (function () {
-  if (/[?&]perf\b/.test(location.search) && document.currentScript) { const s = document.createElement('script'); s.src = new URL('perf.js?v=409', document.currentScript.src).href; document.head.appendChild(s); }
+  if (/[?&]perf\b/.test(location.search) && document.currentScript) { const s = document.createElement('script'); s.src = new URL('perf.js?v=410', document.currentScript.src).href; document.head.appendChild(s); }
   const ls = {
     get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -25,9 +25,9 @@
     + sw('eye-auto', '只在晚上7點到早上6點變暖')
     + row('xj-dim', '螢幕再暗一點', LV)
     + sw('eye-rest', '每 25 分鐘提醒我休息眼睛') + '</div>';
-  const THEMES = [['sepia', '米色護眼', '米色護眼', '#f5ecd9'], ['black', '黑底白字', '黑底白字', '#000'], ['gray', '灰底白字', '灰底白字', '#202124'], ['light', '白底黑字', '白底黑字', '#fff'], ['auto', '自動', '自動（白天米色，晚上灰底）', 'linear-gradient(135deg,#f5ecd9 50%,#202124 50%)']];
+  const THEMES = [['sepia', '米色<br>護眼', '米色護眼', '#f5ecd9'], ['green', '綠色<br>護眼', '綠色護眼', '#e3ecd9'], ['black', '黑底<br>白字', '黑底白字', '#000'], ['gray', '灰底<br>白字', '灰底白字', '#202124'], ['light', '白底<br>黑字', '白底黑字', '#fff'], ['auto', '自動', '自動（白天米色，晚上灰底）', 'linear-gradient(135deg,#f5ecd9 50%,#202124 50%)']];
   const ACC = [['gold', '金色'], ['amber', '琥珀'], ['pink', '粉紅'], ['green', '竹綠'], ['teal', '湖水綠'], ['blue', '天藍'], ['lav', '柔和紫']];
-  const TIP = '晚上建議黑底或灰底；白天光線亮時可用米色。選「自動」會跟著手機的深色模式切換。看不清楚小字時，可以打開「字更清楚」。'
+  const TIP = '晚上建議黑底或灰底；白天光線亮時可用米色或綠色。選「自動」會跟著手機的深色模式切換。看不清楚小字時，可以打開「字更清楚」。'
     + '主色是開關、選中的項目這些地方的顏色，選了全站一起換。'
     + '手機亮度調到最低還太亮時，用「螢幕再暗一點」。暖色會讓畫面偏黃，晚上看比較不刺眼、也比較好入睡。';
   const themeHtml = () => '<div class="t2-h"><p class="thm-tt">底色</p><button type="button" class="t2-q" aria-label="說明" aria-expanded="false">?</button></div>'
@@ -95,7 +95,7 @@
       if (Date.now() - (+ls.get('xj-dl-chk') || 0) < gap) return;
       if (window.XJDL) { window.XJDL.run(); return; }
       if (loading) return; loading = true;
-      const s = document.createElement('script'); s.src = new URL('dlsync.js?v=409', me).href; s.async = true; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = new URL('dlsync.js?v=410', me).href; s.async = true; document.head.appendChild(s);
     };
     addEventListener('load', () => setTimeout(() => go(30 * 60e3), 10000));
     addEventListener('online', () => setTimeout(() => go(5 * 60e3), 3000));
@@ -112,7 +112,7 @@
       if (!p || !p.id || p.ps) return;
       if (window.XJSDL) { window.XJSDL.drive(); return; }
       if (loading) return; loading = true;
-      const s = document.createElement('script'); s.src = new URL('seriesdl.js?v=409', me).href; s.async = true; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = new URL('seriesdl.js?v=410', me).href; s.async = true; document.head.appendChild(s);
     };
     addEventListener('load', () => setTimeout(go, 4000));
     addEventListener('online', () => setTimeout(go, 2000));
@@ -126,7 +126,7 @@
       if (window.XJCS) return;
       const home = !!document.getElementById('csb'), on = /^[A-Z2-9]{12}$/.test(ls.get('xj-cs') || '');
       if (!home && !on) return;
-      const s = document.createElement('script'); s.src = new URL('csync.js?v=409', me).href; s.async = true; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = new URL('csync.js?v=410', me).href; s.async = true; document.head.appendChild(s);
     };
     const later = () => setTimeout(go, document.getElementById('csb') ? 400 : 1500);
     if (document.readyState === 'complete') later(); else addEventListener('load', later);
@@ -159,7 +159,7 @@
       if (!q.size) return;
       if (window.XJKA) { const l = [...q]; q = new Set(); window.XJKA.need(l); return; }
       if (js) return; js = 1;
-      const s = document.createElement('script'); s.src = new URL('kaiall.js?v=409', me).href; s.async = true;
+      const s = document.createElement('script'); s.src = new URL('kaiall.js?v=410', me).href; s.async = true;
       s.onload = () => { if (window.XJKA) { const l = [...q]; q = new Set(); window.XJKA.need(l); } };
       document.head.appendChild(s);
     };
