@@ -1046,6 +1046,7 @@ body.calmode .tl .srb,body.calmode .srbar,body.calmode .srm{display:none!importa
 .thm.srm .sr-cl{flex:none;width:36px;min-height:36px;padding:0;justify-content:center;color:var(--mute)}
 .thm.srm .sr-cl[hidden]{display:none}
 .srm .sr-h{display:flex;align-items:center;gap:8px;min-height:40px;margin:0 6px 4px 12px;font-size:16px;color:var(--ink)}
+.srm .sr-h[hidden]{display:none}
 .srm .sr-c{flex:1;min-width:0;line-height:1.45}
 .srm .sr-nv{flex:none;display:flex;align-items:center;gap:4px}
 .srm .sr-nv[hidden]{display:none}
@@ -1061,8 +1062,7 @@ body.calmode .tl .srb,body.calmode .srbar,body.calmode .srm{display:none!importa
 .thm.srm .sr-pl{flex:none;width:40px;height:40px;min-height:40px;margin-right:4px;padding:0;justify-content:center;border:1px solid var(--line);border-radius:50%}
 .thm.srm .sr-pl svg{margin-left:2px}
 .srm .sr-more{display:block;padding:8px 10px;font-size:14px;color:var(--mute);border-bottom:0}
-.srm .thm-tip{flex:none}
-.srm.sr-sm>.thm-tt,.srm.sr-sm>.thm-tip{display:none}
+.srm.sr-sm>.thm-tt{display:none}
 .seg.sr-cur{background:color-mix(in srgb,var(--acc) 14%,transparent)!important}
 .srbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:29;display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 6px 20px rgb(0 0 0 / .28)}
 .srbar[hidden]{display:none}
