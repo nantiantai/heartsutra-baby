@@ -912,6 +912,16 @@ html:is([data-theme="black"],[data-theme="gray"]) .bm-nt[data-nc="lav"]{--note:#
 .aud-ov p b{font-size:17px}
 .aud-ov p .nw{white-space:nowrap}
 .aud-ov .aud-bk{min-height:38px;font-size:15px;background:transparent;color:#e9e2d8;border-color:#6b5d48}
+body.aud:not(.novid) .vid{aspect-ratio:auto!important;height:52px!important;background:var(--tint)}
+body.aud:not(.novid) .vid iframe,body.aud:not(.novid) .vid #yt{visibility:hidden}
+body.aud .aud-ov{flex-direction:row;justify-content:flex-start;gap:10px;padding:0 max(4vw,16px);background:var(--tint);color:var(--ink);text-align:left}
+body.aud .aud-ov svg{flex:none;width:24px;height:24px;color:var(--acc)}
+body.aud .aud-ov p{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.aud .aud-ov p br,body.aud .aud-ov p .nw{display:none}
+body.aud .aud-ov p b{font-size:16px}
+body.aud .aud-ov .aud-bk{flex:none;min-height:38px;padding:0 12px;background:var(--bg);color:var(--ink);border-color:var(--line)}
+body.aud.lay-top .aud-ov{padding:0 max(2vw,16px)}
+@media(min-width:900px) and (min-height:541px){body.aud:not(.lay-top) .aud-ov{padding:0 12px}}
 .aud-tap{position:absolute;inset:0;z-index:2;margin:0;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;min-height:0}
 .aud-tap[hidden]{display:none}
 .aud-tap .aud-cv{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity .5s;pointer-events:none}
