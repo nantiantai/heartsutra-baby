@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='405',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='406',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -1634,14 +1634,14 @@ const nextOfP = p => { if (!serList) return null; const k = serList.vols.findInd
 
 let rate = +(store.get('xj-rate') || 1); if (!(rate > 0)) rate = 1;
 rate = [0.75, 1, 1.25, 1.5].reduce((a, x) => Math.abs(x - rate) < Math.abs(a - rate) ? x : a, 1);
-let sleepAt = 0, sleepEnd = false;
+let sleepAt = 0, sleepEnd = false, sleepMin = 0;
 if (CONT && CONT.sl > Date.now()) sleepAt = CONT.sl;
 const applyRate = () => { if (ready && player.setPlaybackRate) try { player.setPlaybackRate(rate); } catch (e) {} };
 let syncRateBtn = () => {};
 const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001) { rate = r; store.set('xj-rate', rate); syncRateBtn(); } };
 {
   const RATES = [0.75, 1, 1.25, 1.5];
-  const SLEEP = [0, 30, 60, -1];
+  const SLEEP = [0, -1];
   const rl = r => r < 0.95 ? '慢' : r <= 1.05 ? '正常' : r <= 1.3 ? '快' : '最快';
   const rn = r => (Math.round(r * 100) / 100) + '×';
   const rs = r => r <= 1.05 && r >= 0.95 ? '' : rl(r);
@@ -1682,10 +1682,10 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
     let avail = RATES;
     try { const a = ready && player.getAvailablePlaybackRates && player.getAvailablePlaybackRates(); if (a && a.length) { const f = RATES.filter(r => a.includes(r)); if (f.length >= 2) avail = f; } } catch (e) {}
     menu.innerHTML = '<p class="rt-ttl">' + HEAD + '收聽</p><p class="thm-tt">播放速度</p><div class="rt-g rt-g2 rt-sp">' + avail.map(r => `<button role="menuitemradio" data-r="${r}" aria-checked="${Math.abs(r - rate) < 0.01}" aria-label="${rl(r)} ${rn(r)}"><b>${rl(r)}</b><small>${rn(r)}</small></button>`).join('') + '</div>'
-      + '<p class="thm-tt">定時停止播放' + (sleepAt ? `<span class="dfl">還有約 ${left()} 分</span>` : sleepEnd ? '<span class="dfl">播完這卷就停</span>' : '<span class="dfl">播完接著播下一卷</span>') + '</p><div class="rt-g rt-sl">' + SLEEP.map(m => `<button role="menuitemradio" data-s="${m}" aria-checked="${m < 0 ? String(sleepEnd) : m ? 'false' : String(!sleepAt && !sleepEnd)}">${m < 0 ? '本卷' : m ? m + '分' : '無'}</button>`).join('') + '</div>'
+      + '<p class="thm-tt">定時停止播放' + (sleepAt ? `<span class="dfl">還有約 ${left()} 分</span>` : sleepEnd ? '<span class="dfl">播完這卷就停</span>' : '<span class="dfl">播完接著播下一卷</span>') + '</p><div class="rt-g rt-sl">' + SLEEP.map(m => `<button role="menuitemradio" data-s="${m}" aria-checked="${m < 0 ? String(sleepEnd) : String(!sleepAt && !sleepEnd)}">${m < 0 ? '本卷' : '無'}</button>`).join(`<label class="sl-in${sleepAt ? ' on' : ''}"><input class="sl-n" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="240" step="1" enterkeyhint="done" placeholder="自訂" aria-label="自訂幾分鐘後停止播放" value="${sleepAt ? (sleepMin || left()) : ''}"><span>分</span></label>`) + '</div>'
       + (AUD.avail ? `<p class="thm-tt">播放方式</p><div class="rt-g rt-g2 rt-md"><button role="menuitemradio" data-a="0" aria-checked="${!AUD.on()}">看影片</button><button role="menuitemradio" data-a="1" aria-checked="${AUD.on()}">只聽聲音</button></div>` : '')
       + (AUD.avail ? `<p class="thm-tt">離線收聽</p><div class="rt-g rt-g2 dl-g">${AUD.dlHTML()}</div>` : '')
-      + '<p class="thm-tip">「無」：一卷播完會自動接著播下一卷。「本卷」：播完這一卷就停。選分鐘：時間到會自動暫停，睡前聽經時可以設定。放慢一點，台語比較聽得清楚。' + (AUD.avail ? '看影片時關掉螢幕或切到別的 App，聲音會繼續播。<br>「只聽聲音」：不載入影片，比較省網路流量，換到別卷也一樣，直到改回「看影片」。<br>「下載這卷離線聽」：先在有網路時下載，之後沒有網路也能聽這一卷的聲音、看逐字幕（影片要有網路）。每台裝置要各自下載。iPhone、iPad 太久沒打開這個網站，可能會自動清掉下載；把網站「加入主畫面」再用，比較不會被清掉。' : '') + '</p>';
+      + '<p class="thm-tip">「無」：一卷播完會自動接著播下一卷。「本卷」：播完這一卷就停。在中間的格子輸入分鐘數（1 到 240），時間到會自動暫停，睡前聽經時可以設定。放慢一點，台語比較聽得清楚。' + (AUD.avail ? '看影片時關掉螢幕或切到別的 App，聲音會繼續播。<br>「只聽聲音」：不載入影片，比較省網路流量，換到別卷也一樣，直到改回「看影片」。<br>「下載這卷離線聽」：先在有網路時下載，之後沒有網路也能聽這一卷的聲音、看逐字幕（影片要有網路）。每台裝置要各自下載。iPhone、iPad 太久沒打開這個網站，可能會自動清掉下載；把網站「加入主畫面」再用，比較不會被清掉。' : '') + '</p>';
     qTip(menu, menu.querySelector('.thm-tt'));
   };
   const close = () => { menu.hidden = true; b.setAttribute('aria-expanded', 'false'); };
@@ -1723,15 +1723,24 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
     if (x.dataset.r) { rate = +x.dataset.r; store.set('xj-rate', rate); applyRate(); }
     else if (x.dataset.a != null) { close(); AUD.set(x.dataset.a === '1'); return; }
     else if (x.dataset.d) { close(); AUD.dl(x.dataset.d); return; }
-    else if (x.dataset.s != null) { const m = +x.dataset.s; sleepEnd = m < 0; sleepAt = m > 0 ? Date.now() + m * 60000 : 0; if (m > 0) toast(`<span>${m} 分鐘後自動暫停播放</span>`, 3500); else if (m < 0) toast('<span>會播到這一卷最後，然後停止</span>', 3500); else toast('<span>這一卷播完，會接著播下一卷</span>', 3500); }
+    else if (x.dataset.s != null) { const m = +x.dataset.s; sleepEnd = m < 0; sleepAt = m > 0 ? Date.now() + m * 60000 : 0; sleepMin = 0; if (m > 0) toast(`<span>${m} 分鐘後自動暫停播放</span>`, 3500); else if (m < 0) toast('<span>會播到這一卷最後，然後停止</span>', 3500); else toast('<span>這一卷播完，會接著播下一卷</span>', 3500); }
     show(); close();
   };
+  const isSl = t => !!(t && t.classList && t.classList.contains('sl-n'));
+  menu.addEventListener('change', e => {
+    const t = e.target; if (!isSl(t)) return;
+    const m = Math.round(+t.value);
+    if (!(m >= 1)) { t.value = sleepAt ? String(sleepMin || left()) : ''; return; }
+    const v = Math.min(240, m); sleepMin = v; sleepEnd = false; sleepAt = Date.now() + v * 60000;
+    toast(`<span>${v} 分鐘後自動暫停播放</span>`, 3500); show(); close();
+  });
+  menu.addEventListener('keydown', e => { if (e.key === 'Enter' && isSl(e.target)) { e.preventDefault(); e.target.blur(); } });
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !b.contains(e.target)) close(); });
-  addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
+  addEventListener('scroll', () => { if (!menu.hidden && !isSl(document.activeElement)) close(); }, { passive: true });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); b.focus(); } });
   setInterval(() => {
     if (!sleepAt || Date.now() < sleepAt) return;
-    sleepAt = 0; show();
+    sleepAt = 0; sleepMin = 0; show();
     if (playing()) { player.pauseVideo(); toast('<span>定時到了，已暫停播放</span>', 60000); }
   }, 1000);
   show(); syncRateBtn = show;

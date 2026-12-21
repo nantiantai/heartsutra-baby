@@ -1040,3 +1040,10 @@ body.calmode .tl .srb,body.calmode .srbar,body.calmode .srm{display:none!importa
 .thm.rtm .rt-g.rt-sl{grid-template-columns:repeat(4,1fr);gap:5px}
 .thm.rtm .rt-sl button{min-height:44px;padding:0 2px;font-size:15px;letter-spacing:.04em}
 .rtm .thm-tt .dfl{margin-left:.6em}
+.thm.rtm .rt-sl .sl-in{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:15px;cursor:text}
+.thm.rtm .rt-sl .sl-in:focus-within{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.thm.rtm .rt-sl .sl-in.on{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.thm.rtm .rt-sl .sl-n{width:3.4em;min-width:0;height:32px;padding:0;border:0;border-bottom:1.5px solid currentColor;border-radius:0;background:transparent;color:inherit;font:inherit;font-size:16px;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.thm.rtm .rt-sl .sl-n::placeholder{color:var(--mute);opacity:1}
+.thm.rtm .rt-sl .sl-n::-webkit-inner-spin-button,.thm.rtm .rt-sl .sl-n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.thm.rtm .rt-sl .sl-n:focus{outline:0}
