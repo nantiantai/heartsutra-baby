@@ -1036,3 +1036,6 @@ body.calmode .tl .srb,body.calmode .srbar,body.calmode .srm{display:none!importa
 .srbar .sr-k{min-width:5em;color:var(--ink);font-size:16px}
 .srbar .sr-x{color:var(--mute)}
 @media print{.srbar,.srm,.tl .srb{display:none!important}}
+.thm.rtm .rt-g.rt-sl{grid-template-columns:repeat(4,1fr);gap:5px}
+.thm.rtm .rt-sl button{min-height:44px;padding:0 2px;font-size:15px;letter-spacing:.04em}
+.rtm .thm-tt .dfl{margin-left:.6em}
