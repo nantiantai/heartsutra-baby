@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='408',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='409',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -1634,7 +1634,7 @@ const nextOfP = p => { if (!serList) return null; const k = serList.vols.findInd
 
 let rate = +(store.get('xj-rate') || 1); if (!(rate > 0)) rate = 1;
 rate = [0.75, 1, 1.25, 1.5].reduce((a, x) => Math.abs(x - rate) < Math.abs(a - rate) ? x : a, 1);
-let sleepAt = 0, sleepEnd = false, sleepMin = 0;
+let sleepAt = 0, sleepEnd = false, sleepMin = 0, slD = null;
 if (CONT && CONT.sl > Date.now()) sleepAt = CONT.sl;
 const applyRate = () => { if (ready && player.setPlaybackRate) try { player.setPlaybackRate(rate); } catch (e) {} };
 let syncRateBtn = () => {};
@@ -1652,6 +1652,7 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
   const PLAY = '<svg class="rt-p" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4a.9.9 0 0 0 1.4.75l10.3-6.7a.9.9 0 0 0 0-1.5L9.4 4.55A.9.9 0 0 0 8 5.3z"/></svg>';
   let starting = 0;
   const going = () => { try { const st = ready && player.getPlayerState(); return st === 1 || st === 3; } catch (e) { return false; } };
+  const BKSP = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M17 9.5l-5 5M12 9.5l5 5"/></svg>';
   const PAUSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1"/><rect x="13.8" y="5" width="4.2" height="14" rx="1"/></svg>';
   const pp = document.createElement('button'); pp.className = 'btn ppb'; pp.id = 'ppb'; pp.type = 'button';
   $('seek').after(pp);
@@ -1682,11 +1683,12 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
     let avail = RATES;
     try { const a = ready && player.getAvailablePlaybackRates && player.getAvailablePlaybackRates(); if (a && a.length) { const f = RATES.filter(r => a.includes(r)); if (f.length >= 2) avail = f; } } catch (e) {}
     menu.innerHTML = '<p class="rt-ttl">' + HEAD + '收聽</p><p class="thm-tt">播放速度</p><div class="rt-g rt-g2 rt-sp">' + avail.map(r => `<button role="menuitemradio" data-r="${r}" aria-checked="${Math.abs(r - rate) < 0.01}" aria-label="${rl(r)} ${rn(r)}"><b>${rl(r)}</b><small>${rn(r)}</small></button>`).join('') + '</div>'
-      + '<p class="thm-tt">定時停止播放' + (sleepAt ? `<span class="dfl">還有約 ${left()} 分</span>` : sleepEnd ? '<span class="dfl">播完這卷就停</span>' : '<span class="dfl">播完接著播下一卷</span>') + '</p><div class="rt-g rt-sl">' + SLEEP.map(m => `<button role="menuitemradio" data-s="${m}" aria-checked="${m < 0 ? String(sleepEnd) : String(!sleepAt && !sleepEnd)}">${m < 0 ? '本卷' : '無'}</button>`).join(`<div class="sl-in${sleepAt ? ' on' : ''}"><input class="sl-n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="自訂" aria-label="自訂幾分鐘後停止播放" value="${sleepAt ? (sleepMin || left()) : ''}"><i aria-hidden="true"></i><span aria-hidden="true">分</span></div>`) + '</div>'
+      + '<p class="thm-tt">定時停止播放' + (sleepAt ? `<span class="dfl">還有約 ${left()} 分</span>` : sleepEnd ? '<span class="dfl">播完這卷就停</span>' : '<span class="dfl">播完接著播下一卷</span>') + '</p><div class="rt-g rt-sl">' + SLEEP.map(m => `<button role="menuitemradio" data-s="${m}" aria-checked="${m < 0 ? String(sleepEnd) : String(!sleepAt && !sleepEnd)}">${m < 0 ? '本卷' : '無'}</button>`).join(`<button type="button" class="sl-in${sleepAt ? ' on' : ''}" data-k="o" aria-expanded="false" aria-label="自訂幾分鐘後停止播放"><b class="sl-v"></b><span aria-hidden="true">分</span></button>`) + '</div><div class="rt-g sl-pad" hidden>' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-k="${n}">${n}</button>`).join('') + `<button type="button" data-k="b" aria-label="刪除">${BKSP}</button><button type="button" data-k="0">0</button><button type="button" class="sl-ok" data-k="ok">確定</button></div>`
       + (AUD.avail ? `<p class="thm-tt">播放方式</p><div class="rt-g rt-g2 rt-md"><button role="menuitemradio" data-a="0" aria-checked="${!AUD.on()}">看影片</button><button role="menuitemradio" data-a="1" aria-checked="${AUD.on()}">只聽聲音</button></div>` : '')
       + (AUD.avail ? `<p class="thm-tt">離線收聽</p><div class="rt-g rt-g2 dl-g">${AUD.dlHTML()}</div>` : '')
-      + '<p class="thm-tip">「無」：一卷播完會自動接著播下一卷。「本卷」：播完這一卷就停。在中間的格子輸入分鐘數（1 到 240），輸入後按一下格子外面就設定好，時間到會自動暫停，睡前聽經時可以設定。放慢一點，台語比較聽得清楚。' + (AUD.avail ? '看影片時關掉螢幕或切到別的 App，聲音會繼續播。<br>「只聽聲音」：不載入影片，比較省網路流量，換到別卷也一樣，直到改回「看影片」。<br>「下載這卷離線聽」：先在有網路時下載，之後沒有網路也能聽這一卷的聲音、看逐字幕（影片要有網路）。每台裝置要各自下載。iPhone、iPad 太久沒打開這個網站，可能會自動清掉下載；把網站「加入主畫面」再用，比較不會被清掉。' : '') + '</p>';
+      + '<p class="thm-tip">「無」：一卷播完會自動接著播下一卷。「本卷」：播完這一卷就停。點中間的格子，用下面的數字鍵輸入分鐘數（1 到 240），再按「確定」，時間到會自動暫停，睡前聽經時可以設定。放慢一點，台語比較聽得清楚。' + (AUD.avail ? '看影片時關掉螢幕或切到別的 App，聲音會繼續播。<br>「只聽聲音」：不載入影片，比較省網路流量，換到別卷也一樣，直到改回「看影片」。<br>「下載這卷離線聽」：先在有網路時下載，之後沒有網路也能聽這一卷的聲音、看逐字幕（影片要有網路）。每台裝置要各自下載。iPhone、iPad 太久沒打開這個網站，可能會自動清掉下載；把網站「加入主畫面」再用，比較不會被清掉。' : '') + '</p>';
     qTip(menu, menu.querySelector('.thm-tt'));
+    slD = null; slShow();
   };
   const close = () => { menu.hidden = true; b.setAttribute('aria-expanded', 'false'); };
   b.onclick = e => {
@@ -1718,26 +1720,42 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
         }
       }, 2600);
   }
+  const slShow = () => {
+    const c = menu.querySelector('.sl-in'), v = menu.querySelector('.sl-v'), pad = menu.querySelector('.sl-pad'); if (!c) return;
+    const ed = slD != null, t = ed ? slD : sleepAt ? String(sleepMin || left()) : '';
+    v.textContent = t || (ed ? '' : '自訂'); v.classList.toggle('ph', !t && !ed);
+    c.classList.toggle('sl-ed', ed); c.setAttribute('aria-expanded', String(ed)); pad.hidden = !ed;
+    menu.querySelector('.sl-ok').disabled = ed && !(+slD >= 1);
+  };
+  const slOpen = () => {
+    slD = ''; slShow();
+    const pad = menu.querySelector('.sl-pad'); menu._mY && menu._mY();
+    requestAnimationFrame(() => { const mr = menu.getBoundingClientRect(), pr = pad.getBoundingClientRect(); if (pr.bottom > mr.bottom - 6) menu.scrollTop += pr.bottom - mr.bottom + 10; });
+  };
+  const slKey = k => {
+    if (k === 'o') { if (slD != null) { slD = null; slShow(); } else slOpen(); return; }
+    if (slD == null) return;
+    if (k === 'b') slD = slD.slice(0, -1);
+    else if (k === 'ok') {
+      const m = +slD; if (!(m >= 1)) return;
+      const v = Math.min(240, m); sleepMin = v; sleepEnd = false; sleepAt = Date.now() + v * 60000; slD = null;
+      toast(`<span>${v} 分鐘後自動暫停播放</span>`, 3500); show(); close(); return;
+    }
+    else if (/^\d$/.test(k) && slD.length < 3) slD = (slD + k).replace(/^0+/, '');
+    slShow();
+  };
   menu.onclick = e => {
     const x = e.target.closest('button'); if (!x) return;
+    if (x.dataset.k) { slKey(x.dataset.k); return; }
     if (x.dataset.r) { rate = +x.dataset.r; store.set('xj-rate', rate); applyRate(); }
     else if (x.dataset.a != null) { close(); AUD.set(x.dataset.a === '1'); return; }
     else if (x.dataset.d) { close(); AUD.dl(x.dataset.d); return; }
     else if (x.dataset.s != null) { const m = +x.dataset.s; sleepEnd = m < 0; sleepAt = m > 0 ? Date.now() + m * 60000 : 0; sleepMin = 0; if (m > 0) toast(`<span>${m} 分鐘後自動暫停播放</span>`, 3500); else if (m < 0) toast('<span>會播到這一卷最後，然後停止</span>', 3500); else toast('<span>這一卷播完，會接著播下一卷</span>', 3500); }
     show(); close();
   };
-  const isSl = t => !!(t && t.classList && t.classList.contains('sl-n'));
-  menu.addEventListener('change', e => {
-    const t = e.target; if (!isSl(t)) return;
-    const m = Math.round(+t.value);
-    if (!(m >= 1)) { t.value = sleepAt ? String(sleepMin || left()) : ''; return; }
-    const v = Math.min(240, m); sleepMin = v; sleepEnd = false; sleepAt = Date.now() + v * 60000;
-    toast(`<span>${v} 分鐘後自動暫停播放</span>`, 3500); show(); close();
-  });
-  menu.addEventListener('keydown', e => { if (e.key === 'Enter' && isSl(e.target)) { e.preventDefault(); e.target.blur(); } });
-  menu.addEventListener('input', e => { const t = e.target; if (!isSl(t)) return; const d = t.value.replace(/[\uFF10-\uFF19]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/\D/g, '').slice(0, 3); if (d !== t.value) t.value = d; });
+  menu.addEventListener('keydown', e => { if (slD == null) return; const k = e.key === 'Backspace' ? 'b' : e.key === 'Enter' ? 'ok' : /^\d$/.test(e.key) ? e.key : ''; if (k) { e.preventDefault(); slKey(k); } });
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !b.contains(e.target)) close(); });
-  addEventListener('scroll', () => { if (!menu.hidden && !isSl(document.activeElement)) close(); }, { passive: true });
+  addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); b.focus(); } });
   setInterval(() => {
     if (!sleepAt || Date.now() < sleepAt) return;
