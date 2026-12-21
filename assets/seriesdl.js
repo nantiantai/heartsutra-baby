@@ -1,7 +1,7 @@
 (() => {
   if (window.XJSDL) return;
   const DLC = 'xj-dl-v1', PC = 'xj-dl-part', IDX = 'xj-dl', JOB = 'xj-sdl', RUN = 'xj-dl-run', PLAN = 'xj-sdl-plan', PROG = 'xj-sdl-prog', HB = 'xj-sdl-hb';
-  const AUD = 'https://heartsutra-baby-audio.ixjnpapa.workers.dev/';
+  const AUD = 'https://heartsutra-baby-audio.nantiantai.workers.dev/';
   const me0 = document.currentScript && document.currentScript.src;
   const ROOT = new URL('../', me0 || location.href).href, RP = new URL(ROOT).pathname;
   const ls = {

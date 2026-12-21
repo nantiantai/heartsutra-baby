@@ -150,7 +150,7 @@ const netFirst = r => (
       .then(m => m || Response.error()))
 );
 
-const PART = 'xj-dl-part', AUD = 'https://heartsutra-baby-audio.ixjnpapa.workers.dev/';
+const PART = 'xj-dl-part', AUD = 'https://heartsutra-baby-audio.nantiantai.workers.dev/';
 const bgKey = id => new URL('./__bg/' + encodeURIComponent(id), self.registration.scope).href;
 const bgDone = (e, how) => e.waitUntil((async () => {
   const id = e.registration.id;

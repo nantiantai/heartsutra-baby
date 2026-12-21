@@ -2,7 +2,7 @@
   if (window.XJCS) return;
   const LIVE = true, TEST = /[?&]cs\b/.test(location.search);
   if (!LIVE && !TEST) return;
-  const API = 'https://heartsutra-baby-sync.ixjnpapa.workers.dev';
+  const API = 'https://heartsutra-baby-sync.nantiantai.workers.dev';
   const ls = {
     get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
