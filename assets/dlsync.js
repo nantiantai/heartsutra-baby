@@ -1,6 +1,6 @@
 (() => {
   if (window.XJDL) return;
-  const DLC = 'xj-dl-v1', IDX = 'xj-dl', CHK = 'xj-dl-chk', RUN = 'xj-dl-run', ACHK = 'xj-dl-achk';
+  const DLC = 'xj-dl-v1', IDX = 'xj-dl', CHK = 'xj-dl-chk', RUN = 'xj-dl-run', ACHK = 'xj-dl-achk', AET = 'xj-dl-aet';
   const AUD = 'https://heartsutra-baby-audio.nantiantai.workers.dev/';
   const HEADN = 16384;
   const me = document.currentScript && document.currentScript.src;
@@ -83,6 +83,15 @@
     return blob;
   }
 
+  async function audList() {
+    try {
+      const r = await fetch(AUD + '__list', { mode: 'cors', credentials: 'omit', cache: 'no-store' });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.f && typeof j.f === 'object' && !Array.isArray(j.f) ? j.f : null;
+    } catch (e) { return null; }
+  }
+
   let busy = false;
   async function run(o = {}) {
     const rep = { pages: [], audio: [], err: [] };
@@ -124,19 +133,34 @@
       if (want.size) try { await prune(c); } catch (e) {}
       const aDue = o.force || Date.now() - (+ls.get(ACHK) || 0) > 6 * 3600e3;
       let aErr = false;
-      for (const k of aDue ? all.filter(u => /\/__dl\//.test(u)) : []) {
+      const aKs = aDue ? all.filter(u => /\/__dl\//.test(u)) : [];
+      const L = aKs.length && !isOff() ? await audList() : null;
+      let et = {}; try { et = JSON.parse(ls.get(AET) || '{}') || {}; } catch (e) {}
+      const etPut = (nm, v) => { et[nm] = v; ls.set(AET, JSON.stringify(et)); };
+      for (const k of aKs) {
         try {
           if (isOff()) break;
           const old = await c.match(k); if (!old) continue;
-          const ob = await old.blob();
           const u = AUD + k.split('/__dl/')[1];
-          const ch = await audioChanged(u, ob);
-          if (ch === null) { aErr = true; log('audio', k, 'unknown'); continue; }
+          const nm = decodeURIComponent(k.split('/__dl/')[1]);
+          const e = L ? L[nm] : null;
+          let ch;
+          if (L && !(Array.isArray(e) && e[1])) { log('audio', k, 'kept'); continue; }
+          if (e && !o.forceAudio) {
+            const sz = +old.headers.get('Content-Length') || (await old.blob()).size;
+            if (et[nm] === e[1] && sz === +e[0]) { log('audio', k, 'same'); continue; }
+            if (et[nm] && et[nm] !== e[1]) ch = true;
+          }
+          if (ch === undefined) {
+            ch = await audioChanged(u, await old.blob());
+            if (ch === null) { aErr = true; log('audio', k, 'unknown'); continue; }
+            if (!ch && e) etPut(nm, e[1]);
+          }
           if (!ch && !o.forceAudio) { log('audio', k, 'same'); continue; }
           const b = await getAudio(u, o);
           await c.put(k, new Response(b, { headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(b.size) } }));
+          if (e) etPut(nm, e[1]);
           const ix2 = idx(); let chg = false;
-          const nm = decodeURIComponent(k.split('/__dl/')[1]);
           for (const p in ix2) if (ix2[p] && ix2[p].a === nm) { ix2[p].s = b.size; ix2[p].u = Date.now(); chg = true; }
           if (chg) ls.set(IDX, JSON.stringify(ix2));
           log('audio', k, 'updated');
