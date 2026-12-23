@@ -132,7 +132,10 @@ class Page:
 
     def write(self):
         m = DATA.search(self.html)
-        html = self.html[:m.start(2)] + dumps(self.d) + self.html[m.end(2):]
+        body = dumps(self.d)
+        if '<\\/' in m.group(2):
+            body = body.replace('</', '<\\/')
+        html = self.html[:m.start(2)] + body + self.html[m.end(2):]
         (site / self.rel).write_text(html, encoding='utf-8')
 
 
@@ -617,10 +620,10 @@ def entries(P, old):
     segs = [P.get(i) for i in range(len(P.at))]
     st = [e[0] for e in old]
     out = []
-    for a, z in zip(st, st[1:] + [len(segs)]):
+    for a, z, e in zip(st, st[1:] + [len(segs)], old):
         t = re.sub(r'\s+', ' ', ''.join(segs[a:z])).strip()
         if t:
-            out.append([a, t])
+            out.append([a, t] + e[2:])
     return out
 
 
