@@ -33,6 +33,13 @@ for s in cat['series']:
             problems.append(f'{v["p"]}：頁面寫的系列是 {d["series"]}，目錄是 {s["name"]}')
         vols.append((s, v, d))
 
+if (site / 'yaoshi').is_dir():
+    y = subprocess.run([sys.executable, '-I', '-B', str(TOOLS / 'yaoshi.py')] + (['--check'] if CHECK else []) + [str(site)], capture_output=True, text=True)
+    problems += [x[2:] for x in y.stdout.splitlines() if x.startswith('✗ ')]
+    notes += [x for x in y.stdout.splitlines() if x.endswith('已更新')]
+    if y.returncode not in (0, 1) or y.stderr.strip():
+        problems.append('《心經要釋》的檢查沒有跑完：' + y.stderr.strip()[-200:])
+
 listed = {v['p'] for s in cat['series'] for v in s['vols']}
 for s in cat['series']:
     for d in {pathlib.PurePosixPath(v['p']).parent for v in s['vols']}:

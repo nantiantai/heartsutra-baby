@@ -13,6 +13,8 @@ apply-fix.py：校正課文用。在校對模式改好字，按「匯出」再�
 課文保護.json：勾選過的字和有校註的引文，《心經要釋》網頁裡這些字不會被改掉，只列出來。
 校正紀錄.jsonl：每次正式改了哪些字，由工具自己寫，不要手改。
 
+yaoshi.py：《心經要釋》網頁（yaoshi 資料夾）用。改過課文以後，重做那一頁的搜尋，並檢查目錄標題、校註引文和連到各卷的連結還對得上。after-upload.py 會自動叫它，不用另外跑。
+
 TW-Kai.ttf：數位發展部「全字庫正楷體」（TW-Kai），make-kai-font.py 和 make-kai-all.py 用它切出網站用的字檔。
 授權：政府資料開放授權條款－第1版（https://data.gov.tw/license），亦可依 SIL Open Font License 1.1。
 來源：數位發展部 全字庫（https://www.cns11643.gov.tw/）。

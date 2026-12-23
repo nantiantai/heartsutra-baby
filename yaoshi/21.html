@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../manifest.webmanifest?v=5">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=8">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=8">
+<meta name="theme-color" content="#2742c4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="心經寶寶">
+
+<meta name="robots" content="noindex, nofollow">
+<title>心經要釋　三觀妙用、義理分齊</title>
+<!-- og:start -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="心經講記">
+<meta property="og:title" content="心經要釋 三觀妙用、義理分齊">
+<meta property="og:description" content="南天台般若精舍　上開下心法師主講・影片與文字稿同步，聽到哪裡，讀到哪裡">
+<meta property="og:url" content="https://nantiantai.github.io/heartsutra-baby/yaoshi/21.html">
+<meta property="og:image" content="https://nantiantai.github.io/heartsutra-baby/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="南天台般若精舍　上開下心法師主講・影片與文字稿同步，聽到哪裡，讀到哪裡">
+<!-- og:end -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&text=%E3%A0%AD&display=swap" rel="stylesheet">
+<script>(function(){var t='sepia',c='';try{t=localStorage.getItem('xj-theme')||'sepia';c=localStorage.getItem('xj-contrast')||''}catch(e){}if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'gray':'sepia';if(['black','gray','sepia','light','green'].indexOf(t)<0)t='sepia';var d=document.documentElement;d.dataset.theme=t;if(c==='hi')d.dataset.contrast='hi';try{var a=localStorage.getItem('xj-acc');if(/^(pink|amber|gold|green|teal|blue|lav)$/.test(a))d.dataset.acc=a}catch(e){}try{var L=localStorage,w=+L.getItem('xj-warm')||0,m=+L.getItem('xj-dim')||0,h=new Date().getHours();if(L.getItem('xj-warm-auto')==='1')w=(h>=19||h<6)?(w||2):0;if(w)d.dataset.warm=w;if(m)d.dataset.dim=m}catch(e){}})()</script>
+<link rel="stylesheet" href="../assets/reader.css?v=427">
+<style id="kai-pg">@font-face{font-family:"TW-Kai Pg";src:url("../assets/fonts/pg/yaoshi-21-a881ed98.woff") format("woff");font-display:block;unicode-range:U+8DCB}</style>
+<link rel="stylesheet" href="../assets/book.css?v=427">
+<link rel="prefetch" href="22.html">
+</head>
+<body>
+
+<header class="hd"><div class="hd-in">
+  
+  <h1 id="ttl">心經要釋<span class="gap"></span><small>三觀妙用、義理分齊</small></h1>
+  <p class="disc" id="disc"></p>
+</div></header>
+
+<div class="wrap">
+<aside class="side" id="side">
+  <div class="vid"><div id="yt"></div><div class="vmsg" id="vmsg">影片載入中…</div></div>
+  <div class="bar">
+    <span class="now tn" id="now"><b>0:00</b> / --:--</span>
+    <button class="btn" id="fsm" aria-label="字縮小">A−</button>
+    <button class="btn" id="fsp" aria-label="字放大">A＋</button>
+    <button class="btn" id="calb" aria-pressed="false" title="校對時間">校對</button>
+  </div>
+
+  <div class="cal" id="cal" hidden>
+    <div class="row">
+      <button class="btn pri big" id="nextb">標記下一段 ▶</button>
+      <button class="btn" id="back5">倒退 5 秒</button>
+      <button class="btn" id="undo">復原</button>
+    </div>
+    <div class="cnt"><span id="cnt"></span>　<span class="msg" id="msg" role="status"></span></div>
+  </div>
+  <nav class="toc toc-side" id="toc1" aria-label="段落"></nav>
+</aside>
+
+<main class="txt" id="txt">
+  <nav class="toc toc-main" id="toc2" aria-label="段落"></nav>
+  <div class="calx" id="calx" hidden>
+    <p><b>校時間：</b>影片播放中，點文字裡<b>正在講的那一句</b>，就會記下現在的時間；沒點到的句子會自動推算。<b>改錯字：</b>先暫停影片，再點那一句，按「修改文字」。校好的時間和改過的字都存在這台裝置的瀏覽器裡；按「匯出時間表」複製後傳給心經寶寶，就會固定到網站，改字也會存回上面這份 Word。</p>
+    <div class="row">
+      <button class="btn" id="exp">匯出時間表</button>
+      <button class="btn" id="imp">匯入</button>
+      <button class="btn" id="clr">全部清除</button>
+    </div>
+    <div id="io" hidden>
+      <textarea id="iot" spellcheck="false" aria-label="時間表"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn" id="copy">複製</button><button class="btn" id="apply">套用貼上的時間表</button></div>
+    </div>
+  </div>
+  <p class="est" id="est">時間尚未校對：目前反白位置是依字數推估，可能稍有前後。</p>
+  <div id="body"></div>
+</main>
+</div>
+<footer class="ft"><p>影片：<a id="ytl" href="#">在 YouTube 開啟</a>　·　按一下工具列的「點讀」，再點一段文字，影片就從那裡開始播；點完點讀會自動關掉；連點兩下點讀，會一直開著，方便一句一句核對，再按一次就關掉。</p></footer>
+<button class="back" id="backb" hidden>回到播放位置 ↓</button>
+
+<script id="data" type="application/json">{"series":"心經要釋","volName":"三觀妙用、義理分齊","title":"心經要釋　三觀妙用、義理分齊","bio":true,"book":21,"blocks":[{"t":"h","lv":1,"l":"三觀妙用、義理分齊","segs":["〔三觀妙用、義理分齊〕"],"x":110},{"t":"img","src":"../img/46-sanguan.png","alt":"三觀妙用圖","cap":"三觀妙用圖"},{"t":"note","text":"〈一〉〈二〉〈三〉"},{"t":"tb","h":"<table class=\"tb\" style=\"--tw:742px\"><colgroup><col style=\"width:54px\"><col style=\"width:10px\"><col style=\"width:44px\"><col style=\"width:14px\"><col style=\"width:160px\"><col style=\"width:14px\"><col style=\"width:160px\"><col style=\"width:14px\"><col style=\"width:136px\"><col style=\"width:12px\"><col style=\"width:52px\"><col style=\"width:8px\"><col style=\"width:22px\"><col style=\"width:8px\"><col style=\"width:34px\"><\/colgroup><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><\/table>"}],"tp":{"110":{"t":"三觀妙用、義理分齊","p":192,"a38":[],"a46":[[45,1077],[46,0]],"b46":[],"a70":[[69,282]],"a71":[],"a77":[],"n71":1,"n77":1}},"jz":{},"pv":{"href":"20.html","e":182,"name":"附註"},"nx":{"href":"22.html","name":"自跋"}}</script>
+<script src="../assets/eye.js?v=427"></script>
+<script src="../assets/reader.js?v=427"></script>
+<script src="../assets/book.js?v=427"></script>
+</body>
+</html>

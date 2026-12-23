@@ -1,0 +1,117 @@
+(function(){
+const X = window.xjBook; if (!X) return;
+const D = X.D, TOC = [["斌宗大師略傳",1,0,"../bio/binzong.html",""],["斌宗和尚塔銘",1,1,0,""],["序",1,1,33,""],["《心經》全文",1,2,0,""],["總科分判表",1,2,22,""],["前言",1,2,24,""],["般若波羅密多心經",1,2,0,"甲初：經題"],["經題、般若、五種不翻",2,2,48,"",1],["明白真理，認識事實，叫做智慧",2,3,29,"",2],["實相般若、觀照般若、文字般若",2,3,42,"",3],["三般若、三德、三因佛性",2,3,84,"",4],["共般若、不共般若、八部般若",2,3,100,"",5],["一切智、道種智、一切種智",2,3,116,"",6],["四智、轉識成智",2,3,134,"",7],["到底般若是什麼",2,3,153,"",8],["波羅密多",2,3,174,"",9],["般若與波羅密多合攏來講",2,3,203,"",10],["六度、六蔽",2,3,209,"",11],["般若是正行，餘五度是助行",2,3,217,"",12],["心有多種",2,3,242,"",13],["真如心",2,3,257,"",14],["六即",2,3,291,"",15],["中心、心要、七字合攏來講",2,3,300,"",16],["經的意思",2,3,316,"",17],["八字總合起來講",2,3,361,"",18],["經題八字，義有四對",2,3,374,"",19],["唐三藏法師玄奘譯",1,4,0,"甲二：譯人"],["唐、三藏、法師",2,4,1,"",20],["玄奘",2,4,31,"",21],["譯者易也、先後共有八譯",2,4,55,"",22],["正文",1,5,0,"甲三：正文"],["序、正宗、流通三分",2,5,1,"",23],["觀自在菩薩",1,5,20,"丁一：明能觀人"],["怎樣叫觀自在，又名觀世音",2,5,23,"",24],["空觀、假觀、中觀",2,5,61,"",25],["自在亦有三種",2,5,82,"",26],["菩薩、覺有情",2,5,99,"",27],["行深般若波羅密多時",1,6,0,"丁二：明所修行"],["照見五蘊皆空",1,7,0,"丁三：明所觀境"],["虛妄之空、第一義空",2,7,1,"",29],["照見、五蘊",2,7,30,"",30],["色蘊、受蘊、想蘊、行蘊、識蘊",2,7,49,"",31],["五蘊為什麼皆空",2,7,89,"",32],["空的意義",2,7,124,"",33],["是空相，還是空性",2,7,144,"",34],["五蘊無自性故說空",2,7,165,"",35],["五蘊如室，煩惱如門，執著如鎖",2,7,182,"",36],["度一切苦厄",1,8,0,"丁四：明所得益"],["苦苦、壞苦、行苦",2,8,1,"",37],["八苦",2,8,32,"",38],["天上明月、水底月影",2,8,69,"",39],["色不異空，空不異色；色即是空，空即是色",1,9,0,"丁初：遣執"],["舍利子、舍利弗",2,9,2,"",40],["色不異空、空不異色",2,9,21,"",41],["緣起、性空",2,9,33,"",42],["緣起不離真如",2,9,52,"",43],["不異、即是",2,9,73,"",44],["約三觀發揮、色空不二",2,9,85,"",45],["依金製器、知波是水",2,9,124,"",46],["受想行識，亦復如是",2,9,156,"",47],["是諸法空相，不生不滅，不垢不淨，不增不減",1,10,0,"丁二：顯性"],["不生不滅，不垢不淨，不增不減",2,10,1,"",48],["是故空中無色，無受、想、行、識",1,10,60,"己初：破五蘊"],["空中無色，無受、想、行、識",2,10,63,"",49],["無眼、耳、鼻、舌、身、意；無色、聲、香、味、觸、法",1,10,82,"己二：破十二入"],["六根",2,10,83,"",50],["扶塵根、淨色根",2,10,104,"",51],["六塵",2,10,118,"",52],["無字，有兩種說法",2,10,151,"",53],["無眼界，乃至無意識界",1,10,162,"己三：破十八界"],["十八界",2,10,163,"",54],["六識",2,10,187,"",55],["根塵脫粘，識無所寄",2,10,221,"",56],["無無明，亦無無明盡；乃至無老死，亦無老死盡",1,11,0,"己初：破緣覺十二因緣法"],["十二因緣、獨覺、緣覺",2,11,2,"",57],["流轉門、還滅門",2,11,23,"",58],["無明、行、識、名色、六入、觸、受、愛、取、有、生、老死",2,11,43,"",59],["流轉的意思",2,11,119,"",60],["過去因、現在果、現在因、未來果",2,11,164,"",61],["惑、業、苦",2,11,177,"",62],["還滅門、生死的根源",2,11,194,"",63],["斷無明為下手功夫",2,11,238,"",64],["順著生死潮流、逆了生死潮流",2,11,261,"",65],["無無明、亦無無明盡",2,11,277,"",66],["無苦、集、滅、道",1,12,0,"己二：破聲聞四諦法"],["四諦、聲聞",2,12,1,"",67],["苦諦",2,12,16,"",68],["集諦",2,12,31,"",69],["滅諦、道諦",2,12,36,"",70],["世間有漏因果、出世間的無漏因果",2,12,45,"",71],["先說果而後說因、諦是什麼意思",2,12,78,"",72],["三轉法輪",2,12,98,"",73],["初果、二果、三果、四果",2,12,111,"",74],["大乘小乘之分",2,12,120,"",75],["怎樣叫做無苦集滅道",2,12,134,"",76],["四諦法乃為佛教的根本思想",2,12,147,"",77],["四種四諦、四弘誓願",2,12,179,"",78],["無智亦無得",1,13,0,"戊三：破權教菩薩法相"],["權教菩薩、實教菩薩",2,13,23,"",80],["染淨雙亡，凡聖情盡",2,13,54,"",81],["以無所得故",1,14,0,"戊初：明菩薩得斷果"],["無所得",2,14,2,"",82],["有所得、無所得",2,14,27,"",83],["心無罣礙，無罣礙故，無有恐怖",1,14,51,"戊初：明菩薩得斷果"],["罣礙、恐怖",2,14,51,"",84],["遠離顛倒夢想",1,14,74,"戊初：明菩薩得斷果"],["遠離顛倒、四念處",2,14,74,"",85],["夢想",2,14,105,"",86],["究竟涅槃",1,14,126,"戊初：明菩薩得斷果"],["有餘涅槃、無餘涅槃",2,14,126,"",87],["小乘和大乘涅槃的分野",2,14,137,"",88],["性淨涅槃、無住涅槃",2,14,168,"",89],["涅槃、圓寂",2,14,178,"",90],["究竟涅槃",2,14,208,"",91],["三世諸佛，依般若波羅密多故，得阿耨多羅三藐三菩提",1,15,0,"戊二：明諸佛得智果"],["佛陀、覺者",2,15,1,"",92],["自覺、覺他、覺滿",2,15,38,"",93],["無上、正等、正覺",2,15,75,"",94],["空而不空，不空又空",2,15,106,"",95],["故知般若波羅密多，是大神咒",1,16,0,"丙初：出名嘆益"],["有顯有密",2,16,2,"",96],["大神咒、大明咒、無上咒、無等等咒",2,16,30,"",97],["能除一切苦、真實不虛",2,16,49,"",98],["即說咒曰：揭諦揭諦",1,16,71,"丙二：正說咒語"],["凡是咒語，均不可解釋",2,16,72,"",99],["揭諦，華言去也，度也",2,16,93,"",100],["顯即是密，密即是顯",2,16,133,"",101],["結論",1,17,0,""],["本經五重玄義",1,18,0,""],["五重玄義、釋名",2,18,1,"",103],["顯體、明宗",2,18,78,"",104],["論用",2,18,114,"",105],["判教、五時",2,19,1,"",106],["化儀四教",2,19,114,"",107],["化法四教",2,19,172,"",108],["五時八教收攝",2,19,206,"",109],["附註",1,20,0,""],["三觀妙用、義理分齊",1,21,0,"",110],["自跋",1,22,0,""],["開心法師生平簡介",1,0,"../bio/kaixin.html",""]], $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IX = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+let sh = null, back = null;
+const close = () => { if (sh) { sh.remove(); sh = null; document.querySelectorAll('.jk.on').forEach(b => b.classList.remove('on')); if (back) { back.setAttribute('aria-expanded', 'false'); back.focus({ preventScroll: true }); } } };
+const sheet = (ttl, sub, extra, body, from) => {
+  close(); jzClose(); X.closeMenus(); back = from;
+  sh = document.createElement('div'); sh.className = 'ys'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', ttl);
+  sh.innerHTML = `<div class="ys-bg"></div><div class="ys-pn"><div class="ys-hd"><h3>${esc(ttl)}${sub ? `<small>${esc(sub)}</small>` : ''}</h3><button type="button" class="ys-x" aria-label="關閉">${IX}</button></div>${extra}<div class="ys-bd">${body}</div></div>`;
+  document.body.appendChild(sh); if (from) from.setAttribute('aria-expanded', 'true');
+  sh.addEventListener('click', e => { if (e.target.closest('.ys-bg,.ys-x')) close(); });
+  return sh;
+};
+addEventListener('keydown', e => { if (e.key === 'Escape') { close(); jzClose(); } });
+const DIR = { a38: '38', a46: '46', b46: '46', a70: '70', a71: '71', a77: '77' }, p2 = n => String(n).padStart(2, '0');
+const tiles = (k, L, lab) => `<div class="yt">${lab ? `<span>${lab}</span>` : ''}${L.map(([v, s]) => `<a href="../${DIR[k]}/${p2(v)}.html${s ? '#s=' + s : ''}" aria-label="第${v}卷">${v}</a>`).join('')}</div>`;
+const jk = (x, b) => {
+  const t = D.tp[x], row = (n, h) => `<section class="yr"><h4>${n}</h4>${h}</section>`, no = s => `<p class="no">${s}</p>`;
+  b.classList.add('on');
+  sheet(t.t, `書上第 ${t.p} 頁起`, '', [
+    row('心經38卷', t.a38.length ? tiles('a38', t.a38) : no('沒有講到這一段')),
+    row('心經46卷', tiles('a46', t.a46) + (t.b46.length ? tiles('b46', t.b46, '承上啟下') : '')),
+    row('心經70問答', t.a70.length ? tiles('a70', t.a70) : no(+x < 24 ? '從「觀自在菩薩」開始講' : '沒有講到這一段')),
+    row('心經71卷', t.a71.length ? tiles('a71', t.a71) : no('講到這一段的卷還沒上線')),
+    row('心經77卷', t.a77.length ? tiles('a77', t.a77) : no(+x ? '講到這一段的卷還沒上線' : '沒有講到這一段'))
+  ].join(''), b);
+  b.classList.add('on');
+};
+const jp = document.createElement('div'); jp.className = 'jzp'; jp.hidden = true; document.body.appendChild(jp);
+let jb = null;
+function jzClose() { if (jp.hidden) return; jp.hidden = true; document.querySelectorAll('mark.jzq').forEach(m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); m.remove(); p.normalize(); }); jb = null; }
+const quote = (b, q) => { if (q && q.includes('……')) { q.split('……').filter(Boolean).reverse().forEach(x => quote1(b, x)); if (document.querySelector('mark.jzq')) return; } quote1(b, q); };
+const quote1 = (b, q) => {
+  const par = b.closest('p'); if (!par || !q) return;
+  const w = document.createTreeWalker(par, NodeFilter.SHOW_TEXT), ns = []; let n, off = 0, end = -1;
+  while ((n = w.nextNode())) { if (n.parentNode.closest('.jk,.jz')) { if (n.parentNode === b) end = off; continue; } ns.push([n, off]); off += n.length; }
+  const all = ns.map(x => x[0].data).join(''); if (end < 0) end = all.length;
+  let a = all.lastIndexOf(q, end); if (a < 0) { const c = q.replace(/^[「『]|[」』。]+$/g, ''); a = all.lastIndexOf(c, end); if (a < 0) return; q = c; }
+  const z = a + q.length;
+  for (const [t, s] of ns) { const i = Math.max(a, s) - s, j = Math.min(z, s + t.length) - s; if (i >= j || j <= 0 || i >= t.length) continue; let m = t; if (i) m = m.splitText(i); if (j - i < m.length) m.splitText(j - i); const k = document.createElement('mark'); k.className = 'jzq'; m.replaceWith(k); k.appendChild(m); }
+};
+const jz = b => {
+  if (jb === b) return jzClose(); jzClose(); X.closeMenus();
+  const o = D.jz[b.dataset.j]; if (!o) return; jb = b; quote(b, o.q);
+  const strip = s => s.replace(/^「([\s\S]*)」$/, '$1');
+  jp.innerHTML = (o.b ? `<div class="r"><span>書上</span><span>${strip(o.b)}</span></div><div class="r"><span>原典</span><span>${strip(o.o)}</span></div><p>${esc(o.s || '')}` : `<p>${o.o}`) + (o.u ? `${o.s ? '，' : ''}<a href="${esc(o.u)}" target="_blank" rel="noopener">CBETA線上閱讀 ↗</a>` : '') + `</p><button type="button" class="ys-x" aria-label="關閉">${IX}</button>`;
+  jp.hidden = false;
+  const r = b.getBoundingClientRect(), sd = document.querySelector('.side'), sb = sd ? sd.getBoundingClientRect() : { bottom: 0, width: 0 }, ft = document.querySelector('.bk-ft'), fr = document.body.classList.contains('bk-on') && ft ? ft.getBoundingClientRect().top : innerHeight;
+  const top = sb.width > innerWidth * .8 ? Math.max(0, sb.bottom) : 0, low = r.top > (top + fr) / 2;
+  jp.style.top = low ? top + 8 + 'px' : 'auto'; jp.style.bottom = low ? 'auto' : innerHeight - fr + 8 + 'px';
+};
+document.addEventListener('click', e => {
+  const t = e.target, b = t.closest && t.closest('.jk'), z = t.closest && t.closest('.jz');
+  if (b) { e.preventDefault(); e.stopPropagation(); return jk(b.dataset.x, b); }
+  if (z) { e.preventDefault(); e.stopPropagation(); return jz(z); }
+  if (!jp.hidden && (t.closest('.jzp .ys-x') || !jp.contains(t))) { jzClose(); if (t.closest('.txt') && !t.closest('a,button')) { e.preventDefault(); e.stopPropagation(); } }
+}, true);
+const mkb = (id, lab, ic) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.id = id; b.innerHTML = ic; b.title = lab; b.setAttribute('aria-label', lab); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); return b; };
+const tb = mkb('ytoc', '目錄', '<span class="dt-t" aria-hidden="true">目錄</span>'), qb = mkb('yfind', '搜尋整本課文', '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/></svg>');
+tb.className = 'btn dt-b ly-b';
+const kb = mkb('yjk', '講解', '<span class="lgi" aria-hidden="true"></span>'); kb.className = 'btn';
+X.place(tb, kb, qb);
+kb.onclick = e => {
+  e.stopPropagation(); if (sh && back === kb) return close();
+  const x = here(); if (x === null) return X.toast('這一頁沒有對到的講解', 2500); jk(x, kb);
+};
+try { localStorage.setItem('xj-ys', p2(D.book)); } catch (e) {}
+const ST = []; X.segs.forEach((s, i) => { const p = s.parentElement; if (p.id.slice(0, 2) === 'tp' && p.firstElementChild === s) ST.push([i, p.id.slice(2)]); });
+document.querySelectorAll('h3 .jk').forEach(b => { const s = b.parentElement.querySelector('.seg'), i = +s.dataset.i, x = b.dataset.x; if (!ST.some(r => r[1] === x)) ST.push([i, x]); }); ST.sort((a, b) => a[0] - b[0]);
+let jmp = null;
+const mark = s => { jmp = null; setTimeout(() => { const v = X.seen(); let x = null; for (const r of ST) if (r[0] <= s) x = r[1]; if (x !== null && v.includes(s)) jmp = [v[0], x]; }, 450); };
+const here = () => {
+  if (!ST.length) return null; const w = {}; let best = null; if (jmp && X.seen()[0] === jmp[0]) return jmp[1];
+  for (const i of X.seen()) { let x = null; for (const r of ST) if (r[0] <= i) x = r[1]; else break; if (x === null) x = D.x0 != null ? String(D.x0) : ST[0][1]; w[x] = (w[x] || 0) + X.segs[i].textContent.length; }
+  for (const x in w) if (best === null || w[x] > w[best]) best = x; return best;
+};
+window.xjHere = here;
+const hs0 = /[#&]s=(\d+)/.exec(location.hash); if (hs0) setTimeout(() => mark(+hs0[1]), 400);
+const link = (c, s) => c ? `${p2(c)}.html#s=${s}` : s;
+const goto = (c, s) => { if (c === D.book) { close(); history.replaceState(null, '', '#s=' + s); X.go(s); mark(s); return true; } return false; };
+tb.onclick = e => {
+  e.stopPropagation(); if (sh && back === tb) return close();
+  const now = X.now(); let cur = -1; TOC.forEach((r, i) => { if (r[2] && (r[2] < D.book || r[2] === D.book && r[3] <= now)) cur = i; });
+  const hx = here(), hi = hx === null ? -1 : TOC.findIndex(r => r[2] === D.book && String(r[5]) === hx); if (hi >= 0) cur = hi;
+  sheet('《心經要釋》目錄', '', '', `<ul class="yl">${TOC.map((r, i) => `<li><a class="a${r[1]}" href="${link(r[2], r[3])}" data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span>${esc(r[0])}</span>${r[4] ? `<small>${esc(r[4])}</small>` : ''}</a></li>`).join('')}</ul>`, tb);
+  const bd = sh.querySelector('.ys-bd'), c = bd.querySelector('[aria-current]'); if (c) bd.scrollTop = Math.max(0, c.offsetTop - bd.offsetTop - bd.clientHeight * .35);
+  bd.addEventListener('click', e => { const a = e.target.closest('a'); if (a && goto(TOC[+a.dataset.i][2], TOC[+a.dataset.i][3])) e.preventDefault(); });
+};
+let IDX = null, qT = 0;
+qb.onclick = e => {
+  e.stopPropagation(); if (sh && back === qb) return close();
+  sheet('搜尋整本課文', '', '<div class="yq"><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="輸入要找的字" aria-label="要找的字"></div><p class="yq-n" aria-live="polite"></p>', '<div class="yf"></div>', qb);
+  sh.classList.add('full');
+  const box = sh, bd = sh.querySelector('.ys-bd'), out = sh.querySelector('.yf'), inp = sh.querySelector('input'), n = sh.querySelector('.yq-n');
+  const names = c => { const r = TOC.filter(r => r[2] === c && r[1] === 1)[0]; return r ? r[0] : ''; };
+  const secOf = (c, s) => { let l = names(c); for (const r of TOC) if (r[2] === c && r[3] <= s) l = r[0]; return l; };
+  const run = async () => {
+    const q = inp.value.trim();
+    if (!q) { out.innerHTML = n.textContent = ''; return; }
+    if (!IDX) { try { IDX = await fetch('../search/yaoshi.json').then(r => r.json()); } catch (e) { n.textContent = '現在連不上網路，沒辦法搜尋。'; return; } if (inp.value.trim() !== q) return; }
+    const R = IDX.filter(r => r[2].includes(q)); n.textContent = R.length ? `找到 ${R.length} 句` : '課文裡沒有找到，可以少打幾個字。';
+    out.innerHTML = R.slice(0, 200).map(r => { const i = r[2].indexOf(q), a = Math.max(0, i - 16); return `<a href="${link(r[0], r[1])}" data-c="${r[0]}" data-s="${r[1]}"><small>${esc(secOf(r[0], r[1]))}</small>${a ? '…' : ''}${esc(r[2].slice(a, i))}<mark>${esc(q)}</mark>${esc(r[2].slice(i + q.length, i + 60))}</a>`; }).join(''); bd.scrollTop = 0;
+  };
+  inp.addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(run, 200); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(qT); run(); inp.blur(); } });
+  bd.addEventListener('click', e => { const a = e.target.closest('a'); if (a && goto(+a.dataset.c, +a.dataset.s)) e.preventDefault(); });
+  const vv = window.visualViewport, fit = () => { if (!box.isConnected) { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); return; } const k = vv.scale < 1.05 && innerHeight - vv.height > 120; box.classList.toggle('kb', k); if (k) { box.style.setProperty('--vt', vv.offsetTop + 'px'); box.style.setProperty('--vh', vv.height + 'px'); } };
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+  inp.focus({ preventScroll: true });
+};
+const card = (o, c, l, h) => o ? `<a class="vn ${c}" href="${h}"><small>${l}</small><b>${esc(o.name)}</b></a>` : `<span class="vn ${c} vn-none"></span>`;
+const nav = document.createElement('nav'); nav.className = 'vnav'; nav.setAttribute('aria-label', '前一段、下一段');
+nav.innerHTML = `<div class="vn-row">${card(D.pv, 'prev', '‹ 往前', D.pv && D.pv.href)}${card(D.nx, 'next', '接著讀 ›', D.nx && D.nx.href + '#s=0')}</div>`;
+$('txt').appendChild(nav);
+})();
