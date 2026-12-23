@@ -15,7 +15,7 @@ const sheet = (ttl, sub, extra, body, from) => {
 };
 addEventListener('keydown', e => { if (e.key === 'Escape') { close(); jzClose(); } });
 const DIR = { a38: '38', a46: '46', b46: '46', a70: '70', a71: '71', a77: '77' }, p2 = n => String(n).padStart(2, '0');
-const tiles = (k, L, lab) => `<div class="yt">${lab ? `<span>${lab}</span>` : ''}${L.map(([v, s]) => `<a href="../${DIR[k]}/${p2(v)}.html${s ? '#s=' + s : ''}" aria-label="第${v}卷">${v}</a>`).join('')}</div>`;
+const tiles = (k, L, lab) => `<div class="yt">${lab ? `<span>${lab}</span>` : ''}${L.map(([v, s]) => `<a href="../${DIR[k]}/${p2(v)}.html#s=${s}" aria-label="第${v}卷">${v}</a>`).join('')}</div>`;
 const jk = (x, b) => {
   const t = D.tp[x], row = (n, h) => `<section class="yr"><h4>${n}</h4>${h}</section>`, no = s => `<p class="no">${s}</p>`;
   b.classList.add('on');
