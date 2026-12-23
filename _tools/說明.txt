@@ -6,6 +6,13 @@
 
 after-upload.py 會：檢查首頁目錄和各卷頁面對得上；算出每卷音檔名稱寫進 音檔對照表.txt；確認首頁「下載N卷」讀得到音檔名稱；心經70問答新卷補上 assets/vdur.json；跑 add-og.py（分享預覽）、make-kai-font.py（楷體字檔）和 make-kai-all.py（全字庫楷體備用字檔，給手機上自己打的少見字用）；檢查網站每個字都有楷體字檔，並列出 Word 造字或亂碼；版本號加一。不會碰 git。
 
+apply-fix.py：校正課文用。在校對模式改好字，按「匯出」再按「複製」，把那一段存成文字檔，就能把同一句課文出現的頁面一次改好。
+  python3 -I -B _tools/apply-fix.py 檔案 --try   先試算，列出每一處舊字→新字，不改檔
+  python3 -I -B _tools/apply-fix.py 檔案         正式改，最後自動跑 after-upload.py
+會改：那一卷；其他卷和《心經要釋》網頁裡頁碼相同的同一句本文；段落起訖句；搜尋；句子時間、併句、分段、附註、頁碼行號。講記裡的字只改那一卷。原本的字對不上的地方不改，列在「要請您看的地方」。
+課文保護.json：勾選過的字和有校註的引文，《心經要釋》網頁裡這些字不會被改掉，只列出來。
+校正紀錄.jsonl：每次正式改了哪些字，由工具自己寫，不要手改。
+
 TW-Kai.ttf：數位發展部「全字庫正楷體」（TW-Kai），make-kai-font.py 和 make-kai-all.py 用它切出網站用的字檔。
 授權：政府資料開放授權條款－第1版（https://data.gov.tw/license），亦可依 SIL Open Font License 1.1。
 來源：數位發展部 全字庫（https://www.cns11643.gov.tw/）。

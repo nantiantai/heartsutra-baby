@@ -1,0 +1,694 @@
+import datetime, difflib, hashlib, json, pathlib, re, subprocess, sys
+
+TOOLS = pathlib.Path(__file__).resolve().parent
+VALUED = ('--only', '--site', '--out')
+argv, opt, args = sys.argv[1:], {}, []
+while argv:
+    a = argv.pop(0)
+    if a in VALUED:
+        if not argv:
+            sys.exit(f'{a} 後面要接內容')
+        opt[a] = argv.pop(0)
+    elif a.startswith('--'):
+        opt[a] = True
+    else:
+        args.append(a)
+unknown = set(opt) - {'--only', '--site', '--out', '--try', '--no-finish'}
+if unknown:
+    sys.exit('不認得這個選項：' + '、'.join(sorted(unknown)))
+TRY = '--try' in opt
+site = pathlib.Path(opt.get('--site', TOOLS.parent)).resolve()
+if not (site / 'index.html').exists() or not (site / 'assets/reader.js').exists():
+    sys.exit(f'找不到網站：{site}')
+TOOLS = site / '_tools'
+only = set(opt['--only'].split(',')) if '--only' in opt else None
+raw = pathlib.Path(args[0]).read_text(encoding='utf-8-sig') if args else sys.stdin.read()
+
+DATA = re.compile(r'(<script id="data"[^>]*>)(.*?)(</script>)', re.S)
+CAT = re.compile(r'(<script id="catalog"[^>]*>)(.*?)(</script>)', re.S)
+MKS = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵㊶㊷㊸㊹㊺㊻㊼㊽㊾㊿'
+OPEN = '「『（《〈【［'
+CLOSE = '」』）》〉】］'
+dumps = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+vis = lambda s: ''.join(s.split())
+today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime('%Y-%m-%d %H:%M')
+
+recheck = {}
+changed, later, kept, look, log, times = [], [], [], [], [], []
+
+
+class Page:
+    def __init__(self, rel):
+        self.rel = rel
+        self.html = (site / rel).read_text(encoding='utf-8')
+        m = DATA.search(self.html)
+        self.d = json.loads(m.group(2)) if m else None
+        self.dirty = False
+        if self.d is None:
+            return
+        d = self.d
+        self.dir = rel.split('/')[0]
+        self.book = bool(d.get('book'))
+        self.name = d.get('series', '') + ' ' + (f'第{d["vol"]}卷' if isinstance(d.get('vol'), int) else str(d.get('volName') or d.get('vol') or ''))
+        self.index()
+
+    def index(self):
+        self.at, self.items = [], []
+        for bi, b in enumerate(self.d['blocks']):
+            if b['t'] == 'text':
+                for k in (0, 1):
+                    self.items.append({'b': b, 'ref': b['ref'], 'kind': 'ref', 'k': k, 'seg0': None})
+                continue
+            if 'segs' in b:
+                parts = [(b, 'segs')]
+            elif 'items' in b:
+                parts = [(it, 'segs' if 'segs' in it else 'text') for it in b['items'] if 'segs' in it or it.get('k') == 'tbl']
+            else:
+                parts = []
+            for it, key in parts:
+                if b['t'] == 'ben':
+                    self.items.append({'b': b, 'ref': b['ref'], 'kind': key, 'it': it, 'seg0': len(self.at)})
+                for q in range(len(it['segs']) if key == 'segs' else 1):
+                    self.at.append((it, key, q, bi, b['t']))
+            if b['t'] == 'ben':
+                for k in (0, 1):
+                    self.items.append({'b': b, 'ref': b['ref'], 'kind': 'ref', 'k': k, 'seg0': None})
+
+    def get(self, i):
+        it, key, q = self.at[i][:3]
+        return it['segs'][q] if key == 'segs' else it['text']
+
+    def put(self, i, s):
+        it, key, q = self.at[i][:3]
+        if key == 'segs':
+            it['segs'][q] = s
+        else:
+            it['text'] = s
+        self.dirty = True
+
+    def item_of(self, i):
+        for x in self.items:
+            if x['seg0'] is not None and x['seg0'] <= i < x['seg0'] + (len(x['it']['segs']) if x['kind'] == 'segs' else 1):
+                return x
+
+    def item_text(self, x):
+        if x['kind'] == 'ref':
+            return x['b']['ref'][x['k']].split('｜')[0]
+        return ''.join(x['it']['segs']) if x['kind'] == 'segs' else x['it']['text']
+
+    def splice(self, x, p, n, b):
+        if x['kind'] == 'ref':
+            head, tail = (x['b']['ref'][x['k']].split('｜', 1) + [None])[:2]
+            lst = [head]
+        elif x['kind'] == 'text':
+            lst = [x['it']['text']]
+        else:
+            lst = x['it']['segs']
+        pos = [(s, c) for s, t in enumerate(lst) for c, ch in enumerate(t) if not ch.isspace()]
+        if n:
+            s0, c0 = pos[p]
+        elif p == 0:
+            s0, c0 = pos[0]
+        elif p < len(pos) and b[:1] in OPEN:
+            s0, c0 = pos[p]
+        else:
+            s0, c0 = pos[p - 1][0], pos[p - 1][1] + 1
+        out = [list(t) for t in lst]
+        for s, c in pos[p:p + n]:
+            out[s][c] = ''
+        if n:
+            out[s0][c0] = b
+        else:
+            out[s0].insert(c0, b)
+        new = [''.join(t) for t in out]
+        if x['kind'] == 'ref':
+            x['b']['ref'][x['k']] = new[0] + ('｜' + tail if tail is not None else '')
+        elif x['kind'] == 'text':
+            x['it']['text'] = new[0]
+        else:
+            x['it']['segs'][:] = new
+        self.dirty = True
+        return s0 + (x['seg0'] or 0) if x['kind'] != 'ref' else None
+
+    def write(self):
+        m = DATA.search(self.html)
+        html = self.html[:m.start(2)] + dumps(self.d) + self.html[m.end(2):]
+        (site / self.rel).write_text(html, encoding='utf-8')
+
+
+pages = {}
+
+
+def page(rel):
+    if rel not in pages:
+        pages[rel] = Page(rel)
+    return pages[rel]
+
+
+all_rel = sorted(p.relative_to(site).as_posix() for p in site.glob('*/*.html') if not p.parent.name.startswith(('_', '.')))
+for r in all_rel:
+    page(r)
+live = [p for p in pages.values() if p.d]
+by_video = {p.d['video']: p for p in live if p.d.get('video')}
+
+
+def short(s, n=26):
+    s = vis(s)
+    return s if len(s) <= n else s[:n] + '…'
+
+
+def pg(ref):
+    a = re.search(r'(\d+)頁\s*(\d+)行', ref[0])
+    b = re.search(r'(\d+)頁\s*(\d+)行', ref[1])
+    return (int(a.group(1)), int(b.group(1))) if a and b else None
+
+
+GUESS = {}
+
+
+def pages_of(x):
+    r = pg(x['ref'])
+    return r or GUESS.get(id(x['b']))
+
+
+def refname(ref):
+    r = pg(ref)
+    return '' if not r else (f'課本{r[0]}頁' if r[0] == r[1] else f'課本{r[0]}–{r[1]}頁')
+
+
+def guess():
+    known = [(pg(x['ref']), vis(P.item_text(x))) for P in live for x in P.items if x['kind'] != 'ref' and pg(x['ref'])]
+    for P in live:
+        for x in P.items:
+            if x['kind'] == 'ref' or pg(x['ref']):
+                continue
+            t = vis(P.item_text(x))
+            for k in range(0, max(1, len(t) - 14), 7):
+                r = [q for q, u in known if len(t) >= 8 and t[k:k + 14] in u]
+                if r:
+                    old = GUESS.get(id(x['b']), r[0])
+                    GUESS[id(x['b'])] = (min(old[0], r[0][0]), max(old[1], r[0][1]))
+
+
+guess()
+
+
+def ops(o, n, both=False):
+    out = []
+    for t, p, q, r, u in difflib.SequenceMatcher(None, o, n, autojunk=False).get_opcodes():
+        if t == 'equal':
+            continue
+        if out and p - out[-1][1] <= 1:
+            out[-1][1], out[-1][3] = q, u
+        else:
+            out.append([p, q, r, u])
+    if both:
+        return [(o[max(0, p - 40):p], n[max(0, r - 40):r], o[p:q], n[r:u], o[q:q + 40], n[u:u + 40]) for p, q, r, u in out]
+    return [(n[max(0, r - 40):r], o[p:q], n[r:u], o[q:q + 40]) for p, q, r, u in out]
+
+
+def suffix(a, b):
+    k = 0
+    while k < len(a) and k < len(b) and a[-1 - k] == b[-1 - k]:
+        k += 1
+    return k
+
+
+def prefix(a, b):
+    k = 0
+    while k < len(a) and k < len(b) and a[k] == b[k]:
+        k += 1
+    return k
+
+
+CTX = 6
+
+
+def find(T, pre, mid, post):
+    hits = []
+    starts = range(len(T) + 1) if not mid else [m.start() for m in re.finditer('(?=' + re.escape(mid) + ')', T)]
+    for p in starts:
+        L, R = suffix(pre, T[:p]), prefix(post, T[p + len(mid):])
+        cutL = L == p or T[:p - L].endswith('……') or L == len(pre)
+        cutR = p + len(mid) + R == len(T) or T[p + len(mid) + R:].startswith('……') or R == len(post)
+        if (L >= CTX or cutL) and (R >= CTX or cutR) and L + len(mid) + R >= 8 and L + R >= 5:
+            hits.append((p, L + R))
+    if len(hits) > 1:
+        best = max(h[1] for h in hits)
+        top = [h for h in hits if h[1] == best]
+        if len(top) == 1 and best >= 2 * CTX and all(h[1] < best - 4 for h in hits if h != top[0]):
+            hits = top
+    return [h[0] for h in hits]
+
+
+def near(T, pre, post, n):
+    if len(pre) < CTX or len(post) < CTX:
+        return None
+    i = T.find(pre[-CTX:])
+    while i >= 0:
+        j = T.find(post[:CTX], i + CTX)
+        if 0 <= j - i - CTX <= n + 8:
+            return T[i + CTX:j]
+        i = T.find(pre[-CTX:], i + 1)
+    return None
+
+
+pf = TOOLS / '課文保護.json'
+PROTECT = json.loads(pf.read_text(encoding='utf-8')) if pf.exists() else []
+
+
+def guarded(T, p, n):
+    for g in PROTECT:
+        w = g['w']
+        k = T.find(g.get('p', '') + w + g.get('q', ''))
+        while k >= 0:
+            a = k + len(g.get('p', ''))
+            z = a + len(w)
+            if (p < z and p + n > a) or (n == 0 and a <= p <= z) or (not w and p <= a <= p + n):
+                return g
+            k = T.find(g.get('p', '') + w + g.get('q', ''), k + 1)
+    return None
+
+
+def note(pageobj, i, old, new, kind, ref='', pre='', post='', first=''):
+    e = {'d': today, 'p': pageobj.rel, 'i': i, 'k': kind, 'pre': pre[-20:], 'old': old, 'new': new, 'post': post[:20]}
+    if ref:
+        e['ref'] = ref
+    if first:
+        e['from'] = first
+    log.append(e)
+
+
+def show(pre, a, b, post):
+    return f'「{pre[-8:]}【{a or "（空）"}→{b or "（刪掉）"}】{post[:8]}」'
+
+
+def unsure(P, y, pres, b, posts, line):
+    look.append(line)
+    recheck.setdefault(line, []).append((P, y, pres, b, posts))
+
+
+def spread(src, x, before, after, done):
+    pr = pages_of(x)
+    for pre0, pre, a, b, post, post2 in ops(before, after, True):
+        for P in live:
+            if P.dir != src.dir and only is not None and P.dir not in only:
+                continue
+            for y in P.items:
+                if P is src and y is x:
+                    continue
+                r = pages_of(y)
+                over = bool(pr and r and r[0] <= pr[1] and pr[0] <= r[1])
+                T = vis(P.item_text(y))
+                hit = nh = []
+                for u in dict.fromkeys((pre, pre0)):
+                    hit = hit or (find(T, u, a, post) if a or over else [])
+                    nh = nh or find(T, u, b, post) or (find(T, u, b, post2) if not hit else [])
+                where = f'{P.name}（{refname(y["ref"])}）'
+                if nh and not (a and hit and len(a) > len(b)):
+                    if over and y['kind'] != 'ref':
+                        done.append((where, '已經是新的字', show(pre, a, b, post)))
+                    continue
+                if not over:
+                    if hit and y['kind'] != 'ref' and len(a) + len(pre) + len(post) > 12:
+                        unsure(P, y, (pre, pre0), b, (post, post2), (where, '別的頁也有同樣的句子，沒有改', show(pre, a, b, post)))
+                    continue
+                if len(hit) == 1:
+                    p = hit[0]
+                    if not a and b and all(c in CLOSE for c in b) and (p == 0 or T[:p].endswith('……')):
+                        continue
+                    g = guarded(T, p, len(a)) if P.book else None
+                    if g:
+                        kept.append((where, g.get('t', '保護的字'), show(pre, a, b, post)))
+                        continue
+                    i = P.splice(y, p, len(a), b)
+                    if y['kind'] == 'ref':
+                        note(P, None, a, b, '起訖句', refname(y['ref']), T[:p], T[p + len(a):] + vis(y['ref'][y['k']].split('｜')[-1]), src.rel)
+                        if y['b']['t'] == 'text':
+                            done.append((where, '一起改好', show(T[:p], a, b, T[p + len(a):])))
+                    else:
+                        note(P, i, a, b, '本文', refname(y['ref']), T[:p], T[p + len(a):], src.rel)
+                        done.append((where, '一起改好', show(T[:p], a, b, T[p + len(a):])))
+                elif len(hit) > 1:
+                    unsure(P, y, (pre, pre0), b, (post, post2), (where, f'同一段裡有{len(hit)}個地方一樣，不知道是哪一個', show(pre, a, b, post)))
+                elif y['kind'] != 'ref':
+                    w = near(T, pre, post, len(a))
+                    if w is None:
+                        w = near(T, pre0, post, len(a))
+                    if w is None and P.dir in ('46',) or w is None and P.book:
+                        if (len(pre0[-36:-16]) >= 12 and pre0[-36:-16] in T) or (len(post[16:36]) >= 12 and post[16:36] in T):
+                            unsure(P, y, (pre, pre0), b, (post, post2), (where, '前後的字不一樣，找不到確定的位置，沒有改', show(pre, a, b, post)))
+                    if w is not None:
+                        if P.book and guarded(T, T.find(w + post[:CTX]), len(w)):
+                            kept.append((where, f'那邊原本的字不一樣，寫的是「{w}」，沒有改', show(pre, a, b, post)))
+                        else:
+                            unsure(P, y, (pre, pre0), b, (post, post2), (where, f'那邊原本的字不一樣，寫的是「{w}」，沒有改', show(pre, a, b, post)))
+        for P in live:
+            if only is not None and P.dir not in only:
+                continue
+            for n, t in enumerate(P.d.get('notes') or []):
+                if '要釋' in t and a and find(vis(t), pre, a, post):
+                    look.append((f'{P.name} 附註{MKS[n]}', '附註引用了這一句，沒有改', show(pre, a, b, post)))
+
+
+def edit(P, pairs, label):
+    ok, again, miss, same = {}, {}, 0, 0
+    N = len(P.at)
+    for i, (old, new) in sorted(pairs.items()):
+        if not 0 <= i < N:
+            miss += 1
+            look.append((P.name, f'第{i}段不存在（網頁可能重新上傳過）', show('', old, new, '')))
+        elif P.get(i) == old:
+            ok[i] = new
+        elif P.get(i) == new:
+            same += 1
+            again[i] = old
+        else:
+            miss += 1
+            look.append((P.name, f'網頁上這一段現在是「{short(P.get(i))}」，跟複製的原文不同，沒有改', show('', old, new, '')))
+    runs, items = [], {}
+    for i in sorted(ok):
+        bt = P.at[i][4]
+        if bt == 'ben':
+            x = P.item_of(i)
+            items.setdefault(id(x), (x, vis(P.item_text(x)), []))[2].append(i)
+        elif runs and runs[-1][-1] == i - 1:
+            runs[-1].append(i)
+        else:
+            runs.append([i])
+    for r in runs:
+        lo, hi = max(0, r[0] - 6), min(N, r[-1] + 7)
+        pre, post = ''.join(P.get(k) for k in range(lo, r[0])), ''.join(P.get(k) for k in range(r[-1] + 1, hi))
+        o, n = ''.join(P.get(k) for k in r), ''.join(ok[k] for k in r)
+        for a, b, c, e in ops(vis(o), vis(n)):
+            note(P, r[0], b, c, '講解', '', vis(pre) + a, e + vis(post))
+        for k in r:
+            P.put(k, ok[k])
+        changed.append((P.name, f'講解 第{r[0]}段', [show(vis(pre) + a, b, c, e + vis(post)) for a, b, c, e in ops(vis(o), vis(n))] or ['只是把字移到前後句'], []))
+    jobs = []
+    for x, before, ks in items.values():
+        for k in ks:
+            P.put(k, ok[k])
+        after = vis(P.item_text(x))
+        done = []
+        for a, b, c, e in ops(before, after):
+            note(P, ks[0], b, c, '本文', refname(x['ref']), a, e)
+        changed.append((P.name, f'本文（{refname(x["ref"])}）', [show(a, b, c, e) for a, b, c, e in ops(before, after)] or ['字沒有變，只動了空格，或把字移到前後句'], done))
+        jobs.append((x, before, after, done))
+    past = {}
+    for i in again:
+        if P.at[i][4] == 'ben':
+            x = P.item_of(i)
+            if id(x) not in items:
+                past.setdefault(id(x), (x, []))[1].append(i)
+    for x, ks in past.values():
+        n = len(x['it']['segs']) if x['kind'] == 'segs' else 1
+        before = vis(''.join(again.get(k, P.get(k)) for k in range(x['seg0'], x['seg0'] + n)))
+        done = []
+        later.append((P.name, f'本文（{refname(x["ref"])}）', ['先前已經改好，再對一次其他地方'], done))
+        jobs.append((x, before, vis(P.item_text(x)), done))
+    return jobs, miss, same
+
+
+def structure(P, o):
+    d, N = P.d, len(P.at)
+    bl = d['blocks']
+    out = []
+    pm = {int(k) for k in o.get('pm') or []}
+    ps = {int(k) for k in o.get('ps') or []}
+    did = [0, 0]
+    k = 0
+    for bi, b in enumerate(bl):
+        n = sum(1 for a in P.at if a[3] == bi) if (pm or ps) else 0
+        if b['t'] == 'p' and n:
+            cuts = [q for q in range(1, n) if k + q in ps]
+            parts, z = [], 0
+            for c in cuts + [n]:
+                parts.append(dict(b, segs=b['segs'][z:c]))
+                z = c
+            did[1] += len(cuts)
+            if k in pm and k not in ps and out and out[-1]['t'] == 'p':
+                out[-1] = dict(out[-1], segs=out[-1]['segs'] + parts[0]['segs'])
+                parts = parts[1:]
+                did[0] += 1
+            out += parts
+        else:
+            out.append(b)
+        k += n
+    if any(did):
+        d['blocks'] = out
+        P.index()
+        P.dirty = True
+        times.append(f'{P.name}：合併段落 {did[0]} 處，分段 {did[1]} 處')
+
+
+def timing(P, o):
+    d, N = P.d, len(P.at)
+    a = {int(k): float(v) for k, v in (o.get('a') or {}).items() if 0 <= int(k) < N}
+    j = sorted({int(k) for k in o.get('j') or [] if 0 < int(k) < N})
+    x = sorted({int(k) for k in o.get('x') or [] if 0 <= int(k) < N})
+    old = {int(k): v for k, v in (d.get('sync') or {}).items()}
+    js, xs, msg = set(j), set(x), []
+    lost = [k for k in old if k not in a and k not in js and k not in xs]
+    new = {k: (int(v) if v == int(v) else v) for k, v in a.items()}
+    for k in lost:
+        new[k] = old[k]
+    diff = sum(1 for k in new if old.get(k) != new[k]) + sum(1 for k in old if k not in new)
+    if diff:
+        d['sync'] = {str(k): new[k] for k in sorted(new)}
+        msg.append(f'句子時間 {len(old)} → {len(new)} 個')
+    if 'j' in o and j != sorted(d.get('joins') or []):
+        msg.append(f'併句 {len(d.get("joins") or [])} → {len(j)}')
+        d['joins'] = j
+    if x != sorted(d.get('excl') or []) and ('x' in o or d.get('excl')):
+        msg.append(f'不放逐字幕 {len(d.get("excl") or [])} → {len(x)}')
+        if x or 'excl' in d:
+            d['excl'] = x
+    if lost:
+        msg.append(f'網頁上有 {len(lost)} 個時間點不在這次複製的內容裡，保留網頁的（要刪請說）')
+    if msg:
+        P.dirty = P.dirty or diff > 0 or len(msg) > (1 if lost else 0)
+        times.append(f'{P.name}：' + '，'.join(msg))
+
+
+def notes(P, n):
+    d = P.d
+    cur = {}
+    for i, t in enumerate(d.get('notes') or []):
+        m = re.match(r'^([' + MKS + r'])\s*[：:]\s*(.*)$', t, re.S)
+        cur[m.group(1) if m else MKS[i]] = m.group(2) if m else t
+    want = dict(cur)
+    want.update({k: v for k, v in (n or {}).items() if k in MKS and isinstance(v, str) and v.strip()})
+    if not want:
+        return
+    order = []
+    for i in range(len(P.at)):
+        for c in P.get(i):
+            if c in want and c not in order:
+                order.append(c)
+    other = {c for i in range(len(P.at)) for c in P.get(i) if c in MKS and c not in want}
+    ren = {c: MKS[k] for k, c in enumerate(order)}
+    if other & set(ren.values()):
+        ren = {c: c for c in order}
+    out = [f'{ren[c]}：{want[c]}' for c in order]
+    if out == (d.get('notes') or []):
+        return
+    if any(k != v for k, v in ren.items()):
+        for i in range(len(P.at)):
+            s = P.get(i)
+            t = ''.join(ren.get(c, c) for c in s)
+            if s != t:
+                P.put(i, t)
+    d['notes'] = out
+    P.dirty = True
+    times.append(f'{P.name}：附註 {len(cur)} → {len(out)} 則')
+    for c in order:
+        if cur.get(c) != want[c]:
+            log.append({'d': today, 'p': P.rel, 'i': next(i for i in range(len(P.at)) if ren[c] in P.get(i)), 'k': '附註', 'old': cur.get(c, ''), 'new': want[c], 'mark': ren[c]})
+    for c in cur:
+        if c not in order:
+            log.append({'d': today, 'p': P.rel, 'i': None, 'k': '附註', 'old': cur[c], 'new': '', 'mark': c})
+
+
+def refs(P, r):
+    bs = [b for b in P.d['blocks'] if b['t'] in ('text', 'ben')]
+    n = 0
+    for k, v in (r or {}).items():
+        i = int(k) - 1
+        if not (0 <= i < len(bs)) or not isinstance(v, list) or len(v) != 4 or not all(isinstance(q, int) and 0 < q < 10000 for q in v):
+            look.append((P.name, '本文頁碼行號', f'第{k}段的資料不對，沒有改'))
+            continue
+        for h in (0, 1):
+            t = re.sub(r'\d+頁(\s*)\d+行', lambda m: f'{v[h * 2]:02d}頁{m.group(1)}{v[h * 2 + 1]:02d}行', bs[i]['ref'][h], count=1)
+            if t != bs[i]['ref'][h]:
+                bs[i]['ref'][h] = t
+                n += 1
+    if n:
+        P.dirty = True
+        times.append(f'{P.name}：本文頁碼行號改了 {n} 處')
+
+
+def inputs(text):
+    dec, i, out = json.JSONDecoder(), 0, []
+    text = text.replace('\u00a0', ' ')
+    while True:
+        m = re.search(r'[\[{]', text[i:])
+        if not m:
+            return out
+        i += m.start()
+        try:
+            o, e = dec.raw_decode(text, i)
+        except ValueError:
+            i += 1
+            continue
+        if isinstance(o, dict) and 'v' in o and 'a' in o:
+            out.append(o)
+            i = e
+        elif isinstance(o, dict) and isinstance(o.get('changes'), list):
+            out += o['changes']
+            i = e
+        elif isinstance(o, list) and o and all(isinstance(q, dict) and 'old' in q for q in o):
+            out += o
+            i = e
+        else:
+            i += 1
+
+
+found = inputs(raw)
+if not found:
+    sys.exit('貼上的內容裡沒有校正資料。請在校對模式按「匯出」再按「複製」，把整段貼上（開頭是 {"v":）。')
+
+work = []
+listed = {}
+for o in found:
+    if 'v' in o and 'a' in o:
+        P = by_video.get(o['v'])
+        if not P:
+            look.append(('（找不到卷）', f'影片編號 {o["v"]} 不在網站上', ''))
+            continue
+        jobs, miss, same = edit(P, {int(k): v for k, v in (o.get('t') or {}).items() if isinstance(v, list) and len(v) == 2}, '')
+        work.append((P, jobs))
+        if same:
+            times.append(f'{P.name}：有 {same} 句先前已經改好')
+        if miss:
+            times.append(f'{P.name}：有 {miss} 句跟網頁對不起來，所以句子時間、併句、分段都先不動，請人看過再處理')
+        else:
+            timing(P, o)
+            refs(P, o.get('r'))
+            notes(P, o.get('n'))
+            if o.get('pm') or o.get('ps'):
+                work[-1] = (P, jobs, o)
+    else:
+        if 'note' in o:
+            P = page(o.get('p') or f'{o["series"]}/{int(o["vol"]):02d}.html')
+            c, L = MKS[int(o['note']) - 1], P.d.get('notes') or []
+            hit = [i for i, t in enumerate(L) if t.startswith(c) and t.count(o['old']) == 1]
+            if len(hit) != 1:
+                look.append((f'{P.name} 附註{c}', '找不到要改的字，沒有改', show('', o['old'], o['new'], '')))
+                continue
+            was = L[hit[0]]
+            L[hit[0]] = was.replace(o['old'], o['new'])
+            P.dirty = True
+            log.append({'d': today, 'p': P.rel, 'i': None, 'k': '附註', 'pre': '', 'old': was[2:], 'new': L[hit[0]][2:], 'post': '', 'mark': c})
+            changed.append((P.name, f'附註{c}', [show('', o['old'], o['new'], '')], []))
+            continue
+        rel = o.get('p') or f'{o.get("series", "46")}/{int(o["vol"]):02d}.html'
+        listed.setdefault(rel, {})[int(o['seg'])] = (o['old'], o['new'])
+for rel, pairs in listed.items():
+    jobs, miss, same = edit(page(rel), pairs, '')
+    if same:
+        times.append(f'{page(rel).name}：有 {same} 處先前已經改好')
+    work.append((page(rel), jobs))
+
+for w in work:
+    for x, before, after, done in w[1]:
+        spread(w[0], x, before, after, done)
+look[:] = [x for x in look if not (x in recheck and all(any(find(vis(P.item_text(y)), u, b, v) for u in pres for v in posts) for P, y, pres, b, posts in recheck[x]))]
+for w in work:
+    if len(w) > 2:
+        structure(w[0], w[2])
+
+touched = [P for P in live if P.dirty]
+idx = (site / 'index.html').read_text(encoding='utf-8')
+cat = json.loads(CAT.search(idx).group(2))
+
+
+def entries(P, old):
+    segs = [P.get(i) for i in range(len(P.at))]
+    st = [e[0] for e in old]
+    out = []
+    for a, z in zip(st, st[1:] + [len(segs)]):
+        t = re.sub(r'\s+', ' ', ''.join(segs[a:z])).strip()
+        if t:
+            out.append([a, t])
+    return out
+
+
+stale = []
+for s in cat['series']:
+    f = site / 'search' / (s['id'] + '.json')
+    if not f.exists():
+        continue
+    t = f.read_text(encoding='utf-8')
+    mine = {P.rel: P for P in touched}
+    if any(v['p'] in mine for v in s['vols']):
+        j = json.loads(t)
+        for v in j['vols']:
+            if v['p'] in mine:
+                v['s'] = entries(mine[v['p']], v['s'])
+        t = dumps(j) + ('\n' if t.endswith('\n') else '')
+        if not TRY:
+            f.write_text(t, encoding='utf-8')
+    sv = hashlib.md5(t.encode('utf-8')).hexdigest()[:8]
+    if s.get('sv') != sv:
+        stale.append(s['name'])
+        s['sv'] = sv
+    for v in s['vols']:
+        if v['p'] in mine:
+            P = mine[v['p']]
+            js = set(P.d.get('joins') or [])
+            heads = sum(1 for i in range(len(P.at)) if i == 0 or i not in js)
+            if 'c' in v:
+                v['c'] = round(len(P.d.get('sync') or {}) / heads, 3)
+
+if not TRY and (touched or stale):
+    for P in touched:
+        auto = P.d.get('auto')
+        if auto is not None and len(auto) != len(P.at):
+            sys.exit(f'{P.rel}：句數變了（{len(auto)} → {len(P.at)}），停下來，沒有寫入')
+    for P in touched:
+        P.write()
+    m = CAT.search(idx)
+    (site / 'index.html').write_text(idx[:m.start(2)] + dumps(cat) + idx[m.end(2):], encoding='utf-8')
+    if log:
+        with open(TOOLS / '校正紀錄.jsonl', 'a', encoding='utf-8') as fh:
+            fh.write(''.join(dumps(e) + '\n' for e in log))
+
+uniq = lambda L: list(dict.fromkeys(L))
+for c in later:
+    c[3][:] = [d for d in c[3] if d[1] == '一起改好']
+changed += [c for c in later if any(d[1] == '一起改好' for d in c[3])]
+R = []
+R.append(('（試算，沒有改檔）' if TRY else '') + f'改了 {len(changed) - sum(1 for c in changed if c in later)} 段，一起改到其他地方 {sum(1 for c in changed for d in c[3] if d[1] == "一起改好")} 處。')
+for name, kind, shows, done in changed:
+    R.append(f'\n・{name} {kind}')
+    R += ['    ' + s for s in shows]
+    R += [f'    → {w} {what} {s}' for w, what, s in uniq(done)]
+if times:
+    R.append('\n時間、附註和段落：')
+    R += ['・' + t for t in times]
+if kept:
+    R.append('\n勾選過的字和校註，保留沒有改：')
+    R += [f'・{w}：{k} {s}' for w, k, s in uniq(kept)]
+if look:
+    R.append('\n要請您看的地方（沒有改）：')
+    R += [f'・{w}：{k} {s}' for w, k, s in uniq(look)]
+R.append('\n改到的頁面：' + ('、'.join(P.rel for P in touched) or '沒有'))
+print('\n'.join(R))
+if '--out' in opt:
+    pathlib.Path(opt['--out']).write_text(dumps({'changed': changed, 'kept': uniq(kept), 'look': uniq(look), 'times': times, 'log': log, 'pages': [P.rel for P in touched]}), encoding='utf-8')
+if not TRY and touched and '--no-finish' not in opt:
+    print('\n收尾工具：')
+    sys.stdout.flush()
+    r = subprocess.run([sys.executable, '-I', '-B', str(TOOLS / 'after-upload.py'), str(site)])
+    sys.exit(r.returncode)
