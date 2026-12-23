@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='414',k=0;XJU.search='?p='+V;function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||document.body.classList.contains('calmode')||document.body.classList.contains('xj-pl'))return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='415',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -61,7 +61,7 @@ const noteBody = c => c in nts ? nts[c] : c in NB ? NB[c] : '';
 const fn0 = s => { s = esc(s); if (!Object.keys(NB).length && !Object.keys(nts).length) return s; return s.replace(MKRE, m => { if (!isMk(m)) return m; const k = NUM[m] || 0, d = MKS[k - 1] || m; return d === m ? `<a class="fn" href="#n${k}">${m}</a>` : `<a class="fn rn" href="#n${k}" data-n="${d}"><span class="fni">${m}</span></a>`; }); };
 const fn = s => D.bio ? fn0(s).replace(/[\u3400-\u4DBF]/g, m => `<span class="rare">${m}</span>`).replace(/（音[^）]{1,12}）/g, m => `<small class="yin">${m}</small>`) : fn0(s);
 const fmt = t => { if (!isFinite(t)) return '--:--'; t = Math.max(0, Math.floor(t)); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), s = String(t%60).padStart(2,'0'); return h ? `${h}:${String(m).padStart(2,'0')}:${s}` : `${m}:${s}`; };
-const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); return true; } catch(e) { return false; } } };
 const VT = !!D.vt, isVt = () => VT && document.documentElement.classList.contains('vt'); if (VT && store.get('xj-vt') === '1') document.documentElement.classList.add('vt');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1636,6 +1636,7 @@ let rate = +(store.get('xj-rate') || 1); if (!(rate > 0)) rate = 1;
 rate = [0.75, 1, 1.25, 1.5].reduce((a, x) => Math.abs(x - rate) < Math.abs(a - rate) ? x : a, 1);
 let sleepAt = 0, sleepEnd = false, sleepMin = 0, slD = null;
 if (CONT && CONT.sl > Date.now()) sleepAt = CONT.sl;
+else if (CONT && CONT.sl > 0) { CONT.go = 0; CONT.end = 1; }
 const applyRate = () => { if (ready && player.setPlaybackRate) try { player.setPlaybackRate(rate); } catch (e) {} };
 let syncRateBtn = () => {};
 const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001) { rate = r; store.set('xj-rate', rate); syncRateBtn(); } };
@@ -1708,13 +1709,14 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
   };
   function startPage() {
       if (!ready || !player.playVideo) { toast('<span>影片還在載入，請稍等一下再按 ▶。</span>', 4000); return; }
-      const si = parked != null && segs[parked] && book.inView(segs[parked]) ? parked : book.startIdx(); starting = Date.now(); playFrom(si); parked = si; show();
+      const si = parked != null && segs[parked] && book.inView(segs[parked]) ? parked : book.startIdx(), t0 = starting = Date.now(); playFrom(si); parked = si; show();
       setTimeout(() => {
+        if (starting !== t0) return;
         starting = 0; show();
         let st = -1; try { st = player.getPlayerState(); } catch (x) {}
         if (st !== 1 && st !== 3) {
           hold = null; setCur(si);
-          if (AUD.avail) { toast('<span>沒有開始播放，請再按一次 ▶。</span>', 6000); return; }
+          if (AUD.avail) { AUD.redo(); toast('<span>沒有開始播放，請再按一次 ▶。</span>', 6000); return; }
           if (document.body.classList.contains('v-hide') && $('vhb')) $('vhb').click();
           toast('<span>影片沒有開始播放（有些手機要先在影片上按一次）。請按一下上方影片裡的播放鍵，會從這一頁第一句開始；之後就可以直接用 ▶ 鍵了。</span>', 9000);
         }
@@ -1760,7 +1762,7 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
   setInterval(() => {
     if (!sleepAt || Date.now() < sleepAt) return;
     sleepAt = 0; sleepMin = 0; show();
-    if (playing()) { player.pauseVideo(); toast('<span>定時到了，已暫停播放</span>', 60000); }
+    if (going()) { player.pauseVideo(); toast('<span>定時到了，已暫停播放</span>', 60000); }
   }, 1000);
   show(); syncRateBtn = show;
 }
@@ -1814,6 +1816,7 @@ if (CONT) {
     if (!ready || !player || !player.playVideo) { if (++tries < 60) setTimeout(start, 250); else ask(); return; }
     if (CONT.t > 0 && AUD.avail && player === AUD.ad) AUD.seekA(CONT.t);
     if (CONT.go) { try { player.playVideo(); } catch (e) {} setTimeout(ask, 2500); }
+    else if (CONT.end) toast('<span>定時到了，已暫停播放</span>', 60000);
   };
   setTimeout(start, 300);
 }
@@ -1847,7 +1850,7 @@ const AUD = (() => {
     : ser === '心經77卷' && vol >= 1 && vol <= 77 ? '心經77_' + String(vol).padStart(2, '0') + '.mp3'
     : ser === '金剛經8卷' && vol >= 1 && vol <= 8 ? '金剛經8_' + String(vol).padStart(2, '0') + '.mp3' : '';
   const name = !D.video ? '' : nameFor(D.series, D.vol, PAGE);
-  const A = { avail: !!name, on: () => false, set: () => {}, ad: null, yt: () => {}, ytReady: () => {}, dlHTML: () => '', dl: () => {}, offt: false, fgVol: () => null, fgNext: () => false, seekA: () => {} };
+  const A = { avail: !!name, on: () => false, set: () => {}, ad: null, yt: () => {}, ytReady: () => {}, dlHTML: () => '', dl: () => {}, offt: false, fgVol: () => null, fgNext: () => false, seekA: () => {}, dlOn: () => false, redo: () => {} };
   if (!name) return A;
   const urlFor = nm => 'https://heartsutra-baby-audio.nantiantai.workers.dev/' + encodeURIComponent(nm);
   const URLA = urlFor(name);
@@ -1888,6 +1891,9 @@ const AUD = (() => {
   if (on && D.series === '心經70問答' && !(+store.get(VDK) > 0) && window.fetch) fetch(new URL('../assets/vdur.json', location.href).href).then(r => r.json()).then(j => { if (j && j[D.video] > 0 && !(+store.get(VDK) > 0)) store.set(VDK, String(j[D.video])); }).catch(() => {});
   const doSeek = t => { const a = Math.max(0, t - off()); if (metaOK()) { try { au.currentTime = Math.min(a, au.duration - 0.2); pend = null; return; } catch (e) {} } pend = t; };
   const aT = () => pend != null ? pend : pendA != null ? pendA + off() : au.currentTime + off();
+  let bad = false, waitAt = 0;
+  A.redo = () => { bad = true; };
+  const reErr = () => { bad = false; const t = fg ? au.currentTime : aT(); try { au.load(); } catch (e) {} pend = null; pendA = null; if (fg) pendA = t; else doSeek(t); };
   const V = f => { if (linked && !on && !fg && ytP && ytReady) try { ytCmd = Date.now(); f(ytP); } catch (e) {} };
   const vidPlay = () => { if (document.hidden || au.paused) return; V(p => { p.mute(); const t = aT(); if (Math.abs((p.getCurrentTime() || 0) - t) > 0.6) p.seekTo(t, true); try { p.setPlaybackRate(au.playbackRate || 1); } catch (e) {} p.playVideo(); samp = null; }); };
   const vidPause = () => V(p => { const st = p.getPlayerState(); if (st === 1 || st === 3) p.pauseVideo(); });
@@ -1899,11 +1905,12 @@ const AUD = (() => {
     seekTo: t => { if (fg) leaveFg(); load(); t = +t || 0; pendA = null; doSeek(t); vidSeek(t); },
     playVideo: () => {
       load(); au.preload = 'auto'; wantPlay = true;
+      if (au.error || bad) reErr();
       const p = au.play();
       if (p && p.then) p.then(() => { unlocked = true; }, () => { wantPlay = false; ev(2); });
       else { unlocked = true; }
     },
-    pauseVideo: () => { wantPlay = false; au.pause(); vidPause(); },
+    pauseVideo: () => { if (waiting && Date.now() - waitAt > 8000) bad = true; wantPlay = false; au.pause(); vidPause(); },
     setPlaybackRate: r => { au.playbackRate = r; au.defaultPlaybackRate = r; V(p => p.setPlaybackRate(r)); },
     getAvailablePlaybackRates: () => (!on && linked && ytRates()) || [0.75, 1, 1.25, 1.5],
     getDuration: () => { const d = vDur(); if (d > 0) return d; if ((Date.now() - t0 < 6000 && !(on && !ytP && D.series !== '心經70問答')) || !metaOK()) return NaN; return au.duration; }
@@ -1911,8 +1918,8 @@ const AUD = (() => {
   A.ad = ad;
   const ev = s => { if (player === ad) onState({ data: s }); };
   au.addEventListener('loadedmetadata', () => { if (endT && !fg) { endT = false; try { au.currentTime = au.duration - 6; } catch (e) {} return; } if (pendA != null) { try { au.currentTime = Math.min(pendA, au.duration - 0.2); } catch (e) {} pendA = null; } else if (pend != null) doSeek(pend); });
-  au.addEventListener('playing', () => { lg('au playing'); waiting = false; if (!document.hidden) sysTry = 0; ev(1); ms(); vidPlay(); prep(); });
-  au.addEventListener('waiting', () => { waiting = true; ev(3); vidPause(); });
+  au.addEventListener('playing', () => { lg('au playing'); waiting = false; bad = false; if (!document.hidden) sysTry = 0; ev(1); ms(); vidPlay(); prep(); });
+  au.addEventListener('waiting', () => { if (!waiting) waitAt = Date.now(); waiting = true; ev(3); vidPause(); });
   const pausedNow = () => { if (!au.ended) ev(2); ms(); vidPause(); };
   au.addEventListener('pause', () => {
     lg('au pause want=' + (wantPlay ? 1 : 0));
@@ -1966,7 +1973,7 @@ const AUD = (() => {
   au.addEventListener('ratechange', () => { if (player === ad) onRate({ data: au.playbackRate }); });
   au.addEventListener('error', () => {
     if (!loaded) return;
-    if (fg) { wantPlay = false; ev(2); toast('<span>下一卷的聲音載入不成功，請檢查網路。</span>', 8000); return; }
+    if (fg) { wantPlay = false; try { au.pause(); } catch (e) {} ev(2); toast('<span>下一卷的聲音載入不成功，請檢查網路。</span>', 8000); return; }
     if (dlURL && au.src !== dlURL) { const t = aT(), go = wantPlay; au.src = dlURL; try { au.load(); } catch (e) {} pend = null; doSeek(t); if (go) ad.playVideo(); return; }
     if (!dlURL && hasC && (dlIdx()[location.pathname] || {}).a) {
       const t = aT(), go = wantPlay;
@@ -1980,7 +1987,7 @@ const AUD = (() => {
     }
     if (!dlURL && isOff()) { wantPlay = false; ev(2); toast('<span>現在沒有網路。這一卷還沒有下載到這台裝置，要連上網路才能播。</span>', 8000); return; }
     if (!on && linked) unlink();
-    else if (player === ad) toast('<span>音檔載入不成功，請檢查網路後再按 ▶。</span>', 8000);
+    else if (player === ad) { wantPlay = false; try { au.pause(); } catch (e) {} ev(2); toast('<span>音檔載入不成功，請檢查網路後再按 ▶。網路正常還是不行，可以按「收聽」改選「看影片」，用影片的聲音聽。</span>', 12000); }
   });
   function unlink() {
     const t = aT(), go = wantPlay;
@@ -2197,6 +2204,7 @@ const AUD = (() => {
     dlURL = ''; dlSize = 0; offUI();
     toast('<span>已刪除這一卷的下載。</span>', 3500);
   }
+  A.dlOn = () => !!dlBusy;
   A.dlHTML = () => dlBusy ? `<button role="menuitem" data-d="x" class="dl-wide">下載中 ${dlBusy.total ? dlBusy.pct + '%' : ''}・按這裡取消</button>`
     : dlURL ? `<button role="menuitem" data-d="i" class="dl-ok">已下載 ✓ ${mb(dlSize)}</button><button role="menuitem" data-d="del">刪除下載</button>`
     : `<button role="menuitem" data-d="go" class="dl-wide">下載這卷離線聽</button>`;
@@ -2218,16 +2226,18 @@ if (!D.video) {
   ['calb', 'now'].forEach(id => { if ($(id)) $(id).hidden = true; });
   const ft = document.querySelector('.ft p'); if (ft) ft.textContent = '這一場目前沒有影片。';
 }
+const vMsg = h => { let m = $('vmsg'); if (!m) { m = document.createElement('div'); m.id = 'vmsg'; const v = document.querySelector('.vid'); if (!v) return; v.appendChild(m); } m.className = 'vmsg vmsg-e'; m.innerHTML = h; };
+const vErr = () => { if (navigator.onLine !== false) vMsg(AUD.avail ? `<span>影片現在載入不了，按 ▶ 一樣可以聽聲音。<br>也可以<a href="${esc($('ytl').href)}">到 YouTube 觀看</a></span>` : `<span>影片無法在此播放，<a href="${esc($('ytl').href)}">改到 YouTube 觀看</a></span>`); };
 if (D.video) {
 window.onYouTubeIframeAPIReady = () => {
   ytP = new YT.Player('yt', {
     videoId: D.video,
     playerVars: AUD.avail ? { playsinline: 1, rel: 0, modestbranding: 1, controls: 0, fs: 0, disablekb: 1, iv_load_policy: 3 } : { playsinline: 1, rel: 0, modestbranding: 1 },
     events: {
-      onReady: () => { ytReady = true; $('vmsg').remove(); if (!AUD.avail) { ready = true; applyRate(); } else AUD.ytReady(); },
-      onStateChange: e => { if (player === ytP) onState(e); else AUD.yt(e.data); },
+      onReady: () => { ytReady = true; if ($('vmsg')) $('vmsg').remove(); if (!AUD.avail) { ready = true; applyRate(); } else AUD.ytReady(); },
+      onStateChange: e => { if (e.data === 1 && $('vmsg')) $('vmsg').remove(); if (player === ytP) onState(e); else AUD.yt(e.data); },
       onPlaybackRateChange: e => { if (player === ytP) onRate(e); },
-      onError: () => { $('vmsg').innerHTML = `影片無法在此播放，<a href="${esc($('ytl').href)}">改到 YouTube 觀看</a>`; }
+      onError: vErr
     }
   });
   if (!AUD.avail) player = ytP;
@@ -2646,23 +2656,29 @@ window.onYouTubeIframeAPIReady = () => {
   const fix = b => {
     const n = +b.i, h = Number.isInteger(n) ? head[n] ?? n : -1;
     if (segs[h] && (!b.s || txt(h).startsWith(b.s.slice(0, 8)))) return h;
-    const k = b.s ? segs.findIndex((e, j) => head[j] === undefined || head[j] === j ? txt(j).startsWith(b.s.slice(0, 8)) : false) : -1;
-    return k >= 0 ? k : (segs[h] ? h : -1);
+    if (b.s) {
+      const q = b.s.slice(0, 8), c = Math.min(Math.max(h, 0), segs.length - 1), ok = j => j >= 0 && j < segs.length && (head[j] === undefined || head[j] === j) && txt(j).startsWith(q);
+      for (let d = 0; d < segs.length; d++) { if (ok(c - d)) return c - d; if (ok(c + d)) return c + d; }
+    }
+    return segs[h] ? h : -1;
   };
-  const list = () => (all()[PAGE] || []).map(b => ({ ...b, i: fix(b) })).filter(b => Number.isInteger(b.i) && b.i >= 0).sort((a, b) => a.i - b.i);
+  const mine = () => { const a = all()[PAGE]; return Array.isArray(a) ? a.filter(b => b && typeof b === 'object').map(b => ({ ...b, s: typeof b.s === 'string' ? b.s : '', n: typeof b.n === 'string' ? b.n : '' })) : []; };
+  const list = () => mine().map(b => ({ ...b, i: fix(b) })).filter(b => Number.isInteger(b.i) && b.i >= 0).sort((a, b) => a.i - b.i);
   const save = L => {
     const o = all();
     if (L.length) o[PAGE] = L.map(b => ({ i: b.i, s: txt(b.i).slice(0, 200), v: D.segVer || 0, n: b.n || '', ...(b.c && b.c !== 'gold' ? { c: b.c } : {}), at: b.at || Date.now(), name: `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}` }));
     else delete o[PAGE];
-    store.set(BMK, JSON.stringify(o)); marks(L);
+    const ok = store.set(BMK, JSON.stringify(o)); marks(ok ? L : null);
     try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {}
     try { if (L.length && navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}); } catch (e) {}
+    return ok;
   };
+  const FULL = '<span>這台裝置存不下了（空間滿了，或瀏覽器設定不讓網站存資料），書籤和筆記沒有存起來。</span>';
   const marks = L => {
     segs.forEach(e => { e.classList.remove('bm', 'bm-n'); e.removeAttribute('data-bc'); });
     (L || list()).forEach(b => { const c = ncOk(b.c); group(b.i).forEach(k => { segs[k].classList.add('bm'); if (b.n) segs[k].classList.add('bm-n'); if (c !== 'gold') segs[k].dataset.bc = c; }); });
   };
-  try { const L0 = all()[PAGE]; if (Array.isArray(L0) && L0.length) { const L = list(); if (L.length === L0.length && L0.some(b => b.v !== (D.segVer || 0) || (b.s || '') !== txt(fix(b)).slice(0, 200) || fix(b) !== +b.i)) save(L); } } catch (e) {}
+  try { const L0 = mine(); if (L0.length) { const L = list(); if (L.length === L0.length && L0.some(b => b.v !== (D.segVer || 0) || (b.s || '') !== txt(fix(b)).slice(0, 200) || fix(b) !== +b.i)) save(L); } } catch (e) {}
   const vis = el => { if (!el) return false; if (book && book.active()) return book.inView(el); const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > stick() && r.top < innerHeight; };
   const pick = () => { if (cur >= 0 && segs[cur] && (playing() || vis(segs[cur]))) return head[cur] ?? cur; const a = topSeg(); return a ? (head[a.i] ?? a.i) : 0; };
   const go = i => {
@@ -2724,11 +2740,16 @@ window.onYouTubeIframeAPIReady = () => {
   const q = menu.querySelector('.bm-q'), ta = menu.querySelector('.bm-t'), add = menu.querySelector('.bm-add'), del = menu.querySelector('.bm-del');
   const sn = menu.querySelector('.bm-sn'), snc = sn.querySelector('input'), snUp = () => { sn.hidden = !ta.value.trim(); };
   snc.checked = store.get('xj-shn') !== '0'; snc.onchange = () => store.set('xj-shn', snc.checked ? '1' : '0'); ta.addEventListener('input', snUp);
-  let at = 0;
+  let at = 0, sv = '', dr = null;
+  const DK = 'xj-draft', putDr = () => { const v = ta.value, on = !!v.trim() && v.trim() !== sv.trim(); dr = on ? { p: PAGE, i: at, v, c: nc } : null; try { if (dr) sessionStorage.setItem(DK, JSON.stringify(dr)); else sessionStorage.removeItem(DK); } catch (e) {} };
+  try { const o = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (o && o.p === PAGE && Number.isInteger(o.i) && segs[o.i] && typeof o.v === 'string') dr = o; } catch (e) {}
+  ta.addEventListener('input', putDr);
+  window.xjHold = () => AUD.dlOn() || (!menu.hidden && (!!dr || document.activeElement === ta));
   const show = () => {
     const L = list(), m = L.find(x => x.i === at);
     q.textContent = snip(txt(at), 60); q.classList.toggle('nq', /^[「『]/.test(q.textContent));
-    if (document.activeElement !== ta) ta.value = m ? m.n || '' : '';
+    sv = m ? m.n || '' : '';
+    if (document.activeElement !== ta) ta.value = dr && dr.i === at ? dr.v : sv;
     nc = m ? ncOk(m.c) : nc; menu.querySelectorAll('[data-n]').forEach(e => e.setAttribute('aria-checked', e.dataset.n === nc)); ta.dataset.nc = nc;
     add.textContent = m ? '儲存筆記' : '加書籤'; del.hidden = !m; snUp();
     menu.querySelector('.bm-lt').textContent = L.length ? `這一卷的書籤（${L.length}）` : '這一卷還沒有書籤';
@@ -2743,9 +2764,9 @@ window.onYouTubeIframeAPIReady = () => {
   b.onclick = e => {
     e.stopPropagation();
     if (!menu.hidden) return close();
-    at = pick(); nc = 'gold'; show(); menu.hidden = false; b.setAttribute('aria-expanded', 'true'); place();
+    at = dr ? dr.i : pick(); nc = dr ? ncOk(dr.c) : 'gold'; show(); menu.hidden = false; b.setAttribute('aria-expanded', 'true'); place();
   };
-  const step = d => { let j = at; do { j += d; } while (j > 0 && j < N && head[j] !== undefined && head[j] !== j); if (j >= 0 && j < N) { at = head[j] ?? j; ta.value = ''; nc = 'gold'; show(); } };
+  const step = d => { let j = at; do { j += d; } while (j > 0 && j < N && head[j] !== undefined && head[j] !== j); if (j >= 0 && j < N) { const v = ta.value, c = nc, o = dr; at = head[j] ?? j; ta.value = ''; nc = 'gold'; show(); if (o && o.v === v && !sv) { nc = c; show(); ta.value = v; putDr(); snUp(); } else if (dr && dr.i === at) ta.value = dr.v; else ta.value = sv; } };
   menu.onclick = e => {
     const t = e.target;
     const sw = t.closest('[data-n]');
@@ -2759,9 +2780,9 @@ window.onYouTubeIframeAPIReady = () => {
     if (t.closest('.bm-add')) {
       const L = list(), m = L.find(x => x.i === at), n = ta.value.trim();
       if (m) { m.n = n; m.c = nc; } else L.push({ i: at, n, c: nc, at: Date.now() });
-      save(L); ta.blur(); show(); toast(m ? '筆記已儲存' : '已加書籤', 2500); return;
+      const ok = save(L); if (ok) { dr = null; try { sessionStorage.removeItem(DK); } catch (e) {} } ta.blur(); show(); toast(!ok ? FULL : m ? '筆記已儲存' : '已加書籤', ok ? 2500 : 9000); return;
     }
-    if (t.closest('.bm-del')) { save(list().filter(x => x.i !== at)); ta.value = ''; show(); toast('已刪除書籤', 2500); return; }
+    if (t.closest('.bm-del')) { save(list().filter(x => x.i !== at)); ta.value = ''; putDr(); show(); toast('已刪除書籤', 2500); return; }
     if (t.closest('.bm-sh')) return share(at);
     const it = t.closest('[data-i]'); if (it) { close(); go(+it.dataset.i); }
   };
@@ -2925,7 +2946,7 @@ else { addEventListener('resize', fit); setTimeout(fit, 0); }
 if (D.video) {
 if (AUD.ytLoad) { if (!AUD.on()) AUD.ytLoad(); }
 else if (!AUD.offt) { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.dataset.yt = '1'; document.head.appendChild(s); }
-setTimeout(() => { if (!ready && $('vmsg')) $('vmsg').innerHTML = `影片載入不了（這個檔案要放到網站上才能播放）。<br>文字稿仍可閱讀，或<a href="${esc($('ytl').href)}">到 YouTube 觀看</a>`; }, 9000);
+setTimeout(() => { if (!ytReady && !AUD.on() && $('vmsg')) vErr(); }, 12000);
 }
 }
 })();

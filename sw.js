@@ -43,6 +43,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin || !u.pathname.startsWith(new URL('./', self.registration.scope).pathname)) return;
+  if (u.pathname.endsWith('/version.txt')) return;
   if (u.searchParams.get('v') && /\/(assets|icons)\/|manifest\.webmanifest$/.test(u.pathname)) {
     e.respondWith(fb(r, caches.open(CACHE).then(c => c.match(r).then(m => m || dlx(r)).then(m => m || fetch(r).then(res => {
       if (res && res.ok && res.type === 'basic') e.waitUntil(c.put(r, res.clone()).then(() => prune(c)).catch(() => {}));
@@ -59,7 +60,7 @@ self.addEventListener('fetch', e => {
       return saved.text().then(t => { if (e.resultingClientId) served.set(e.resultingClientId, verOf(t)); return t; }).then(t => Promise.race([fixVer(t, key).catch(() => t), new Promise(ok => setTimeout(() => ok(t), 150))]))
         .then(t => Promise.race([kfOf(t, key, e).catch(() => false), new Promise(ok => setTimeout(() => ok(false), 60))]).then(kf => t.replace(/<html\b/i, kf ? '<html data-xj-saved data-xj-kf' : '<html data-xj-saved')))
         .then(t => new Response(t, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
-    }).catch(() => null).then(m => m || netFirst(r)));
+    }).catch(() => null).then(m => m || Promise.race([netFirst(r), slowPage(r, key)])));
     return;
   }
   e.respondWith(netFirst(r));
@@ -142,6 +143,13 @@ const refresh = async (r, key, saved) => {
   await (await caches.open(CACHE)).put(r.url.split('#')[0], new Response(t, h));
   return true;
 };
+const slowPage = (r, key) => new Promise(ok => {
+  setTimeout(() => {
+    caches.open(CACHE).then(c => c.match(r, { ignoreSearch: true })).then(m => m && m.text()).then(t => {
+      if (t && /<\/html>\s*$/i.test(t)) return fixVer(t, key).catch(() => t).then(x => ok(new Response(x, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })));
+    }).catch(() => {});
+  }, 6000);
+});
 const netFirst = r => (
     fetch(r).then(res => {
       if (res && res.ok && res.type === 'basic') { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)).catch(() => {}); }

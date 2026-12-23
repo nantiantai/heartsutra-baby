@@ -132,15 +132,16 @@
         if (res.full) {
           Object.keys(B).forEach(k => { if (!(k in R) && !(k in ch) && !moved.has(k) && k in F) { delete F[k]; touched.push(k); } });
         }
-        if (touched.length) write(F);
-        ls.set(K.base, JSON.stringify(nb));
-        ls.set(K.rev, String(res.r || 0));
+        let lost = 0;
+        if (touched.length) { write(F); const F2 = flat(); touched.forEach(k => { if (!k.startsWith('cal:') && S(F2[k]) !== S(F[k])) { lost++; if (k in B) nb[k] = B[k]; else delete nb[k]; } }); }
+        const okB = ls.set(K.base, JSON.stringify(nb));
+        if (okB && !lost) ls.set(K.rev, String(res.r || 0));
         const pend = jget(K.pend, {}); Object.keys(ch).forEach(k => { if (!moved.has(k)) delete pend[k]; });
         const mk = Object.keys(merged); mk.forEach(k => { pend[k] = [Date.now() + offset(), merged[k]]; });
         ls.set(K.pend, JSON.stringify(pend));
         if (mk.length) soon(800);
         if (calMore) soon(1500);
-        st.lastOk = Date.now(); ls.set(K.at, String(st.lastOk)); st.err = '';
+        st.lastOk = Date.now(); ls.set(K.at, String(st.lastOk)); st.err = okB && !lost ? '' : 'full';
         if (touched.length) try { dispatchEvent(new CustomEvent('xj-cs-applied', { detail: { keys: touched } })); } catch (e) {}
         return true;
       } catch (e) {
@@ -218,6 +219,7 @@
     if (!c) {
       if (pendingJoin && pendingJoin !== '-') {
         h = `<p class="cs-p">要在這台裝置用這組同步碼嗎？書籤、筆記、閱讀進度和校對時間會和你其他的裝置合在一起。</p>
+          <p class="cs-p"><b>只能用您自己的同步碼。</b>如果這個連結是別人傳給您的，請按「取消」，不然您的書籤和筆記會和對方的合在一起，對方也看得到。</p>
           <p class="cs-code">${esc(pretty(pendingJoin))}</p>
           <div class="cs-act"><button type="button" class="rb sdl-b" data-cs="joinlink"${busyUI ? ' disabled' : ''}>${busyUI ? '連線中…' : '使用這組同步碼'}</button><button type="button" class="rb" data-cs="cancel">取消</button></div>`;
       } else if (mode === 'enter') {
@@ -230,7 +232,7 @@
           <p class="cs-note">第一台裝置按「開始同步」會得到一組同步碼；其他裝置按「我有同步碼」輸入這組碼。</p>`;
       }
     } else {
-      const stat = s.busy ? '同步中…' : s.err === 'offline' ? '現在沒有網路，連上網路後會自動同步' : s.err === 'nocode' ? '雲端找不到這組同步碼，可能已被刪除' : s.err ? '這次沒有同步成功，稍後會自動再試' : s.lastOk ? `已同步・${when(s.lastOk)}` : '已開啟同步';
+      const stat = s.busy ? '同步中…' : s.err === 'offline' ? '現在沒有網路，連上網路後會自動同步' : s.err === 'nocode' ? '雲端找不到這組同步碼，可能已被刪除' : s.err === 'full' ? '這台裝置的儲存空間滿了，有些書籤和進度還沒存進來；清出空間後會自動補上' : s.err ? '這次沒有同步成功，稍後會自動再試' : s.lastOk ? `已同步・${when(s.lastOk)}` : '已開啟同步';
       h = `<p class="cs-st${s.err && !s.busy ? ' cs-warn' : ''}" role="status"><i class="cs-dot${s.err && !s.busy ? ' off' : ''}" aria-hidden="true"></i>${esc(stat)}</p>
         <p class="cs-lb">這台裝置的同步碼</p>
         <p class="cs-code">${esc(pretty(c))}</p>
@@ -252,7 +254,7 @@
     if (a === 'cancel') { mode = ''; pendingJoin = '-'; render(); return; }
     if (a === 'copy') return toastCopy(pretty(code()), '已複製同步碼');
     if (a === 'link') return toastCopy(linkOf(code()), '已複製連結，可以傳給自己，在其他裝置點開');
-    if (a === 'now') { await sync('manual'); if (st.err === 'offline') msg = '現在沒有網路'; else if (st.err) msg = '沒有同步成功，請稍後再試'; render(); return; }
+    if (a === 'now') { await sync('manual'); if (st.err === 'offline') msg = '現在沒有網路'; else if (st.err && st.err !== 'full') msg = '沒有同步成功，請稍後再試'; render(); return; }
     if (a === 'leave') { if (!confirm('這台裝置要停止同步嗎？\n書籤和閱讀紀錄會留在這台裝置上，其他裝置不受影響。')) return; leave(); mode = ''; render(); return; }
     const run = async (fn, okMsg) => {
       busyUI = true; render();
