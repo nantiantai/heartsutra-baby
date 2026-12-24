@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='450',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='451',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -74,6 +74,7 @@ const fn = s => D.bio ? fn0(s).replace(/[\u3400-\u4DBF]/g, m => `<span class="ra
 const kil = h => D.book ? h.replace(/\n(　*)([^\n]*)/g, '<span class="ki">\n<i>$1</i>$2</span>').replace(/（分[二三四]）/g, '<span class="fx">$&</span>') : h;
 const sp0 = s => kil(jzf(fn(s)));
 let joF = null;
+const ttV = [];
 const jkb = x => `<button type="button" class="jk" data-x="${x}" aria-label="講解：${esc(D.tt[x])}"></button>`;
 const fmt = t => { if (!isFinite(t)) return '--:--'; t = Math.max(0, Math.floor(t)); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), s = String(t%60).padStart(2,'0'); return h ? `${h}:${String(m).padStart(2,'0')}:${s}` : `${m}:${s}`; };
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); return true; } catch(e) { return false; } } };
@@ -118,8 +119,8 @@ for (const b of D.blocks) {
   if (b.t === 'sig') { html += `<p class="sig">${b.lines.map(x => `<span>${esc(x)}</span>`).join('')}</p>`; continue; }
   if (b.t === 'img') { html += `<figure class="dx"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" decoding="sync"${b.w ? ` width="${b.w}" height="${b.h}"` : ''}>${b.cap ? `<figcaption>${esc(b.cap).replace(/\^(.)\^/g, '<sup>$1</sup>')}</figcaption>` : ''}</figure>`; continue; }
   if (b.t === 'v') { html += `<p class="para verse${b.sp ? ' vsp' : ''}">${b.sp ? (D.vt ? vbr(spansV(b.segs)) : spansV(b.segs)) : spans(b.segs)}</p>`; continue; }
-  if (b.t === 'note') { html += `<p class="enote">${esc(b.text)}</p>`; continue; }
-  if (b.t === 'tb') { html += b.h.startsWith('<div') ? jzf(b.h) : `<div class="tbw" tabindex="0">${b.h}</div>`; continue; }
+  if (b.t === 'note') { html += `<p class="enote${b.k ? ' tth' + b.k : ''}"><span>${esc(b.text)}</span></p>`; continue; }
+  if (b.t === 'tb') { html += !b.v ? `<div class="tbw" tabindex="0">${b.h}</div>` : `${jzf(b.v[0].T ? '<div class="tw"><div class="tt td"></div></div>' : b.h).replace('"tw"', `"tw" data-v="${ttV.push([b.v[0].T && b.h.split('\n'), b.v]) - 1}"`)}${b.dl ? '<hr class="tdl">' : ''}`; continue; }
   if (b.t === 'h' && D.book) {
     const id = 'sec' + (toc.length + 1), x = b.x; toc.push([id, b.l]);
     html += `${b.g ? '<div class="hk">' : ''}<h3 class="sec lv${b.lv}${/^[甲乙丙丁戊己][初一二三四]：/.test(b.l) ? ' kph' : ''}" id="${id}">${x != null ? jkb(x) : ''}${spans(b.segs)}</h3>`; continue;
@@ -127,7 +128,7 @@ for (const b of D.blocks) {
   if (D.book) {
     const x = b.x; let id = '';
     if (x != null) { if (!b.c) { id = ` id="tp${x}"`; toc.push(['tp' + x, D.tt[x]]); } if (b.m) html += `<div class="jl" data-m="${x}">${jkb(x)}</div>`; }
-    html += `<p class="para${b.t === 'k' ? b.segs.join('') === '般若波羅密多心經' ? ' kj kt' : ' kj' : b.t === 'v' ? ' verse' : b.t === 'li' ? ' li' : ''}"${id}>${spans(b.segs)}</p>${b.ge ? '</div>' : ''}`; continue;
+    html += `<p class="para${b.t === 'k' ? b.segs.join('') === '般若波羅密多心經' ? ' kj kt' : ' kj' : b.t === 'v' ? ' verse' : b.t === 'li' ? ' li' : ''}${b.ct ? ' tct' : ''}"${id}>${spans(b.segs)}</p>${b.ge ? '</div>' : ''}`; continue;
   }
   if (b.t === 'h') {
     const id = 'sec' + (toc.length + 1); toc.push([id, b.segs.join('').replace(/[【】]/g, '')]);
@@ -150,62 +151,27 @@ if (D.notes && D.notes.length) {
   html += `<section class="notes" id="notes"><h2>附註</h2>${D.notes.map((x,i) => `<p id="n${i+1}">${esc(x)}</p>`).join('')}</section>`;
 }
 $('body').innerHTML = html; if (D.book && store.get('xj-page') !== '0') $('body').style.display = 'none';
-let ttB = null; const TV = (/[?&]v=(\w+)/.exec((document.currentScript || {}).src || '') || [])[1] || '';
-const ttBest = (src, W, H, cap, hn) => {
-  ttBox(); ttB.style.width = Math.max(50, W) + 'px'; ttB.style.height = '4000px';
-  const t = src.cloneNode(true); t.style.cssText = ''; ttB.textContent = ''; ttB.appendChild(t);
-  const V = t.matches('.wf') ? ['', 'md', 'wd'] : t.matches('.tk') ? ['', 'wd', 'wd wn'] : t.matches('.tf') ? ['', 'hz'] : t.matches('.tbx,.te') ? ['', 'ti'] : ['a', 'b', '', 'up', 'up uq', 'ns', 'up ns', 'up uq ns', 'b ti', 'ti', 'up ti', 'up uq ti', 'up ns ti', 'up uq ns ti'], R = [], F = t.matches('.wf'); let zc = 0;
-  const ok = z => { t.style.setProperty('--tz', z + 'px'); return t.offsetWidth <= W + .5 && (F || t.scrollWidth <= t.offsetWidth + 1) && t.offsetHeight <= H + .5; };
-  const N = V[0] === 'a' ? ['', 'a', 'b', ...V.slice(3)] : V;
-  if (hn) { ttCls(t, hn[1]); const u = Math.min(cap, hn[0] + .4); if (ok(hn[0]) && (hn[0] >= cap - .1 || !ok(u))) { ttB.textContent = ''; ttB.style.height = '0'; return hn.slice(0, 2); } }
-  for (const v of N) {
-    if (v === 'up' && R.length && R[0][1] === '' && R[0][0] >= cap) break;
-    if (/up/.test(v) && !t.querySelector('td.u,td.w') || /uq/.test(v) && !t.querySelector('td.w')) continue;
-    ttCls(t, v); const e = /ti/.test(v) ? 1.15 : 1; let a = 4, b = cap; if (zc) { a = Math.min(cap, Math.min(cap * .8, .97 * zc) * e); if (!ok(a)) continue; } if (a < b) { if (ok(b)) a = b; else { for (let k = zc ? 5 : 7; k-- && b - a > .15;) { const m = (a + b) / 2; if (ok(m)) a = m; else b = m; } ok(a); } } zc = Math.max(zc, a / e);
-    R.push([a, v, t.offsetHeight / a, /ti/.test(v) ? a / 1.15 : a]); if (a >= cap && (N === V ? /^(|md|hz)$/ : /^(up|ns|b ti)$/).test(v)) break;
-  }
-  if (N !== V) R.sort((x, y) => V.indexOf(x[1]) - V.indexOf(y[1]));
-  const z = Math.max(...R.map(r => r[3])), Q = R.filter(r => r[3] >= Math.min(cap * .8, .97 * z)), G = z >= cap ? Q.filter(r => r[3] >= cap && !/up/.test(r[1])) : [], l = Math.min(...G.map(r => r[2])), q = G.length ? G.find(r => r[2] <= l * 1.04) : z >= cap ? Q[0] : R.find(r => r[3] >= .97 * z); ttB.textContent = ''; ttB.style.height = '0'; return [Math.floor(q[0] * 10) / 10, q[1]];
+const tdT = (s, b, d) => { let o = '', q = 0; for (let i = 0; i < s.length; i++) { if (b[q] === i) { o += '\n'; q++; } o += d && '（）〈〉《》「」─'.includes(s[i]) ? `<i data-v="${s[i]}">${s[i]}</i>` : s[i]; } return o; };
+const tdH = (S, v) => v.T.map(([x, y, d, l, z, ...b], i) => `<span class="${d ? 'dv' : 'dh'}" style="left:${((d ? x - (l - 100) * z / 200 : x) / z).toFixed(3)}em;top:${((d ? y : y - (l - 100) * z / 200) / z).toFixed(3)}em;line-height:${l / 100}${z !== 100 ? ';font-size:' + z / 100 + 'em' : ''}">${tdT(S[i], b, d)}</span>`).join('') + `<svg viewBox="0 0 ${Math.round(v.w * 100)} ${Math.round(v.h * 100)}" aria-hidden="true"><path d="${v.d}"/>${v.o ? `<path class="do" d="${v.o}"/>` : ''}</svg>`;
+const ttSet = (t, [S, V], W, H, cap) => {
+  const p = innerHeight > innerWidth; let m, k = 0, q = -1;
+  for (const v of V) { const z = Math.min(cap, W / v.w, H / v.h), y = z * (1 - (v.b || 0)) * (p ? v.u ? 1 : .8 : v.u ? W < H * 1.1 ? .93 : .8 : 1); if (y > q) { q = y; m = v; k = z; } }
+  if (t.ttv !== m) { t.ttv = m; if (S) { t.innerHTML = tdH(S, m); t.style.setProperty('--w', m.w); t.style.setProperty('--h', m.h); } else t.classList.toggle('hz', m.c === 'hz'); }
+  t.style.setProperty('--tz', Math.floor(k * 10) / 10 + 'px');
 };
-const ttCls = (t, v) => { const c = v.split(' '); t.style.setProperty('--g', c[0] === 'a' ? '2.2em' : c[0] === 'b' ? '1.2em' : '.5em'); t.classList.remove('up', 'uq', 'ns', 'wd', 'hz', 'md', 'wn', 'ti'); c.forEach(x => { if (x.length > 1) t.classList.add(x); }); };
-const ttSet = (t, r) => { t.style.setProperty('--tz', r[0] + 'px'); ttCls(t, r[1]); if (t.matches('.wf')) return ttLine(t, r[2]); };
-const ttLine = (t, d0) => {
-  if (d0) { t.querySelector('.wl').innerHTML = `<path d="${d0}"/>`; return d0; }
-  const at = e => { let x = e.offsetWidth / 2, y = e.offsetHeight / 2; while (e && e !== t) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y]; }, S = {};
-  t.querySelectorAll('[data-d]').forEach(e => { S[e.dataset.d] = at(e.matches('.o') ? e : e.querySelector('.o')); });
-  let d = ''; t.querySelectorAll('[data-o]').forEach(e => { const p = at(e.querySelector('.o')); e.dataset.o.split('、').forEach(k => { const q = S[k]; d += `M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`; }); });
-  t.querySelector('.wl').innerHTML = `<path d="${d}"/>`; return d;
-};
-let ttW = ''; const ttBox = () => { if (!ttB) { ttB = document.createElement('div'); ttB.className = 'ttb txt'; const w = document.createElement('div'); w.className = 'ttbw'; w.setAttribute('aria-hidden', 'true'); w.appendChild(ttB); document.body.appendChild(w); } ttB.style.fontFamily = getComputedStyle($('body')).fontFamily; return ttB; };
-const ttPr = L => { const b = ttBox(), e = document.createElement('span'); e.style.cssText = 'font-size:20px;white-space:nowrap;letter-spacing:0'; e.textContent = [...new Set(L.map(x => x.textContent).join(''))].join(''); b.style.width = b.style.height = '4000px'; b.textContent = ''; b.appendChild(e); const w = Math.round(e.getBoundingClientRect().width * 10) / 10; b.textContent = ''; b.style.height = '0'; return w + '|' + b.style.fontFamily; };
-let ttNo = false, ttL = null, ttI = 0, ttG = null; const TN = ({"10": [[37.8, 8.8], [40.3, 22], [44.9, 13.9]], "11": [[23.4, 21.2]], "12": [[24.3, 7.3], [12.4, 6.9], [32.7, 6.9]], "18": [[28.3, 11.8]], "19": [[16.7, 30.7], [20, 8.6]], "20": [[35.3, 20.8], [44.7, 19.2]], "21": [[63.4, 30.2]], "2": [[19.4, 38.8]], "3": [[25.9, 6.9], [56.1, 11.2], [36.6, 6.9], [22.2, 8.4], [23.2, 6.3], [23.5, 10.2]], "5": [[47.2, 10.6]], "7": [[25.9, 11.2]], "8": [[45.6, 13.5]], "9": [[22.1, 6.9]]})[D.book];
-let ttR = () => {}; const ttFit = (root, H, w0) => {
-  const L = [...root.querySelectorAll('.tw')]; if (!L.length) return; const T = getComputedStyle(root), fs = parseFloat(T.fontSize), W = w0 || L[0].clientWidth, sd = document.querySelector('.side');
+const ttFit = (root, H, w0) => {
+  const L = root.querySelectorAll('.tw'); if (!L.length) return; const fs = parseFloat(getComputedStyle(root).fontSize), W = w0 || root.clientWidth, sd = document.querySelector('.side');
   const h = H || Math.max(220, innerHeight - (sd && sd.offsetWidth > innerWidth * .8 ? sd.offsetHeight : 0) - 24);
-  let k = 0; for (const c of T.fontFamily) k = (k * 31 + c.charCodeAt(0)) | 0; const K0 = [TV, D.book, W, h, fs, T.lineHeight, T.letterSpacing].join('|') + '|', K = K0 + k; let C = []; try { C = JSON.parse(store.get('xj-tt')) || []; } catch (e) {}
-  let c = ttNo ? null : C.find(r => r[0] === K && r[1].length === L.length);
-  if (!c && !ttNo) { const o = C.filter(r => r[0].startsWith(K0) && r[1].length === L.length); if (o.length) { const u = ttPr(L), e = o.find(r => r[2].split('|')[0] === u.split('|')[0]); if (e) { c = [K, e[1], u]; store.set('xj-tt', JSON.stringify([c].concat(C).slice(0, 40))); } } }
-  if (c) { ttW = c[2]; L.forEach((w, i) => ttSet(w.firstElementChild, c[1][i])); return; }
-  const mh = () => L.map(w => { let q = w.previousElementSibling, x = 0; while (q && q.matches('.sg0,.jl,.enote,.nt')) { if (!q.matches('.sg0')) x += q.offsetHeight + fs * .8; q = q.previousElementSibling; } return Math.floor(h - x - 4); });
-  const keep = (J, w) => store.set('xj-tt', JSON.stringify([[K, J, w]].concat(C.filter(r => r[0] !== K && r[0].startsWith(TV + '|'))).slice(0, 40)));
-  if (ttI < 2 && !ttNo && TN && TN.length === L.length) {
-    L.forEach((w, i) => { const z = Math.floor(Math.min(fs, W / TN[i][0], (h - fs * 3.2) / TN[i][1]) * 10) / 10; ttSet(w.firstElementChild, [z, '']); });
-    ttG = { K, run: () => { const g = ttG, u = ttPr(L), M = mh(), J = [], st = i => { if (ttI > 1) return; if (ttG !== g && ttG.K !== K) return ttG.run(); if (i < L.length) { J[i] = ttBest(L[i].firstElementChild, W, M[i], fs); return setTimeout(st, 0, i + 1); } ttI = 2; keep(J, u); setTimeout(ttR, 0); if (book && book.active()) book.relayout(); else keepPlace(() => ttFit($('body'))); }; st(0); } };
-    if (ttI) return; ttI = 1; let t = 0; const go = () => { if (t < 0) return; clearTimeout(t); t = -1; ttG.run(); }, rd = document.fonts && document.fonts.ready || Promise.resolve(); t = setTimeout(go, 2500);
-    requestAnimationFrame(() => setTimeout(() => rd.then(() => setTimeout(go, 120)), 0)); return;
-  }
-  ttI = 2; ttW = ttPr(L); const M = mh();
-  const k0 = [W, fs, M].join(), J = L.map((w, i) => ttBest(w.firstElementChild, W, M[i], fs, ttL && ttL[0] === k0 && ttL[1][i])); ttL = [k0, J]; L.forEach((w, i) => { const d = ttSet(w.firstElementChild, J[i]); if (d) J[i][2] = d; });
-  keep(J, ttW);
+  L.forEach(w => { let q = w.previousElementSibling, x = 6; while (q && q.matches('.sg0,.jl,.enote,.nt,.tct')) { if (!q.matches('.sg0')) x += q.matches('.jl') ? Math.max(fs * 1.9, 58) + (q.previousElementSibling ? 0 : 20) : fs * (q.matches('.enote') && innerHeight < 520 ? .4 : 2.7); q = q.previousElementSibling; } ttSet(w.firstElementChild, ttV[w.dataset.v], W, Math.floor(h - x), fs); });
 };
-if (D.book) (() => { const b0 = $('body'), P0 = store.get('xj-page') !== '0'; let W = 0, F = 0, I = 0; if (!P0) { ttFit(b0); W = b0.clientWidth; F = getComputedStyle(b0).fontSize; I = innerHeight; } const TL = [...b0.querySelectorAll('.tw')]; let tT = 0; const tR = () => { clearTimeout(tT); tT = setTimeout(() => { if (ttI === 1) return; const q = ttPr(TL); if (q === ttW) return; if (q.split('|')[0] === ttW.split('|')[0]) { ttW = q; return; } ttNo = true; if (book && book.active()) book.relayout(); else ttFit(b0); ttNo = false; }, 80); }; if (TL.length) { ttR = tR; setTimeout(tR, 1500); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', tR); new MutationObserver(tR).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class', 'data-font'] }); } if (window.ResizeObserver) new ResizeObserver(() => { const b = $('body'), w = b.clientWidth, f = getComputedStyle(b).fontSize, i = innerHeight; if (w !== W || f !== F || Math.abs(i - I) > 120) { W = w; F = f; I = i; requestAnimationFrame(() => { if (!(book && book.active())) ttFit(b); }); } }).observe($('body')); })();
+if (D.book) (() => { const b0 = $('body'); let W = 0, F = 0, I = 0; if (store.get('xj-page') === '0') { ttFit(b0); W = b0.clientWidth; F = getComputedStyle(b0).fontSize; I = innerHeight; } if (window.ResizeObserver) new ResizeObserver(() => { const b = $('body'), w = b.clientWidth, f = getComputedStyle(b).fontSize, i = innerHeight; if (w !== W || f !== F || Math.abs(i - I) > 120) { W = w; F = f; I = i; requestAnimationFrame(() => { if (!(book && book.active())) ttFit(b); }); } }).observe(b0); })();
 const ttZoom = tw => {
   const z = document.createElement('div'); z.className = 'zt'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', '放大看表格');
-  z.innerHTML = '<div class="zs"></div><button type="button" class="ys-x" aria-label="關閉"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="zh">兩指放大，拖著看；手機轉橫會更大</div>';
-  const s = z.firstChild, t = tw.firstElementChild.cloneNode(true); t.querySelectorAll('.jz').forEach(e => { e.tabIndex = -1; }); s.appendChild(t); document.body.appendChild(z);
+  z.innerHTML = '<div class="zs"></div><button type="button" class="ys-x" aria-label="關閉"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="zh">兩指放大，拖著看</div>';
+  const s = z.firstChild, t = tw.firstElementChild.cloneNode(true), V = ttV[tw.dataset.v]; t.querySelectorAll('.jz').forEach(e => { e.tabIndex = -1; }); s.appendChild(t); document.body.appendChild(z);
   const P = new Map(); let k = 1, x = 0, y = 0, w = 1, h = 1, g = null, tap = 0;
   const put = () => { const W = innerWidth, H = innerHeight, a = w * k, b = h * k; x = a <= W ? (W - a) / 2 : Math.min(12, Math.max(W - a - 12, x)); y = b <= H ? (H - b) / 2 : Math.min(12, Math.max(H - b - 12, y)); s.style.transform = `translate(${x}px,${y}px) scale(${k})`; };
-  const fit = () => { const W = innerWidth - 20, H = innerHeight - (innerWidth < innerHeight ? 116 : 20); const Z = W - (innerWidth < innerHeight ? 0 : 60); s.style.width = Z + 'px'; ttSet(t, ttBest(t, Z, H, 34)); w = t.offsetWidth; h = t.offsetHeight; k = 1; x = y = 0; put(); };
+  const fit = () => { const W = innerWidth - 20, H = innerHeight - (innerWidth < innerHeight ? 116 : 20); const Z = W - (innerWidth < innerHeight ? 0 : 60); s.style.width = Z + 'px'; ttSet(t, V, Z, H, 60); w = t.offsetWidth; h = t.offsetHeight; k = 1; x = y = 0; put(); };
   const zoom = (n, cx, cy) => { n = Math.min(6, Math.max(1, n)); x = cx - (cx - x) * n / k; y = cy - (cy - y) * n / k; k = n; put(); };
   const hint = z.querySelector('.zh'); setTimeout(() => { hint.style.opacity = 0; }, 2600);
   const shut = () => { z.remove(); removeEventListener('resize', fit); removeEventListener('keydown', key, true); };
