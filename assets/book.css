@@ -35,6 +35,8 @@ mark.jzq{background:color-mix(in srgb,var(--ink) 11%,transparent);color:inherit;
 .ys-hd h3{margin:0;padding-top:5px;font-size:20.5px;line-height:1.45;font-weight:700}
 .ys-hd small{display:block;margin-top:2px;font-size:15px;font-weight:400;color:var(--mute)}
 .ys-x{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card,var(--tint));color:var(--ink);cursor:pointer}
+.ys-k{flex:none;height:44px;margin-left:auto;padding:0 13px 0 7px;display:flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:12px;background:var(--card,var(--tint));color:var(--ink);font-family:inherit;font-size:17px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer}
+@media(max-width:350px){.ys-k{padding:0 10px 0 5px}.ys.ky h3{white-space:nowrap}.ys.ky small{margin-top:10px}}
 .ys-bd{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 18px 20px}
 .yr{padding:10px 0 13px;border-top:1px solid var(--line)}
 .yr:first-child{border-top:0;padding-top:2px}

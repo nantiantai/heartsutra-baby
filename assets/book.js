@@ -150,23 +150,24 @@ window.xjHere = here;
 const hs0 = /[#&]s=(\d+)/.exec(location.hash); if (hs0) setTimeout(() => mark(+hs0[1]), 400);
 const link = (c, s) => c ? `${p2(c)}.html#s=${s}` : s;
 const goto = (c, s) => { if (c === D.book) { close(); history.replaceState(null, '', '#s=' + s); X.go(s); mark(s); return true; } if (!c) return false; close(); X.open(c, s).then(ok => { if (ok) mark(s); }); return true; };
-tb.onclick = e => {
-  e.stopPropagation(); if (sh && back === tb) return close();
+const toc = y => {
   const now = X.now(); let cur = -1; TOC.forEach((r, i) => { if (r[2] && (r[2] < D.book || r[2] === D.book && r[3] <= now)) cur = i; });
   const hx = here(), hs = hx === null ? -1 : (idx().ST.find(r => r[1] === String(hx)) || [-1])[0]; if (hs >= 0) TOC.forEach((r, i) => { if (r[2] && (r[2] < D.book || r[2] === D.book && r[3] <= Math.ceil(hs))) cur = i; });
   sheet('《心經要釋》目錄', '', '<button type="button" class="kmb"><i class="kmi" aria-hidden="true"></i>科判表</button>', `<ul class="yl">${TOC.map((r, i) => `<li><a class="a${r[1]}" href="${link(r[2], r[3])}" data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span>${esc(r[0])}</span>${r[4] ? `<small>${esc(r[4])}</small>` : ''}</a></li>`).join('')}</ul>`, tb);
-  sh.querySelector('.kmb').onclick = e => { e.stopPropagation(); kpGo(Math.max(0, kpAt(D.book || 0, X.now())), null); };
-  const bd = sh.querySelector('.ys-bd'), c = bd.querySelector('[aria-current]'); if (c) bd.scrollTop = Math.max(0, c.offsetTop - bd.offsetTop - bd.clientHeight * .35);
+  sh.querySelector('.kmb').onclick = e => { e.stopPropagation(); kpGo(Math.max(0, kpAt(D.book || 0, X.now())), null, bd.scrollTop); };
+  const bd = sh.querySelector('.ys-bd'), c = bd.querySelector('[aria-current]'); if (y !== undefined) bd.scrollTop = y; else if (c) bd.scrollTop = Math.max(0, c.offsetTop - bd.offsetTop - bd.clientHeight * .35);
   bd.addEventListener('click', e => { const a = e.target.closest('a'); if (a && goto(TOC[+a.dataset.i][2], TOC[+a.dataset.i][3])) e.preventDefault(); });
 };
+tb.onclick = e => { e.stopPropagation(); if (sh && back === tb) return close(); toc(); };
 const KP = [[1,"甲初：經題","般若波羅密多心經",3,0],[1,"甲二：譯人","唐三藏法師玄奘譯",4,0],[1,"甲三：正文（分二）","",5,0],[2,"乙初：顯說般若（分二）","",5,0],[3,"丙初：總示菩薩修證境界（分四）","",5,0],[4,"丁初：明能觀人","觀自在菩薩",5,22],[4,"丁二：明所修行","行深般若波羅密多時",6,0],[4,"丁三：明所觀境","照見五蘊皆空",7,0],[4,"丁四：明所得益","度一切苦厄。",8,0],[3,"丙二：詳明般若真空實義（分四）","",9,0],[4,"丁初：遣執","舍利子！色不異空，空不異色，色即是空，空即是色；受想行識，亦復如是。",9,1],[4,"丁二：顯性","舍利子！是諸法空相：不生不滅，不垢不淨，不增不減。",10,0],[4,"丁三：破妄（分三）","",10,60],[5,"戊初：破凡夫我相（分三）","",10,60],[6,"己初：對迷心重者破五蘊","是故空中無色，無受想行識。",10,62],[6,"己二：對迷色重者破十二入","無眼耳鼻舌身意；無色聲香味觸法。",10,82],[6,"己三：對心色並迷者破十八界","無眼界，乃至無意識界。",10,162],[5,"戊二：破二乘法相（分二）","",11,0],[6,"己初：破緣覺十二因緣法","無無明，亦無無明盡；乃至無老死，亦無老死盡。",11,1],[6,"己二：破聲聞四諦法","無苦集滅道。",12,0],[5,"戊三：破權教菩薩法相","無智，亦無得。",13,0],[4,"丁四：證果（分二）","",14,0],[5,"戊初：明菩薩得斷果","以無所得故！菩提薩埵，依般若波羅密多故，心無罣礙，無罣礙故，無有恐怖，遠離顛倒、夢想，究竟涅槃。",14,1],[5,"戊二：明諸佛得智果","三世諸佛，依般若波羅密多故，得阿耨多羅三藐三菩提！",15,0],[2,"乙二：密說般若（分二）","",16,0],[3,"丙初：出名嘆益","故知般若波羅密多，是大神咒，是大明咒，是無上咒，是無等等咒。能除一切苦！真實不虛！",16,1],[3,"丙二：正說咒語","故說般若波羅密多咒，即說咒曰：揭諦，揭諦，波羅揭諦，波羅僧揭諦，菩提娑婆訶！",16,71]];
 const kpAt = (c, s) => { let i = -1, p = ''; KP.forEach((r, j) => { if (r[3] < c || r[3] === c && r[4] <= s) { const k = r[3] + ':' + r[4]; if (k !== p) i = j; p = k; } }); return i; };
-const kpGo = (i, from) => {
+const kpGo = (i, from, y) => {
   const up = new Set(); for (let j = i, l = KP[i][0]; j >= 0; j--) if (KP[j][0] < l) { up.add(j); l = KP[j][0]; }
   let h = '', d = 0;
   KP.forEach((r, j) => { while (d < r[0]) { h += '<ul>'; d++; } while (d > r[0]) { h += '</li></ul>'; d--; } if (j && KP[j - 1][0] >= r[0]) h += '</li>'; h += `<li${up.has(j) ? ' class="up"' : ''}><a href="${link(r[3], r[4])}" data-i="${j}"${j === i ? ' aria-current="true"' : ''}><b>${esc(r[1])}</b>${j === i ? '<em>您讀到這裡</em>' : ''}${r[2] ? `<span>${esc(r[2])}</span>` : ''}</a>`; });
   while (d) { h += '</li></ul>'; d--; }
-  sheet('科判', '總科分判表，書上第26頁', '', `<div class="km">${h}</div>`, null); back = from;
+  sheet('《心經》科判表', '總科分判表，書上第26頁', '', `<div class="km">${h}</div>`, null); back = from;
+  if (y !== undefined) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ys-k'; b.setAttribute('aria-label', '回到目錄'); b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>目錄'; b.onclick = e => { e.stopPropagation(); toc(y); }; sh.querySelector('.ys-x').before(b); sh.classList.add('ky'); }
   const bd = sh.querySelector('.ys-bd'), c = bd.querySelector('[aria-current]'); if (c) bd.scrollTop = Math.max(0, c.offsetTop - bd.offsetTop - bd.clientHeight * .38);
   bd.addEventListener('click', e => { const a = e.target.closest('a'); if (a && goto(KP[+a.dataset.i][3], KP[+a.dataset.i][4])) e.preventDefault(); });
 };
