@@ -93,7 +93,8 @@ tb.onclick = e => {
   e.stopPropagation(); if (sh && back === tb) return close();
   const now = X.now(); let cur = -1; TOC.forEach((r, i) => { if (r[2] && (r[2] < D.book || r[2] === D.book && r[3] <= now)) cur = i; });
   const hx = here(), hi = hx === null ? -1 : TOC.findIndex(r => r[2] === D.book && String(r[5]) === hx); if (hi >= 0) cur = hi;
-  sheet('《心經要釋》目錄', '', '', `<ul class="yl">${TOC.map((r, i) => `<li><a class="a${r[1]}" href="${link(r[2], r[3])}" data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span>${esc(r[0])}</span>${r[4] ? `<small>${esc(r[4])}</small>` : ''}</a></li>`).join('')}</ul>`, tb);
+  sheet('《心經要釋》目錄', '', '<button type="button" class="kmb"><i class="kmi" aria-hidden="true"></i>科判表</button>', `<ul class="yl">${TOC.map((r, i) => `<li><a class="a${r[1]}" href="${link(r[2], r[3])}" data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span>${esc(r[0])}</span>${r[4] ? `<small>${esc(r[4])}</small>` : ''}</a></li>`).join('')}</ul>`, tb);
+  sh.querySelector('.kmb').onclick = e => { e.stopPropagation(); kpGo(Math.max(0, kpAt(D.book || 0, X.now())), null); };
   const bd = sh.querySelector('.ys-bd'), c = bd.querySelector('[aria-current]'); if (c) bd.scrollTop = Math.max(0, c.offsetTop - bd.offsetTop - bd.clientHeight * .35);
   bd.addEventListener('click', e => { const a = e.target.closest('a'); if (a && goto(TOC[+a.dataset.i][2], TOC[+a.dataset.i][3])) e.preventDefault(); });
 };
@@ -108,7 +109,7 @@ const kpGo = (i, from) => {
   const bd = sh.querySelector('.ys-bd'), c = bd.querySelector('[aria-current]'); if (c) bd.scrollTop = Math.max(0, c.offsetTop - bd.offsetTop - bd.clientHeight * .38);
   bd.addEventListener('click', e => { const a = e.target.closest('a'); if (a && goto(KP[+a.dataset.i][3], KP[+a.dataset.i][4])) e.preventDefault(); });
 };
-document.querySelectorAll('h3.sec>.seg').forEach(e => { const n = +e.dataset.i, i = KP.findIndex(r => r[3] === D.book && r[4] === n); if (i >= 0) { e.classList.add('kh'); e.dataset.k = i; e.setAttribute('role', 'button'); e.setAttribute('aria-haspopup', 'dialog'); } });
+document.querySelectorAll('h3.sec>.seg').forEach(e => { const n = +e.dataset.i, i = KP.findIndex(r => r[3] === D.book && r[4] === n); if (i >= 0) { e.classList.add('kh'); e.dataset.k = i; e.setAttribute('role', 'button'); e.setAttribute('aria-haspopup', 'dialog'); const m = document.createElement('i'); m.className = 'kmi'; m.setAttribute('aria-hidden', 'true'); const q = e.querySelector('.ki'), l = q ? q.previousSibling : e.lastChild; if (l && l.nodeType === 1 && l.classList.contains('fx')) l.appendChild(m); else if (l && l.nodeType === 3 && l.length > 3) { const w = document.createElement('span'); w.className = 'fx'; w.appendChild(l.splitText(l.length - 2)); w.appendChild(m); e.insertBefore(w, q); } else e.insertBefore(m, q); } });
 if (D.book > 2 && D.book < 17) document.querySelectorAll('.tv .gn,.tv .lf').forEach(e => { const w = e.textContent.trim(), i = KP.findIndex(r => (r[1] === w || r[1].replace(/（分.）$/, '') === w) && Math.abs(kpAt(D.book, 1e4) - KP.indexOf(r)) < 14); if (/^[甲乙丙丁戊己][初二三四]：/.test(w) && i >= 0) { const s = document.createElement('span'); s.className = 'kh'; const w0 = e.closest('.tv').querySelector('.gn').textContent.trim(); s.dataset.k = KP.findIndex(r => r[1] === w0); const q = e.firstElementChild && e.firstElementChild.tagName === 'SPAN' && e.children.length === 1 && e.classList.contains('gn') ? e.firstElementChild : e; while (q.firstChild) s.appendChild(q.firstChild); q.appendChild(s); } });
 let IDX = null, qT = 0;
 qb.onclick = e => {
