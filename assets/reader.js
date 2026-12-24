@@ -58,6 +58,7 @@ const NB = {}; (D.notes || []).forEach((x, i) => { const m = /^([\u2460-\u2473\u
 const REFS = {}; let rfs = {};
 let nts = {}, NUM = {}; Object.keys(NB).forEach(c => { NUM[c] = MKS.indexOf(c) + 1; });
 const isMk = c => c in NB || c in nts;
+const NU = D.nu || {}, nLk = (c, h) => /^https:\/\/cbetaonline\.dila\.edu\.tw\/[\w\/-]+$/.test(NU[c] || '') ? h.replace(/CBETA線上閱讀(?=）$)/, `<a class="nlk" href="${NU[c]}" target="_blank" rel="noopener">$& ↗</a>`) : h;
 const noteBody = c => c in nts ? nts[c] : c in NB ? NB[c] : '';
 const fn0 = s => { s = esc(s); if (!Object.keys(NB).length && !Object.keys(nts).length) return s; return s.replace(MKRE, m => { if (!isMk(m)) return m; const k = NUM[m] || 0, d = MKS[k - 1] || m; return d === m ? `<a class="fn" href="#n${k}">${m}</a>` : `<a class="fn rn" href="#n${k}" data-n="${d}"><span class="fni">${m}</span></a>`; }); };
 const jzf = h => D.jz ? h.replace(/\ue000(\d+)\ue001/g, (m, k) => `<button type="button" class="jz" data-j="${k}">〔校${k}〕</button>`) : h;
@@ -77,7 +78,7 @@ const range = r => { const a = r[0].match(/(\d+)頁\s*(\d+)行/), b = r[1].match
 const wt = s => s.replace(/[\s─━│┃┌┐└┘├┤┬┴┼═║╔╗╚╝]/g, '').length + (s.match(/（……）/g) || []).length * 12;
 const W = []; const toc = []; let html = '', n = 0, nb = 0, qaDone = false, inPoem = false;
 const BXC = { '─': 'xh', '━': 'xh', '│': 'xv', '┃': 'xv', '┌': 'xdr', '┐': 'xdl', '└': 'xur', '┘': 'xul', '├': 'xvr', '┤': 'xvl', '┼': 'xvh', '┬': 'xhd', '┴': 'xhu', '║': 'xvv' };
-const gfmt = s => [...String(s)].map(c => c === ' ' ? '<i class="hs"> </i>' : /[0-9.\-]/.test(c) ? `<i class="hw">${c}</i>` : BXC[c] ? `<i class="bx ${BXC[c]}">${c}</i>` : esc(c)).join('');
+const gfmt = s => [...String(s)].map(c => c === ' ' ? '<i class="hs"> </i>' : /[0-9.\-]/.test(c) ? `<i class="hw">${c}</i>` : BXC[c] ? `<i class="bx ${BXC[c]}">${c}</i>` : fn0(c)).join('');
 const spans = list => list.map(s => { W.push(wt(s)); return `<span class="seg" data-i="${n++}" tabindex="0">${sp0(s)}</span>`; }).join('');
 const vbr = (h, hd) => h.replace(/>([^<]+)</g, (m, t) => '>' + (hd ? t.replace(/\s*[:：]\s*/, x => `<span class="hc">${x}</span><span class="hg"></span>`) : t).replace(/[【】]/g, '<span class="vbr">$&</span>') + '<');
 const spansV = list => list.map(s => { W.push(wt(s)); return `<span class="seg" data-i="${n++}" tabindex="0">${s.split(/( +)/).map(x => !x ? '' : x[0] === ' ' ? x : `<span class="vc">${fn(x)}</span>`).join('')}</span>`; }).join('');
@@ -261,7 +262,7 @@ function refreshNotes(force) {
   if (!sec) { sec = document.createElement('section'); sec.className = 'notes'; sec.id = 'notes'; $('body').appendChild(sec); }
   sec.hidden = false;
   const canEd = store.get('xj-edit') === '1';
-  sec.innerHTML = '<h2>附註</h2>' + order.map((c, k) => `<p id="n${k + 1}" data-c="${c}"><a class="fnb" href="#" data-k="${k + 1}" title="回到原文">${MKS[k]}</a>${esc('：' + noteBody(c))}${canEd ? `<span class="nt-ops"><button type="button" class="btn sm" data-ne="${c}">修改</button><button type="button" class="btn sm" data-nd="${c}">刪除</button></span>` : ''}</p>`).join('');
+  sec.innerHTML = '<h2>附註</h2>' + order.map((c, k) => `<p id="n${k + 1}" data-c="${c}"><a class="fnb" href="#" data-k="${k + 1}" title="回到原文">${MKS[k]}</a>${nLk(c, esc('：' + noteBody(c)))}${canEd ? `<span class="nt-ops"><button type="button" class="btn sm" data-ne="${c}">修改</button><button type="button" class="btn sm" data-nd="${c}">刪除</button></span>` : ''}</p>`).join('');
   try { if (book && book.active()) book.relayout(); } catch (e) {}
   return order;
 }
@@ -2810,7 +2811,7 @@ window.onYouTubeIframeAPIReady = () => {
 {
 const tlEl = document.querySelector('.tl');
 if (tlEl && $('seek') && D.video) {
-const PUNCT = /[\s，。、；：？！「」『』（）《》〈〉…—．·,.;:?!()\[\]"']/;
+const PUNCT = /[\s，。、；：？！「」『』（）《》〈〉…—．·,.;:?!()\[\]"'\u2460-\u2473]/;
 const T2S = new Map(); { const m = '這这們们來来個个說说樣样無无沒没夠够對对實实為为緣缘會会師师圓圆經经種种執执麼么識识問问蘊蕴體体嗎吗徹彻講讲開开觀观論论時时現现裡里轉转業业塵尘學学別别還还滅灭當当萬万過过義义變变見见讓让薩萨眾众與与從从諦谛覺觉證证審审請请惡恶達达辦办離离聽听內内聲声惱恼隨随難难頭头脫脱礙碍應应顯显愛爱題题間间羅罗進进壞坏聖圣剛刚話话門门報报認认斷断動动漸渐觸触樂乐發发機机謂谓彌弥軀躯質质雖虽淨净語语氣气釋释異异處处態态煩烦創创殺杀諸诸遠远願愿貪贪亂乱導导輪轮將将較较滿满聞闻兩两項项東东給给則则須须絕绝癡痴稱称際际關关顛颠邊边歸归確确點点嚴严禪禅虛虚牽牵細细獄狱盡尽親亲謝谢帶带啟启攝摄華华連连錢钱總总風风習习結结靜静頓顿飛飞納纳迴回卻却極极捨舍長长漢汉屬属幾几該该並并權权憐怜係系鏡镜盜盗馬马狀状夢梦寬宽闊阔統统譯译車车類类單单環环腳脚國国緊紧錯错條条談谈簡简標标樹树溫温設设勝胜綺绮陰阴續续諒谅產产儀仪養养層层廣广徧遍罵骂爭争燒烧歲岁齊齐趕赶順顺餘余價价剎刹電电調调減减財财繫系終终兒儿掃扫決决幫帮牠它誰谁約约獨独蓋盖領领陽阳隻只議议復复靈灵強强墮堕藥药駁驳課课運运魚鱼參参壽寿顆颗計计記记淺浅討讨縱纵數数寶宝鐵铁熱热賊贼錄录搖摇慮虑貫贯違违驗验興兴傳传誘诱囉啰騙骗搶抢驅驱燈灯曉晓適适餓饿詳详團团誦诵辯辩佔占寫写舉举鈍钝輩辈眞真儘尽縛缚遊游積积戲戏雜杂讀读堅坚莊庄雙双書书詞词蟲虫讚赞爛烂塗涂號号銀银災灾歡欢輕轻裝装紅红視视訶诃懺忏頁页護护資资場场鑑鉴組组換换專专敗败雞鸡揮挥掛挂賺赚聰聪瞭了貴贵鳥鸟獲获臟脏膠胶壓压備备誤误勸劝臨临豈岂鬥斗綱纲詮诠塊块補补顧顾規规遺遗醫医艱艰誠诚飯饭買买絲丝隱隐暫暂純纯廢废軟软況况蓮莲僅仅贏赢賴赖賢贤黃黄禮礼孫孙疊叠窮穷穩稳賣卖龍龙階阶貼贴賠赔歷历製制億亿輸输織织缽钵奧奥據据畢毕貢贡殼壳鎖锁葉叶嘆叹訴诉賭赌陳陈圍围慘惨負负臥卧線线貧贫盤盘範范響响禍祸張张腦脑選选厭厌綁绑繼继奪夺衛卫準准懷怀許许鐘钟費费憂忧營营濁浊註注輛辆尋寻針针霧雾濕湿嬰婴擇择傷伤腎肾區区頂顶偉伟棄弃庫库戀恋紙纸擔担嚇吓恆恒熾炽穢秽責责駕驾舊旧餅饼啓启腸肠滾滚節节擾扰島岛債债載载爾尔唸念膽胆臺台縮缩畫画徑径獸兽礎础損损狹狭倉仓暢畅衝冲級级壯壮瘋疯祕秘橫横闡阐雲云樓楼妳你宮宫賞赏複复渦涡試试農农閃闪厲厉紀纪預预髒脏灣湾遷迁鹽盐託托陸陆膚肤毀毁繞绕彈弹湼涅練练維维險险圖图縫缝鬧闹偽伪鹹咸彎弯罰罚濃浓燭烛丟丢飲饮閻阎飽饱矯矫葷荤懼惧擺摆網网綜综虧亏躍跃媽妈廟庙驚惊斬斩纏缠攬揽慣惯豬猪勞劳殘残猶犹醜丑茲兹湧涌煙烟踴踊揚扬燙烫員员悽凄剋克烏乌沖冲髮发龜龟謗谤喩喻燄焰園园術术務务齋斋鬆松懶懒兇凶鬱郁盞盏湯汤鴨鸭嘗尝鄰邻優优幹干憶忆憑凭啞哑飄飘編编獻献檢检監监臉脸脹胀婦妇獅狮瘡疮廠厂職职寧宁滌涤淚泪溼湿墜坠敵敌騎骑鋪铺紹绍鑒鉴榮荣淪沦測测閉闭繩绳軌轨戶户嗇啬爺爷殞殒澤泽蟬蝉罷罢曆历戰战緒绪磚砖揀拣捲卷撿捡淵渊辭辞構构飢饥撈捞佈布鑽钻壇坛勢势攪搅軸轴煖暖彿佛欽钦骯肮訓训蔭荫澀涩撐撑囑嘱脅胁餃饺撥拨擁拥闆板麗丽誕诞併并灑洒慚惭煉炼薑姜償偿嚐尝燼烬貨货荊荆菴庵擠挤皰疱毘毗駛驶渾浑緯纬鍊炼牆墙悶闷麵面齣出誌志吳吴釐厘邏逻溝沟聯联蟻蚁竊窃曇昙樑梁竅窍鳩鸠綠绿蔣蒋瓔璎濟济慳悭貝贝駝驼誇夸摻掺糧粮湊凑蘭兰豐丰鍋锅獵猎脈脉麥麦頌颂輾辗礦矿穀谷銅铜倫伦潤润搥捶鷺鹭覓觅潔洁蔘参賤贱勁劲硃朱擊击窩窝聾聋銬铐滯滞亞亚賅赅喲哟訂订訪访絆绊顫颤釵钗頗颇蝦虾鯽鲫犧牺窪洼隊队銳锐槍枪屍尸藝艺貯贮詰诘鐐镣歎叹銷销薦荐謬谬貞贞腫肿閒闲齒齿謊谎姦奸訊讯貓猫淒凄叢丛釣钓糾纠頑顽贊赞枴拐軍军絡络轆辘謀谋倆俩藍蓝劇剧鑰钥錫锡誑诳冊册賜赐藹蔼曬晒褲裤閱阅鶖鹙蕩荡颱台劃划筆笔訣诀儉俭敘叙轟轰襲袭喚唤饑饥遙遥鰍鳅爐炉輭软縣县週周豎竖噴喷勵励嚀咛籠笼朶朵諍诤慶庆譽誉跡迹釘钉掙挣剝剥蘇苏譏讥鷹鹰詩诗覽览帳帐鱔鳝競竞凖准紛纷橋桥韮韭蕎荞顏颜恥耻鐡铁螞蚂濫滥踐践窯窑鉢钵隸隶詣诣澆浇攏拢趨趋諄谆療疗閑闲刼劫趙赵輯辑顚颠傾倾贍赡柺拐蠻蛮獎奖闔阖匯汇蹤踪額额擴扩蝕蚀鳴鸣寃冤餵喂漿浆盧卢砲炮憤愤紮扎鋸锯檻槛穌稣盪荡膿脓夾夹飾饰闖闯燻熏懸悬闍阇欉丛廳厅廚厨蕪芜墾垦評评鰻鳗錦锦館馆協协鈔钞嚨咙撫抚癲癫糞粪惻恻濾滤覩睹齡龄壺壶蠟蜡飼饲窺窥嶺岭韌韧櫃柜遲迟賓宾稟禀搗捣鶴鹤欄栏紗纱穏稳巒峦鴉鸦棲栖纜缆瞞瞒嘍喽攤摊劉刘髏髅鱉鳖敎教糢模採采謹谨滲渗瑪玛洩泄舖铺臍脐謾谩陣阵漁渔噓嘘蔥葱稜棱蒼苍詛诅樸朴黨党蘆芦鏈链墊垫馳驰諱讳闢辟幣币纓缨頸颈矇蒙懇恳晉晋鑄铸蘋苹韋韦蔴麻撣掸喪丧檜桧龐庞蠶蚕擱搁揹背謙谦祿禄飪饪誡诫碼码磯矶繳缴餿馊瀉泻斃毙説说鉛铅鳳凤癢痒誨诲擋挡賒赊檳槟翹翘彥彦鋼钢僱雇診诊癒愈邁迈寢寝鍵键潑泼圇囵棗枣攜携蠱蛊販贩蠅蝇睜睁峽峡譚谭嶽岳擬拟髣仿躶裸驟骤陝陕側侧悅悦蹟迹傑杰殯殡麤粗潰溃漚沤曠旷懞蒙鎮镇隣邻漥洼顙颡鵝鹅鑾銮竄窜籌筹羨羡挾挟殤殇濶阔倣仿駭骇暱昵晝昼絨绒嘩哗揑捏瀏浏昇升騷骚醬酱訖讫驕骄燜焖擯摈闇暗屆届劑剂鍼针簮簪綿绵擲掷籤签皺皱萊莱歳岁殻壳繭茧轤轳閂闩餡馅睏困賀贺狽狈憫悯櫥橱氫氢劵券紳绅寛宽籃篮儲储墳坟鴻鸿鵠鹄隕陨刋刊醃腌潛潜鯰鲇嬌娇髪发閩闽鷄鸡蘚藓飆飙撲扑汚污篩筛佇伫灘滩鈣钙稅税鮮鲜颳刮賦赋僂偻瘖喑鑼锣憚惮賬账廁厕槳桨唄呗濤涛脇胁鉗钳侷局蠍蝎帥帅諺谚証证髴佛緩缓樁桩喫吃穎颖屢屡邇迩謁谒騰腾礬矾膩腻閣阁簍篓窰窑亙亘絃弦詠咏奬奖繃绷燿耀嘷嗥詐诈鈀钯誚诮釀酿疇畴韜韬劍剑訛讹鄉乡縷缕嚙啮樞枢鷲鹫績绩銹锈綻绽澱淀搧扇韻韵瀟潇棟栋靂雳鄧邓顎颚螢萤鋤锄尷尴緻致厠厕彙汇賑赈奮奋櫓橹衞卫轎轿餾馏濘泞購购鶩鹜撢掸鏽锈遼辽憊惫釦扣瑩莹蓆席諾诺贈赠縐绉拋抛鬍胡鬚须偵侦攔拦緝缉婁娄頻频諧谐犠牺戯戏癮瘾寵宠爍烁謄誊紂纣勻匀凍冻糰团裏里着著於于後后乾干慾欲衆众鍾钟夥伙甦苏祇只麪面綫线鏟铲瞋嗔'; for (let i = 0; i + 1 < m.length; i += 2) T2S.set(m[i], m[i + 1]); }
 const norm = s => { const map = []; let out = ''; for (let i = 0; i < s.length; i++) if (!PUNCT.test(s[i])) { let c = T2S.get(s[i]) || s[i]; if (c === '蜜' && out.endsWith('罗')) c = '密'; out += c; map.push(i); } return { out, map }; };
 const sess = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };

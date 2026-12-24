@@ -50,6 +50,7 @@ class Page:
         self.dir = rel.split('/')[0]
         self.book = bool(d.get('book'))
         self.name = d.get('series', '') + ' ' + (f'第{d["vol"]}卷' if isinstance(d.get('vol'), int) else str(d.get('volName') or d.get('vol') or ''))
+        self.mk = {t[0] for t in d.get('notes') or [] if t[:1] in MKS and t[:1]}
         self.index()
 
     def index(self):
@@ -94,7 +95,10 @@ class Page:
     def item_text(self, x):
         if x['kind'] == 'ref':
             return x['b']['ref'][x['k']].split('｜')[0]
-        return ''.join(x['it']['segs']) if x['kind'] == 'segs' else x['it']['text']
+        return self.bare(''.join(x['it']['segs']) if x['kind'] == 'segs' else x['it']['text'])
+
+    def bare(self, s):
+        return ''.join(c for c in s if c not in self.mk)
 
     def splice(self, x, p, n, b):
         if x['kind'] == 'ref':
@@ -104,7 +108,7 @@ class Page:
             lst = [x['it']['text']]
         else:
             lst = x['it']['segs']
-        pos = [(s, c) for s, t in enumerate(lst) for c, ch in enumerate(t) if not ch.isspace()]
+        pos = [(s, c) for s, t in enumerate(lst) for c, ch in enumerate(t) if not ch.isspace() and ch not in self.mk]
         if n:
             s0, c0 = pos[p]
         elif p == 0:
@@ -406,7 +410,7 @@ def edit(P, pairs, label):
                 past.setdefault(id(x), (x, []))[1].append(i)
     for x, ks in past.values():
         n = len(x['it']['segs']) if x['kind'] == 'segs' else 1
-        before = vis(''.join(again.get(k, P.get(k)) for k in range(x['seg0'], x['seg0'] + n)))
+        before = vis(P.bare(''.join(again.get(k, P.get(k)) for k in range(x['seg0'], x['seg0'] + n))))
         done = []
         later.append((P.name, f'本文（{refname(x["ref"])}）', ['先前已經改好，再對一次其他地方'], done))
         jobs.append((x, before, vis(P.item_text(x)), done))
@@ -503,6 +507,9 @@ def notes(P, n):
             if s != t:
                 P.put(i, t)
     d['notes'] = out
+    P.mk |= set(ren.values())
+    if d.get('nu'):
+        d['nu'] = {ren[c]: d['nu'][c] for c in order if c in d['nu']}
     P.dirty = True
     times.append(f'{P.name}：附註 {len(cur)} → {len(out)} 則')
     for c in order:
@@ -569,6 +576,7 @@ for o in found:
         if not P:
             look.append(('（找不到卷）', f'影片編號 {o["v"]} 不在網站上', ''))
             continue
+        P.mk |= {k for k in o.get('n') or {} if k in MKS}
         jobs, miss, same = edit(P, {int(k): v for k, v in (o.get('t') or {}).items() if isinstance(v, list) and len(v) == 2}, '')
         work.append((P, jobs))
         if same:
