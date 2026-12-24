@@ -6,18 +6,23 @@ if len(sys.argv) > 1 and not sys.argv[-1].startswith('--'):
     site = pathlib.Path(sys.argv[-1]).resolve()
 MARK = re.compile('\u2028[\u2000-\u2009]+\u2029')
 ZW = re.compile(r'[「」『』\s]')
+NW = re.compile(r'[\W_]')
 out, bad, more = [], [], []
 files = sorted((site / 'yaoshi').glob('*.html'))
 text, tp = {}, {}
 for f in files:
-    d = json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>', f.read_text(encoding='utf-8'), re.S).group(1))
-    n, cur, tx = 0, None, []
+    page = f.read_text(encoding='utf-8')
+    d = json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>', page, re.S).group(1))
+    q = re.search(r'<script id="tpd"[^>]*>(.*?)</script>', page, re.S)
+    if q:
+        d['tp'] = json.loads(q.group(1))
+    n, cur, tx, head, run = 0, None, [], '', False
     for b in d['blocks']:
         rows = b['items'] if b['t'] == 'ben' else [b] if 'segs' in b else []
         for it in rows:
             if it.get('x') is not None:
                 cur = str(it['x'])
-            for s in it['segs']:
+            for i, s in enumerate(it['segs']):
                 s = MARK.sub('', s)
                 L = [x.strip() for x in s.split('\n')]
                 if s:
@@ -25,15 +30,33 @@ for f in files:
                 more += [(len(out), [d['book'], n, x]) for x in L[1:]]
                 n += 1
                 tx.append(s)
+                p = 0
+                for y in it.get('y') or []:
+                    if y[0] != i:
+                        continue
+                    c = s.find(y[2]) if len(y) > 2 else 0
+                    if c < 0:
+                        bad.append(f'{f.name}「{d["tp"][str(y[1])]["t"]}」開頭的字找不到了：{y[2]}')
+                        c = p
+                    if cur is not None:
+                        text[cur] = text.get(cur, '') + s[p:c]
+                    p, cur = c, str(y[1])
                 if cur is not None:
-                    text[cur] = text.get(cur, '') + s
+                    text[cur] = text.get(cur, '') + s[p:]
         if b['t'] == 'img' and cur is not None:
             text[cur] = text.get(cur, '') + ''.join((d.get('alt') or {}).values())
+        if b['t'] == 'h':
+            head = head + b['l'] if run else b['l']
+        run = b['t'] == 'h' or run and b['t'] == 'tb' and b.get('x') is None
+        if b['t'] in ('h', 'tb', 'note', 'img') and b.get('x') is not None:
+            cur = str(b['x'])
+            text[cur] = text.get(cur, '') + head + b.get('text', '')
         if b['t'] == 'tb':
-            h = ZW.sub('', re.sub('<[^>]+>', '', b['h']))
+            tp0 = d['tp']
+            h = ZW.sub('', re.sub(r'<[^>]+>|\ue000\d+\ue001', '', b['h']))
             tx.append(h)
             if cur is not None:
-                text[cur] = text.get(cur, '') + h
+                text[cur] = text.get(cur, '') + (h if h.strip() else tp0[cur]['t'])
     tp.update(d['tp'])
     whole = ZW.sub('', ''.join(tx))
     for k, j in (d.get('jz') or {}).items():
@@ -47,9 +70,8 @@ for f in files:
                 if not p.exists():
                     bad.append(f'{f.name}「{t["t"]}」連到的 {k[1:]}/{v:02d}.html 不存在')
 for x, t in tp.items():
-    body = ZW.sub('', text.get(x, ''))
-    whole = ZW.sub('', t['t'])
-    if whole not in body and any(p not in body for p in whole.split('、')):
+    body = NW.sub('', text.get(x, ''))
+    if any(NW.sub('', p) not in body for p in re.split('[、，；：？。]', t['t'])):
         bad.append(f'標題「{t["t"]}」裡的字，那一段課文裡已經沒有了（書上第{t["p"]}頁）')
 Z = {}
 for c, n, s in out:
