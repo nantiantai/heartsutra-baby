@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='457',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='458',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -96,7 +96,11 @@ const vbr = (h, hd) => h.replace(/>([^<]+)</g, (m, t) => '>' + (hd ? t.replace(/
 const spansV = list => list.map(s => { W.push(wt(s)); return `<span class="seg" data-i="${n++}" tabindex="0">${s.split(/( +)/).map(x => !x ? '' : x[0] === ' ' ? x : `<span class="vc">${fn(x)}</span>`).join('')}</span>`; }).join('');
 const mkHtml = () => {
 W = []; toc = []; html = ''; n = nb = 0; qaDone = inPoem = false;
+if (D.book) D.blocks.forEach((b, i, B) => { if (!/^(tb|img)$/.test(b.t)) return; let a = i; while (a && (B[a - 1].t === 'note' || B[a - 1].ct || b.t === 'tb' && B[a - 1].t === 'h') && !B[a - 1].ge) a--; if (a < i || b.m) { B[a]._g = 1; B[a]._p = b.p; b._e = 1; } });
+let bi = -1;
 for (const b of D.blocks) {
+  bi++; if (b.in) continue;
+  if (b._g) html += `<div class="tk"${b._p ? ` data-p="${b._p}"` : ''}>`;
   if (b.t === 'text' || b.t === 'ben') {
     nb++; const id = 'b' + nb;
     toc.push([id, `本文${cnum(nb)}`]); REFS[nb] = b.ref;
@@ -118,14 +122,14 @@ for (const b of D.blocks) {
   if (b.t === 'hr') { if (inPoem) { html += '</div></div>'; inPoem = false; } if (!D.vt) html += '<hr class="sep">'; continue; }
   if (D.book && b.m && /^(tb|img|note)$/.test(b.t)) { toc.push(['tp' + b.x, D.tt[b.x]]); html += `<div class="jl" id="tp${b.x}" data-m="${b.x}"${b.p ? ` data-p="${b.p}"` : ''}>${jkb(b.x)}</div>`; }
   if (D.book && b.segs && /^(tb|img)$/.test(b.t)) html += `<p class="sg0">${spans(b.segs)}</p>`;
-  if (b.t === 'sig') { html += `<p class="sig">${b.lines.map(x => `<span>${esc(x)}</span>`).join('')}</p>`; continue; }
-  if (b.t === 'img') { html += `<figure class="dx"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" decoding="sync"${b.w ? ` width="${b.w}" height="${b.h}"` : ''}>${b.cap ? `<figcaption>${esc(b.cap).replace(/\^(.)\^/g, '<sup>$1</sup>')}</figcaption>` : ''}</figure>`; continue; }
+  if (b.t === 'sig') { html += `<p class="sig">${b.lines.map(x => `<span>${esc(x)}</span>`).join('')}</p>${D.book && bi && D.blocks[bi - 1].t === 'h' ? '</div>' : ''}`; continue; }
+  if (b.t === 'img') { html += `<figure class="dx"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" decoding="sync"${b.w ? ` width="${b.w}" height="${b.h}"` : ''}>${b.cap ? `<figcaption>${esc(b.cap).replace(/\^(.)\^/g, '<sup>$1</sup>')}</figcaption>` : ''}</figure>`; if (b._e) html += '</div>'; continue; }
   if (b.t === 'v') { html += `<p class="para verse${b.sp ? ' vsp' : ''}">${b.sp ? (D.vt ? vbr(spansV(b.segs)) : spansV(b.segs)) : spans(b.segs)}</p>`; continue; }
   if (b.t === 'note') { html += `<p class="enote${b.k ? ' tth' + b.k : ''}"><span>${esc(b.text)}</span></p>`; continue; }
-  if (b.t === 'tb') { html += !b.v ? `<div class="tbw" tabindex="0">${b.h}</div>` : `${jzf(b.v[0].T ? '<div class="tw"><div class="tt td"></div></div>' : b.h).replace('"tw"', `"tw" data-v="${ttV.push([b.v[0].T && b.h.split('\n'), b.v]) - 1}"`)}${b.dl ? '<hr class="tdl">' : ''}`; continue; }
+  if (b.t === 'tb') { html += !b.v ? `<div class="tbw" tabindex="0">${b.h}</div>` : `${jzf(b.v[0].T ? b.ex ? `<div class="tw"${b.p ? ` data-p="${b.p}"` : ''}><div class="tt txw"><div class="td"></div><hr class="tdl"><div class="tx">${D.blocks.slice(bi + 1, bi + 1 + b.ex).map(x => `<p class="para">${spans(x.segs)}</p>`).join('')}</div></div></div>` : `<div class="tw"${b.p ? ` data-p="${b.p}"` : ''}><div class="tt td"></div></div>` : b.h).replace('"tw"', `"tw" data-v="${ttV.push([b.v[0].T && b.h.split('\n'), b.v]) - 1}"`)}${b.dl && !b.ex ? '<hr class="tdl">' : ''}`; if (b._e) html += '</div>'; continue; }
   if (b.t === 'h' && D.book) {
     const id = 'sec' + D.book + '_' + (toc.length + 1), x = b.x; toc.push([id, b.l]);
-    html += `${b.g ? '<div class="hk">' : ''}<h3 class="sec lv${b.lv}${/^[甲乙丙丁戊己][初一二三四]：/.test(b.l) ? ' kph' : ''}" id="${id}">${x != null ? jkb(x) : ''}${spans(b.segs)}</h3>`; continue;
+    const nx = D.blocks[bi + 1]; html += `${b.g ? '<div class="hk">' : nx && nx.t === 'sig' ? '<div class="hk ttl">' : ''}<h3 class="sec lv${b.lv}${/^[甲乙丙丁戊己][初一二三四]：/.test(b.l) ? ' kph' : ''}" id="${id}">${x != null ? jkb(x) : ''}${spans(b.segs)}</h3>`; continue;
   }
   if (D.book) {
     const x = b.x; let id = '';
@@ -160,21 +164,21 @@ const tdT = (s, b, d, P) => { let o = '', q = 0, j = 0; for (let i = 0; i < s.le
 const tdH = (S, v) => v.T.map(([x, y, d, l, z, ...b], i) => { const P = [], f = z !== 100 ? ';font-size:' + z / 100 + 'em' : '', X = d ? x - (l - 100) * z / 200 : x; return `<span class="${d ? 'dv' : 'dh'}" style="left:${(X / z).toFixed(3)}em;top:${((d ? y : y - (l - 100) * z / 200) / z).toFixed(3)}em;line-height:${l / 100}${f}">${tdT(S[i], b, d, P)}</span>` + P.map(([c, q, j]) => `<b class="pu" data-v="${c}" aria-hidden="true" style="left:${(X / z + (b.length + .5 - q) * l / 100 - .5).toFixed(3)}em;top:${(y / z + j).toFixed(3)}em${f}"></b>`).join(''); }).join('') + `<svg viewBox="0 0 ${Math.round(v.w * 100)} ${Math.round(v.h * 100)}" aria-hidden="true"><path d="${v.d}"/>${v.o ? `<path class="do" d="${v.o}"/>` : ''}</svg>`;
 const ttSet = (t, [S, V], W, H, cap) => {
   const p = innerHeight > innerWidth; let m, k = 0, q = -1;
-  for (const v of V) { const z = Math.min(cap, W / v.w, H / v.h), y = z * (1 - (v.b || 0)) * (p ? v.u ? 1 : .8 : v.u ? W < H * 1.1 ? .93 : .8 : 1); if (y > q) { q = y; m = v; k = z; } }
-  if (t.ttv !== m) { t.ttv = m; if (S) { t.innerHTML = tdH(S, m); t.style.setProperty('--w', m.w); t.style.setProperty('--h', m.h); } else t.classList.toggle('hz', m.c === 'hz'); }
+  for (const v of V) { const z = Math.min(cap, W / v.w, H / (v.h + (v.e || 0))), y = z * (1 - (v.b || 0)) * (p ? v.u ? 1 : .8 : v.u ? W < H * 1.1 ? .93 : .8 : 1); if (y > q) { q = y; m = v; k = z; } }
+  if (t.ttv !== m) { t.ttv = m; if (S) { (t.matches('.txw') ? t.firstElementChild : t).innerHTML = tdH(S, m); t.classList.toggle('tu', !!m.u); t.style.setProperty('--w', m.w); t.style.setProperty('--h', m.h); } else t.classList.toggle('hz', m.c === 'hz'); }
   t.style.setProperty('--tz', Math.floor(k * 10) / 10 + 'px');
 };
 const ttFit = (root, H, w0, L0) => {
   const L = L0 || root.querySelectorAll('.tw'); if (!L.length) return; const fs = parseFloat(getComputedStyle(root).fontSize), W = w0 || root.clientWidth, de = document.documentElement, ih = Math.min(innerHeight, de.clientHeight || 1e5);
   const h = H || Math.max(220, ih - (ih < 541 ? 59 : de.clientWidth < 603 ? 121 : 70) - 24);
-  L.forEach(w => { let q = w.previousElementSibling, x = 6; while (q && q.matches('.sg0,.jl,.enote,.nt,.tct')) { if (!q.matches('.sg0')) x += q.matches('.jl') ? Math.max(fs * 1.9, 58) + (q.previousElementSibling && q.previousElementSibling._c === q._c ? 0 : 20) : fs * (q.matches('.enote') && innerHeight < 520 ? .4 : 2.7); q = q.previousElementSibling; } ttSet(w.firstElementChild, ttV[w.dataset.v], W, Math.floor(h - x), fs); });
+  L.forEach(w => { let q = w.previousElementSibling, x = 6; const cc = e => e && e.closest('[data-c]') && e.closest('[data-c]').dataset.c, up = e => e.previousElementSibling || (e.parentNode.matches('.tk') ? e.parentNode.previousElementSibling : null); while (q && q.matches('.sg0,.jl,.enote,.nt,.tct,.tk>h3')) { if (!q.matches('.sg0')) x += q.matches('h3') ? fs * (innerHeight < 520 ? 1.6 : 2.8) : q.matches('.jl') ? Math.max(fs * 1.9, 58) + (up(q) && cc(up(q)) === cc(q) ? 0 : 20) : fs * (q.matches('.enote') && innerHeight < 520 ? .4 : 2.7); q = q.previousElementSibling; } ttSet(w.firstElementChild, ttV[w.dataset.v], W, Math.floor(h - x), fs); });
 };
 if (D.book) (() => { const b0 = $('body'); let W = 0, F = 0, I = 0; if (store.get('xj-page') === '0') { ttFit(b0); W = b0.clientWidth; F = getComputedStyle(b0).fontSize; I = innerHeight; } if (window.ResizeObserver) new ResizeObserver(() => { const b = $('body'), w = b.clientWidth, f = getComputedStyle(b).fontSize, i = innerHeight; if (w !== W || f !== F || Math.abs(i - I) > 120) { W = w; F = f; I = i; requestAnimationFrame(() => { if (!(book && book.active())) ttFit(b); }); } }).observe(b0); })();
 const ttLs = c => (PT[c] && PT[c].els || [...$('body').children]).flatMap(e => e.matches('.tw') ? [e] : [...e.querySelectorAll('.tw')]);
 const ttZoom = tw => {
   const z = document.createElement('div'); z.className = 'zt'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', '放大看表格');
   z.innerHTML = '<div class="zs"></div><button type="button" class="ys-x" aria-label="關閉"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="zh">兩指放大，拖著看</div>';
-  const s = z.firstChild, t = tw.firstElementChild.cloneNode(true), V = ttV[tw.dataset.v]; t.querySelectorAll('.jz').forEach(e => { e.tabIndex = -1; }); s.appendChild(t); document.body.appendChild(z);
+  const s = z.firstChild, t = tw.firstElementChild.cloneNode(true), V = ttV[tw.dataset.v]; t.querySelectorAll('.jz').forEach(e => { e.tabIndex = -1; }); t.querySelectorAll('.tx .para').forEach(e => { e.textContent = e.textContent; }); s.appendChild(t); document.body.appendChild(z);
   const P = new Map(); let k = 1, x = 0, y = 0, w = 1, h = 1, tap = 0, rt = 0, sz = '';
   const put = () => { const W = innerWidth, H = innerHeight, a = w * k, b = h * k; x = Math.min(Math.max(W - a - 12, W / 2), Math.max(Math.min(12, W / 2 - a), x)); y = Math.min(Math.max(H - b - 12, H / 2), Math.max(Math.min(12, H / 2 - b), y)); s.style.transform = `translate(${x}px,${y}px) scale(${k})`; };
   const fit = () => { const W = innerWidth - 20, H = innerHeight - (innerWidth < innerHeight ? 116 : 20); const Z = W - (innerWidth < innerHeight ? 0 : 60); ttSet(t, V, Z, H, 60); w = t.offsetWidth; h = t.offsetHeight; sz = innerWidth + 'x' + innerHeight; mid(); };
@@ -192,7 +196,7 @@ const ttZoom = tw => {
   z.addEventListener('click', e => e.stopPropagation());
   fit(); z.querySelector('.ys-x').focus({ preventScroll: true });
 };
-if (D.book) document.addEventListener('click', e => { const w = e.target.closest && e.target.closest('.tw'); if (!w || e.button || e.target.closest('.jz,.kh,a,button') || !getSelection().isCollapsed || document.querySelector('.jzp:not([hidden])')) return; const r = w.closest('.book'), x = r ? (e.clientX - r.getBoundingClientRect().left) / r.offsetWidth : .5; if (x < .12 || x > .88) return; e.preventDefault(); e.stopPropagation(); ttZoom(w); }, true);
+if (D.book) document.addEventListener('click', e => { const w = e.target.closest && e.target.closest('.tw'); if (!w || e.button || e.target.closest('.jz,.kh,.tx,a,button') || !getSelection().isCollapsed || document.querySelector('.jzp:not([hidden])')) return; const r = w.closest('.book'), x = r ? (e.clientX - r.getBoundingClientRect().left) / r.offsetWidth : .5; if (x < .12 || x > .88) return; e.preventDefault(); e.stopPropagation(); ttZoom(w); }, true);
 const tocHtml = toc.map(([id, l]) => `<a href="#${id}" data-go="${id}">${esc(l)}</a>`).join('');
 $('toc1').innerHTML = tocHtml;
 $('toc2').innerHTML = D.book ? '' : D.bio && toc.length > 24 ? `<details class="tocd"><summary>目錄<small>共 ${toc.length} 首</small><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="tocl">${tocHtml}</div></details>` : tocHtml;
@@ -206,7 +210,7 @@ if (D.yz) D.yz.forEach((y, j) => {
 });
 N = segs.length;
 cum = [0]; for (let i = 0; i < N; i++) cum.push(cum[i] + W[i]);
-PARAS = kids.filter(el => el.matches('p.para, p.q, p.a')).map(el => {
+PARAS = kids.flatMap(el => el.matches('.tk') ? [...el.querySelectorAll('.tx>.para')] : [el]).filter(el => el.matches('p.para, p.q, p.a')).map(el => {
   const box = el.matches('.para') ? el : el.querySelector(':scope > span');
   const at = [...box.querySelectorAll(':scope > .seg')].map(e => +e.dataset.i);
   return { el, box, type: el.matches('.para') ? 'p' : el.matches('.q') ? 'q' : 'a', at, first: at[0] };
@@ -1725,7 +1729,9 @@ const mkPart = (c, t) => {
   PT[c] = grab(); PT[c].box = box; PT[c].els = tagC([...box.children], c); put(PT[o]); at(c, () => pH.forEach(f => f(PT[c]))); return PT[c];
 };
 const getPart = c => PT[c] ? Promise.resolve(PT[c]) : LD[c] || (LD[c] = fetch(p2b(c) + '.html').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => ffAdd(t).then(() => { try { return PT[c] || mkPart(c, t); } catch (e) { location.href = p2b(c) + '.html#s=0'; throw e; } })).then(r => { delete LD[c]; return r; }, () => { delete LD[c]; return null; }));
-const ttReady = (c, H, w) => { ttFit($('body'), H, w, ttLs(c)); return Promise.resolve(); };
+const KXO = !!(window.CSS && CSS.supports && CSS.supports('hanging-punctuation', 'first'));
+const kxF = (L, H, W) => { if (!KXO || !H) return; const b = $('body'), fs = parseFloat(getComputedStyle(b).fontSize), lh = parseFloat(getComputedStyle(b).lineHeight) / fs || 2; const ln = (t, m) => Math.max(1, Math.ceil(t.length * 1.06 * m / W)); L.forEach(e => { if (e.matches('.hk.ttl')) { const h = e.querySelector('h3'), m = fs * 1.16, q = ln(h.textContent, m) * m * 1.5 + [...e.querySelectorAll('.sig>span')].reduce((a, x) => a + ln(x.textContent, fs) * fs * 1.7, 0) + fs * .2; e.classList.toggle('nk', q + (lh + .7) * fs > H - 2); e.style.setProperty('--ts', q > H - 2 ? ((H - 2) / q).toFixed(3) + 'em' : '1em'); return; } const h = e.matches('h3.sec') ? e : e.matches('.hk:not(.ttl)') ? e.querySelector('h3.sec') : null; if (!h) return; const m = fs * (h.matches('.lv1') ? 1.16 : h.matches('.lv4,.lv5,.lv6,.kph') ? 1 : 1.05), l = m * lh, n = h.textContent.split('\n').reduce((a, t) => a + ln(t, m), 0), x = h === e && h.nextElementSibling && h.nextElementSibling.matches('.jl,h3,.hk') ? Math.min(2 * l + 3.4 * m, H * .35) : l + m; h.classList.toggle('nk', n * l + x > H - 2); }); };
+const ttReady = (c, H, w) => { ttFit($('body'), H, w, ttLs(c)); if (PT[c]) kxF(PT[c].els, H, w); return Promise.resolve(); };
 const offl = () => toast('<span>現在連不上網路，這幾頁還沒有存在這台裝置上。</span>', 5000);
 const freeP = () => { for (const k of Object.keys(PT)) if (+k !== D.book && !WIN.some(c => Math.abs(c - k) < 2)) { ttLs(k).forEach(e => { ttV[e.dataset.v] = null; }); delete PT[k]; } };
 const winSet = c => { const b = $('body'); for (const q of WIN) if (q !== c) PT[q].els.forEach(e => e.remove()); if (!WIN.includes(c)) b.append(...PT[c].els); WIN = [c]; };
@@ -2514,7 +2520,7 @@ window.onYouTubeIframeAPIReady = () => {
     if (r < 0) return null; const el = EL[r], S = segO(el), b0 = body.getBoundingClientRect(), n0 = () => fixR({ el });
     if (posE(el)[0] >= c0) return n0();
     for (const g of S) { const q = endE(g); if (!q || q[0] < c0) continue; let a = 0, b = g.textContent.length - 1, z = -1; while (a <= b) { const m = (a + b) >> 1, x = rK(g, m); if (x && cN(x.left - b0.left) >= c0) { z = m; b = m - 1; } else a = m + 1; } if (z >= 0) return { c: el._c, i: +g.dataset.i, o: z, g, el, mid: 1 }; }
-    return n0();
+    return r === A ? r < EL.length - 1 ? fixR({ el: EL[r + 1] }) : null : n0();
   };
   const same = (a, b) => !!a && !!b && a.el === b.el && !!a.mid === !!b.mid && (!a.mid || a.i === b.i && Math.abs(a.o - b.o) < 2);
   const aft = (a, b) => { const x = EL.indexOf(a.el), y = EL.indexOf(b.el); return x !== y ? x > y : !a.mid ? false : !b.mid ? true : a.i !== b.i ? a.i > b.i : a.o > b.o + 1; };
@@ -2563,7 +2569,7 @@ window.onYouTubeIframeAPIReady = () => {
     body.style.transform = 'translate3d(0,0,0)'; if (refT) rdp(refT.c); const p = pgOf(refT) || 19; num.innerHTML = `第${p}頁<span class="bk-pt">/198</span>`; pjb.setAttribute('aria-label', `書上第 ${p} 頁，全書 198 頁。點一下可以跳頁或看目錄`); pjb.title = '跳頁・目錄'; if (!pj.hidden) pjFill(); btn();
     curA = null; curP = refT ? { i: refT.i, o: refT.o } : START; posToast(); nudgeImg(); tend();
   };
-  const refOf = (c, i, o) => { const P = PT[c], g = P.segs[Math.min(i, P.segs.length - 1)] || P.segs[0]; let el = kid(g); if (!el) return null; const mid = o > 0 || el.querySelector('.seg') !== g; if (mid) return { c, i: +g.dataset.i, o: o || 0, g, el, mid: 1 }; let a = EL.indexOf(el); while (a > 0 && EL[a - 1]._c === c && EL[a - 1].matches(KW)) a--; return { c, i: +g.dataset.i, o: 0, g, el: EL[a], mid: 0 }; };
+  const refOf = (c, i, o) => { const P = PT[c], g = P.segs[Math.min(i, P.segs.length - 1)] || P.segs[0]; let el = kid(g); if (!el) return null; if (o < 0) { for (let k = EL.indexOf(el) + 1; k < EL.length && EL[k]._c === c; k++) if (EL[k].matches('.tk,.tw')) return fixR({ el: EL[k] }); o = 0; } const mid = o > 0 || el.querySelector('.seg') !== g; if (mid) return { c, i: +g.dataset.i, o: o || 0, g, el, mid: 1 }; let a = EL.indexOf(el); while (a > 0 && EL[a - 1]._c === c && EL[a - 1].matches(KW)) a--; return { c, i: +g.dataset.i, o: 0, g, el: EL[a], mid: 0 }; };
   const reB = (q, ex) => {
     if (joF) joF(0); pvT = null; bst = []; let p = q && (q.el && q.el.isConnected && !q.mid ? { ...q } : refOf(q.c, q.i, q.o)); if (!p) p = refOf(WIN[0], 0, 0);
     if (p.mid && !ex) { const t = { el: p.el, c: p.c, i: p.i, o: 0, mid: 0 }; fixR(t); let a = EL.indexOf(t.el); while (a > 0 && EL[a - 1]._c === p.c && EL[a - 1].matches(KW)) t.el = EL[--a]; show1(t); for (let k = 0; k < 40 && nxT && !aft(nxT, p); k++) { if (same(nxT, p)) { bst.push(refT); show1(fixR(nxT)); break; } bst.push(refT); show1(fixR(nxT)); } p = refT; } else show1(p);
@@ -2590,7 +2596,7 @@ window.onYouTubeIframeAPIReady = () => {
   };
   const openB = (c, i, o, w) => {
     if (!WIN.includes(c)) { if (c === WIN[WIN.length - 1] + 1) addE(PT[c], 0); else if (c === WIN[0] - 1) addE(PT[c], 1); else { dsp(A, Z, false); winSet(c); PT[c].els.forEach(e => e.classList.add('fz')); EL = PT[c].els.slice(); body.prepend(sp); A = 0; Z = -1; } }
-    use(c); cancelAnim(); pin = null; ttFit(body, H, pw); reB(w.ref || { c, i, o: o || 0 }, w.top); align(); if (!reduced && vp.animate) vp.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+    use(c); cancelAnim(); pin = null; ttFit(body, H, pw); kxF(EL, H, pw); reB(w.ref || { c, i, o: o || 0 }, w.top); align(); if (!reduced && vp.animate) vp.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
     if (w.mark !== false) window.xjBook.go(i); savB(); freeP();
   };
   const fill = (f, col, nw) => {
@@ -2624,7 +2630,7 @@ window.onYouTubeIframeAPIReady = () => {
     bk.style.setProperty('--pw', pw + 'px'); bk.style.setProperty('--iw', IW + 'px'); bk.style.setProperty('--bh', H + 'px'); bk.style.setProperty('--g', G + 'px');
     if (VT) { const ps = body.querySelectorAll('.poem'); ps.forEach(p => p.classList.remove('big')); fixVt(); if (isVt()) { const big = [...ps].filter(p => p.offsetHeight > H), hw = big.map(p => { const h = p.querySelector('h3'); return h ? h.offsetWidth + (parseFloat(getComputedStyle(h).marginLeft) || 0) : 0; }); big.forEach((p, i) => { p.style.setProperty('--hw', hw[i] + 'px'); p.classList.add('big'); }); fixVt(); } }
     { const h = !isVt(); body.querySelectorAll('.poem').forEach(p => p.classList.toggle('tall', h && [...p.getClientRects()].reduce((a, r) => a + r.height, 0) > H)); }
-    if (D.book) ttFit(body, H, pw);
+    if (D.book) { ttFit(body, H, pw); kxF(EL, H, pw); }
     bk.classList.toggle('noind', pw < 20 * fs);
     bk.classList.toggle('two', per === 2);
     if (D.book) { num.style.minWidth = ''; num.innerHTML = '第888頁<span class="bk-pt">/198</span>'; num.style.minWidth = num.offsetWidth + 'px'; sig = [bk.clientWidth, stick(), VH(), fs, lh, ff, pp].join('|'); dropPool(); return; }
@@ -2944,9 +2950,11 @@ window.onYouTubeIframeAPIReady = () => {
   };
   const mine = () => { const a = all()[PAGE]; return Array.isArray(a) ? a.filter(b => b && typeof b === 'object').map(b => ({ ...b, s: typeof b.s === 'string' ? b.s : '', n: typeof b.n === 'string' ? b.n : '' })) : []; };
   const list = () => mine().map(b => ({ ...b, i: fix(b) })).filter(b => Number.isInteger(b.i) && b.i >= 0).sort((a, b) => a.i - b.i);
+  const bkP = (c, i) => { let p = 19; try { window.xjBook.pt.T.forEach((t, k) => { if (t[0] < c || t[0] === c && (t[1] < i || t[1] === i && !t[2])) p = Math.max(p, k + 1); }); } catch (e) {} return p; };
+  const bkL = () => { const o = all(), R = []; Object.keys(o).map(k => /^yaoshi\/(\d\d)\.html$/.exec(k)).filter(Boolean).sort((a, b) => a[1] - b[1]).forEach(m => { const c = +m[1]; if (!Array.isArray(o[m[0]])) return; const L = c === D.book ? list().map(b => ({ ...b, t: txt(b.i) })) : o[m[0]].filter(b => b && typeof b === 'object' && Number.isInteger(+b.i)).map(b => ({ ...b, i: +b.i, t: String(b.s || ''), n: String(b.n || '') })).sort((a, b) => a.i - b.i); L.forEach(b => R.push({ ...b, k: c })); }); return R; };
   const save = L => {
     const o = all();
-    if (L.length) o[PAGE] = L.map(b => ({ i: b.i, s: txt(b.i).slice(0, 200), v: D.segVer || 0, n: b.n || '', ...(b.c && b.c !== 'gold' ? { c: b.c } : {}), at: b.at || Date.now(), name: `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}` }));
+    if (L.length) o[PAGE] = L.map(b => ({ i: b.i, s: txt(b.i).slice(0, 200), v: D.segVer || 0, n: b.n || '', ...(b.c && b.c !== 'gold' ? { c: b.c } : {}), at: b.at || Date.now(), name: D.book ? `《心經要釋》第${bkP(D.book, b.i)}頁` : `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}` }));
     else delete o[PAGE];
     const ok = store.set(BMK, JSON.stringify(o)); marks(ok ? L : null);
     try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {}
@@ -2985,7 +2993,7 @@ window.onYouTubeIframeAPIReady = () => {
   const share = i => {
     const n = sn && !sn.hidden && snc.checked ? ta.value.trim().slice(0, 500) : '', c = n && nc !== 'gold' ? nc : '';
     const base = location.origin + (D.book ? location.pathname.replace(/[^/]*$/, p2b(D.book) + '.html') : location.pathname) + '#s=' + i + (D.segVer ? '&v=' + D.segVer : ''), long = base + (n ? '&n=' + enc(n) + (c ? '&c=' + c : '') : '');
-    const name = `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`.trim();
+    const name = D.book ? `《心經要釋》第${bkP(D.book, i)}頁` : `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`.trim();
     const q = snip(txt(i), 80), text = `${q.startsWith('「') ? q : `「${q}」`}\n——${name}` + (n ? `\n\n我的筆記：${n}` : '');
     const hit = n ? shMap()[c + '\n' + n] : '';
     const now = !n ? long : shOk(hit) ? base + '&k=' + hit : Date.now() - shBad < 6e5 ? long : '';
@@ -3032,8 +3040,9 @@ window.onYouTubeIframeAPIReady = () => {
     if (document.activeElement !== ta) ta.value = dr && dr.i === at ? dr.v : sv;
     nc = m ? ncOk(m.c) : nc; menu.querySelectorAll('[data-n]').forEach(e => e.setAttribute('aria-checked', e.dataset.n === nc)); ta.dataset.nc = nc;
     add.textContent = m ? '儲存筆記' : '加書籤'; del.hidden = !m; snUp();
-    menu.querySelector('.bm-lt').textContent = L.length ? `這一卷的書籤（${L.length}）` : '這一卷還沒有書籤';
-    menu.querySelector('.bm-l').innerHTML = L.map(x => `<li><button type="button" data-i="${x.i}"${x.i === at ? ' aria-current="true"' : ''}><span class="bm-s" data-bc="${ncOk(x.c)}">${esc(snip(txt(x.i), 30))}</span>${x.n ? `<span class="bm-nt" data-nc="${ncOk(x.c)}">${esc(snip(x.n, 40))}</span>` : ''}</button></li>`).join('');
+    const B = D.book ? bkL() : L, w = D.book ? '這本書' : '這一卷';
+    menu.querySelector('.bm-lt').textContent = B.length ? `${w}的書籤（${B.length}）` : `${w}還沒有書籤`;
+    menu.querySelector('.bm-l').innerHTML = B.map(x => `<li><button type="button" data-i="${x.i}"${x.k ? ` data-k="${x.k}"` : ''}${x.i === at && (!x.k || x.k === D.book) ? ' aria-current="true"' : ''}>${x.k ? `<small class="bm-pg">第${bkP(x.k, x.i)}頁</small>` : ''}<span class="bm-s" data-bc="${ncOk(x.c)}">${esc(snip(x.k ? x.t : txt(x.i), 30))}</span>${x.n ? `<span class="bm-nt" data-nc="${ncOk(x.c)}">${esc(snip(x.n, 40))}</span>` : ''}</button></li>`).join('');
   };
   const place = () => {
     const r = b.getBoundingClientRect(), w = menu.offsetWidth;
@@ -3065,7 +3074,7 @@ window.onYouTubeIframeAPIReady = () => {
     }
     if (t.closest('.bm-del')) { save(list().filter(x => x.i !== at)); ta.value = ''; putDr(); show(); toast('已刪除書籤', 2500); return; }
     if (t.closest('.bm-sh')) return share(at);
-    const it = t.closest('[data-i]'); if (it) { close(); go(+it.dataset.i); }
+    const it = t.closest('[data-i]'); if (it) { close(); const k = +it.dataset.k; if (k && k !== D.book) return void openAt(k, +it.dataset.i, 0, {}); go(+it.dataset.i); }
   };
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !b.contains(e.target)) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); b.focus(); } });
@@ -3231,7 +3240,7 @@ setTimeout(() => { if (!ytReady && !AUD.on() && $('vmsg')) vErr(); }, 12000);
 }
 }
 if (D.book) window.xjBook = { get D() { return D; }, get segs() { return segs; }, on: f => { uH.push(f); }, sync: f => { qH.push(f); }, part: f => { pH.push(f); f(PT[D.book]); }, at, use, rec: c => PT[c], cOf: cEl, win: () => WIN, get: getPart, zf: f => { zH = f; }, open: (c, s, o, w) => openAt(c, s, o || 0, { push: true, ...w }), toast, fresh: () => { if (book && book.active()) book.fresh(); }, after: f => { joF = f; },
-  go: i => { const h = head[i] ?? i; if (!segs[h]) return; parked = h; lastUser = Date.now(); setCur(h); if (book && book.active()) book.show(segs[h], true); else { let q = segs[h].parentElement; if (q.firstElementChild === segs[h] || q.tagName === 'H3') for (;;) { const j = q.previousElementSibling || (q.parentElement.className === 'hk' ? q.parentElement.previousElementSibling : null); if (!j || !j.matches('h3,.jl,.tbw,.tw,.ol,.nt,.sg0')) break; q = j; } else q = segs[h]; const r = q.getBoundingClientRect(); window.scrollTo(0, Math.max(0, scrollY + r.top - stick() - 14)); } },
+  go: i => { const h = head[i] ?? i; if (!segs[h]) return; parked = h; lastUser = Date.now(); setCur(h); if (book && book.active()) book.show(segs[h], true); else { let q = segs[h].parentElement; if (q.firstElementChild === segs[h] || q.tagName === 'H3') for (;;) { const j = q.previousElementSibling || (q.parentElement.matches('.hk,.tk') ? q.parentElement.previousElementSibling : null); if (!j || !j.matches('h3,.jl,.ol,.nt,.sg0')) break; q = j; } else q = segs[h]; const r = q.getBoundingClientRect(); window.scrollTo(0, Math.max(0, scrollY + r.top - stick() - 14)); } },
   now: () => { if (book && book.active()) { for (let i = 0; i < N; i++) if (!segs[i].closest('h3') && book.inView(segs[i])) return i; return 0; } const a = topSeg(); return a ? a.i : 0; },
   seen: () => { const o = [], pg = book && book.active(), t = stick(); for (let i = 0; i < N; i++) { if (pg) { if (book.inView(segs[i])) o.push(i); } else { const r = segs[i].getBoundingClientRect(); if (r.bottom > t + 8 && r.top < innerHeight - 8) o.push(i); } } return o; },
   closeMenus: () => { document.querySelectorAll('.thm:not([hidden])').forEach(m => { m.hidden = true; }); document.querySelectorAll('[aria-haspopup][aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false')); hideToast(); },
