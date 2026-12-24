@@ -19,11 +19,14 @@ for f in files:
                 cur = str(it['x'])
             for s in it['segs']:
                 s = MARK.sub('', s)
-                out.append([d['book'], n, s])
+                if s:
+                    out.append([d['book'], n, s])
                 n += 1
                 tx.append(s)
                 if cur is not None:
                     text[cur] = text.get(cur, '') + s
+        if b['t'] == 'img' and cur is not None:
+            text[cur] = text.get(cur, '') + ''.join((d.get('alt') or {}).values())
         if b['t'] == 'tb':
             h = ZW.sub('', re.sub('<[^>]+>', '', b['h']))
             tx.append(h)
