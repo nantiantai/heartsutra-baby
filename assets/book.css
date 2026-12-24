@@ -175,3 +175,6 @@ h3.kph>.jk{margin-left:calc(.5em - 6px)}
 .bk-clip .bk-body.fvon>.jov{visibility:inherit}
 mark.jkq,.tw.jkt,.tbw.jkt,.dx.jkt{background:color-mix(in srgb,var(--ink) 11%,transparent);color:inherit;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .book .bk-body .jl+.enote{break-after:avoid;-webkit-column-break-after:avoid}
+.yz{--y:currentColor;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0 0 .35em .35em;margin-left:-.35em;background:linear-gradient(var(--y),var(--y)) 1em .16em/.24em .056em no-repeat,linear-gradient(var(--y),var(--y)) 1.184em .216em/.056em .184em no-repeat,linear-gradient(to bottom right,transparent calc(50% - .028em),var(--y) calc(50% - .028em),var(--y) calc(50% + .028em),transparent calc(50% + .028em)) .91em .16em/.33em .33em no-repeat}
+@supports (color:color-mix(in srgb,red,blue)){.yz{--y:color-mix(in srgb,currentColor 80%,transparent)}}
+.yz:focus-visible{outline:2px solid var(--acc);border-radius:4px}

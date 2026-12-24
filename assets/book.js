@@ -13,7 +13,7 @@ const sheet = (ttl, sub, extra, body, from) => {
   sh.addEventListener('click', e => { if (e.target.closest('.ys-bg,.ys-x')) close(); });
   return sh;
 };
-addEventListener('keydown', e => { if (e.key === 'Escape') { close(); jzClose(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { close(); jzClose(); } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.yz')) { e.preventDefault(); jz(e.target); } });
 const DIR = { a38: '38', a46: '46', b46: '46', a70: '70', a71: '71', a77: '77' }, p2 = n => String(n).padStart(2, '0');
 const tiles = (k, L, lab) => `<div class="yt">${lab ? `<span>${lab}</span>` : ''}${L.map(([v, s]) => `<a href="../${DIR[k]}/${p2(v)}.html#s=${s}" aria-label="第${v}卷">${v}</a>`).join('')}</div>`;
 let IDX0 = null;
@@ -94,10 +94,15 @@ const quote1 = (b, q) => {
   const z = a + q.length;
   for (const [t, s] of ns) { const i = Math.max(a, s) - s, j = Math.min(z, s + t.length) - s; if (i >= j || j <= 0 || i >= t.length) continue; let m = t; if (i) m = m.splitText(i); if (j - i < m.length) m.splitText(j - i); const k = document.createElement('mark'); k.className = 'jzq'; m.replaceWith(k); k.appendChild(m); }
 };
+const yq = y => {
+  const o = [];
+  for (let i = y[2]; i <= y[0]; i++) { const p = i === y[2] ? y[3] : 0, q = i === y[0] ? y[1] + 1 : 1e9; let c = 0; for (const n of tns(X.segs[i])) { const u = Math.max(0, p - c), v = Math.min(n.length, q - c); if (v > u) o.push([n, u, v]); c += n.length; } }
+  for (const [n, a, b] of o) { let m = n; if (a) m = m.splitText(a); if (b - a < m.length) m.splitText(b - a); const k = document.createElement('mark'); k.className = 'jzq'; m.replaceWith(k); k.appendChild(m); }
+};
 const jz = b => {
   if (jb === b) return jzClose(); jzClose(); X.closeMenus();
-  const o = D.jz[b.dataset.j]; if (!o) return; jb = b; quote(b, o.q);
-  jp.innerHTML = `<div class="s"><p>${o.u ? o.o.replace('CBETA線上閱讀', `<a href="${esc(o.u)}" target="_blank" rel="noopener">CBETA線上閱讀 ↗</a>`) : o.o}</p></div><button type="button" class="ys-x" aria-label="關閉">${IX}</button>`;
+  const y = b.dataset.y && D.yz[b.dataset.y], o = y ? { o: `出處：${esc(y[5])}，引自CBETA線上閱讀`, u: y[4] } : D.jz[b.dataset.j]; if (!o) return; jb = b; if (y) yq(y); else quote(b, o.q);
+  jp.innerHTML = `<div class="s"><p>${o.u ? o.o.replace('CBETA線上閱讀', `<a href="${esc(o.u)}" target="_blank" rel="noopener">CBETA線上閱讀\u00a0↗</a>`) : o.o}</p></div><button type="button" class="ys-x" aria-label="關閉">${IX}</button>`;
   jp.hidden = false; jzPut();
 };
 const jzPut = () => {
@@ -109,9 +114,9 @@ const jzPut = () => {
   jp.style.top = low ? top + 8 + 'px' : 'auto'; jp.style.bottom = low ? 'auto' : innerHeight - fr + 8 + 'px';
 };
 document.addEventListener('click', e => {
-  const t = e.target, b = t.closest && t.closest('.jk'), z = t.closest && t.closest('.jz'), y = t.closest && t.closest('.zy');
+  const t = e.target, b = t.closest && t.closest('.jk'), z = t.closest && t.closest('.jz,.yz'), y = t.closest && t.closest('.zy');
   if (y) { e.preventDefault(); e.stopPropagation(); try { sessionStorage.setItem('xj-zy', y.href.slice(-1)); } catch (x) {} history.replaceState(history.state, '', '#s=' + y.closest('.seg').dataset.i + '&z=' + y.href.slice(-1)); location.href = y.href; return; }
-  const w = t.closest && t.closest('.jks'); if (w) { e.preventDefault(); e.stopPropagation(); return jk(w.dataset.x, w); }
+  const w = t.closest && t.closest('.jks'), v = w && e.clientY && document.elementsFromPoint(e.clientX, e.clientY).find(n => n.matches('.yz') && e.clientY < n.getBoundingClientRect().bottom - parseFloat(getComputedStyle(n).paddingBottom)); if (v) { e.preventDefault(); e.stopPropagation(); return jz(v); } if (w) { e.preventDefault(); e.stopPropagation(); return jk(w.dataset.x, w); }
   if (b) { e.preventDefault(); e.stopPropagation(); return tapG(grp(+b.dataset.x), b); }
   const kh = t.closest && t.closest('.kh'); if (kh && jp.hidden && getSelection().isCollapsed) { e.preventDefault(); e.stopPropagation(); return kpGo(+kh.dataset.k, kh); }
   if (z) { e.preventDefault(); e.stopPropagation(); return jz(z); }

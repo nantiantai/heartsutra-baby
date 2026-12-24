@@ -7,6 +7,11 @@ if len(sys.argv) > 1 and not sys.argv[-1].startswith('--'):
 MARK = re.compile('\u2028[\u2000-\u2009]+\u2029')
 ZW = re.compile(r'[「」『』\s]')
 NW = re.compile(r'[\W_]')
+def near(sg, w, i, c):
+    if i < len(sg) and sg[i].startswith(w, max(c, 0)):
+        return [i, c]
+    L = [[j, m.start()] for j, s in enumerate(sg) for m in re.finditer(re.escape(w), s)]
+    return min(L, key=lambda p: (abs(p[0] - i), abs(p[1] - c)), default=None)
 out, bad, more = [], [], []
 files = sorted((site / 'yaoshi').glob('*.html'))
 text, tp = {}, {}
@@ -16,7 +21,7 @@ for f in files:
     q = re.search(r'<script id="tpd"[^>]*>(.*?)</script>', page, re.S)
     if q:
         d['tp'] = json.loads(q.group(1))
-    n, cur, tx, head, run = 0, None, [], '', False
+    n, cur, tx, head, run, sg = 0, None, [], '', False, []
     for b in d['blocks']:
         rows = b['items'] if b['t'] == 'ben' else [b] if 'segs' in b else []
         for it in rows:
@@ -30,6 +35,7 @@ for f in files:
                 more += [(len(out), [d['book'], n, x]) for x in L[1:]]
                 n += 1
                 tx.append(s)
+                sg.append(s)
                 p = 0
                 for y in it.get('y') or []:
                     if y[0] != i:
@@ -63,6 +69,19 @@ for f in files:
         for q in (j.get('q') or '').split('……'):
             if ZW.sub('', q) not in whole:
                 bad.append(f'{f.name} 校{k}：書上的引文跟課文不一樣了：{q[:20]}')
+    yz = [list(y) for y in d.get('yz') or []]
+    for y in yz:
+        a, b = near(sg, y[6], y[0], y[1] + 1 - len(y[6])), near(sg, y[7], y[2], y[3])
+        if a is None or b is None or b > [a[0], a[1] + len(y[6]) - 1]:
+            bad.append(f'{f.name} 引文的箭頭找不到位置了，{y[5]}：{y[7]}…{y[6]}')
+        else:
+            y[:4] = [a[0], a[1] + len(y[6]) - 1, *b]
+    if yz != (d.get('yz') or []):
+        if CHECK:
+            bad.append(f'{f.name} 引文箭頭的位置是舊的')
+        else:
+            f.write_text(re.sub(r'"yz":\[\[.*?\]\]', lambda _: '"yz":' + json.dumps(yz, ensure_ascii=False, separators=(',', ':')), page, count=1, flags=re.S), encoding='utf-8')
+            print(f'{f.name} 引文箭頭的位置已更新')
     for x, t in d['tp'].items():
         for k in ('a38', 'a46', 'b46', 'a70', 'a71', 'a77'):
             for v, s in t[k]:
