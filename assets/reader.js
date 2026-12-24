@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='444',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='445',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -773,7 +773,7 @@ ed.className = 'ed'; ed.hidden = true;
 ed.innerHTML = `<div class="ed-in">
   <div class="ed-h"><b id="edn"></b><span class="ed-q" id="edq"></span><button class="btn sm" id="edx" aria-label="關閉">✕</button></div>
   <div class="ed-row"><input id="edt" inputmode="decimal" autocomplete="off" aria-label="開始時間" placeholder="12:34.5"><button class="btn sm" id="edm">−0.4秒</button><button class="btn sm" id="edp">＋0.4秒</button><button class="btn sm" id="eds">儲存</button><button class="btn sm" id="edplay" aria-label="從這裡播放">▶</button><span class="ed-br"></span><button class="btn sm" id="edc" title="用目前播放時間（直接存）">用目前時間</button><label class="ed-chk" title="之後全部一起移動"><input type="checkbox" id="edall">全移</label></div>
-  <div class="ed-row"><button class="btn sm" id="edd">刪除校對點</button><button class="btn sm" id="edjp">併到前一句</button><button class="btn sm" id="edjn">併入後一句</button><button class="btn sm" id="edmh">開頭移到上一句</button><button class="btn sm" id="edmt">結尾移到下一句</button><button class="btn sm" id="edun">分回兩段</button><button class="btn sm" id="edtx">修改文字</button><button class="btn sm" id="edfn" title="在這一句加附註（編號會自動排）">加附註</button><button class="btn sm" id="edtr">還原原文</button><button class="btn sm" id="edxs" title="把這句移出逐字幕（沒有時間、不反白、不能點讀）">刪幕</button><button class="btn sm" id="edps" title="從這一句前面分成新的一段（兩段中間空一行）">分段</button></div>
+  <div class="ed-row"><button class="btn sm" id="edd" title="刪除這一句的校對點（時間改回推估）">刪校點</button><button class="btn sm" id="edjp" title="這一句併到前一句">併至前</button><button class="btn sm" id="edjn" title="後一句併入這一句">併入後</button><button class="btn sm" id="edmh">開頭移到上一句</button><button class="btn sm" id="edmt">結尾移到下一句</button><button class="btn sm" id="edun">分回兩段</button><button class="btn sm" id="edtx">修改文字</button><button class="btn sm" id="edfn" title="在這一句加附註（編號會自動排）">加註</button><button class="btn sm" id="edfv" title="修改或刪除這一句的附註" aria-pressed="false" disabled>修註</button><button class="btn sm" id="edtr">還原原文</button><button class="btn sm" id="edxs" title="把這句移出逐字幕（沒有時間、不反白、不能點讀）">刪幕</button><button class="btn sm" id="edps" title="從這一句前面分成新的一段（兩段中間空一行）">分段</button></div>
   <div class="ed-cf" id="edcf" hidden><p id="edcfm"></p><div class="ed-row"><button class="btn sm pri" id="edcfy">合併成一段</button><button class="btn sm" id="edcfn">取消</button></div></div>
   <div class="ed-mv" id="edmv" hidden>
     <p class="mv-h" id="edmvh"></p>
@@ -798,11 +798,11 @@ ed.innerHTML = `<div class="ed-in">
 </div>`;
 document.body.appendChild(ed);
 let edI = -1;
-let fitR2 = () => {}, cutOpen = false, cutI = -1;
+let fitR2 = () => {}, cutOpen = false, cutI = -1, fnOpen = false;
 function openEd(i) {
   document.querySelectorAll('.seg.sel').forEach(e => e.classList.remove('sel'));
   edI = i; const g = group(i); g.forEach(k => segs[k].classList.add('sel'));
-  const cut = $('edcut'), can = g.length >= 2; if (i !== cutI) cutOpen = false; cutI = i;
+  const cut = $('edcut'), can = g.length >= 2; if (i !== cutI) cutOpen = fnOpen = false; cutI = i;
   cut.hidden = !(can && cutOpen);
   if ($('cutb')) { $('cutb').disabled = !can; $('cutb').setAttribute('aria-pressed', String(can && cutOpen)); }
   if (g.length > 1) cut.innerHTML = g.map((k, n) => (n && segs[k].textContent ? `<button class="cut" data-k="${k}" aria-label="從這裡拆開">✂</button>` : '') + `<span>${esc(segs[k].textContent)}</span>`).join(''); $('edjp').hidden = i === 0; $('edjn').hidden = g[g.length-1] + 1 >= N;
@@ -838,7 +838,7 @@ addEventListener('resize', placeEd);
 if (window.ResizeObserver) { new ResizeObserver(edRoom).observe(ed); const ro = new ResizeObserver(placeEd); ['side', 'txt'].forEach(id => $(id) && ro.observe($(id))); }
 new MutationObserver(placeEd).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 placeEd();
-function closeEd() { ed.hidden = true; edRoom(); document.querySelectorAll('.seg.sel').forEach(e => e.classList.remove('sel')); edI = -1; }
+function closeEd() { ed.hidden = true; fnOpen = false; edRoom(); document.querySelectorAll('.seg.sel').forEach(e => e.classList.remove('sel')); edI = -1; }
 const sameP = (a, b) => segs[a].parentElement === segs[b].parentElement;
 function afterJoin(h, msg) { compute(); save(); cur = -1; flash(msg); openEd(h); }
 const bump = d => { const v = parseT($('edt').value); $('edt').value = fmt1(Math.max(0, Math.round(((isFinite(v) ? v : S[edI]) + d) * 10) / 10)); };
@@ -993,9 +993,10 @@ const fnNew = () => { const used = new Set([...Object.keys(NB), ...Object.keys(n
 const fnLive = () => Object.fromEntries(Object.entries(nts).filter(([c]) => fnAt(c) >= 0));
 function fnClose() { fnMode = ''; fnC = ''; fnSel = null; $('edfa').hidden = true; $('edts').parentElement.hidden = false; }
 function fnList(i) {
-  const box = $('edfl'), cs = [];
+  const box = $('edfl'), vb = $('edfv'), cs = [];
   for (const k of group(i)) for (const c of curT(k)) if (isMk(c) && !cs.includes(c)) cs.push(c);
-  box.hidden = !cs.length;
+  if (!cs.length) fnOpen = false;
+  vb.disabled = !cs.length; vb.setAttribute('aria-pressed', String(fnOpen)); box.hidden = !fnOpen;
   box.innerHTML = cs.map(c => { const b = noteBody(c); return `<span class="fl-i"><b>附註${MKS[(NUM[c] || 1) - 1]}</b><span class="fl-t">${esc(b.length > 16 ? b.slice(0, 16) + '…' : b)}</span><button type="button" class="btn sm" data-ne="${c}">修改</button><button type="button" class="btn sm" data-nd="${c}">刪除</button></span>`; }).join('');
 }
 const fnBody = () => {
@@ -1032,6 +1033,7 @@ $('edfn').onclick = () => {
   $('edfa').hidden = false; fnPv(); edRoom();
   if (ready && playing() && player.pauseVideo) player.pauseVideo();
 };
+$('edfv').onclick = () => { if (edI < 0) return; fnOpen = !fnOpen; fnList(edI); edRoom(); keepVisible(); };
 $('edfc').onclick = () => { const was = fnMode; fnClose(); if (was === 'add') $('edtxa').hidden = true; edRoom(); };
 function fnEdit(c) {
   const k = fnAt(c); if (k < 0) return;
@@ -1159,7 +1161,7 @@ if (location.hash === '#edit') store.set('xj-edit', '1');
 if (location.hash === '#noedit') store.set('xj-edit', '0');
 const EDIT = store.get('xj-edit') === '1';
 if (!EDIT) { $('calb').hidden = true; $('cal').hidden = true; $('calx').hidden = true; }
-if ($('calx')) { const fp = $('calx').querySelector('p'); if (fp) { const x = document.createElement('p'); x.innerHTML = '<b>加附註：</b>點一句，按「加附註」，在文字裡點要加的位置（或選取那個詞），填好說明再按「儲存附註」；編號會照出現的先後自動排。最下面的附註區也可以「修改」或「刪除」。'; fp.after(x);  const y = document.createElement('p'); y.innerHTML = '<b>改本文頁碼行號：</b>點本文框上方的頁碼（例如「125頁15行–126頁7行」），改好按「儲存」。'; x.after(y); } }
+if ($('calx')) { const fp = $('calx').querySelector('p'); if (fp) { const x = document.createElement('p'); x.innerHTML = '<b>加註：</b>點一句，按「加註」，在文字裡點要加附註的位置（或選取那個詞），填好說明再按「儲存附註」；編號會照出現的先後自動排。<b>修註：</b>這一句有附註時，按「修註」就會列出來，可以「修改」或「刪除」，再按一次收起來。最下面的附註區也可以「修改」或「刪除」。'; fp.after(x);  const y = document.createElement('p'); y.innerHTML = '<b>改本文頁碼行號：</b>點本文框上方的頁碼（例如「125頁15行–126頁7行」），改好按「儲存」。'; x.after(y); } }
 if (D.doc && $('calx')) {
   const dp = document.createElement('p'); dp.className = 'docp';
   dp.innerHTML = `改字會存回這份 Word：<b>${esc(D.doc.path)}</b>` + (D.doc.folder ? `　<a href="${esc(D.doc.folder)}" target="_blank" rel="noopener">在 Google 雲端硬碟開啟資料夾</a>` : '');
@@ -1204,31 +1206,39 @@ if (EDIT) {
   const row1 = $('edt').closest('.ed-row'), row2 = $('edd').closest('.ed-row'), top = document.createElement('div');
   top.className = 'ed-top'; row1.classList.add('r1'); row2.classList.add('r2');
   const tr = $('edtr'); tr.className = 'btn';
-  row1.before(top); nb.className = 'btn'; cb.className = 'btn'; const xs = $('edxs'), psb = $('edps'); xs.className = 'btn'; psb.className = 'btn'; top.append(row1, cb, nb, row2, ck, ub, xs, psb, tr);
+  row1.before(top); top.before($('edcf'), $('edcut'), $('edfl')); nb.className = 'btn'; cb.className = 'btn'; const xs = $('edxs'), psb = $('edps'); xs.className = 'btn'; psb.className = 'btn'; top.append(row1, cb, nb, row2, ck, ub, xs, psb, tr);
   const jb = $('jumpb'); jb.className = 'btn sm'; $('eds').after(jb);
   const kb = document.createElement('button'); kb.className = 'btn sm'; kb.id = 'cutb'; kb.type = 'button'; kb.title = '拆開這一句（顯示可拆的位置）'; kb.setAttribute('aria-label', kb.title);
   kb.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg>';
   $('edplay').before(kb);
   kb.onclick = () => { cutOpen = !cutOpen; openEd(edI); };
-  const SHORT = { edm: '−0.4', edp: '＋0.4', edd: '刪校對點', edjp: '併前句', edjn: '併後句', edmh: '頭移上句', edmt: '尾移下句', edun: '分回', edtx: '改字', edfn: '附註' };
+  const SHORT = { edm: '−0.4', edp: '＋0.4', edmh: '頭移上句', edmt: '尾移下句', edun: '分回', edtx: '改字' };
   for (const id in SHORT) { const e = $(id); if (e) { e.dataset.l = e.textContent; e.dataset.s = SHORT[id]; if (!e.title) e.title = e.textContent; } }
   const wide = matchMedia('(min-width:760px)'), lab = r => [...r.children].filter(e => e.dataset.l);
+  const lines = r => new Set([...r.children].filter(e => e.offsetWidth).map(e => e.offsetTop)).size;
   const layTop = () => {
-    top.style.gridTemplateColumns = '';
-    if (!wide.matches || !top.offsetWidth) return;
+    top.style.gridTemplateColumns = row2.style.minHeight = ''; row2.classList.remove('tt');
+    if (!top.offsetWidth) return;
+    const nar = !wide.matches || top.clientWidth < 640; top.classList.toggle('nar', nar);
     const kids = [...row2.children], was = kids.map(e => e.hidden), trWas = tr.hidden;
+    const w = (r, k) => { lab(r).forEach(e => e.textContent = e.dataset[k]); return r.getBoundingClientRect().width; };
     try {
       kids.forEach(e => e.hidden = false); tr.hidden = false;
-      top.style.gridTemplateColumns = 'max-content max-content max-content max-content max-content max-content';
-      row1.style.width = row2.style.width = 'max-content';
-      const w = (r, k) => { lab(r).forEach(e => e.textContent = e.dataset[k]); return r.getBoundingClientRect().width; };
-      const r1 = w(row1, 'l'), r1s = w(row1, 's'), r2 = w(row2, 'l'), r2s = w(row2, 's');
-      const gap = parseFloat(getComputedStyle(top).columnGap) || 0;
-      const rest = top.clientWidth - Math.max(cb.offsetWidth, ck.offsetWidth) - Math.max(nb.offsetWidth, ub.offsetWidth) - tr.offsetWidth - xs.offsetWidth - psb.offsetWidth - 5 * gap;
-      const col = [Math.max(r1, r2), Math.max(r1, r2s), Math.max(r1s, r2s)].find(x => x <= rest) ?? rest;
-      top.style.gridTemplateColumns = `${Math.max(0, Math.ceil(col))}px max-content max-content max-content max-content max-content`;
+      if (!nar) {
+        top.style.gridTemplateColumns = 'max-content max-content max-content max-content max-content max-content';
+        row1.style.width = row2.style.width = 'max-content';
+        const r1 = w(row1, 'l'), r1s = w(row1, 's'), r2 = w(row2, 'l'), r2s = w(row2, 's');
+        row2.classList.add('tt'); const r2t = w(row2, 's');
+        const gap = parseFloat(getComputedStyle(top).columnGap) || 0;
+        const rest = top.clientWidth - Math.max(cb.offsetWidth, ck.offsetWidth) - Math.max(nb.offsetWidth, ub.offsetWidth) - tr.offsetWidth - xs.offsetWidth - psb.offsetWidth - 5 * gap;
+        const col = [Math.max(r1, r2), Math.max(r1, r2s), Math.max(r1, r2t), Math.max(r1s, r2t)].find(x => x <= rest) ?? rest;
+        top.style.gridTemplateColumns = `${Math.max(0, Math.ceil(col))}px max-content max-content max-content max-content max-content`;
+        row1.style.width = row2.style.width = '';
+      }
+      w(row2, 's'); if (lines(row2) > 1) row2.classList.remove('tt');
+      row2.style.minHeight = row2.offsetHeight + 'px';
     } finally {
-      row1.style.width = row2.style.width = '';
+      row1.style.width = row2.style.width = ''; row2.classList.remove('tt');
       kids.forEach((e, n) => e.hidden = was[n]); tr.hidden = trWas;
     }
   };
@@ -1239,8 +1249,8 @@ if (EDIT) {
     for (const row of [row1, row2]) {
       const bs = [...row.children].filter(e => e.dataset.l);
       bs.forEach(e => e.textContent = e.dataset.l);
-      const vis = [...row.children].filter(e => e.offsetWidth); if (!vis.length) continue;
-      if (new Set(vis.map(e => e.offsetTop)).size > 1) bs.forEach(e => e.textContent = e.dataset.s);
+      if (lines(row) > 1) bs.forEach(e => e.textContent = e.dataset.s);
+      if (row === row2 && lines(row) > 1) { row.classList.add('tt'); if (lines(row) > 1) row.classList.remove('tt'); }
     }
   };
   addEventListener('resize', () => { if (!ed.hidden) fitR2(); });
