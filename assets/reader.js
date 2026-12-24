@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='453',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='454',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -7,12 +7,12 @@
   Promise.all([F.load('17px "TW-Kai Pg"',u),F.load('17px "TW-Kai Web"',u)]).then(kai,function(){});
 })();
 (function(){
-const D = JSON.parse(document.getElementById('data').textContent);
-if (D.book) { const un = s => s.replace(/\u2028([\u2000-\u2009]+)\u2029/g, (m, d) => '\ue000' + [...d].map(c => c.charCodeAt(0) - 8192).join('') + '\ue001'); D.blocks = D.blocks.flatMap(b => b.t === 'ben' ? b.items.map(i => ({ ...i, t: i.k, segs: i.segs.map(un) })) : b.segs ? { ...b, segs: b.segs.map(un) } : b); }
-if (D.zy) (() => {
-  const a = document.createElement('a'), m = /^#n=([1-5])$/.exec(location.hash); a.className = 'zyb'; a.id = 'zyb'; a.href = '#';
+let D = JSON.parse(document.getElementById('data').textContent);
+const unD = D => { const un = s => s.replace(/\u2028([\u2000-\u2009]+)\u2029/g, (m, d) => '\ue000' + [...d].map(c => c.charCodeAt(0) - 8192).join('') + '\ue001'); D.blocks = D.blocks.flatMap(b => b.t === 'ben' ? b.items.map(i => ({ ...i, t: i.k, segs: i.segs.map(un) })) : b.segs ? { ...b, segs: b.segs.map(un) } : b); return D; }; if (D.book) unD(D);
+if (D.book) (() => {
+  const a = document.createElement('a'), m = D.zy && /^#n=([1-5])$/.exec(location.hash); a.className = 'zyb'; a.id = 'zyb'; a.href = '#'; a.hidden = !D.zy;
   a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>回到課文';
-  document.getElementById('side').appendChild(a);
+  document.body.appendChild(a);
   if (!m) return; let n = 0, z = ''; try { z = sessionStorage.getItem('xj-zy'); sessionStorage.removeItem('xj-zy'); } catch (e) {}
   for (const b of D.blocks) { if (b.t === 'h' && b.l.startsWith('【註' + '一二三四五'[m[1] - 1])) { history.replaceState(z === m[1] ? { zy: 1 } : null, '', '#s=' + n + '&z=' + m[1]); break; } n += (b.segs || []).length; }
 })();
@@ -62,7 +62,7 @@ document.addEventListener('click', e => {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MKS = [...'①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵㊶㊷㊸㊹㊺㊻㊼㊽㊾㊿'], MKRE = /[\u2460-\u2473\u3251-\u325f\u32b1-\u32bf]/g, MKT = /[\u2460-\u2473\u3251-\u325f\u32b1-\u32bf]/;
 const NB = {}; (D.notes || []).forEach((x, i) => { const m = /^([\u2460-\u2473\u3251-\u325f\u32b1-\u32bf])\s*[：:]\s*([\s\S]*)$/.exec(String(x)); if (m && !(m[1] in NB)) NB[m[1]] = m[2]; else if (MKS[i] && !(MKS[i] in NB)) NB[MKS[i]] = String(x); });
-const REFS = {}; let rfs = {};
+let REFS = {}; let rfs = {};
 let nts = {}, NUM = {}; Object.keys(NB).forEach(c => { NUM[c] = MKS.indexOf(c) + 1; });
 const isMk = c => c in NB || c in nts;
 const NU = D.nu || {}, nLk = (c, h) => /^https:\/\/cbetaonline\.dila\.edu\.tw\/[\w\/-]+$/.test(NU[c] || '') ? h.replace(/CBETA線上閱讀(?=）$)/, `<a class="nlk" href="${NU[c]}" target="_blank" rel="noopener">$& ↗</a>`) : h;
@@ -87,13 +87,15 @@ $('ytl').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(D.video)
 const cnum = k => { const d = '〇一二三四五六七八九'; if (k <= 10) return k === 10 ? '十' : d[k]; if (k < 20) return '十' + d[k - 10]; if (k < 100) return d[Math.floor(k / 10)] + '十' + (k % 10 ? d[k % 10] : ''); return String(k); };
 const range = r => { const a = r[0].match(/(\d+)頁\s*(\d+)行/), b = r[1].match(/(\d+)頁\s*(\d+)行/); if (!a || !b) return ''; return a[1] === b[1] ? `${a[1]}頁 ${+a[2]}–${+b[2]}行` : `${a[1]}頁${+a[2]}行–${b[1]}頁${+b[2]}行`; };
 const wt = s => s.replace(/[\s─━│┃┌┐└┘├┤┬┴┼═║╔╗╚╝]/g, '').length + (s.match(/（……）/g) || []).length * 12;
-const W = []; const toc = []; let html = '', n = 0, nb = 0, qaDone = false, inPoem = false;
+let W = [], toc = []; let html = '', n = 0, nb = 0, qaDone = false, inPoem = false;
 const BXC = { '─': 'xh', '━': 'xh', '│': 'xv', '┃': 'xv', '┌': 'xdr', '┐': 'xdl', '└': 'xur', '┘': 'xul', '├': 'xvr', '┤': 'xvl', '┼': 'xvh', '┬': 'xhd', '┴': 'xhu', '║': 'xvv' };
 const flat = s => s.replace(/\s*\n\s*/g, ' ');
 const gfmt = s => [...String(s)].map(c => c === ' ' ? '<i class="hs"> </i>' : /[0-9.\-]/.test(c) ? `<i class="hw">${c}</i>` : BXC[c] ? `<i class="bx ${BXC[c]}">${c}</i>` : fn0(c)).join('');
 const spans = list => list.map(s => { W.push(wt(s)); return `<span class="seg" data-i="${n++}"${s ? ' tabindex="0"' : ''}>${sp0(s)}</span>`; }).join('');
 const vbr = (h, hd) => h.replace(/>([^<]+)</g, (m, t) => '>' + (hd ? t.replace(/\s*[:：]\s*/, x => `<span class="hc">${x}</span><span class="hg"></span>`) : t).replace(/[【】]/g, '<span class="vbr">$&</span>') + '<');
 const spansV = list => list.map(s => { W.push(wt(s)); return `<span class="seg" data-i="${n++}" tabindex="0">${s.split(/( +)/).map(x => !x ? '' : x[0] === ' ' ? x : `<span class="vc">${fn(x)}</span>`).join('')}</span>`; }).join('');
+const mkHtml = () => {
+W = []; toc = []; html = ''; n = nb = 0; qaDone = inPoem = false;
 for (const b of D.blocks) {
   if (b.t === 'text' || b.t === 'ben') {
     nb++; const id = 'b' + nb;
@@ -114,7 +116,7 @@ for (const b of D.blocks) {
     continue;
   }
   if (b.t === 'hr') { if (inPoem) { html += '</div></div>'; inPoem = false; } if (!D.vt) html += '<hr class="sep">'; continue; }
-  if (D.book && b.m && /^(tb|img|note)$/.test(b.t)) { toc.push(['tp' + b.x, D.tt[b.x]]); html += `<div class="jl" id="tp${b.x}" data-m="${b.x}">${jkb(b.x)}</div>`; }
+  if (D.book && b.m && /^(tb|img|note)$/.test(b.t)) { toc.push(['tp' + b.x, D.tt[b.x]]); html += `<div class="jl" id="tp${b.x}" data-m="${b.x}"${b.p ? ` data-p="${b.p}"` : ''}>${jkb(b.x)}</div>`; }
   if (D.book && b.segs && /^(tb|img)$/.test(b.t)) html += `<p class="sg0">${spans(b.segs)}</p>`;
   if (b.t === 'sig') { html += `<p class="sig">${b.lines.map(x => `<span>${esc(x)}</span>`).join('')}</p>`; continue; }
   if (b.t === 'img') { html += `<figure class="dx"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" decoding="sync"${b.w ? ` width="${b.w}" height="${b.h}"` : ''}>${b.cap ? `<figcaption>${esc(b.cap).replace(/\^(.)\^/g, '<sup>$1</sup>')}</figcaption>` : ''}</figure>`; continue; }
@@ -122,7 +124,7 @@ for (const b of D.blocks) {
   if (b.t === 'note') { html += `<p class="enote${b.k ? ' tth' + b.k : ''}"><span>${esc(b.text)}</span></p>`; continue; }
   if (b.t === 'tb') { html += !b.v ? `<div class="tbw" tabindex="0">${b.h}</div>` : `${jzf(b.v[0].T ? '<div class="tw"><div class="tt td"></div></div>' : b.h).replace('"tw"', `"tw" data-v="${ttV.push([b.v[0].T && b.h.split('\n'), b.v]) - 1}"`)}${b.dl ? '<hr class="tdl">' : ''}`; continue; }
   if (b.t === 'h' && D.book) {
-    const id = 'sec' + (toc.length + 1), x = b.x; toc.push([id, b.l]);
+    const id = 'sec' + D.book + '_' + (toc.length + 1), x = b.x; toc.push([id, b.l]);
     html += `${b.g ? '<div class="hk">' : ''}<h3 class="sec lv${b.lv}${/^[甲乙丙丁戊己][初一二三四]：/.test(b.l) ? ' kph' : ''}" id="${id}">${x != null ? jkb(x) : ''}${spans(b.segs)}</h3>`; continue;
   }
   if (D.book) {
@@ -150,7 +152,10 @@ if (D.notes && D.notes.length) {
   toc.push(['notes', '附註']);
   html += `<section class="notes" id="notes"><h2>附註</h2>${D.notes.map((x,i) => `<p id="n${i+1}">${esc(x)}</p>`).join('')}</section>`;
 }
-$('body').innerHTML = html; if (D.book && store.get('xj-page') !== '0') $('body').style.display = 'none';
+return html;
+};
+$('body').innerHTML = mkHtml(); if (D.book && store.get('xj-page') !== '0') $('body').style.display = 'none';
+const PT = {}; let WIN = D.book ? [D.book] : []; const tagC = (L, c) => { L.forEach(e => { e.dataset.c = c; e._c = c; }); return L; }; if (D.book) tagC([...$('body').children], D.book);
 const tdT = (s, b, d) => { let o = '', q = 0; for (let i = 0; i < s.length; i++) { if (b[q] === i) { o += '\n'; q++; } o += d && '（）〈〉《》「」─'.includes(s[i]) ? `<i data-v="${s[i]}">${s[i]}</i>` : s[i]; } return o; };
 const tdH = (S, v) => v.T.map(([x, y, d, l, z, ...b], i) => `<span class="${d ? 'dv' : 'dh'}" style="left:${((d ? x - (l - 100) * z / 200 : x) / z).toFixed(3)}em;top:${((d ? y : y - (l - 100) * z / 200) / z).toFixed(3)}em;line-height:${l / 100}${z !== 100 ? ';font-size:' + z / 100 + 'em' : ''}">${tdT(S[i], b, d)}</span>`).join('') + `<svg viewBox="0 0 ${Math.round(v.w * 100)} ${Math.round(v.h * 100)}" aria-hidden="true"><path d="${v.d}"/>${v.o ? `<path class="do" d="${v.o}"/>` : ''}</svg>`;
 const ttSet = (t, [S, V], W, H, cap) => {
@@ -159,12 +164,13 @@ const ttSet = (t, [S, V], W, H, cap) => {
   if (t.ttv !== m) { t.ttv = m; if (S) { t.innerHTML = tdH(S, m); t.style.setProperty('--w', m.w); t.style.setProperty('--h', m.h); } else t.classList.toggle('hz', m.c === 'hz'); }
   t.style.setProperty('--tz', Math.floor(k * 10) / 10 + 'px');
 };
-const ttFit = (root, H, w0) => {
-  const L = root.querySelectorAll('.tw'); if (!L.length) return; const fs = parseFloat(getComputedStyle(root).fontSize), W = w0 || root.clientWidth, sd = document.querySelector('.side');
+const ttFit = (root, H, w0, L0) => {
+  const L = L0 || root.querySelectorAll('.tw'); if (!L.length) return; const fs = parseFloat(getComputedStyle(root).fontSize), W = w0 || root.clientWidth, sd = document.querySelector('.side');
   const h = H || Math.max(220, innerHeight - (sd && sd.offsetWidth > innerWidth * .8 ? sd.offsetHeight : 0) - 24);
   L.forEach(w => { let q = w.previousElementSibling, x = 6; while (q && q.matches('.sg0,.jl,.enote,.nt,.tct')) { if (!q.matches('.sg0')) x += q.matches('.jl') ? Math.max(fs * 1.9, 58) + (q.previousElementSibling ? 0 : 20) : fs * (q.matches('.enote') && innerHeight < 520 ? .4 : 2.7); q = q.previousElementSibling; } ttSet(w.firstElementChild, ttV[w.dataset.v], W, Math.floor(h - x), fs); });
 };
 if (D.book) (() => { const b0 = $('body'); let W = 0, F = 0, I = 0; if (store.get('xj-page') === '0') { ttFit(b0); W = b0.clientWidth; F = getComputedStyle(b0).fontSize; I = innerHeight; } if (window.ResizeObserver) new ResizeObserver(() => { const b = $('body'), w = b.clientWidth, f = getComputedStyle(b).fontSize, i = innerHeight; if (w !== W || f !== F || Math.abs(i - I) > 120) { W = w; F = f; I = i; requestAnimationFrame(() => { if (!(book && book.active())) ttFit(b); }); } }).observe(b0); })();
+const ttLs = c => (PT[c] && PT[c].els || [...$('body').children]).flatMap(e => e.matches('.tw') ? [e] : [...e.querySelectorAll('.tw')]);
 const ttZoom = tw => {
   const z = document.createElement('div'); z.className = 'zt'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', '放大看表格');
   z.innerHTML = '<div class="zs"></div><button type="button" class="ys-x" aria-label="關閉"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="zh">兩指放大，拖著看</div>';
@@ -188,21 +194,25 @@ if (D.book) document.addEventListener('click', e => { const w = e.target.closest
 const tocHtml = toc.map(([id, l]) => `<a href="#${id}" data-go="${id}">${esc(l)}</a>`).join('');
 $('toc1').innerHTML = tocHtml;
 $('toc2').innerHTML = D.book ? '' : D.bio && toc.length > 24 ? `<details class="tocd"><summary>目錄<small>共 ${toc.length} 首</small><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="tocl">${tocHtml}</div></details>` : tocHtml;
-const segs = [...document.querySelectorAll('.seg')].sort((a, b) => a.dataset.i - b.dataset.i);
+let segs, N, cum, PARAS, PARA_OF;
+const segInit = (root, kids) => {
+segs = [...root.querySelectorAll('.seg')].sort((a, b) => a.dataset.i - b.dataset.i);
 if (D.yz) D.yz.forEach((y, j) => {
   const g = segs[y[0]]; if (!g) return; const w = document.createTreeWalker(g, NodeFilter.SHOW_TEXT); let n, o = y[1];
   while ((n = w.nextNode())) { if (n.parentNode.closest('.jz,.jk')) continue; if (o < n.length) break; o -= n.length; } if (!n) return;
   const c = o ? n.splitText(o) : n; if (c.length > 1) c.splitText(1); const e = document.createElement('span'); e.className = 'yz'; e.dataset.y = j; e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-label', '出處'); c.replaceWith(e); e.appendChild(c);
 });
-const N = segs.length;
-const cum = [0]; for (let i = 0; i < N; i++) cum.push(cum[i] + W[i]);
-const PARAS = [...$('body').children].filter(el => el.matches('p.para, p.q, p.a')).map(el => {
+N = segs.length;
+cum = [0]; for (let i = 0; i < N; i++) cum.push(cum[i] + W[i]);
+PARAS = kids.filter(el => el.matches('p.para, p.q, p.a')).map(el => {
   const box = el.matches('.para') ? el : el.querySelector(':scope > span');
   const at = [...box.querySelectorAll(':scope > .seg')].map(e => +e.dataset.i);
   return { el, box, type: el.matches('.para') ? 'p' : el.matches('.q') ? 'q' : 'a', at, first: at[0] };
 }).filter(P => P.at.length);
 PARAS.forEach((P, n) => { P.n = n; P.adj = n > 0 && P.el.previousElementSibling === PARAS[n - 1].el; });
-const PARA_OF = {}; PARAS.forEach(P => P.at.forEach(k => { PARA_OF[k] = P; }));
+PARA_OF = {}; PARAS.forEach(P => P.at.forEach(k => { PARA_OF[k] = P; }));
+};
+segInit(document, [...$('body').children]);
 let pm = new Set(), mv = {};
 let ps = new Set(D.ps || []);
 const canSplit = k => { const P = PARA_OF[k]; return !!P && P.type === 'p' && segs[k].parentElement && segs[k].parentElement.firstElementChild !== segs[k]; };
@@ -221,17 +231,18 @@ function applyMerges() {
     let n = segs[k]; while (n) { const nx = n.nextSibling; np.appendChild(n); n = nx; }
     el.after(np);
   }
-  try { if (book && book.active()) book.relayout(); } catch (e) {}
+  try { if (book && book.active() && !pAdd) book.relayout(); } catch (e) {}
 }
+let pAdd = false;
 
-const KEY = 'xj-sync-' + (D.video || `nov-${D.series}-${D.volName || D.vol}`) + (D.segVer ? '-v' + D.segVer : '');
+let KEY = 'xj-sync-' + (D.video || `nov-${D.series}-${D.volName || D.vol}`) + (D.segVer ? '-v' + D.segVer : '');
 let anchors = Object.assign({}, D.sync || {});
 let joins = new Set(D.joins || []);
 let excl = new Set(D.excl || []);
 const isX = i => excl.has(head[i] ?? i);
-const orig = segs.map(e => e.textContent);
+let orig = segs.map(e => e.textContent);
 let edits = {};
-const BASE = JSON.stringify(D.sync || {});
+let BASE = JSON.stringify(D.sync || {});
 if (D.m3 && D.segVer >= 4 && !store.get(KEY)) try {
   const old = JSON.parse(store.get(KEY.replace(/-v(\d+)$/, (_, n) => '-v' + (n - 1))) || 'null');
   if (old) {
@@ -253,7 +264,7 @@ if (D.m3 && D.segVer >= 4 && !store.get(KEY)) try {
     store.set(KEY, JSON.stringify({ v: old.v, base: '', a, j: [...j].sort((x, y) => x - y), t }));
   }
 } catch (e) {}
-try {
+const locInit = () => { try {
   const s = JSON.parse(store.get(KEY) || 'null');
   if (s && Array.isArray(s.j)) joins = new Set(s.j.map(Number));
   if (s && Array.isArray(s.x)) { excl = new Set(s.x.map(Number).filter(k => k >= 0 && k < N)); const xb = new Set((s.xb || []).map(Number)); for (const k of D.excl || []) if (!xb.has(k)) excl.add(k); }
@@ -276,7 +287,8 @@ try {
       }
     }
   }
-} catch(e) {}
+} catch(e) {} };
+locInit();
 function validEdits(t) {
   const out = {};
   for (const [k, v] of Object.entries(t || {})) {
@@ -329,7 +341,7 @@ function applyTexts() {
   refreshNotes();
 }
 applyTexts(); applyMerges();
-const head = [], ord = []; let dur = NaN, S = [], cur = -1, player = null, ready = false, lastUser = 0, hist = [];
+let head = [], ord = []; let dur = NaN, S = [], cur = -1, player = null, ready = false, lastUser = 0, hist = [];
 const estDur = () => isFinite(dur) && dur > 0 ? dur : cum[N] / 3.2;
 function compute() {
   for (let i = 0; i < N; i++) head[i] = (i > 0 && joins.has(i)) ? head[i-1] : i;
@@ -1454,7 +1466,7 @@ $('fsp').onclick = () => { fs = FS.find(x => x > fs) ?? FS[FS.length - 1]; apply
   document.addEventListener('fullscreenchange', upd); document.addEventListener('webkitfullscreenchange', upd);
 }
 applyFs(); compute();
-const PAGE = location.pathname.split('/').slice(-2).join('/');
+let PAGE = location.pathname.split('/').slice(-2).join('/');
 let lastSaved = 0, jumpTo = null;
 let hitI = -1, hitQs = null, hitT0 = 0, hitStop = false, hitAt = null;
 ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, e => { if (hitI >= 0 && e.isTrusted && Date.now() - hitT0 > 300) hitStop = true; }, { capture: true, passive: true }));
@@ -1553,7 +1565,7 @@ function shNote(i, n, c) {
         if (document.fonts && document.fonts.ready && document.fonts.status !== 'loaded') document.fonts.ready.then(settle); else settle();
         setTimeout(reveal, 1500);
         setCur(i); landHit();
-        if (!hitMarks().length) { group(i).forEach(k => segs[k].classList.add('sel')); setTimeout(() => { if (ed.hidden) group(i).forEach(k => segs[k].classList.remove('sel')); }, 6000); }
+        if (!hitMarks().length) { const G = group(i).map(k => segs[k]); G.forEach(e => e.classList.add('sel')); setTimeout(() => { if (ed.hidden) G.forEach(e => e.classList.remove('sel')); }, 6000); }
         requestAnimationFrame(() => requestAnimationFrame(landHit));
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(landHit));
         addEventListener('load', () => requestAnimationFrame(landHit));
@@ -1567,6 +1579,7 @@ function shNote(i, n, c) {
 }
 
 function topSeg() {
+  if (flow()) { const c = topPart(); if (c !== D.book) use(c); }
   if (!N) return null;
   if (book && book.active()) return book.first();
   const top = stick() + 4;
@@ -1675,7 +1688,7 @@ function saveLast(i, reading) {
   document.addEventListener('click', e => { if (e.target.closest('a.vn,a.bk-vol')) saveNow(); }, true);
   const m = (() => { try { return JSON.parse(store.get(POSK) || '{}')[PAGE]; } catch (e) { return null; } })();
   if (D.bio && m && !(m.at > Date.parse('2026-12-12T05:18:00Z'))) { try { const M = JSON.parse(store.get(POSK) || '{}'); delete M[PAGE]; store.set(POSK, JSON.stringify(M)); } catch (e) {} }
-  else if (!location.hash && !CONT && m && m.i > 2 && segs[m.i]) {
+  else if (!location.hash && !CONT && m && m.i > (D.book ? 0 : 2) && segs[m.i]) {
     const i = head[m.i] ?? m.i;
     parked = i;
     const go = () => { if (book && book.active()) { if (book.showPos({ i: m.i, o: m.o || 0 })) return; return book.show(segs[i], true); } const r = segs[i].getBoundingClientRect(), top = stick(); window.scrollTo(0, Math.max(0, scrollY + r.top - top - Math.min(120, (innerHeight - top) * 0.2))); };
@@ -1684,8 +1697,62 @@ function saveLast(i, reading) {
     requestAnimationFrame(go);
     if (document.fonts) document.fonts.ready.then(() => { if (lastUser <= t0) go(); });
     toast(`<span>已回到上次讀到的地方</span><button type="button" class="rt-x" id="rtop">從頭開始</button>`, 7000);
-    $('rtop').onclick = () => { parked = null; savePos(0); toastEl.hidden = true; if (book && book.active()) book.go(0); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); cur = -1; setCur(0); };
+    $('rtop').onclick = () => { if (D.book) { parked = null; toastEl.hidden = true; return openAt(1, 0, 0, { mark: false }); } parked = null; savePos(0); toastEl.hidden = true; if (book && book.active()) book.go(0); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); cur = -1; setCur(0); };
   }
+}
+
+let uH = [], qH = [], pH = [], wH = null, zH = null; const p2b = n => String(n).padStart(2, '0'), LASTP = 22;
+const grab = () => ({ D, segs, W, toc, N, cum, PARAS, PARA_OF, pm, mv, ps, KEY, anchors, joins, excl, orig, edits, BASE, head, ord, S, REFS, rfs, nts, NUM, PAGE, cur, parked });
+const put = r => { ({ D, segs, W, toc, N, cum, PARAS, PARA_OF, pm, mv, ps, KEY, anchors, joins, excl, orig, edits, BASE, head, ord, S, REFS, rfs, nts, NUM, PAGE, cur, parked } = r); };
+const use = (c, q) => { if (c === D.book || !PT[c]) return; Object.assign(PT[D.book], grab()); put(PT[c]); qH.forEach(f => f(c)); if (!q) uH.forEach(f => f(c, 1)); };
+let RP = D.book || 0; const rdp = c => { use(c); if (c === RP) return; RP = c; uH.forEach(f => f(c, 0)); };
+const at = (c, f) => { const o = D.book; if (c === o || !PT[c]) return f(); use(c, 1); try { return f(); } finally { use(o, 1); } };
+const cEl = e => { const q = e && e.closest && e.closest('[data-c]'); return q ? +q.dataset.c : 0; };
+if (D.book) { PT[D.book] = grab(); PT[D.book].els = [...$('body').children]; }
+const LD = {}, FA = new Set();
+const ffAdd = t => { const m = /url\("([^"]+)"\) format\("woff"\);font-display:block;unicode-range:([^}]+)\}/.exec(t); if (!m || !window.FontFace || FA.has(m[1])) return Promise.resolve(); FA.add(m[1]); const f = new FontFace('TW-Kai Pg', `url("${m[1]}") format("woff")`, { unicodeRange: m[2], display: 'block' }); return Promise.race([f.load(), new Promise(r => setTimeout(r, 5000))]).then(() => { document.fonts.add(f); }, () => { FA.delete(m[1]); }); };
+const mkPart = (c, t) => {
+  const J = id => (new RegExp('<script id="' + id + '"[^>]*>([\\s\\S]*?)</script>').exec(t) || [])[1], o = D.book; Object.assign(PT[o], grab());
+  D = unD(JSON.parse(J('data'))); D._tp = J('tpd') || '{}'; PAGE = 'yaoshi/' + p2b(c) + '.html'; REFS = {}; rfs = {}; nts = {}; NUM = {}; cur = -1; parked = null;
+  const box = document.createElement('div'); box.innerHTML = mkHtml(); segInit(box, [...box.children]);
+  pm = new Set(); mv = {}; ps = new Set(D.ps || []); KEY = `xj-sync-nov-${D.series}-${D.volName}` + (D.segVer ? '-v' + D.segVer : ''); anchors = Object.assign({}, D.sync || {}); joins = new Set(D.joins || []); excl = new Set(D.excl || []); orig = segs.map(e => e.textContent); edits = {}; BASE = JSON.stringify(D.sync || {});
+  pAdd = true; try { locInit(); applyTexts(); applyMerges(); } finally { pAdd = false; } head = []; ord = []; S = []; compute();
+  PT[c] = grab(); PT[c].box = box; PT[c].els = tagC([...box.children], c); put(PT[o]); at(c, () => pH.forEach(f => f(PT[c]))); return PT[c];
+};
+const getPart = c => PT[c] ? Promise.resolve(PT[c]) : LD[c] || (LD[c] = fetch(p2b(c) + '.html').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => ffAdd(t).then(() => { try { return PT[c] || mkPart(c, t); } catch (e) { location.href = p2b(c) + '.html#s=0'; throw e; } })).then(r => { delete LD[c]; return r; }, () => { delete LD[c]; return null; }));
+const ttReady = (c, H, w) => { ttFit($('body'), H, w, ttLs(c)); return Promise.resolve(); };
+const offl = () => toast('<span>現在連不上網路，這幾頁還沒有存在這台裝置上。</span>', 5000);
+const freeP = () => { for (const k of Object.keys(PT)) if (+k !== D.book && !WIN.some(c => Math.abs(c - k) < 2)) { ttLs(k).forEach(e => { ttV[e.dataset.v] = null; }); delete PT[k]; } };
+const winSet = c => { const b = $('body'); for (const q of WIN) if (q !== c) PT[q].els.forEach(e => e.remove()); if (!WIN.includes(c)) b.append(...PT[c].els); WIN = [c]; };
+const midH = () => { document.documentElement.classList.toggle('bkm', WIN[0] > 1); };
+const topPart = () => { const t = stick() + Math.round(innerHeight * .2); let r = WIN[0]; for (const c of WIN) { const e = PT[c].els.find(e => e.offsetHeight); if (e && e.getBoundingClientRect().top <= t) r = c; } return r; };
+const slide = f => { const t = stick(), L = WIN.flatMap(c => PT[c].els), a = L.find(e => e.getBoundingClientRect().bottom > t + 1 && e.offsetHeight), y = a ? a.getBoundingClientRect().top : 0; f(); if (!a || !a.isConnected) return; const fix = () => { const d = a.getBoundingClientRect().top - y; if (Math.abs(d) > .5) window.scrollTo(0, scrollY + d); }; fix(); const y1 = scrollY; requestAnimationFrame(() => { if (Math.abs(scrollY - y1) < 2 || Math.abs(a.getBoundingClientRect().top - y) > 40) fix(); }); };
+let scT = 0, scB = 0, scL = 0, tch = 0; const flow = () => D.book && !(book && book.active()) && !calOn();
+const scTend = ms => { clearTimeout(scT); scT = setTimeout(scTick, ms || 260); };
+const scTick = () => {
+  if (!flow() || scB) return; const b = $('body').getBoundingClientRect(), v = innerHeight, a = WIN[0], z = WIN[WIN.length - 1], quiet = !tch && Date.now() - scL > 230;
+  const ad = (c, front) => { scB = 1; getPart(c).then(r => r ? ttReady(c).then(() => r) : null).then(r => { const put = () => { if (!flow() || (front ? WIN[0] !== c + 1 : WIN[WIN.length - 1] !== c - 1)) { scB = 0; return scTend(); } if (front && (tch || Date.now() - scL < 230)) return setTimeout(put, 120); if (front) slide(() => { $('body').prepend(...r.els); WIN.unshift(c); midH(); }); else { $('body').append(...r.els); WIN.push(c); } scB = 0; if (wH) wH(); scTend(120); }; if (r) put(); else { scB = 0; } }); };
+  if (z < LASTP && b.bottom < v * 5) return ad(z + 1, 0);
+  if (a > 1 && b.top > -v * 4) return ad(a - 1, 1);
+  if (!quiet) return scTend(); const R = c => { const E = PT[c].els.filter(e => e.offsetHeight); return E.length ? [E[0].getBoundingClientRect().top, E[E.length - 1].getBoundingClientRect().bottom] : [0, 0]; };
+  if (WIN.length > 2 && z !== D.book && R(z)[0] > v * 12) { PT[z].els.forEach(e => e.remove()); WIN.pop(); freeP(); return scTend(); }
+  if (WIN.length > 2 && a !== D.book && R(a)[1] < -v * 12) { slide(() => { PT[a].els.forEach(e => e.remove()); WIN.shift(); midH(); }); freeP(); return scTend(); }
+};
+const openAt = (c, i, o, w) => getPart(c).then(r => {
+  if (!r) { offl(); return false; } w = w || {};
+  if (w.push) { const t = topSeg(), q = book && book.active() && book.pos() || t; try { history.replaceState({ bp: [D.book, q ? q.i : 0, q && q.o || 0, q && segs[q.i] ? Math.round(segs[q.i].getBoundingClientRect().top) : null] }, '', p2b(D.book) + '.html#s=' + (q ? q.i : 0)); history.pushState(w.st || null, '', p2b(c) + '.html#s=' + i); } catch (e) {} }
+  lastUser = Date.now(); hitStop = true;
+  if (book && book.active()) { book.open(c, i, o, w); return true; }
+  if (!WIN.includes(c)) { winSet(c); midH(); ttFit($('body')); } use(c); if (w.y != null && segs[i]) window.scrollTo(0, scrollY + segs[i].getBoundingClientRect().top - w.y); else window.xjBook.go(i); rdp(c); freeP(); scTend(500); return true;
+});
+if (D.book) {
+  try { history.scrollRestoration = 'manual'; } catch (e) {} midH(); addEventListener('scroll', () => { scL = Date.now(); if (flow()) { rdp(topPart()); scTend(); } }, { passive: true });
+  ['touchstart', 'touchend', 'touchcancel'].forEach(k => addEventListener(k, e => { tch = e.touches.length; if (!tch) scTend(); }, { passive: true }));
+  const own = e => { const c = cEl(e.target); if (c && c !== D.book) use(c); }; ['pointerdown', 'click', 'focusin'].forEach(k => addEventListener(k, own, true));
+  uH.push((c, tap) => { try { const s = new Set(JSON.parse(store.get('xj-seen') || '[]')); if (!s.has(PAGE)) { s.add(PAGE); store.set('xj-seen', JSON.stringify([...s])); } } catch (e) {} document.title = `心經要釋　${D.volName}`; if (tap) return; try { history.replaceState(history.state, '', p2b(c) + '.html'); } catch (e) {} store.set('xj-ys', p2b(c)); });
+  addEventListener('popstate', e => { const m = /(\d\d)\.html$/.exec(location.pathname), h = /[#&]s=(\d+)/.exec(location.hash), b = e.state && e.state.bp; if (!m || /[#&]n=/.test(location.hash)) return; const c = +m[1], q = b && b[0] === c ? { i: b[1], o: b[2], y: b[3] } : h ? { i: +h[1] } : jobj(POSK)['yaoshi/' + m[1] + '.html'] || { i: 0 }; openAt(c, q.i, q.o || 0, b && b[0] === c || !h ? { top: 1, mark: false, y: q.y } : {}); });
+  const st = () => setTimeout(() => scTend(1), 900); if (document.readyState === 'complete') st(); else addEventListener('load', st);
+  new MutationObserver(() => { if (zH) zH(); if (calOn() && WIN.length > 1) { const c = D.book; slide(() => winSet(c)); midH(); freeP(); } else if (!calOn()) scTend(400); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 }
 
 let nextVol = null, prevVol = null, onVols = () => {};
@@ -2365,10 +2432,10 @@ window.onYouTubeIframeAPIReady = () => {
   };
   const want = () => pageOn && !calOn();
   const xL = (r, b0) => isVt() ? b0.right - r.right : r.left - b0.left, xR = (r, b0) => isVt() ? b0.right - r.left : r.right - b0.left, sg = () => isVt() ? 1 : -1;
-  const colOf = el => { const r = el.getClientRects()[0] || el.getBoundingClientRect(), b0 = body.getBoundingClientRect(); return Math.max(0, Math.floor((xL(r, b0) + 2) / (pw + G))); };
+  const colOf = el => { if (D.book) { const L = el.getClientRects(), b0 = body.getBoundingClientRect(); for (const r of L) if (r.bottom > b0.top + 3) return cN(r.left - b0.left); return -9; } const r = el.getClientRects()[0] || el.getBoundingClientRect(), b0 = body.getBoundingClientRect(); return Math.max(0, Math.floor((xL(r, b0) + 2) / (pw + G))); };
   const first = () => {
     if (!segs.length) return null;
-    const c0 = s * per; let lo = 0, hi = segs.length - 1, r = -1;
+    const c0 = s * per; if (D.book) { const b0 = body.getBoundingClientRect(); for (let k = A; k <= Z; k++) { if (EL[k]._c !== D.book) continue; for (const g of EL[k].querySelectorAll('.seg')) { const r = g.getClientRects()[0]; if (!r || r.top < b0.top - 3) continue; if (cN(r.left - b0.left) >= per) { k = Z + 1; break; } return { i: +g.dataset.i, el: g }; } } return refT && refT.c === D.book && segs[refT.i] ? { i: refT.i, el: segs[refT.i] } : null; } let lo = 0, hi = segs.length - 1, r = -1;
     while (lo <= hi) { const m = (lo + hi) >> 1; if (!segs[m].getClientRects().length) { lo = m + 1; continue; } if (colOf(segs[m]) >= c0) { r = m; hi = m - 1; } else lo = m + 1; }
     return r < 0 ? null : { i: r, el: segs[r] };
   };
@@ -2397,10 +2464,11 @@ window.onYouTubeIframeAPIReady = () => {
   const colOfPos = p => p && p.cs ? colBest(p.cs) : p && p.start ? 0 : p && segs[p.i] && segs[p.i].isConnected ? (p.o > 0 ? colOfK(segs[p.i], p.o) : colOf(segs[p.i])) : -1;
   let curP = null;
   const START = { i: 0, o: 0, start: true };
-  let pin = null;
+  let pin = null, pinC = 0;
   let lk = 1;
   const metrics = () => { const cs = getComputedStyle(body), fs = parseFloat(cs.fontSize) || 20, l = parseFloat(cs.lineHeight); return { fs, lh: l ? Math.round(l / (on ? lk : 1) * 4) / 4 : fs * 1.95, ff: cs.fontFamily }; };
   const place = () => {
+    if (D.book) return placeB();
     body.style.transform = `translate3d(${sg() * s * step}px,0,0)`;
     const a = s * per + 1, z = Math.min(cols, a + per - 1);
     num.innerHTML = (z > a ? `${a}–${z}` : `${a}`) + ` / ${cols}<span class="bk-pu"> 頁</span>`;
@@ -2419,8 +2487,118 @@ window.onYouTubeIframeAPIReady = () => {
   const dropPool = () => { clearTimeout(poolT); if (pool) { if (pool.A) pool.A.remove(); pool.leaf.remove(); } pool = null; };
   let vhW = 0, vhM = 0;
   const VH = () => { const h = innerHeight; if (innerWidth !== vhW || !vhM) { vhW = innerWidth; vhM = h; } else if (h < vhM && vhM - h < vhM * .2) vhM = h; return vhM; };
+  let EL = [], A = 0, Z = -1, refT = null, nxT = null, ldA = 0, ldZ = 0, tkT = 0, pgB = 0, metricsF = 20, lhF = 40, bst = [], pvT = null, hst = null; const sp = document.createElement('div'); sp.className = 'bk-sp'; sp.setAttribute('aria-hidden', 'true'); const cv = document.createElement('div'); cv.className = 'bk-cv';
+  const has = e => e.getClientRects().length > 0, cN = x => Math.max(0, Math.floor((x + 2) / (pw + G)));
+  const KW = 'h3,.hk,.jl,.sg0', kw = e => e.matches(KW) || e.matches('.enote') && !!e.nextElementSibling && e.nextElementSibling.matches('.tw');
+  const rcs = e => { const L = e.getClientRects(), r = L[0]; if (L.length !== 1) return L; const b = body.getBoundingClientRect(); if (r.width <= pw + G && r.bottom <= b.top + H + 8) return L; const q = document.createRange(); q.selectNodeContents(e); const M = [...q.getClientRects()].filter(x => x.width > .3 && x.width <= pw + 4 && x.height > 1); return M.length ? M : L; };
+  const posE = e => { const r = rcs(e)[0]; if (!r) return null; const b0 = body.getBoundingClientRect(); return [cN(r.left - b0.left), r.top - b0.top]; };
+  const endE = e => { const L = rcs(e), r = L[L.length - 1]; if (!r) return null; const b0 = body.getBoundingClientRect(); return [cN(r.left - b0.left), r.bottom - b0.top]; };
+  const rst = e => { e.classList.remove('bk-m0'); if (e._mt) { e.style.marginTop = ''; e._mt = 0; } };
+  const dsp = (a, b, v) => { for (let k = Math.max(0, a); k <= b && k < EL.length; k++) { const e = EL[k]; if (v === e.classList.contains('fz')) e.classList.toggle('fz', !v); if (!v) rst(e); } };
+  const setSp = h => { sp.style.height = h + 'px'; sp.style.display = h ? '' : 'none'; };
+  const cpc = () => Math.max(40, pw / metricsF * H / Math.max(20, lhF) * .82);
+  const wtE = e => e._w || (e._w = e.matches('.tw,.tbw,.dx') || e.querySelector('.tw,.dx') ? 260 : e.textContent.length + 26);
+  const cnt = () => { let k = Z, q = null; while (k >= A && !(q = endE(EL[k]))) k--; cols = q ? q[0] + 1 : 1; };
+  const more = w => { for (let t = 0; t < 9 && cols < w && Z < EL.length - 1; t++) { let q = (w - cols + .3) * cpc(), z = Z; while (z < EL.length - 1 && q > 0) q -= wtE(EL[++z]); while (z < EL.length - 1 && kw(EL[z])) z++; dsp(Z + 1, z, true); Z = z; cnt(); } return cols >= w; };
+  const kid = e => { while (e && e.parentNode !== body) e = e.parentNode; return e; };
+  const rK = (g, o) => { const p = textPos(g, o); if (!p) return null; const x = document.createRange(); x.setStart(p[0], p[1]); x.setEnd(p[0], Math.min(p[0].length, p[1] + 1)); const L = x.getClientRects(); for (const r of L) if (r.width > .3) return r; return L[0] || null; };
+  const segO = e => [...e.querySelectorAll('.seg')];
+  const fixR = p => { if (p.g || !p.el) return p; const c = p.el._c, a = EL.indexOf(p.el); let g = null; for (let k = a; k < EL.length && EL[k]._c === c && !g; k++) g = EL[k].querySelector('.seg'); for (let k = a - 1; k >= 0 && EL[k]._c === c && !g; k--) { const L = segO(EL[k]); g = L[L.length - 1]; } p.c = c; p.i = g ? +g.dataset.i : 0; p.o = 0; p.g = g; return p; };
+  const atCol = c0 => {
+    let lo = A, hi = Z, r = -1; while (lo <= hi) { const m0 = (lo + hi) >> 1; let m = m0, q = null; while (m <= hi && !(q = endE(EL[m]))) m++; if (!q) { hi = m0 - 1; continue; } if (q[0] >= c0) { r = m; hi = m0 - 1; } else lo = m + 1; }
+    if (r < 0) return null; const el = EL[r], S = segO(el), b0 = body.getBoundingClientRect(), n0 = () => fixR({ el });
+    if (posE(el)[0] >= c0) return n0();
+    for (const g of S) { const q = endE(g); if (!q || q[0] < c0) continue; let a = 0, b = g.textContent.length - 1, z = -1; while (a <= b) { const m = (a + b) >> 1, x = rK(g, m); if (x && cN(x.left - b0.left) >= c0) { z = m; b = m - 1; } else a = m + 1; } if (z >= 0) return { c: el._c, i: +g.dataset.i, o: z, g, el, mid: 1 }; }
+    return n0();
+  };
+  const same = (a, b) => !!a && !!b && a.el === b.el && !!a.mid === !!b.mid && (!a.mid || a.i === b.i && Math.abs(a.o - b.o) < 2);
+  const aft = (a, b) => { const x = EL.indexOf(a.el), y = EL.indexOf(b.el); return x !== y ? x > y : !a.mid ? false : !b.mid ? true : a.i !== b.i ? a.i > b.i : a.o > b.o + 1; };
+  const flowB = (p, h) => {
+    const k = EL.indexOf(p.el); if (k < 0) return false; dsp(A, k - 1, false); if (k > A) dsp(k, k, true); if (A >= 0 && EL[A]) rst(EL[A]); const z0 = Z; if (k > Z || k < A) { dsp(A, Z, false); Z = k - 1; } A = k; setSp(h || 0); const e = EL[A]; rst(e); e.classList.add('bk-m0'); dsp(A, A, true); if (Z < A) Z = A;
+    if (p.mid) { const lh = parseFloat(getComputedStyle(p.g.closest('h3,p') || e).lineHeight) || lhF; let m = -hY(e, p.g, p.o, lh); e.classList.remove('bk-m0'); e._mt = 1; for (let t = 0; t < 3; t++) { e.style.marginTop = m + 'px'; const r = rK(p.g, p.o), d = r ? r.top - body.getBoundingClientRect().top - (h || 0) - (lh - r.height) / 2 : 0; if (Math.abs(d) < .3) break; m -= d; } }
+    cnt(); more(2 * per + 1); if (z0 > Z) cnt(); let z = Z; while (z > A) { const q = posE(EL[z]); if (q && q[0] <= 3 * per) break; z--; } if (z < Z - 2) { dsp(z + 1, Z, false); Z = z; cnt(); }
+    return true;
+  };
+  const hoB = () => { if (!hst || !hst.isConnected) { hst = document.createElement('div'); hst.className = 'bk-body bk-ho ' + (body.className || ''); hst.setAttribute('aria-hidden', 'true'); vp.append(hst); } hst.className = body.className + ' bk-ho'; return hst; };
+  const cln = e => { const c = e.cloneNode(true); c.classList.remove('fz', 'bk-m0'); c.style.marginTop = ''; return c; };
+  const hY = (e, g, o, lh) => { const h = hoB(), c = cln(e); h.textContent = ''; c.style.margin = '0'; h.append(c); const r = rK(c.querySelector(`.seg[data-i="${g.dataset.i}"]`), o), y = r.top - c.getBoundingClientRect().top - (lh - r.height) / 2; h.textContent = ''; return y; };
+  const lines = p => { const R = document.createRange(); R.selectNodeContents(p); const L = []; for (const r of [...R.getClientRects()].filter(r => r.width > .5 && r.height > 4).sort((a, b) => a.top + a.bottom - b.top - b.bottom)) { const l = L[L.length - 1], m = (r.top + r.bottom) / 2; if (l && m - l[2] < lhF * .4) continue; L.push([r.top, r.height, m]); } return L; };
+  const upB = E => {
+    const h = hoB(); h.textContent = ''; const k1 = EL.indexOf(E.el), last = E.mid ? k1 : k1 - 1; if (last < 0) return null; let k = last + 1, q = (per + .6) * cpc() * 1.25 + (E.mid ? E.el.textContent.length : 0); const C = []; const add = () => { k--; q -= wtE(EL[k]); const c = cln(EL[k]); C.unshift([c, k]); h.prepend(c); }; while (k > 0 && q > 0) add(); if (!C.length) return null; const far = () => C[C.length - 1][0].getBoundingClientRect().bottom - C[0][0].getBoundingClientRect().top - (E.mid ? E.el.offsetHeight : 0); for (let t = 0; t < 30 && k > 0 && (kw(EL[k]) || kw(EL[k - 1]) || far() < per * H * 1.3); t++) add();
+    const lhc = lhF, B = []; let end = 0;
+    for (const [c, k] of C) { const b = c.getBoundingClientRect(); if (!b.height && !c.matches('.sg0')) continue; const S = c.matches('p') ? [c] : c.matches('.hk') && (b.height > H || E.mid && EL[k] === E.el) ? [...c.children] : [], n0 = B.length; for (const s of S) { const lh = parseFloat(getComputedStyle(s).lineHeight) || lhc, st = s.getBoundingClientRect().top; lines(s).forEach((l, i) => B.push({ k, c, j: B.length - n0, y: B.length === n0 ? b.top : i ? l[2] - lh / 2 : st, m: l[2], b: b.bottom })); } if (B.length === n0) B.push({ k, c, j: 0, y: b.top, m: 0, b: b.bottom }); }
+    const find = (b, ex) => { if (!b.j) return { el: EL[b.k], mid: 0 }; for (const g of b.c.querySelectorAll('.seg')) { const n = g.textContent.length; let a = 0, z = n - 1, o = -1; const w = ex || b.m; while (a <= z) { const m = (a + z) >> 1, r = rK(g, m); if (r && (r.top + r.bottom) / 2 > w - 6) { o = m; z = m - 1; } else a = m + 1; } if (o >= 0) { const G = EL[b.k].querySelector(`.seg[data-i="${g.dataset.i}"]`); return { el: EL[b.k], c: EL[b.k]._c, i: +g.dataset.i, o, g: G, mid: 1 }; } } return { el: EL[b.k], mid: 0 }; };
+    let n = B.length; if (E.mid) { const c = C[C.length - 1][0], g = c.querySelector(`.seg[data-i="${E.i}"]`), r = rK(g, E.o), m = (r.top + r.bottom) / 2; n = B.findIndex(b => b.c === c && b.j && b.m > m - 6); if (n < 0) n = B.length; }
+    const ok = j => { const b = B[j]; if (b.j) return true; const p = B[j - 1]; return !p || !kw(p.c); };
+    let e = n; const P = []; for (let t = 0; t < per; t++) { const bot = e < B.length && B[e].j ? B[e].y : e > 0 ? B[e - 1].b : 0; let j = e - 1; while (j > 0 && bot - B[j - 1].y <= H - .8) j--; while (j < e - 1 && !ok(j)) j++; if (j < 0) break; P.push(j); e = j; if (!j) break; }
+    if (!P.length) { h.textContent = ''; return null; } const R = [], j = P[P.length - 1]; for (let d = 0; d < 7 && j + d < n; d++) if (ok(j + d)) R.push(find(B[j + d])); if (!R.length) R.push(find(B[j])); h.textContent = ''; return { R, first: j === 0 && B[0].k === 0 && EL[0]._c === 1 };
+  };
+  const prevOf = E => {
+    const u = upB(E); if (!u) return null; for (const p of u.R) { flowB(p, 0); const n = atCol(per); if (!n || same(n, E)) return { p: fixR(p), cut: n ? null : E }; if (aft(n, E)) return { p: fixR(p), cut: E }; if (u.first) return { p: fixR(p), cut: null }; }
+    return { p: fixR(u.R[0]), cut: null };
+  };
+  const cutB = () => { cv.remove(); const E = refT && refT.cut; if (!E || !E.el.isConnected) return; const lh = E.mid ? parseFloat(getComputedStyle(E.g.closest('h3,p') || E.el).lineHeight) || lhF : 0, b0 = body.getBoundingClientRect(), r = E.mid ? rK(E.g, E.o) : E.el.getClientRects()[0]; if (!r) return; const c = cN(r.left - b0.left); if (c >= per) return; const y = r.top - b0.top - (E.mid ? (lh - r.height) / 2 : 0); cv.innerHTML = ''; for (let k = c; k < per; k++) { const d = document.createElement('i'), t = k === c ? Math.max(0, y) : 0; d.dataset.k = k; d.style.cssText = `left:${k * (pw + G) - 2}px;top:${t}px;width:${pw + 4}px;height:${H - t}px`; cv.append(d); } body.append(cv); nxT = E; };
+  const last = () => WIN[WIN.length - 1] === LASTP;
+  const okF = () => cols > per || Z >= EL.length - 1 && last();
+  const addE = (r, front) => { const c = r.D.book; PT[c] = r; r.els.forEach(e => e.classList.add('fz')); if (front) { sp.after(...r.els); WIN.unshift(c); A += r.els.length; Z += r.els.length; } else { EL[EL.length - 1].after(...r.els); WIN.push(c); } EL = WIN.flatMap(c => PT[c].els); };
+  const ldP = front => { const c = front ? WIN[0] - 1 : WIN[WIN.length - 1] + 1; if (c < 1 || c > LASTP) return Promise.resolve(false); return getPart(c).then(r => r && on ? ttReady(c, H, pw).then(() => { if (!on) return false; if (WIN.includes(c)) return true; if (front ? WIN[0] !== c + 1 : WIN[WIN.length - 1] !== c - 1) return false; addE(r, front); return true; }) : false); };
+  const show1 = (p, cut) => { cv.remove(); flowB(p, 0); refT = p; p.cut = cut || null; nxT = atCol(per); if (cut) cutB(); };
+  const wtS = (a, b) => { let q = 0; for (let k = Math.max(0, a); k <= b && k < EL.length; k++) q += wtE(EL[k]); return q; };
+  const tick = () => {
+    if (!on || !D.book || calOn()) return; if (anim) return tend(200); if (!pgB) return; const L = 5 * per * cpc();
+    if (!ldZ && !last() && wtS(Z + 1, Math.min(EL.length - 1, Z + 60)) < L) { ldZ = 1; ldP(0).then(ok => { ldZ = 0; if (ok) { if (on && !nxT) { const q = refT; show1(q, q.cut); btn(); dropPool(); } tend(60); } }); return tend(700); }
+    if (!ldA && WIN[0] > 1 && wtS(A - 60, A - 1) < L) { ldA = 1; ldP(1).then(ok => { ldA = 0; if (ok) { pvT = null; tend(60); } }); return tend(700); }
+    if (WIN.length > 3) { const h = refT ? refT.c : D.book, c = WIN[WIN.length - 1] > h + 1 && EL[Z]._c < WIN[WIN.length - 1] ? WIN.pop() : WIN[0] < h - 1 && EL[A]._c > WIN[0] ? WIN.shift() : 0; if (c) { const n = c < h ? PT[c].els.length : 0; PT[c].els.forEach(e => e.remove()); A -= n; Z -= n; EL = WIN.flatMap(c => PT[c].els); } freeP(); }
+    build(); prep(); if (!pvT && !bst.length && refT && (A > 0 || refT.mid) && (WIN[0] === 1 || wtS(A - 60, A - 1) >= 1.4 * per * cpc())) { const q = refT, r = prevOf(q); show1(q, q.cut); pvT = r; if (joF) joF(1); }
+  };
+  const tend = ms => { clearTimeout(tkT); tkT = setTimeout(tick, ms || 260); };
+  const pgOf = q => { if (!q) return 0; if (!q.mid && q.el && q.el.dataset.p) return +q.el.dataset.p; const L = PT[q.c] && PT[q.c].D.pg || []; let p = L.length ? L[0][2] : 0; for (const [i, o, n] of L) { if (i < q.i || i === q.i && o <= q.o) p = n; else break; } return p; };
+  const btn = () => { const e = !!nxT || !last(), h = A > 0 || WIN[0] > 1 || !!(refT && refT.mid); pv.disabled = fb.disabled = !h; lb2.disabled = !e; nx.classList.toggle('end', !e); nx.setAttribute('aria-label', e ? '下一頁' : '已經是最後一頁'); };
+  const placeB = () => {
+    body.style.transform = 'translate3d(0,0,0)'; if (refT) rdp(refT.c); const p = pgOf(refT) || 19; num.innerHTML = `第${p}頁<span class="bk-pt">/198</span>`; pjb.setAttribute('aria-label', `書上第 ${p} 頁，全書 198 頁。點一下可以跳頁或看目錄`); pjb.title = '跳頁・目錄'; if (!pj.hidden) pjFill(); btn();
+    curA = null; curP = refT ? { i: refT.i, o: refT.o } : START; posToast(); nudgeImg(); tend();
+  };
+  const refOf = (c, i, o) => { const P = PT[c], g = P.segs[Math.min(i, P.segs.length - 1)] || P.segs[0]; let el = kid(g); if (!el) return null; const mid = o > 0 || el.querySelector('.seg') !== g; if (mid) return { c, i: +g.dataset.i, o: o || 0, g, el, mid: 1 }; let a = EL.indexOf(el); while (a > 0 && EL[a - 1]._c === c && EL[a - 1].matches(KW)) a--; return { c, i: +g.dataset.i, o: 0, g, el: EL[a], mid: 0 }; };
+  const reB = (q, ex) => {
+    if (joF) joF(0); pvT = null; bst = []; let p = q && (q.el && q.el.isConnected && !q.mid ? { ...q } : refOf(q.c, q.i, q.o)); if (!p) p = refOf(WIN[0], 0, 0);
+    if (p.mid && !ex) { const t = { el: p.el, c: p.c, i: p.i, o: 0, mid: 0 }; fixR(t); let a = EL.indexOf(t.el); while (a > 0 && EL[a - 1]._c === p.c && EL[a - 1].matches(KW)) t.el = EL[--a]; show1(t); for (let k = 0; k < 40 && nxT && !aft(nxT, p); k++) { if (same(nxT, p)) { bst.push(refT); show1(fixR(nxT)); break; } bst.push(refT); show1(fixR(nxT)); } p = refT; } else show1(p);
+    placeB(); if (joF) joF(1); dropPool();
+  };
+  const savB = () => { const q = refT; if (!q || playing()) return; use(q.c); const i = head[q.i] ?? q.i; if (!q.i && !q.o) savePos(0); else savePos(q.i, q.o); if (i > 0) saveLast(i, true); };
+  const flipB = (d, f) => {
+    build(); const { A: a, B: b, C: c, leaf } = pool, ok = !reduced && !!leaf.animate, w = pw + 2 * P; if (!ok) { f(); if (joF) joF(1); placeB(); dropPool(); align(); savB(); return; }
+    let kf, k2 = 0; if (per === 2) { if (d > 0) { fill(a, 0); a.style.transform = 'translate3d(0,0,0)'; fill(b, 1); leaf.style.transformOrigin = 'left center'; const x = `translate3d(${w}px,0,0)`; kf = [{ transform: x + ' rotateY(0deg)' }, { transform: x + ' rotateY(-180deg)' }]; } else { fill(a, 1); a.style.transform = `translate3d(${w}px,0,0)`; fill(b, 0); leaf.style.transformOrigin = 'right center'; kf = [{ transform: 'translate3d(0,0,0) rotateY(0deg)' }, { transform: 'translate3d(0,0,0) rotateY(180deg)' }]; k2 = 1; } a.classList.add('show'); }
+    else { leaf.style.transformOrigin = 'left center'; if (d > 0) { fill(b, 0); kf = [{ transform: 'rotateY(0deg)', opacity: 1 }, { transform: 'rotateY(-118deg)', opacity: 0 }]; } else { fill(a, 0); a.style.transform = 'translate3d(0,0,0)'; a.classList.add('show'); kf = [{ transform: 'rotateY(-118deg)', opacity: 0 }, { transform: 'rotateY(0deg)', opacity: 1 }]; } }
+    f(); if (joF) joF(1); body.style.transform = 'translate3d(0,0,0)'; if (per === 2) fill(c, k2, 1); else if (d < 0) fill(b, 0, 1);
+    leaf.classList.add('show', d > 0 ? 'fwd' : 'bwd'); leaf.classList.remove(d > 0 ? 'bwd' : 'fwd'); const an = leaf.animate(kf, { duration: per === 2 ? 620 : 440, easing: 'cubic-bezier(.4,.1,.3,1)' });
+    anim = an; animEnd = () => { leaf.classList.remove('show'); a.classList.remove('show'); a._k = b._k = -1; if (c) c._k = -1; }; an.onfinish = () => { if (anim !== an) return; const g = animEnd; anim = null; animEnd = null; g(); }; placeB(); align(); savB();
+  };
+  const turnB = async d => {
+    if (anim) cancelAnim(); pin = null;
+    if (d > 0) {
+      for (let t = 0; t < 4 && !nxT; t++) { if (last() && Z >= EL.length - 1) return toast('<span>已經是最後一頁了。</span>', 4000); if (Z >= EL.length - 1) { const k = EL.length; if (!await ldP(0)) return offl(); if (!on) return; const q = refT; show1(q, q.cut); const e = EL.slice(k, k + 4).map(posE).find(x => x); if (e && e[0] < per) { placeB(); dropPool(); return; } continue; } const q = refT; show1(q, q.cut); }
+      if (!nxT) return; hideToast(); const q = refT, n = fixR(nxT); flipB(1, () => { const b = bst; show1(n); bst = b.concat(q).slice(-60); pvT = null; }); return;
+    }
+    let r = bst.length ? { p: bst[bst.length - 1], cut: bst[bst.length - 1].cut, st: 1 } : null;
+    if (!r && !(A > 0 || refT.mid) || !r && !pvT && WIN[0] > 1 && wtS(A - 60, A - 1) < 1.4 * per * cpc()) { if (WIN[0] > 1) { if (!await ldP(1)) return offl(); if (!on) return; } else if (!(A > 0 || refT.mid)) { align(); return; } }
+    hideToast(); flipB(-1, () => { const q = refT; if (!r) r = pvT || prevOf(q); if (!r) return; const b = bst; show1(r.p, r.cut); bst = r.st ? b.slice(0, -1) : []; pvT = null; });
+  };
+  const openB = (c, i, o, w) => {
+    if (!WIN.includes(c)) { if (c === WIN[WIN.length - 1] + 1) addE(PT[c], 0); else if (c === WIN[0] - 1) addE(PT[c], 1); else { dsp(A, Z, false); winSet(c); PT[c].els.forEach(e => e.classList.add('fz')); EL = PT[c].els.slice(); body.prepend(sp); A = 0; Z = -1; } }
+    use(c); cancelAnim(); pin = null; ttFit(body, H, pw); reB(w.ref || { c, i, o: o || 0 }, w.top); align(); if (!reduced && vp.animate) vp.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+    if (w.mark !== false) window.xjBook.go(i); savB(); freeP();
+  };
+  const fill = (f, col, nw) => {
+    if (!f || !f._c || f._k === col && !nw) return; f._k = col; f._c.textContent = ''; let r = -1; for (let k = A; k <= Z; k++) { const q = endE(EL[k]); if (q && q[0] >= col) { r = k; break; } } if (r < 0) return; const [k0, y0] = posE(EL[r]);
+    if (y0 > .4) { const d = document.createElement('div'); d.className = 'bk-sp'; d.style.height = y0 + 'px'; f._c.append(d); }
+    for (let j = r; j <= Z; j++) { const q = posE(EL[j]); if (!q) continue; if (q[0] > col) break; const c = EL[j].cloneNode(true); if (j === r) { c.classList.add('bk-m0'); if (y0 < -.4) { c.classList.remove('bk-m0'); c.style.marginTop = y0 + 'px'; } } if (c.matches('p') && EL[j].querySelector('.seg.cur')) c.classList.add('fcx'); [c, ...c.querySelectorAll('[id],.cur,[tabindex]')].forEach(e => { e.removeAttribute('id'); e.removeAttribute('tabindex'); e.classList.remove('cur', 'cur-s', 'cur-e'); }); f._c.append(c); }
+    if (cv.parentNode === body && col < per) { const i = cv.querySelector(`[data-k="${col}"]`); if (i) { const c = document.createElement('div'); c.className = 'bk-cv'; const x = i.cloneNode(); x.style.left = ((col - k0) * (pw + G) - 2) + 'px'; c.append(x); f._c.append(c); } }
+    const v = body.querySelector(':scope>.jov'); if (v && v.firstChild) { const c = v.cloneNode(true); c.style.transform = `translateX(${-k0 * (pw + G)}px)`; f._c.append(c); }
+    f._c.style.transform = `translate3d(${-(col - k0) * (pw + G)}px,0,0)`;
+  };
+  const prep = () => { if (!pool || anim) return; const { A: a, B: b } = pool; if (per === 1) fill(b, 0); else { fill(a, 0); fill(b, 1); } };
   const layout = () => {
-    const { fs, lh, ff } = metrics();
+    const { fs, lh, ff } = metrics(); metricsF = fs; lhF = lh;
     P = Math.round(Math.max(14, Math.min(34, fs * 1.15)));
     if (innerWidth < 600 || innerHeight < 541) P = Math.round(Math.max(12, Math.min(20, fs * 0.8)));
     { const r0 = innerHeight - stick() - 8 - (ft.offsetHeight || 48) - 10; if (r0 - 2 * P < lh * 6) P = Math.max(8, Math.min(P, Math.floor((r0 - lh * 4) / 2))); }
@@ -2436,7 +2614,7 @@ window.onYouTubeIframeAPIReady = () => {
     if (avail >= 4 * lh) { const k2 = (avail - 1) / ((n + 1) * lh); if (k2 >= 0.95) { n++; k = k2; } }
     k = Math.max(0.9, Math.min(1.12, k)); lk = k;
     bk.style.setProperty('--lk', k.toFixed(4));
-    H = Math.ceil(n * lh * k) + 1;
+    H = Math.ceil(n * lh * k) + 1; if (D.book) { const l = parseFloat(getComputedStyle(body).lineHeight) || 0; if (l > 10 && Math.abs(l / (lh * k) - 1) < .03) H = Math.ceil(n * l) + 1; }
     bk.style.setProperty('--bkpy', (P + Math.max(0, Math.floor((avail - H) / 2))) + 'px');
     bk.style.setProperty('--pw', pw + 'px'); bk.style.setProperty('--iw', IW + 'px'); bk.style.setProperty('--bh', H + 'px'); bk.style.setProperty('--g', G + 'px');
     if (VT) { const ps = body.querySelectorAll('.poem'); ps.forEach(p => p.classList.remove('big')); fixVt(); if (isVt()) { const big = [...ps].filter(p => p.offsetHeight > H), hw = big.map(p => { const h = p.querySelector('h3'); return h ? h.offsetWidth + (parseFloat(getComputedStyle(h).marginLeft) || 0) : 0; }); big.forEach((p, i) => { p.style.setProperty('--hw', hw[i] + 'px'); p.classList.add('big'); }); fixVt(); } }
@@ -2444,6 +2622,7 @@ window.onYouTubeIframeAPIReady = () => {
     if (D.book) ttFit(body, H, pw);
     bk.classList.toggle('noind', pw < 20 * fs);
     bk.classList.toggle('two', per === 2);
+    if (D.book) { num.style.minWidth = ''; num.innerHTML = '第888頁<span class="bk-pt">/198</span>'; num.style.minWidth = num.offsetWidth + 'px'; sig = [bk.clientWidth, stick(), VH(), fs, lh, ff, pp].join('|'); dropPool(); return; }
     const b0 = body.getBoundingClientRect(), last = segs.length ? segs[segs.length - 1] : body.lastElementChild;
     let ext = body.scrollWidth;
     if (last) { const rs = last.getClientRects(); if (rs.length) ext = Math.max(ext, xR(rs[rs.length - 1], b0)); }
@@ -2457,7 +2636,7 @@ window.onYouTubeIframeAPIReady = () => {
     const f = document.createElement('div'); f.className = 'bk-face'; f.setAttribute('aria-hidden', 'true'); f.inert = true;
     if (withText) {
       const k = document.createElement('div'); k.className = 'bk-clip';
-      const c = body.cloneNode(true); c.removeAttribute('id'); c.style.transform = '';
+      const c = D.book ? document.createElement('div') : body.cloneNode(true); if (D.book) c.className = body.className; c.removeAttribute('id'); c.style.transform = '';
       c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
       c.querySelectorAll('.cur,[tabindex]').forEach(e => { e.classList.remove('cur', 'cur-s', 'cur-e'); e.removeAttribute('tabindex'); });
       k.append(c); f.append(k); f._c = c;
@@ -2469,11 +2648,12 @@ window.onYouTubeIframeAPIReady = () => {
     const A = per === 2 ? mkFace(true) : null, B = mkFace(true), C = mkFace(per === 2), leaf = document.createElement('div');
     leaf.className = 'bk-leaf'; B.classList.add('bk-front'); C.classList.add('bk-back'); leaf.append(B, C);
     if (A) bk.append(A); bk.append(leaf);
-    const b0 = body.getBoundingClientRect(), cw = pw + G, cl = r => Math.max(0, Math.floor((xL(r, b0) + 2) / cw));
+    if (D.book) { let A2 = A; if (!A2) { A2 = mkFace(true); bk.append(A2); } pool = { A: A2, B, C, leaf }; [A2, B, C].forEach(f => { f._k = -1; }); return; } const b0 = body.getBoundingClientRect(), cw = pw + G, cl = r => Math.max(0, Math.floor((xL(r, b0) + 2) / cw));
     const rng = [...body.children].map(e => { const rs = e.getClientRects(); if (!rs.length) return null; let lo = 1e9, hi = -1; for (const r of rs) { lo = Math.min(lo, cl(r)); hi = Math.max(hi, Math.floor((xR(r, b0) - 2) / cw)); } return [lo, Math.max(lo, hi)]; });
     pool = { A, B, C, leaf, rng };
   };
   const setCol = (f, col) => {
+    if (D.book) return fill(f, col);
     if (!f._c) return; f._c.style.transform = `translate3d(${sg() * col * (pw + G)}px,0,0)`;
     const rng = pool && pool.rng, ch = f._c.children; if (!rng) return;
     (f._v || []).forEach(k => { if (ch[k]) ch[k].classList.remove('fv'); });
@@ -2482,7 +2662,7 @@ window.onYouTubeIframeAPIReady = () => {
   };
   const cancelAnim = () => { if (!anim) return; const a = anim, f = animEnd; anim = null; animEnd = null; try { a.cancel(); } catch (e) {} f(); };
   const syncFx = () => {
-    if (!pool || !document.body.classList.contains('fcs')) return;
+    if (D.book || !pool || !document.body.classList.contains('fcs')) return;
     const src = body.querySelectorAll('p,.gl');
     [pool.A, pool.B, pool.C].forEach(f => { if (f && f._c) f._c.querySelectorAll('p,.gl').forEach((e, k) => e.classList.toggle('fcx', !!(src[k] && src[k].querySelector('.seg.cur')))); });
   };
@@ -2503,7 +2683,7 @@ window.onYouTubeIframeAPIReady = () => {
     }
     leaf.classList.add('show', d > 0 ? 'fwd' : 'bwd'); leaf.classList.remove(d > 0 ? 'bwd' : 'fwd');
     const a = leaf.animate(kf, { duration: per === 2 ? 620 : 440, easing: 'cubic-bezier(.4,.1,.3,1)' });
-    anim = a; animEnd = () => { leaf.classList.remove('show'); if (A) A.classList.remove('show'); if (defer) place(); };
+    anim = a; animEnd = () => { leaf.classList.remove('show'); if (A) A.classList.remove('show'); if (defer) { place(); if (D.book) savB(); } };
     a.onfinish = () => { if (anim !== a) return; const f = animEnd; anim = null; animEnd = null; f(); };
     return defer;
   };
@@ -2530,21 +2710,20 @@ window.onYouTubeIframeAPIReady = () => {
     const defer = how === 'flip' && !reduced && Math.abs(n - from) === 1 ? flip(from, d) : false;
     if (!defer) place();
     if (how === 'fade' && !reduced && vp.animate) vp.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
-    align(); afterTurn();
+    align(); if (!D.book) afterTurn(); else if (!defer && !keep) savB();
   };
-  const turn = d => {
-    if (!on) return; lastUser = Date.now();
+  let tbz = 0; const turn = d => {
+    if (!on) return; lastUser = Date.now(); if (D.book) { if (tbz) return; tbz = 1; const f = () => { tbz = 0; }; return void turnB(d).then(f, f); }
     if (d > 0 && s >= spreads - 1) {
-      if (D.book && D.nx) { location.href = D.nx.href + '#s=0'; return; }
       if (nextVol) { nvol.classList.remove('pulse'); void nvol.offsetWidth; nvol.classList.add('pulse'); }
       toast(`<span>${D.bio ? '已經是最後一頁了。' : nextVol ? '這一卷讀完了。要繼續讀，請按右下角的「下一卷」鍵。' : '這一卷讀完了，這是這個系列的最後一卷。'}</span>`, 6000);
       return;
     }
-    if (d < 0 && s <= 0) { if (D.book && D.pv) { location.href = D.pv.href + '#s=' + D.pv.e; return; } align(); return; }
+    if (d < 0 && s <= 0) { align(); return; }
     hideToast(); go(s + d, 'flip'); moved();
   };
   const relayout = a => {
-    if (!on) return; cancelAnim();
+    if (!on) return; cancelAnim(); if (D.book) { const q = pin ? { c: pinC, i: pin.i, o: pin.o || 0 } : refT; layout(); reB(q, !pin); align(); return; }
     const p = a ? null : (pin || curP);
     a = a || (curA && curA.el.isConnected ? curA : null) || first(); layout();
     const n = p ? colOfPos(p) : -1;
@@ -2553,16 +2732,18 @@ window.onYouTubeIframeAPIReady = () => {
     align();
   };
   const enable = () => {
-    const a = topSeg(); body.style.display = '';
+    const a = topSeg(), aC = D.book; body.style.display = '';
+    if (D.book) { EL = WIN.flatMap(c => PT[c].els); EL.forEach(e => e.classList.add('fz')); body.prepend(sp); A = 0; Z = -1; }
     body.before(bk); vp.append(body); bk.append(vp); bk.after(ft);
     body.classList.add('bk-body'); on = true; document.body.classList.add('bk-on');
+    if (D.book) { layout(); reB({ c: aC, i: a ? a.i : 0, o: 0 }, 1); align(); if (!pgB) { const go = () => (document.fonts && document.fonts.ready || Promise.resolve()).then(() => setTimeout(() => { pgB = 1; tend(1); }, 700)); if (document.readyState === 'complete') go(); else addEventListener('load', go); } return; }
     layout(); s = a && a.i > 0 ? Math.min(spreads - 1, Math.floor(colOf(a.el) / per)) : 0; place(); align();
   };
   const disable = () => {
-    const a = (curA && curA.el.isConnected) ? curA : first(); cancelAnim(); dropPool(); on = false; curA = null; curP = null; pin = null;
+    const a = D.book ? refT && { i: refT.i, el: refT.o || !refT.el ? refT.g : refT.el } : (curA && curA.el.isConnected) ? curA : first(); cancelAnim(); if (D.book) { clearTimeout(tkT); if (joF) joF(0); dsp(0, EL.length - 1, 0); EL.forEach(e => e.classList.remove('fz')); sp.remove(); midH(); } dropPool(); on = false; curA = null; curP = null; pin = null;
     pjClose(); bk.before(body); bk.remove(); ft.remove(); body.classList.remove('bk-body'); body.style.transform = '';
     document.body.classList.remove('bk-on');
-    if (a) window.scrollTo(0, Math.max(0, scrollY + a.el.getBoundingClientRect().top - stick() - 12));
+    if (a && a.el) window.scrollTo(0, Math.max(0, scrollY + a.el.getBoundingClientRect().top - stick() - 12)); if (D.book) { if (joF) joF(1); scTend(300); }
   };
   const sync = () => { const w = want(); if (w && !on) enable(); else if (!w && on) disable(); syncRateBtn(); };
   const sched = () => { if (!on || rq) return; rq = requestAnimationFrame(() => { rq = 0; if (!on) return; const { fs, lh, ff } = metrics(); if ([bk.clientWidth, stick(), VH(), fs, lh, ff, pp].join('|') !== sig) relayout(); }); };
@@ -2570,14 +2751,14 @@ window.onYouTubeIframeAPIReady = () => {
     active: () => on,
     first,
     inView: el => on && Math.floor(colOf(el) / per) === s,
-    show: (el, force) => { if (!on || !el) return; const n = Math.floor(colOf(el) / per); if (n === s) { if (force) align(); return; } go(n, Math.abs(n - s) === 1 ? 'flip' : 'fade'); },
-    relayout, fresh: () => { if (!on) return; dropPool(); poolT = setTimeout(build, 150); },
+    show: (el, force) => { if (!on || !el) return; if (D.book && !(has(el) && colOf(el) >= 0 && colOf(el) < per)) { const c = cEl(el); if (WIN.includes(c)) { reB({ c, i: +el.dataset.i, o: 0 }); align(); savB(); } return; } const n = Math.floor(colOf(el) / per); if (n === s) { if (force) align(); return; } go(n, Math.abs(n - s) === 1 ? 'flip' : 'fade'); },
+    open: openB, page: () => pgOf(refT), ref: () => refT, relayout, fresh: () => { if (!on) return; dropPool(); if (D.book) return tend(150); poolT = setTimeout(build, 150); },
     go: n => go(n, 'fade'),
     top: () => on ? ((curA && curA.el.isConnected) ? curA : first()) : null,
-    pos: () => on ? (s === 0 ? { i: 0, o: 0 } : (curP || posTop())) : null,
+    pos: () => on ? D.book ? refT && use(refT.c, 1) || (refT ? { i: refT.i, o: refT.o } : { i: 0, o: 0 }) : (s === 0 ? { i: 0, o: 0 } : (curP || posTop())) : null,
     startIdx,
-    showPos: p => { if (!on) return false; const n = colOfPos(p); if (n < 0) return false; go(Math.floor(n / per), 'none'); return true; },
-    pin: p => { if (!on) return false; const n = colOfPos(p); if (n < 0) return false; pin = p; go(Math.floor(n / per), 'none', true); return true; },
+    showPos: p => { if (!on) return false; if (D.book) { reB({ c: D.book, i: p.i, o: p.o }, 1); align(); return true; } const n = colOfPos(p); if (n < 0) return false; go(Math.floor(n / per), 'none'); return true; },
+    pin: p => { if (!on) return false; if (D.book && segs[p.i]) { const c = has(segs[p.i]) ? colOfPos(p) : -1; if (c < 0 || c >= per) reB({ c: D.book, i: p.i, o: p.o || 0 }); pin = p; pinC = D.book; return true; } const n = colOfPos(p); if (n < 0) return false; pin = p; pinC = D.book || 0; go(Math.floor(n / per), 'none', true); return true; },
   };
   b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
   const PGS = [['off', '不翻頁', '往下滑著讀', ICS], ['1', '翻頁・一頁', '一次看一頁，點兩側或左右滑翻頁', IC1], ['2', '翻頁・兩頁', '像書本左右兩頁，點兩側或左右滑翻頁', BOOK]];
@@ -2625,25 +2806,30 @@ window.onYouTubeIframeAPIReady = () => {
   }, true);
   const pj = document.createElement('div'); pj.className = 'thm pjm'; pj.hidden = true; pj.setAttribute('role', 'dialog'); pj.setAttribute('aria-label', '跳頁和目錄');
   document.body.appendChild(pj);
-  let pjv = 1, pjT = [];
+  const PG0 = 19, PG1 = 195; let pjv = 1, pjT = [];
   const pjSec = n => { let k = -1; pjT.forEach(([, , p], j) => { if (p <= n) k = j; }); return k; };
   const pjShow = () => {
-    const r = pj.querySelector('.pj-s'); if (!r) return;
-    r.value = pjv; r.style.setProperty('--p', (cols > 1 ? (pjv - 1) / (cols - 1) * 100 : 0) + '%');
-    const k = pjSec(pjv), here = Math.floor((pjv - 1) / per) === s;
+    const r = pj.querySelector('.pj-s'); if (!r) return; const lo = D.book ? PG0 : 1, hi = D.book ? PG1 : cols;
+    r.value = pjv; r.style.setProperty('--p', (hi > lo ? (pjv - lo) / (hi - lo) * 100 : 0) + '%');
+    const k = pjSec(pjv), here = D.book ? pjv === pgOf(refT) : Math.floor((pjv - 1) / per) === s;
     pj.querySelector('.pj-n').textContent = `第 ${pjv} 頁`;
-    pj.querySelector('.pj-c').textContent = `共 ${cols} 頁` + (k >= 0 ? `・${pjT[k][1]}` : '');
+    pj.querySelector('.pj-c').textContent = (D.book ? '全書 198 頁' : `共 ${cols} 頁`) + (k >= 0 ? `・${pjT[k][1]}` : '');
     pj.querySelector('.pj-go').disabled = here;
-    pj.querySelector('.pj-m').disabled = pjv <= 1; pj.querySelector('.pj-p').disabled = pjv >= cols;
+    pj.querySelector('.pj-m').disabled = pjv <= lo; pj.querySelector('.pj-p').disabled = pjv >= hi;
   };
   const pjFill = () => {
-    pjT = []; try { pjT = toc.map(([id, l]) => [$(id), l]).filter(([e]) => e && e.getClientRects().length).map(([e, l]) => [e, l, colOf(e) + 1]); } catch (e) {}
-    const now = s * per + 1, k = pjSec(now + per - 1);
+    const B = D.book ? window.xjBook.pt : null; pjT = []; try { pjT = B ? B.L : toc.map(([id, l]) => [$(id), l]).filter(([e]) => e && e.getClientRects().length).map(([e, l]) => [e, l, colOf(e) + 1]); } catch (e) {}
+    const now = B ? pgOf(refT) || PG0 : s * per + 1, k = B ? B.at() : pjSec(now + per - 1), lo = B ? PG0 : 1, hi = B ? PG1 : cols;
     pjv = now;
-    pj.innerHTML = `<p class="thm-tt">跳到第幾頁</p><div class="pj-v"><span class="pj-t"><b class="pj-n"></b><small class="pj-c"></small></span><button type="button" class="pj-go">跳過去</button></div>`
-      + `<div class="pj-r"><button type="button" class="pj-m" aria-label="前一頁">−</button><input type="range" class="pj-s" min="1" max="${cols}" step="1" value="${now}" aria-label="頁數"><button type="button" class="pj-p" aria-label="後一頁">＋</button></div>`
-      + (pjT.length ? `<p class="thm-tt pj-h">目錄</p><div class="pj-l">${pjT.map(([, l, p], j) => `<button type="button" data-j="${j}"${j === k ? ' aria-current="true"' : ''}><span>${esc(l)}</span><small>第 ${p} 頁</small></button>`).join('')}</div>` : '');
+    pj.innerHTML = `<p class="thm-tt">${B ? '跳到書上第幾頁' : '跳到第幾頁'}</p><div class="pj-v"><span class="pj-t"><b class="pj-n"></b><small class="pj-c"></small></span><button type="button" class="pj-go">跳過去</button></div>`
+      + `<div class="pj-r"><button type="button" class="pj-m" aria-label="前一頁">−</button><input type="range" class="pj-s" min="${lo}" max="${hi}" step="1" value="${now}" aria-label="頁數"><button type="button" class="pj-p" aria-label="後一頁">＋</button></div>`
+      + (pjT.length ? `<p class="thm-tt pj-h">目錄</p><div class="pj-l">${pjT.map(([, l, p, v], j) => `<button type="button" data-j="${j}"${v === 2 ? ' class="pj-2"' : ''}${j === k ? ' aria-current="true"' : ''}><span>${esc(l)}</span><small>第 ${p} 頁</small></button>`).join('')}</div>` : '');
     pjShow();
+  };
+  const jumpB = (c, i, o, msg, mark) => {
+    const q = refT, p = pgOf(q); lastUser = Date.now(); toast(`<span>${msg}</span><button type="button" class="rt-x" id="bkback">回到第 ${p} 頁</button>`, 8000); const bb = $('bkback');
+    bb.onclick = () => { toastEl.hidden = true; if (q && on) openAt(q.c, q.i, q.o, { top: 1, mark: false }); };
+    openAt(c, i, o, { mark, top: 1 });
   };
   const pjClose = () => { pj.hidden = true; pjb.setAttribute('aria-expanded', 'false'); };
   const pjPlace = () => {
@@ -2672,18 +2858,19 @@ window.onYouTubeIframeAPIReady = () => {
     document.querySelectorAll('[aria-haspopup][aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false'));
     pjFill(); pj.hidden = false; pjb.setAttribute('aria-expanded', 'true'); pjPlace();
   };
-  pj.addEventListener('input', e => { if (!e.target.classList.contains('pj-s')) return; pjv = Math.max(1, Math.min(cols, +e.target.value || 1)); pjShow(); });
+  pj.addEventListener('input', e => { if (!e.target.classList.contains('pj-s')) return; pjv = Math.max(D.book ? PG0 : 1, Math.min(D.book ? PG1 : cols, +e.target.value || 1)); pjShow(); });
   pj.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
-    if (t.classList.contains('pj-m') || t.classList.contains('pj-p')) { pjv = Math.max(1, Math.min(cols, pjv + (t.classList.contains('pj-p') ? 1 : -1))); pjShow(); return; }
+    if (t.classList.contains('pj-m') || t.classList.contains('pj-p')) { pjv = Math.max(D.book ? PG0 : 1, Math.min(D.book ? PG1 : cols, pjv + (t.classList.contains('pj-p') ? 1 : -1))); pjShow(); return; }
+    if (D.book) { const B = window.xjBook.pt; if (t.classList.contains('pj-go')) { pjClose(); const [c, i, o] = B.T[pjv - 1]; return jumpB(c, i, o, `已到書上第 ${pjv} 頁`, false); } if (t.dataset.j != null) { const r = B.L[+t.dataset.j]; pjClose(); if (r) jumpB(r[4], r[5], 0, `已到${esc(r[1])}`); return; } }
     if (t.classList.contains('pj-go')) { pjClose(); jump(Math.floor((pjv - 1) / per), `已到第 ${pjv} 頁`); return; }
     if (t.dataset.j != null) { const it = pjT[+t.dataset.j]; if (!it) return; pjClose(); jump(Math.floor(colOf(it[0]) / per), `已到${it[1]}`); }
   });
   pj.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('pj-s')) { e.preventDefault(); pj.querySelector('.pj-go').click(); } });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !pj.hidden) { pjClose(); pjb.focus(); } });
   addEventListener('resize', () => { if (!pj.hidden) pjClose(); });
-  fb.onclick = () => jump(0, '已到第 1 頁');
-  lb2.onclick = () => jump(spreads - 1, '已到最後一頁');
+  fb.onclick = () => D.book ? jumpB(1, 0, 0, '已到最前面', false) : jump(0, '已到第 1 頁');
+  lb2.onclick = () => D.book ? jumpB(LASTP, 1e6, 0, '已到最後一頁', false) : jump(spreads - 1, '已到最後一頁');
   pv.onclick = () => turn(-1); nx.onclick = () => turn(1);
   let swT = 0;
   txt.addEventListener('click', e => {
@@ -2770,14 +2957,14 @@ window.onYouTubeIframeAPIReady = () => {
   const vis = el => { if (!el) return false; if (book && book.active()) return book.inView(el); const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > stick() && r.top < innerHeight; };
   const pick = () => { if (cur >= 0 && segs[cur] && (playing() || vis(segs[cur]))) return head[cur] ?? cur; const a = topSeg(); return a ? (head[a.i] ?? a.i) : 0; };
   const go = i => {
-    const h = head[i] ?? i; if (!segs[h]) return;
+    const h = head[i] ?? i; if (!segs[h]) return; if (D.book && !WIN.includes(D.book)) return void openAt(D.book, h, 0, {});
     if (!calOn() && ready && playing()) tap(segs[h]);
     else {
       parked = h; lastUser = Date.now(); setCur(h);
       if (book && book.active()) book.show(segs[h], true);
       else { const r = segs[h].getBoundingClientRect(); window.scrollTo({ top: Math.max(0, scrollY + r.top - stick() - Math.min(120, innerHeight * .2)), behavior: reduced ? 'auto' : 'smooth' }); }
     }
-    group(h).forEach(k => segs[k].classList.add('sel')); setTimeout(() => group(h).forEach(k => segs[k].classList.remove('sel')), 3000);
+    const G = group(h).map(k => segs[k]); G.forEach(e => e.classList.add('sel')); setTimeout(() => G.forEach(e => e.classList.remove('sel')), 3000);
   };
   const enc = v => encodeURIComponent(v).replace(/[!'()*~.\-_]/g, ch => '%' + ch.charCodeAt(0).toString(16).toUpperCase());
   const shMap = () => { try { const o = JSON.parse(store.get('xj-shk') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
@@ -2792,7 +2979,7 @@ window.onYouTubeIframeAPIReady = () => {
   };
   const share = i => {
     const n = sn && !sn.hidden && snc.checked ? ta.value.trim().slice(0, 500) : '', c = n && nc !== 'gold' ? nc : '';
-    const base = location.origin + location.pathname + '#s=' + i + (D.segVer ? '&v=' + D.segVer : ''), long = base + (n ? '&n=' + enc(n) + (c ? '&c=' + c : '') : '');
+    const base = location.origin + (D.book ? location.pathname.replace(/[^/]*$/, p2b(D.book) + '.html') : location.pathname) + '#s=' + i + (D.segVer ? '&v=' + D.segVer : ''), long = base + (n ? '&n=' + enc(n) + (c ? '&c=' + c : '') : '');
     const name = `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`.trim();
     const q = snip(txt(i), 80), text = `${q.startsWith('「') ? q : `「${q}」`}\n——${name}` + (n ? `\n\n我的筆記：${n}` : '');
     const hit = n ? shMap()[c + '\n' + n] : '';
@@ -2824,12 +3011,12 @@ window.onYouTubeIframeAPIReady = () => {
   qTip(menu, menu.querySelector('.thm-tt'));
   { const cs = menu.querySelector('.bm-cs'), on = /^[A-Z2-9]{12}$/.test(store.get('xj-cs') || '');
     if (cs) cs.textContent = on ? '已開啟跨裝置同步，書籤和筆記會自動同步到你其他的裝置。' : '書籤只記在這台裝置上；想在手機、電腦、平板互通，可以到首頁「跨裝置同步」打開。'; }
-  addEventListener('xj-cs-applied', e => { const ks = (e.detail && e.detail.keys) || []; if (ks.some(k => k.startsWith('bm:' + PAGE + ':'))) { marks(); if (!menu.hidden) show(); } });
+  addEventListener('xj-cs-applied', e => { const ks = (e.detail && e.detail.keys) || []; if (D.book) { Object.keys(PT).forEach(c => window.xjBook.at(+c, () => { if (ks.some(k => k.startsWith('bm:' + PAGE + ':'))) marks(); })); if (!menu.hidden) { mu(); show(); } return; } if (ks.some(k => k.startsWith('bm:' + PAGE + ':'))) { marks(); if (!menu.hidden) show(); } });
   const q = menu.querySelector('.bm-q'), ta = menu.querySelector('.bm-t'), add = menu.querySelector('.bm-add'), del = menu.querySelector('.bm-del');
   const sn = menu.querySelector('.bm-sn'), snc = sn.querySelector('input'), snUp = () => { sn.hidden = !ta.value.trim(); };
   snc.checked = store.get('xj-shn') !== '0'; snc.onchange = () => store.set('xj-shn', snc.checked ? '1' : '0'); ta.addEventListener('input', snUp);
-  let at = 0, sv = '', dr = null;
-  const DK = 'xj-draft', putDr = () => { const v = ta.value, on = !!v.trim() && v.trim() !== sv.trim(); dr = on ? { p: PAGE, i: at, v, c: nc } : null; try { if (dr) sessionStorage.setItem(DK, JSON.stringify(dr)); else sessionStorage.removeItem(DK); } catch (e) {} };
+  let at = 0, sv = '', dr = null, mb = 0; const mu = () => { if (D.book && mb) use(mb); };
+  const DK = 'xj-draft', putDr = () => { mu(); const v = ta.value, on = !!v.trim() && v.trim() !== sv.trim(); dr = on ? { p: PAGE, i: at, v, c: nc } : null; try { if (dr) sessionStorage.setItem(DK, JSON.stringify(dr)); else sessionStorage.removeItem(DK); } catch (e) {} };
   try { const o = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (o && o.p === PAGE && Number.isInteger(o.i) && segs[o.i] && typeof o.v === 'string') dr = o; } catch (e) {}
   ta.addEventListener('input', putDr);
   window.xjHold = () => AUD.dlOn() || (!menu.hidden && (!!dr || document.activeElement === ta));
@@ -2852,11 +3039,12 @@ window.onYouTubeIframeAPIReady = () => {
   b.onclick = e => {
     e.stopPropagation();
     if (!menu.hidden) return close();
+    if (D.book) { if (dr && dr.p !== PAGE) { use(+dr.p.slice(-7, -5)); if (dr.p !== PAGE) dr = null; } if (!dr) pick(); mb = D.book; }
     at = dr ? dr.i : pick(); nc = dr ? ncOk(dr.c) : 'gold'; show(); menu.hidden = false; b.setAttribute('aria-expanded', 'true'); place();
   };
-  const step = d => { let j = at; do { j += d; } while (j > 0 && j < N && head[j] !== undefined && head[j] !== j); if (j >= 0 && j < N) { const v = ta.value, c = nc, o = dr; at = head[j] ?? j; ta.value = ''; nc = 'gold'; show(); if (o && o.v === v && !sv) { nc = c; show(); ta.value = v; putDr(); snUp(); } else if (dr && dr.i === at) ta.value = dr.v; else ta.value = sv; } };
+  const step = d => { let j = at; do { j += d; } while (j > 0 && j < N && head[j] !== undefined && head[j] !== j); if (D.book && !dr && (j < 0 || j >= N) && PT[D.book + d]) { use(D.book + d); mb = D.book; at = d > 0 ? 0 : head[N - 1] ?? N - 1; ta.value = ''; nc = 'gold'; show(); ta.value = sv; return; } if (j >= 0 && j < N) { const v = ta.value, c = nc, o = dr; at = head[j] ?? j; ta.value = ''; nc = 'gold'; show(); if (o && o.v === v && !sv) { nc = c; show(); ta.value = v; putDr(); snUp(); } else if (dr && dr.i === at) ta.value = dr.v; else ta.value = sv; } };
   menu.onclick = e => {
-    const t = e.target;
+    const t = e.target; mu();
     const sw = t.closest('[data-n]');
     if (sw) {
       const v = ta.value; nc = ncOk(sw.dataset.n); const L = list(), m = L.find(x => x.i === at);
@@ -2877,7 +3065,7 @@ window.onYouTubeIframeAPIReady = () => {
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !b.contains(e.target)) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); b.focus(); } });
   addEventListener('resize', () => { if (!menu.hidden && document.activeElement !== ta) place(); });
-  marks();
+  marks(); if (D.book) pH.push(() => marks());
 }
 {
 const tlEl = document.querySelector('.tl');
@@ -3037,7 +3225,7 @@ else if (!AUD.offt) { const s = document.createElement('script'); s.src = 'https
 setTimeout(() => { if (!ytReady && !AUD.on() && $('vmsg')) vErr(); }, 12000);
 }
 }
-if (D.book) window.xjBook = { D, segs, toast, fresh: () => { if (book && book.active()) book.fresh(); }, after: f => { joF = f; },
+if (D.book) window.xjBook = { get D() { return D; }, get segs() { return segs; }, on: f => { uH.push(f); }, sync: f => { qH.push(f); }, part: f => { pH.push(f); f(PT[D.book]); }, at, use, rec: c => PT[c], cOf: cEl, win: () => WIN, get: getPart, zf: f => { zH = f; }, open: (c, s, o, w) => openAt(c, s, o || 0, { push: true, ...w }), toast, fresh: () => { if (book && book.active()) book.fresh(); }, after: f => { joF = f; },
   go: i => { const h = head[i] ?? i; if (!segs[h]) return; parked = h; lastUser = Date.now(); setCur(h); if (book && book.active()) book.show(segs[h], true); else { let q = segs[h].parentElement; if (q.firstElementChild === segs[h] || q.tagName === 'H3') for (;;) { const j = q.previousElementSibling || (q.parentElement.className === 'hk' ? q.parentElement.previousElementSibling : null); if (!j || !j.matches('h3,.jl,.tbw,.tw,.ol,.nt,.sg0')) break; q = j; } else q = segs[h]; const r = q.getBoundingClientRect(); window.scrollTo(0, Math.max(0, scrollY + r.top - stick() - 14)); } },
   now: () => { if (book && book.active()) { for (let i = 0; i < N; i++) if (!segs[i].closest('h3') && book.inView(segs[i])) return i; return 0; } const a = topSeg(); return a ? a.i : 0; },
   seen: () => { const o = [], pg = book && book.active(), t = stick(); for (let i = 0; i < N; i++) { if (pg) { if (book.inView(segs[i])) o.push(i); } else { const r = segs[i].getBoundingClientRect(); if (r.bottom > t + 8 && r.top < innerHeight - 8) o.push(i); } } return o; },
