@@ -6,7 +6,7 @@ if len(sys.argv) > 1 and not sys.argv[-1].startswith('--'):
     site = pathlib.Path(sys.argv[-1]).resolve()
 MARK = re.compile('\u2028[\u2000-\u2009]+\u2029')
 ZW = re.compile(r'[「」『』\s]')
-out, bad = [], []
+out, bad, more = [], [], []
 files = sorted((site / 'yaoshi').glob('*.html'))
 text, tp = {}, {}
 for f in files:
@@ -19,8 +19,10 @@ for f in files:
                 cur = str(it['x'])
             for s in it['segs']:
                 s = MARK.sub('', s)
+                L = [x.strip() for x in s.split('\n')]
                 if s:
-                    out.append([d['book'], n, s])
+                    out.append([d['book'], n, L[0]])
+                more += [(len(out), [d['book'], n, x]) for x in L[1:]]
                 n += 1
                 tx.append(s)
                 if cur is not None:
@@ -67,6 +69,10 @@ if f.exists():
         else:
             f.write_text(re.sub(r'"zy":\{[^}]*\}', '"zy":' + json.dumps(dict(sorted(Z.items())), separators=(',', ':')), t, count=1), encoding='utf-8')
             print('《心經要釋》附註的「回到課文」已更新')
+have = {r[2] for r in out}
+for i, r in reversed(more):
+    if r[2] not in have:
+        out.insert(i, r)
 new = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = site / 'search/yaoshi.json'
 old = p.read_text(encoding='utf-8') if p.exists() else ''

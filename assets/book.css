@@ -85,3 +85,8 @@ mark.jzq{background:color-mix(in srgb,var(--ink) 11%,transparent);color:inherit;
 body.calmode .zyb{display:none}
 @media print{.zyb{display:none}}
 .sg0{margin:0;height:1px;line-height:0;break-after:avoid;-webkit-column-break-after:avoid}.sg0 .seg{display:block;height:1px;pointer-events:none}
+.txt h3.sec{text-align:left}
+.ki{display:block;padding-left:calc(min(2em,12%) + 1em);text-indent:-1em}
+.ki>i{font-size:0;letter-spacing:0}
+.fx{white-space:nowrap}
+.book .bk-body .jl+.sg0+.tbw{max-height:calc(var(--bh) - 48px - .8em)}
