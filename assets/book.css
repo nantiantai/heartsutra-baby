@@ -99,3 +99,6 @@ body.calmode .zyb{display:none}
 .km span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:1px;font-size:16px;color:var(--mute)}
 .km a[aria-current]{background:color-mix(in srgb,var(--acc) 15%,var(--bg))}.km a[aria-current] b{font-weight:700;color:var(--acc)}
 .km em{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:var(--acc);color:var(--bg);font-size:14px;font-style:normal;vertical-align:2px;white-space:nowrap}
+.txt h3.sec.kph{font-size:1em;letter-spacing:.02em}
+.para.kj.kt{--kw:calc(100vw - 76px);font-size:min(1.6em,var(--kw)/8.7);line-height:1.5;white-space:nowrap;margin:.5em 0 .6em;letter-spacing:.04em}
+.book .para.kj.kt{--kw:var(--pw)}
