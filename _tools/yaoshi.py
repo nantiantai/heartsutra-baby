@@ -46,6 +46,24 @@ for x, t in tp.items():
     whole = ZW.sub('', t['t'])
     if whole not in body and any(p not in body for p in whole.split('、')):
         bad.append(f'標題「{t["t"]}」裡的字，那一段課文裡已經沒有了（書上第{t["p"]}頁）')
+Z = {}
+for c, n, s in out:
+    for k in re.findall('註([一二三四五])(?=）)', s):
+        if c != 20:
+            Z[str('一二三四五'.index(k) + 1)] = [c, n]
+f = site / 'yaoshi/20.html'
+if f.exists():
+    t = f.read_text(encoding='utf-8')
+    d = json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>', t, re.S).group(1))
+    for k in '一二三四五':
+        if not any(b['t'] == 'h' and b['l'].startswith('【註' + k) for b in d['blocks']):
+            bad.append(f'附註頁找不到【註{k}】的標題，課文裡的註{k}點了跳不過去')
+    if d.get('zy') != dict(sorted(Z.items())):
+        if CHECK:
+            bad.append('附註頁的「回到課文」位置是舊的')
+        else:
+            f.write_text(re.sub(r'"zy":\{[^}]*\}', '"zy":' + json.dumps(dict(sorted(Z.items())), separators=(',', ':')), t, count=1), encoding='utf-8')
+            print('《心經要釋》附註的「回到課文」已更新')
 new = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = site / 'search/yaoshi.json'
 old = p.read_text(encoding='utf-8') if p.exists() else ''

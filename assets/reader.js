@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='432',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='433',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -9,6 +9,13 @@
 (function(){
 const D = JSON.parse(document.getElementById('data').textContent);
 if (D.book) { const un = s => s.replace(/\u2028([\u2000-\u2009]+)\u2029/g, (m, d) => '\ue000' + [...d].map(c => c.charCodeAt(0) - 8192).join('') + '\ue001'); D.blocks = D.blocks.flatMap(b => b.t === 'ben' ? b.items.map(i => ({ ...i, t: i.k, segs: i.segs.map(un) })) : b.segs ? { ...b, segs: b.segs.map(un) } : b); }
+if (D.zy) (() => {
+  const a = document.createElement('a'), m = /^#n=([1-5])$/.exec(location.hash); a.className = 'zyb'; a.id = 'zyb'; a.href = '#';
+  a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>回到課文';
+  document.getElementById('side').appendChild(a);
+  if (!m) return; let n = 0, z = ''; try { z = sessionStorage.getItem('xj-zy'); sessionStorage.removeItem('xj-zy'); } catch (e) {}
+  for (const b of D.blocks) { if (b.t === 'h' && b.l.startsWith('【註' + '一二三四五'[m[1] - 1])) { history.replaceState(z === m[1] ? { zy: 1 } : null, '', '#s=' + n + '&z=' + m[1]); break; } n += (b.segs || []).length; }
+})();
 const $ = id => document.getElementById(id);
 function mX(x, w) {
   const t = $('calb') && $('calb').parentElement, b = t && t.getBoundingClientRect();
@@ -61,7 +68,8 @@ const isMk = c => c in NB || c in nts;
 const NU = D.nu || {}, nLk = (c, h) => /^https:\/\/cbetaonline\.dila\.edu\.tw\/[\w\/-]+$/.test(NU[c] || '') ? h.replace(/CBETA線上閱讀(?=）$)/, `<a class="nlk" href="${NU[c]}" target="_blank" rel="noopener">$& ↗</a>`) : h;
 const noteBody = c => c in nts ? nts[c] : c in NB ? NB[c] : '';
 const fn0 = s => { s = esc(s); if (!Object.keys(NB).length && !Object.keys(nts).length) return s; return s.replace(MKRE, m => { if (!isMk(m)) return m; const k = NUM[m] || 0, d = MKS[k - 1] || m; return d === m ? `<a class="fn" href="#n${k}">${m}</a>` : `<a class="fn rn" href="#n${k}" data-n="${d}"><span class="fni">${m}</span></a>`; }); };
-const jzf = h => D.jz ? h.replace(/\ue000(\d+)\ue001/g, (m, k) => `<button type="button" class="jz" data-j="${k}">〔校${k}〕</button>`) : h;
+const ZN = '一二三四五', zyf = h => D.book && !D.zy ? h.replace(/註([一二三四五])(?=）)/g, (m, k) => `<a class="zy" href="20.html#n=${ZN.indexOf(k) + 1}" aria-label="看註${k}">${m}</a>`) : h;
+const jzf = h => zyf(D.jz ? h.replace(/\ue000(\d+)\ue001/g, (m, k) => `<button type="button" class="jz" data-j="${k}">〔校${k}〕</button>`) : h);
 const fn = s => D.bio ? fn0(s).replace(/[\u3400-\u4DBF]/g, m => `<span class="rare">${m}</span>`).replace(/（音[^）]{1,12}）/g, m => `<small class="yin">${m}</small>`) : fn0(s);
 const sp0 = s => jzf(fn(s));
 const jkb = x => `<button type="button" class="jk" data-x="${x}" aria-label="講解：${esc(D.tp[x].t)}"></button>`;
@@ -1426,7 +1434,9 @@ function landHit() {
     if (hs.length) { hitAt = { i: hs[0].k, o: hs[0].o, cs: hs[0].cs }; markHits(hs); group(hitI).forEach(k => segs[k].classList.remove('sel')); }
   }
   if (hitStop || Date.now() - hitT0 > 9000) return;
-  const f = hitMarks()[0];
+  const zq = D.book && /&z=([1-5])/.exec(location.hash), ze = zq && segs[hitI].querySelector('.zy[href$="=' + zq[1] + '"]');
+  if (ze && !hitAt) { const r = document.createRange(); r.setStart(segs[hitI], 0); r.setEndBefore(ze); hitAt = { i: hitI, o: r.toString().length }; }
+  const f = hitMarks()[0] || ze;
   if (book && book.active()) {
     if (!(f && hitAt && book.pin(hitAt)) && !book.pin({ i: hitI, o: 0 })) book.show(segs[hitI], true);
     return;

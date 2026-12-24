@@ -59,7 +59,8 @@ const jzPut = () => {
   jp.style.top = low ? top + 8 + 'px' : 'auto'; jp.style.bottom = low ? 'auto' : innerHeight - fr + 8 + 'px';
 };
 document.addEventListener('click', e => {
-  const t = e.target, b = t.closest && t.closest('.jk'), z = t.closest && t.closest('.jz');
+  const t = e.target, b = t.closest && t.closest('.jk'), z = t.closest && t.closest('.jz'), y = t.closest && t.closest('.zy');
+  if (y) { e.preventDefault(); e.stopPropagation(); try { sessionStorage.setItem('xj-zy', y.href.slice(-1)); } catch (x) {} history.replaceState(history.state, '', '#s=' + y.closest('.seg').dataset.i + '&z=' + y.href.slice(-1)); location.href = y.href; return; }
   if (b) { e.preventDefault(); e.stopPropagation(); return jk(b.dataset.x, b); }
   if (z) { e.preventDefault(); e.stopPropagation(); return jz(z); }
   if (!jp.hidden && !t.closest('#ffb,.ffm') && (t.closest('.jzp .ys-x') || !jp.contains(t))) { jzClose(); if (t.closest('.txt') && !t.closest('a,button')) { e.preventDefault(); e.stopPropagation(); } }
@@ -117,6 +118,18 @@ qb.onclick = e => {
   if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
   inp.focus({ preventScroll: true });
 };
+const zb = $('zyb');
+if (zb) {
+  const H = []; D.blocks.reduce((n, b) => { const k = b.t === 'h' ? /^【註([一二三四五])/.exec(b.l) : null; if (k) H.push([n, '一二三四五'.indexOf(k[1]) + 1]); return n + (b.segs || []).length; }, 0);
+  const zOf = i => { let z = 1; for (const [n, k] of H) if (n <= i) z = k; return z; };
+  zb.onclick = e => {
+    e.preventDefault(); const w = {}, h = /^#s=(\d+)(?:.*&z=([1-5]))?/.exec(location.hash), f = h ? +h[2] || zOf(+h[1]) : 0; let z = 0;
+    for (const i of X.seen()) { const k = zOf(i); w[k] = (w[k] || 0) + X.segs[i].textContent.length; }
+    if (f && w[f]) z = f; else for (const k in w) if (!z || w[k] > w[z]) z = +k;
+    const [c, s] = D.zy[z || 1], go = () => { location.href = `${p2(c)}.html#s=${s}&z=${z || 1}`; };
+    if (z === f && history.state && history.state.zy && history.length > 1) { let gone = false; addEventListener('pagehide', () => { gone = true; }, { once: true }); history.back(); setTimeout(() => { if (!gone) go(); }, 900); } else go();
+  };
+}
 const card = (o, c, l, h) => o ? `<a class="vn ${c}" href="${h}"><small>${l}</small><b>${esc(o.name)}</b></a>` : `<span class="vn ${c} vn-none"></span>`;
 const nav = document.createElement('nav'); nav.className = 'vnav'; nav.setAttribute('aria-label', '前一段、下一段');
 nav.innerHTML = `<div class="vn-row">${card(D.pv, 'prev', '‹ 往前', D.pv && D.pv.href)}${card(D.nx, 'next', '接著讀 ›', D.nx && D.nx.href + '#s=0')}</div>`;
