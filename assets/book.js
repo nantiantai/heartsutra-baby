@@ -62,6 +62,7 @@ document.addEventListener('click', e => {
   const t = e.target, b = t.closest && t.closest('.jk'), z = t.closest && t.closest('.jz'), y = t.closest && t.closest('.zy');
   if (y) { e.preventDefault(); e.stopPropagation(); try { sessionStorage.setItem('xj-zy', y.href.slice(-1)); } catch (x) {} history.replaceState(history.state, '', '#s=' + y.closest('.seg').dataset.i + '&z=' + y.href.slice(-1)); location.href = y.href; return; }
   if (b) { e.preventDefault(); e.stopPropagation(); return jk(b.dataset.x, b); }
+  const kh = t.closest && t.closest('.kh'); if (kh && jp.hidden && getSelection().isCollapsed) { e.preventDefault(); e.stopPropagation(); return kpGo(+kh.dataset.k, kh); }
   if (z) { e.preventDefault(); e.stopPropagation(); return jz(z); }
   if (!jp.hidden && !t.closest('#ffb,.ffm') && (t.closest('.jzp .ys-x') || !jp.contains(t))) { jzClose(); if (t.closest('.txt') && !t.closest('a,button')) { e.preventDefault(); e.stopPropagation(); } }
 }, true);
@@ -96,6 +97,19 @@ tb.onclick = e => {
   const bd = sh.querySelector('.ys-bd'), c = bd.querySelector('[aria-current]'); if (c) bd.scrollTop = Math.max(0, c.offsetTop - bd.offsetTop - bd.clientHeight * .35);
   bd.addEventListener('click', e => { const a = e.target.closest('a'); if (a && goto(TOC[+a.dataset.i][2], TOC[+a.dataset.i][3])) e.preventDefault(); });
 };
+const KP = [[1,"甲初：經題","般若波羅密多心經",3,0],[1,"甲二：譯人","唐三藏法師玄奘譯",4,0],[1,"甲三：正文（分二）","",5,0],[2,"乙初：顯說般若（分二）","",5,0],[3,"丙初：總示菩薩修證境界（分四）","",5,0],[4,"丁初：明能觀人","觀自在菩薩",5,22],[4,"丁二：明所修行","行深般若波羅密多時",6,0],[4,"丁三：明所觀境","照見五蘊皆空",7,0],[4,"丁四：明所得益","度一切苦厄。",8,0],[3,"丙二：詳明般若真空實義（分四）","",9,0],[4,"丁初：遣執","舍利子！色不異空，空不異色，色即是空，空即是色；受想行識，亦復如是。",9,1],[4,"丁二：顯性","舍利子！是諸法空相：不生不滅，不垢不淨，不增不減。",10,0],[4,"丁三：破妄（分三）","",10,60],[5,"戊初：破凡夫我相（分三）","",10,60],[6,"己初：對迷心重者破五蘊","是故空中無色，無受想行識。",10,62],[6,"己二：對迷色重者破十二入","無眼耳鼻舌身意；無色聲香味觸法。",10,82],[6,"己三：對心色並迷者破十八界","無眼界，乃至無意識界。",10,162],[5,"戊二：破二乘法相（分二）","",11,0],[6,"己初：破緣覺十二因緣法","無無明，亦無無明盡；乃至無老死，亦無老死盡。",11,1],[6,"己二：破聲聞四諦法","無苦集滅道。",12,0],[5,"戊三：破權教菩薩法相","無智，亦無得。",13,0],[4,"丁四：證果（分二）","",14,0],[5,"戊初：明菩薩得斷果","以無所得故！菩提薩埵，依般若波羅密多故，心無罣礙，無罣礙故，無有恐怖，遠離顛倒、夢想，究竟涅槃。",14,1],[5,"戊二：明諸佛得智果","三世諸佛，依般若波羅密多故，得阿耨多羅三藐三菩提！",15,0],[2,"乙二：密說般若（分二）","",16,0],[3,"丙初：出名嘆益","故知般若波羅密多，是大神咒，是大明咒，是無上咒，是無等等咒。能除一切苦！真實不虛！",16,1],[3,"丙二：正說咒語","故說般若波羅密多咒，即說咒曰：揭諦，揭諦，波羅揭諦，波羅僧揭諦，菩提娑婆訶！",16,71]];
+const kpAt = (c, s) => { let i = -1, p = ''; KP.forEach((r, j) => { if (r[3] < c || r[3] === c && r[4] <= s) { const k = r[3] + ':' + r[4]; if (k !== p) i = j; p = k; } }); return i; };
+const kpGo = (i, from) => {
+  const up = new Set(); for (let j = i, l = KP[i][0]; j >= 0; j--) if (KP[j][0] < l) { up.add(j); l = KP[j][0]; }
+  let h = '', d = 0;
+  KP.forEach((r, j) => { while (d < r[0]) { h += '<ul>'; d++; } while (d > r[0]) { h += '</li></ul>'; d--; } if (j && KP[j - 1][0] >= r[0]) h += '</li>'; h += `<li${up.has(j) ? ' class="up"' : ''}><a href="${link(r[3], r[4])}" data-i="${j}"${j === i ? ' aria-current="true"' : ''}><b>${esc(r[1])}</b>${j === i ? '<em>您讀到這裡</em>' : ''}${r[2] ? `<span>${esc(r[2])}</span>` : ''}</a>`; });
+  while (d) { h += '</li></ul>'; d--; }
+  sheet('科判', '總科分判表，書上第26頁', '', `<div class="km">${h}</div>`, null); back = from;
+  const bd = sh.querySelector('.ys-bd'), c = bd.querySelector('[aria-current]'); if (c) bd.scrollTop = Math.max(0, c.offsetTop - bd.offsetTop - bd.clientHeight * .38);
+  bd.addEventListener('click', e => { const a = e.target.closest('a'); if (a && goto(KP[+a.dataset.i][3], KP[+a.dataset.i][4])) e.preventDefault(); });
+};
+document.querySelectorAll('h3.sec>.seg').forEach(e => { const n = +e.dataset.i, i = KP.findIndex(r => r[3] === D.book && r[4] === n); if (i >= 0) { e.classList.add('kh'); e.dataset.k = i; e.setAttribute('role', 'button'); e.setAttribute('aria-haspopup', 'dialog'); } });
+if (D.book > 2 && D.book < 17) document.querySelectorAll('.tv .gn,.tv .lf').forEach(e => { const w = e.textContent.trim(), i = KP.findIndex(r => (r[1] === w || r[1].replace(/（分.）$/, '') === w) && Math.abs(kpAt(D.book, 1e4) - KP.indexOf(r)) < 14); if (/^[甲乙丙丁戊己][初二三四]：/.test(w) && i >= 0) { const s = document.createElement('span'); s.className = 'kh'; const w0 = e.closest('.tv').querySelector('.gn').textContent.trim(); s.dataset.k = KP.findIndex(r => r[1] === w0); const q = e.firstElementChild && e.firstElementChild.tagName === 'SPAN' && e.children.length === 1 && e.classList.contains('gn') ? e.firstElementChild : e; while (q.firstChild) s.appendChild(q.firstChild); q.appendChild(s); } });
 let IDX = null, qT = 0;
 qb.onclick = e => {
   e.stopPropagation(); if (sh && back === qb) return close();
