@@ -60,12 +60,12 @@ mark.jzq{background:color-mix(in srgb,var(--ink) 11%,transparent);color:inherit;
 .yf a{display:block;padding:11px 4px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:18px;line-height:1.6}
 .yf a small{display:block;font-size:14px;color:var(--mute)}
 .yf mark{background:var(--hl);color:inherit;border-radius:3px}
-.jzp{position:fixed;z-index:55;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 20px));box-sizing:border-box;max-height:46vh;overflow:auto;padding:14px 52px 13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 6px 28px rgb(0 0 0 / .22)}
+.jzp{position:fixed;z-index:39;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 20px));box-sizing:border-box;max-height:46vh;display:flex;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 6px 28px rgb(0 0 0 / .22);overflow:hidden}
 .jzp[hidden]{display:none}
+.jzp .s{flex:1;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 54px 13px 16px}
+.jzp.big .s{margin-top:50px;padding:0 14px 12px}
 .jzp .ys-x{position:absolute;right:7px;top:7px;width:40px;height:40px}
-.jzp .r{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;margin:0 0 7px;font-size:18px;line-height:1.65}
-.jzp .r>span:first-child{font-size:15px;line-height:30px;color:var(--mute)}
-.jzp p{margin:0;font-size:15px;line-height:1.7;color:var(--mute)}
+.jzp p{margin:0;font-size:max(15px,calc(var(--fs) * .86));line-height:1.7;font-family:var(--tf,inherit);color:var(--ink);color:color-mix(in srgb,var(--ink) 86%,var(--bg));overflow-wrap:anywhere}
 .jzp a{color:var(--acc);text-underline-offset:.25em}
 .book .bk-body .tbw{max-height:var(--bh)}
 .book .bk-body .tbw table{max-width:min(100%,var(--tw));font-size:var(--tz,.8em)}

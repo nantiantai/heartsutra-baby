@@ -30,6 +30,9 @@ const jk = (x, b) => {
 };
 const jp = document.createElement('div'); jp.className = 'jzp'; jp.hidden = true; document.body.appendChild(jp);
 let jb = null;
+let jzT = 0;
+new MutationObserver(() => { if (!jp.hidden) { clearTimeout(jzT); jzPut(); jzT = setTimeout(jzPut, 500); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+addEventListener('resize', () => { if (!jp.hidden) { clearTimeout(jzT); jzT = setTimeout(jzPut, 300); } });
 function jzClose() { if (jp.hidden) return; jp.hidden = true; document.querySelectorAll('mark.jzq').forEach(m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); m.remove(); p.normalize(); }); jb = null; }
 const quote = (b, q) => { if (q && q.includes('……')) { q.split('……').filter(Boolean).reverse().forEach(x => quote1(b, x)); if (document.querySelector('mark.jzq')) return; } quote1(b, q); };
 const quote1 = (b, q) => {
@@ -44,18 +47,22 @@ const quote1 = (b, q) => {
 const jz = b => {
   if (jb === b) return jzClose(); jzClose(); X.closeMenus();
   const o = D.jz[b.dataset.j]; if (!o) return; jb = b; quote(b, o.q);
-  const strip = s => s.replace(/^「([\s\S]*)」$/, '$1');
-  jp.innerHTML = (o.b ? `<div class="r"><span>書上</span><span>${strip(o.b)}</span></div><div class="r"><span>原典</span><span>${strip(o.o)}</span></div><p>${esc(o.s || '')}` : `<p>${o.o}`) + (o.u ? `${o.s ? '，' : ''}<a href="${esc(o.u)}" target="_blank" rel="noopener">CBETA線上閱讀 ↗</a>` : '') + `</p><button type="button" class="ys-x" aria-label="關閉">${IX}</button>`;
-  jp.hidden = false;
-  const r = b.getBoundingClientRect(), sd = document.querySelector('.side'), sb = sd ? sd.getBoundingClientRect() : { bottom: 0, width: 0 }, ft = document.querySelector('.bk-ft'), fr = document.body.classList.contains('bk-on') && ft ? ft.getBoundingClientRect().top : innerHeight;
-  const top = sb.width > innerWidth * .8 ? Math.max(0, sb.bottom) : 0, low = r.top > (top + fr) / 2;
+  jp.innerHTML = `<div class="s"><p>${o.u ? o.o.replace('CBETA線上閱讀', `<a href="${esc(o.u)}" target="_blank" rel="noopener">CBETA線上閱讀 ↗</a>`) : o.o}</p></div><button type="button" class="ys-x" aria-label="關閉">${IX}</button>`;
+  jp.hidden = false; jzPut();
+};
+const jzPut = () => {
+  if (!jb) return;
+  jp.classList.toggle('big', (jp.clientWidth - 70) / parseFloat(getComputedStyle(jp.querySelector('p')).fontSize) < 9);
+  const r = jb.getBoundingClientRect(), sd = document.querySelector('.side'), sb = sd ? sd.getBoundingClientRect() : { bottom: 0, width: 0 }, ft = document.querySelector('.bk-ft'), fr = document.body.classList.contains('bk-on') && ft ? ft.getBoundingClientRect().top : innerHeight;
+  const top = sb.width > innerWidth * .8 ? Math.max(0, sb.bottom) : 0, all = fr - top - 16, on = r.width && r.bottom > top && r.top < fr && r.right > 0 && r.left < innerWidth, low = on ? r.top > (top + fr) / 2 : jp.style.bottom === 'auto';
+  jp.style.maxHeight = Math.round(Math.min(all, Math.max(all * .55, on ? (low ? r.top - top : fr - r.bottom) - 12 : 0))) + 'px';
   jp.style.top = low ? top + 8 + 'px' : 'auto'; jp.style.bottom = low ? 'auto' : innerHeight - fr + 8 + 'px';
 };
 document.addEventListener('click', e => {
   const t = e.target, b = t.closest && t.closest('.jk'), z = t.closest && t.closest('.jz');
   if (b) { e.preventDefault(); e.stopPropagation(); return jk(b.dataset.x, b); }
   if (z) { e.preventDefault(); e.stopPropagation(); return jz(z); }
-  if (!jp.hidden && (t.closest('.jzp .ys-x') || !jp.contains(t))) { jzClose(); if (t.closest('.txt') && !t.closest('a,button')) { e.preventDefault(); e.stopPropagation(); } }
+  if (!jp.hidden && !t.closest('#ffb,.ffm') && (t.closest('.jzp .ys-x') || !jp.contains(t))) { jzClose(); if (t.closest('.txt') && !t.closest('a,button')) { e.preventDefault(); e.stopPropagation(); } }
 }, true);
 const mkb = (id, lab, ic) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.id = id; b.innerHTML = ic; b.title = lab; b.setAttribute('aria-label', lab); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); return b; };
 const tb = mkb('ytoc', '目錄', '<span class="dt-t" aria-hidden="true">目錄</span>'), qb = mkb('yfind', '搜尋整本課文', '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/></svg>');
