@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='441',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='442',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -118,7 +118,7 @@ for (const b of D.blocks) {
   if (b.t === 'img') { html += `<figure class="dx"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" decoding="sync"${b.w ? ` width="${b.w}" height="${b.h}"` : ''}>${b.cap ? `<figcaption>${esc(b.cap).replace(/\^(.)\^/g, '<sup>$1</sup>')}</figcaption>` : ''}</figure>`; continue; }
   if (b.t === 'v') { html += `<p class="para verse${b.sp ? ' vsp' : ''}">${b.sp ? (D.vt ? vbr(spansV(b.segs)) : spansV(b.segs)) : spans(b.segs)}</p>`; continue; }
   if (b.t === 'note') { html += `<p class="enote">${esc(b.text)}</p>`; continue; }
-  if (b.t === 'tb') { html += b.h.startsWith('<div') ? b.h : `<div class="tbw" tabindex="0">${b.h}</div>`; continue; }
+  if (b.t === 'tb') { html += b.h.startsWith('<div') ? jzf(b.h) : `<div class="tbw" tabindex="0">${b.h}</div>`; continue; }
   if (b.t === 'h' && D.book) {
     const id = 'sec' + (toc.length + 1), x = b.x; toc.push([id, b.l]);
     html += `${b.g ? '<div class="hk">' : ''}<h3 class="sec lv${b.lv}${/^[甲乙丙丁戊己][初一二三四]：/.test(b.l) ? ' kph' : ''}" id="${id}">${x != null ? jkb(x) : ''}${spans(b.segs)}</h3>`; continue;
@@ -149,6 +149,62 @@ if (D.notes && D.notes.length) {
   html += `<section class="notes" id="notes"><h2>附註</h2>${D.notes.map((x,i) => `<p id="n${i+1}">${esc(x)}</p>`).join('')}</section>`;
 }
 $('body').innerHTML = html;
+let ttB = null; const TV = (/[?&]v=(\w+)/.exec((document.currentScript || {}).src || '') || [])[1] || '';
+const ttBest = (src, W, H, cap) => {
+  ttBox(); ttB.style.width = Math.max(50, W) + 'px'; ttB.style.height = '4000px';
+  const t = src.cloneNode(true); t.style.cssText = ''; ttB.textContent = ''; ttB.appendChild(t);
+  const V = t.matches('.wf') ? ['', 'md', 'wd'] : t.matches('.tk') ? ['', 'wd', 'wd wn'] : t.matches('.tf') ? ['', 'hz'] : t.matches('.tbx,.te') ? ['', 'ti'] : ['a', 'b', '', 'up', 'up uq', 'ns', 'up ns', 'up uq ns', 'b ti', 'ti', 'up ti', 'up uq ti', 'up ns ti', 'up uq ns ti'], R = [], F = t.matches('.wf'); let zc = 0;
+  const ok = z => { t.style.setProperty('--tz', z + 'px'); return t.offsetWidth <= W + .5 && (F || t.scrollWidth <= t.offsetWidth + 1) && t.offsetHeight <= H + .5; };
+  const N = V[0] === 'a' ? ['', 'a', 'b', ...V.slice(3)] : V;
+  for (const v of N) {
+    if (v === 'up' && R.length && R[0][1] === '' && R[0][0] >= cap) break;
+    if (/up/.test(v) && !t.querySelector('td.u,td.w') || /uq/.test(v) && !t.querySelector('td.w')) continue;
+    ttCls(t, v); const e = /ti/.test(v) ? 1.15 : 1; let a = 4, b = cap; if (zc) { a = Math.min(cap, Math.min(cap * .8, .97 * zc) * e); if (!ok(a)) continue; } if (a < b) { if (ok(b)) a = b; else { for (let k = zc ? 5 : 7; k-- && b - a > .15;) { const m = (a + b) / 2; if (ok(m)) a = m; else b = m; } ok(a); } } zc = Math.max(zc, a / e);
+    R.push([a, v, t.offsetHeight / a, /ti/.test(v) ? a / 1.15 : a]); if (a >= cap && (N === V ? /^(|md|hz)$/ : /^(up|ns|b ti)$/).test(v)) break;
+  }
+  if (N !== V) R.sort((x, y) => V.indexOf(x[1]) - V.indexOf(y[1]));
+  const z = Math.max(...R.map(r => r[3])), Q = R.filter(r => r[3] >= Math.min(cap * .8, .97 * z)), G = z >= cap ? Q.filter(r => r[3] >= cap && !/up/.test(r[1])) : [], l = Math.min(...G.map(r => r[2])), q = G.length ? G.find(r => r[2] <= l * 1.04) : z >= cap ? Q[0] : R.find(r => r[3] >= .97 * z); ttB.textContent = ''; ttB.style.height = '0'; return [Math.floor(q[0] * 10) / 10, q[1]];
+};
+const ttCls = (t, v) => { const c = v.split(' '); t.style.setProperty('--g', c[0] === 'a' ? '2.2em' : c[0] === 'b' ? '1.2em' : '.5em'); t.classList.remove('up', 'uq', 'ns', 'wd', 'hz', 'md', 'wn', 'ti'); c.forEach(x => { if (x.length > 1) t.classList.add(x); }); };
+const ttSet = (t, r) => { t.style.setProperty('--tz', r[0] + 'px'); ttCls(t, r[1]); if (t.matches('.wf')) ttLine(t); };
+const ttLine = t => {
+  const at = e => { let x = e.offsetWidth / 2, y = e.offsetHeight / 2; while (e && e !== t) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y]; }, S = {};
+  t.querySelectorAll('[data-d]').forEach(e => { S[e.dataset.d] = at(e.matches('.o') ? e : e.querySelector('.o')); });
+  let d = ''; t.querySelectorAll('[data-o]').forEach(e => { const p = at(e.querySelector('.o')); e.dataset.o.split('、').forEach(k => { const q = S[k]; d += `M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`; }); });
+  t.querySelector('.wl').innerHTML = `<path d="${d}"/>`;
+};
+let ttW = ''; const ttBox = () => { if (!ttB) { ttB = document.createElement('div'); ttB.className = 'ttb txt'; const w = document.createElement('div'); w.className = 'ttbw'; w.setAttribute('aria-hidden', 'true'); w.appendChild(ttB); document.body.appendChild(w); } ttB.style.fontFamily = getComputedStyle($('body')).fontFamily; return ttB; };
+const ttPr = L => { const b = ttBox(), e = document.createElement('span'); e.style.cssText = 'font-size:20px;white-space:nowrap;letter-spacing:0'; e.textContent = [...new Set(L.map(x => x.textContent).join(''))].join(''); b.style.width = b.style.height = '4000px'; b.textContent = ''; b.appendChild(e); const w = Math.round(e.getBoundingClientRect().width * 10) / 10; b.textContent = ''; b.style.height = '0'; return w + '|' + b.style.fontFamily; };
+const ttFit = (root, H) => {
+  const L = [...root.querySelectorAll('.tw')]; if (!L.length) return; const fs = parseFloat(getComputedStyle(root).fontSize), W = L[0].clientWidth, sd = document.querySelector('.side');
+  const h = H || Math.max(220, innerHeight - (sd && sd.offsetWidth > innerWidth * .8 ? sd.offsetHeight : 0) - 24);
+  const T = getComputedStyle(root), M = L.map(w => { let q = w.previousElementSibling, x = 0; while (q && q.matches('.sg0,.jl,.enote,.nt')) { if (!q.matches('.sg0')) x += q.offsetHeight + fs * .8; q = q.previousElementSibling; } return Math.floor(h - x - 4); });
+  const V = TV, K = [V, D.book, W, fs, T.letterSpacing, ttW = ttPr(L), M].join('|'); let C = []; try { C = JSON.parse(store.get('xj-tt')) || []; } catch (e) {}
+  const c = C.find(r => r[0] === K); let J = c && c[1];
+  if (!J || J.length !== L.length) { J = L.map((w, i) => ttBest(w.firstElementChild, W, M[i], fs)); store.set('xj-tt', JSON.stringify([[K, J]].concat(C.filter(r => r[0] !== K && r[0].startsWith(V + '|'))).slice(0, 40))); }
+  L.forEach((w, i) => ttSet(w.firstElementChild, J[i]));
+};
+if (D.book) (() => { const b0 = $('body'), P0 = store.get('xj-page') !== '0'; let W = 0, F = 0, I = 0; if (!P0) { ttFit(b0); W = b0.clientWidth; F = getComputedStyle(b0).fontSize; I = innerHeight; } const TL = [...b0.querySelectorAll('.tw')]; let tT = 0; const tR = () => { clearTimeout(tT); tT = setTimeout(() => { if (ttPr(TL) === ttW) return; if (book && book.active()) book.relayout(); else ttFit(b0); }, 80); }; if (TL.length) { if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', tR); new MutationObserver(tR).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class', 'data-font'] }); } if (window.ResizeObserver) new ResizeObserver(() => { const b = $('body'), w = b.clientWidth, f = getComputedStyle(b).fontSize, i = innerHeight; if (w !== W || f !== F || Math.abs(i - I) > 120) { W = w; F = f; I = i; requestAnimationFrame(() => { if (!(book && book.active())) ttFit(b); }); } }).observe($('body')); })();
+const ttZoom = tw => {
+  const z = document.createElement('div'); z.className = 'zt'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', '放大看表格');
+  z.innerHTML = '<div class="zs"></div><button type="button" class="ys-x" aria-label="關閉"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="zh">兩指放大，拖著看；手機轉橫會更大</div>';
+  const s = z.firstChild, t = tw.firstElementChild.cloneNode(true); t.querySelectorAll('.jz').forEach(e => { e.tabIndex = -1; }); s.appendChild(t); document.body.appendChild(z);
+  const P = new Map(); let k = 1, x = 0, y = 0, w = 1, h = 1, g = null, tap = 0;
+  const put = () => { const W = innerWidth, H = innerHeight, a = w * k, b = h * k; x = a <= W ? (W - a) / 2 : Math.min(12, Math.max(W - a - 12, x)); y = b <= H ? (H - b) / 2 : Math.min(12, Math.max(H - b - 12, y)); s.style.transform = `translate(${x}px,${y}px) scale(${k})`; };
+  const fit = () => { const W = innerWidth - 20, H = innerHeight - (innerWidth < innerHeight ? 116 : 20); const Z = W - (innerWidth < innerHeight ? 0 : 60); s.style.width = Z + 'px'; ttSet(t, ttBest(t, Z, H, 34)); w = t.offsetWidth; h = t.offsetHeight; k = 1; x = y = 0; put(); };
+  const zoom = (n, cx, cy) => { n = Math.min(6, Math.max(1, n)); x = cx - (cx - x) * n / k; y = cy - (cy - y) * n / k; k = n; put(); };
+  const hint = z.querySelector('.zh'); setTimeout(() => { hint.style.opacity = 0; }, 2600);
+  const shut = () => { z.remove(); removeEventListener('resize', fit); removeEventListener('keydown', key, true); };
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } };
+  addEventListener('resize', fit); addEventListener('keydown', key, true); z.querySelector('.ys-x').onclick = e => { e.stopPropagation(); shut(); };
+  z.addEventListener('pointerdown', e => { if (e.target.closest('.ys-x')) return; P.set(e.pointerId, [e.clientX, e.clientY]); g = null; try { z.setPointerCapture(e.pointerId); } catch (_) {} if (P.size === 1) { const n = Date.now(); if (n - tap < 320) { zoom(k > 1.05 ? 1 : 2.2, e.clientX, e.clientY); tap = 0; } else tap = n; } });
+  z.addEventListener('pointermove', e => { const o = P.get(e.pointerId); if (!o) return; const L = [...P.values()]; if (P.size === 2) { const q = L.find(v => v !== o), d0 = Math.hypot(o[0] - q[0], o[1] - q[1]), d1 = Math.hypot(e.clientX - q[0], e.clientY - q[1]), mx = (e.clientX + q[0]) / 2, my = (e.clientY + q[1]) / 2; x += (e.clientX - o[0]) / 2; y += (e.clientY - o[1]) / 2; if (d0 > 0) zoom(k * d1 / d0, mx, my); tap = 0; } else { if (Math.hypot(e.clientX - o[0], e.clientY - o[1]) > 6) tap = 0; x += e.clientX - o[0]; y += e.clientY - o[1]; put(); } P.set(e.pointerId, [e.clientX, e.clientY]); });
+  const up = e => P.delete(e.pointerId); z.addEventListener('pointerup', up); z.addEventListener('pointercancel', up);
+  z.addEventListener('wheel', e => { e.preventDefault(); zoom(k * Math.exp(-e.deltaY / 400), e.clientX, e.clientY); }, { passive: false });
+  z.addEventListener('click', e => e.stopPropagation());
+  fit(); z.querySelector('.ys-x').focus({ preventScroll: true });
+};
+if (D.book) document.addEventListener('click', e => { const w = e.target.closest && e.target.closest('.tw'); if (!w || e.button || e.target.closest('.jz,.kh,a,button') || !getSelection().isCollapsed || document.querySelector('.jzp:not([hidden])')) return; const r = w.closest('.book'), x = r ? (e.clientX - r.getBoundingClientRect().left) / r.offsetWidth : .5; if (x < .12 || x > .88) return; e.preventDefault(); e.stopPropagation(); ttZoom(w); }, true);
 const tocHtml = toc.map(([id, l]) => `<a href="#${id}" data-go="${id}">${esc(l)}</a>`).join('');
 $('toc1').innerHTML = tocHtml;
 $('toc2').innerHTML = D.book ? '' : D.bio && toc.length > 24 ? `<details class="tocd"><summary>目錄<small>共 ${toc.length} 首</small><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="tocl">${tocHtml}</div></details>` : tocHtml;
@@ -2390,7 +2446,7 @@ window.onYouTubeIframeAPIReady = () => {
     bk.style.setProperty('--pw', pw + 'px'); bk.style.setProperty('--iw', IW + 'px'); bk.style.setProperty('--bh', H + 'px'); bk.style.setProperty('--g', G + 'px');
     if (VT) { const ps = body.querySelectorAll('.poem'); ps.forEach(p => p.classList.remove('big')); fixVt(); if (isVt()) { const big = [...ps].filter(p => p.offsetHeight > H), hw = big.map(p => { const h = p.querySelector('h3'); return h ? h.offsetWidth + (parseFloat(getComputedStyle(h).marginLeft) || 0) : 0; }); big.forEach((p, i) => { p.style.setProperty('--hw', hw[i] + 'px'); p.classList.add('big'); }); fixVt(); } }
     { const h = !isVt(); body.querySelectorAll('.poem').forEach(p => p.classList.toggle('tall', h && [...p.getClientRects()].reduce((a, r) => a + r.height, 0) > H)); }
-    if (D.book) body.querySelectorAll('.tbw').forEach(w => { const t = w.firstElementChild; t.style.removeProperty('--tz'); t.classList.remove('sm'); let z = 0; for (let q = 0; q < 8 && w.scrollHeight > w.clientHeight + 1; q++) { z = z || parseFloat(getComputedStyle(t).fontSize); if (z <= 9.5) break; z = Math.max(9.5, z * Math.min(.97, Math.max(.8, Math.sqrt(w.clientHeight / w.scrollHeight)))); t.style.setProperty('--tz', z.toFixed(2) + 'px'); t.classList.add('sm'); } });
+    if (D.book) ttFit(body, H);
     bk.classList.toggle('noind', pw < 20 * fs);
     bk.classList.toggle('two', per === 2);
     const b0 = body.getBoundingClientRect(), last = segs.length ? segs[segs.length - 1] : body.lastElementChild;
@@ -2981,7 +3037,7 @@ setTimeout(() => { if (!ytReady && !AUD.on() && $('vmsg')) vErr(); }, 12000);
 }
 }
 if (D.book) window.xjBook = { D, segs, toast,
-  go: i => { const h = head[i] ?? i; if (!segs[h]) return; parked = h; lastUser = Date.now(); setCur(h); if (book && book.active()) book.show(segs[h], true); else { let q = segs[h].parentElement; if (q.firstElementChild === segs[h] || q.tagName === 'H3') for (;;) { const j = q.previousElementSibling || (q.parentElement.className === 'hk' ? q.parentElement.previousElementSibling : null); if (!j || !j.matches('h3,.jl,.tbw,.ol,.nt,.sg0')) break; q = j; } else q = segs[h]; const r = q.getBoundingClientRect(); window.scrollTo(0, Math.max(0, scrollY + r.top - stick() - 14)); } },
+  go: i => { const h = head[i] ?? i; if (!segs[h]) return; parked = h; lastUser = Date.now(); setCur(h); if (book && book.active()) book.show(segs[h], true); else { let q = segs[h].parentElement; if (q.firstElementChild === segs[h] || q.tagName === 'H3') for (;;) { const j = q.previousElementSibling || (q.parentElement.className === 'hk' ? q.parentElement.previousElementSibling : null); if (!j || !j.matches('h3,.jl,.tbw,.tw,.ol,.nt,.sg0')) break; q = j; } else q = segs[h]; const r = q.getBoundingClientRect(); window.scrollTo(0, Math.max(0, scrollY + r.top - stick() - 14)); } },
   now: () => { if (book && book.active()) { for (let i = 0; i < N; i++) if (!segs[i].closest('h3') && book.inView(segs[i])) return i; return 0; } const a = topSeg(); return a ? a.i : 0; },
   seen: () => { const o = [], pg = book && book.active(), t = stick(); for (let i = 0; i < N; i++) { if (pg) { if (book.inView(segs[i])) o.push(i); } else { const r = segs[i].getBoundingClientRect(); if (r.bottom > t + 8 && r.top < innerHeight - 8) o.push(i); } } return o; },
   closeMenus: () => { document.querySelectorAll('.thm:not([hidden])').forEach(m => { m.hidden = true; }); document.querySelectorAll('[aria-haspopup][aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false')); hideToast(); },
