@@ -449,6 +449,40 @@ def missed(pr, pre, pre0, a, b, post, done, fixed, listed):
             look.append((f'《心經要釋》（課本{pr[0]}–{pr[1]}頁）' if pr else '《心經要釋》', '找不到同一句，沒有改，可能在標題或表格裡，請看一下', show(pre, a, b, post)))
 
 
+def quoted(pr, pre, pre0, a, b, post, listed):
+    o = plain(a)
+    if not o or o == plain(b) or not pr:
+        return
+    tail = plain(post.split('……')[0])[:10]
+    heads = list(dict.fromkeys(plain(u.split('……')[-1])[-10:] for u in (pre, pre0)))
+    for P in live:
+        if P.dir != '70' or only is not None and P.dir not in only:
+            continue
+        for y in P.items:
+            q = pages_of(y)
+            where = f'{P.name}（{refname(y["ref"])}）起訖句'
+            if y['kind'] != 'ref' or not q or q[0] > pr[1] or pr[0] > q[1] or where.removesuffix('起訖句') in listed:
+                continue
+            T = vis(P.item_text(y))
+            at = 0
+            for t in T.split('……'):
+                k = [i for i, c in enumerate(t) if sort(c) == 0]
+                w, best = plain(t), (0,)
+                for u in heads:
+                    for m in re.finditer('(?=' + re.escape(o) + ')', w):
+                        z = m.start()
+                        L, R = suffix(u, w[:z]), prefix(tail, w[z + len(o):])
+                        if (L > 2 or L in (z, len(u))) and (R > 2 or R in (len(w) - z - len(o), len(tail))) and L + len(o) + R > 4:
+                            best = max(best, (L + R, k[z], k[z + len(o) - 1] + 1))
+                    h = locate(t, u, o, tail)
+                    if h[0] >= 0.7 and plain(t[h[1]:h[2]]) == o:
+                        best = max(best, (1, h[1], h[2]))
+                if best[0]:
+                    lo, hi = at + best[1], at + best[2]
+                    unsure(P, y, (pre, pre0), b, (post, post), (where, f'沒有跟著改，那邊現在寫的是「{T[max(0, lo - 10):hi + 10]}」', show(pre, a, b, post)))
+                at += len(t) + 2
+
+
 def spread(src, x, before, after, done):
     pr = pages_of(x)
     word = swapped(before, after)
@@ -511,6 +545,8 @@ def spread(src, x, before, after, done):
                             kept.append((where, f'那邊原本的字不一樣，寫的是「{w}」，沒有改', show(pre, a, b, post)))
                         else:
                             unsure(P, y, (pre, pre0), b, (post, post2), (where, f'那邊原本的字不一樣，寫的是「{w}」，沒有改', show(pre, a, b, post)))
+        if not whole:
+            quoted(pr, pre, pre0, a, b, post, {t[0] for t in look[rows[2]:] if not t[1].startswith('別的頁')})
         if not whole and not full(src):
             name = lambda L: {t[0].rsplit('（', 1)[0] for t in L if not t[1].startswith('別的頁')}
             missed(pr, pre, pre0, a, b, post, done, name(done[rows[0]:]), name(kept[rows[1]:] + look[rows[2]:]))
