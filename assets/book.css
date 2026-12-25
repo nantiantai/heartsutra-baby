@@ -122,7 +122,7 @@ h3.kph>.jk{margin-left:.5em}
 .td .dv{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:upright;-webkit-text-orientation:upright}
 .td i{font-style:normal;color:transparent;-webkit-text-fill-color:transparent}
 .td .pu{position:absolute;width:1em;height:1em;font-weight:inherit;line-height:1;text-align:center;letter-spacing:0;transform:rotate(90deg);pointer-events:none;-webkit-user-select:none;user-select:none}.td .pu::before{content:attr(data-v)}
-.td svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--acc);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.td svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--acc);stroke-width:1.5;stroke-width:min(1.5px,.13em);stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .td path{vector-effect:non-scaling-stroke}
 .td .do{stroke-width:2.6;stroke-dasharray:0 6}
 .tf .pq{font-style:normal}.tf:not(.hz) .pq,.tf.hz .fa .pq{display:inline-block;width:1em;height:1em;line-height:1;letter-spacing:0;text-align:center;writing-mode:horizontal-tb;-webkit-writing-mode:horizontal-tb;transform:rotate(90deg)}.tf.hz .fb .pq,.tf.hz .v1>.fa .pq{display:inline;transform:none;letter-spacing:inherit}.tf .nw{white-space:nowrap}
@@ -171,3 +171,19 @@ mark.jkq,.tw.jkt,.tbw.jkt,.dx.jkt{background:color-mix(in srgb,var(--ink) 11%,tr
 .tk{margin-bottom:1.1em;break-inside:avoid;-webkit-column-break-inside:avoid}.txt .tk>.tw,.txt .tk>.dx,.txt .tk>.tbw{margin-bottom:0}
 .book .bk-body .tk{display:inline-block;width:100%;vertical-align:top;margin-bottom:0}.book .bk-body .tk+*{margin-top:1.1em}.book .bk-body :has(+.tk){margin-bottom:.5em}.book .bk-body .tk>:first-child{margin-top:0}.book .bk-body .tk>*,.book .bk-body .hk.ttl>*{break-inside:auto;-webkit-column-break-inside:auto}
 .bmm .bm-pg{font-size:.88em;color:var(--mute);font-weight:400}
+.tcp{margin:.3em 0 0;text-align:center;font-size:1.05em;font-weight:700;letter-spacing:.12em;line-height:1.6;color:var(--acc)}.td .dl{stroke-width:1.1;stroke-width:min(1.1px,.1em)}@media(max-height:520px){.tcp{margin:0;font-size:.8em}}
+.cv{--cw:min(100vw - 48px,30rem);--ch:calc(100vh - 220px);--u:min(calc(var(--cw)/62),calc(var(--ch)/98));display:flex;align-items:center;justify-content:center;margin:0 0 1.6em;font-family:var(--serif,inherit)}
+.book .bk-body .cv{--cw:var(--pw);--ch:var(--bh);height:var(--bh);margin:0;break-inside:avoid;break-after:column;-webkit-column-break-after:always;box-sizing:border-box}
+.cvi{position:relative;width:calc(var(--u)*60);height:calc(var(--u)*96);writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl}
+.cvi span{position:absolute;white-space:pre;line-height:1;letter-spacing:0}
+.cv1 .cv-t{left:calc(var(--u)*25.5);top:calc(var(--u)*9);font-size:calc(var(--u)*6.4);letter-spacing:.22em;color:var(--acc);font-weight:700}
+.cv1 .cv-a{left:calc(var(--u)*12);top:calc(var(--u)*52);font-size:calc(var(--u)*3.7);letter-spacing:.34em}
+.cv2 .cvi{border:calc(var(--u)*.16) solid var(--ink,currentColor);outline:calc(var(--u)*.16) solid var(--ink,currentColor);outline-offset:calc(var(--u)*.55);box-sizing:border-box;width:calc(var(--u)*57);height:calc(var(--u)*92)}
+.cv2 .cvi::before,.cv2 .cvi::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--u)*.6);border:solid var(--ink,currentColor);border-width:0 calc(var(--u)*.16)}
+.cv2 .cvi::before{left:22.2%}.cv2 .cvi::after{left:76.2%}
+.cv2 .cv-r{left:81.5%;top:5%;font-size:calc(var(--u)*3.5);letter-spacing:.17em}
+.cv2 .cv-t{left:43.5%;top:13.5%;font-size:calc(var(--u)*6.6);letter-spacing:.05em}
+.cv2 .cv-l{left:8.3%;top:49.5%;font-size:calc(var(--u)*3.5);letter-spacing:.12em}
+.dx.dxt{display:flex;flex-direction:column-reverse;align-items:center}.book .bk-body .dx.dxt{flex-direction:column-reverse}.sg1{position:absolute;width:0;height:0;overflow:hidden}.dx.dxt{position:relative}.dx.dxt figcaption{margin:0 0 .5em}
+.cv3 .cvi{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0}
+.sig.pbk{break-after:column;-webkit-column-break-after:always}.book .bk-body h3.pbk{break-before:column;-webkit-column-break-before:always}.cv3 .cvi{width:auto}.cv3 .cvi span{position:static;font-size:min(calc(var(--cw)/15.4),calc(var(--ch)/13),max(calc(var(--u)*4.1),20px));line-height:1.62;letter-spacing:.16em;margin-top:18%}.cv3 .cvi .cv-i{margin-top:calc(18% + 1.16em)}
