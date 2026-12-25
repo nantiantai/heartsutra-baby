@@ -383,11 +383,78 @@ def full(P):
     return P.dir == '46' or P.book
 
 
+def plain(s):
+    return ''.join(c for c in s if sort(c) == 0)
+
+
+def locate(T, pre, a, post):
+    at = [k for k, c in enumerate(T) if sort(c) == 0]
+    t, W, z = plain(T), pre + a + post, len(pre)
+    best, seen = (0, 0, 0), set()
+    for g in range(len(W) - 1):
+        k = t.find(W[g:g + 2])
+        while k >= 0:
+            seen.add(max(0, k - g - 4))
+            k = t.find(W[g:g + 2], k + 1)
+    for u in sorted(seen):
+        M = [m for m in difflib.SequenceMatcher(None, W, t[u:u + len(W) + 8], autojunk=False).get_matching_blocks() if m.size > 1 or m.size and m.a <= z < m.a + m.size + 1]
+        n = sum(m.size for m in M) / len(W)
+        if n <= best[0]:
+            continue
+        L = [u + m.b + min(m.size, z - m.a) for m in M if m.a < z]
+        R = [u + m.b + max(0, z + len(a) - m.a) for m in M if m.a + m.size > z + len(a)]
+        lo = L[-1] if L else max(0, R[0] - len(a)) if R else u
+        hi = R[0] if R else min(len(t), lo + len(a))
+        if lo <= hi:
+            best = (n, at[lo] if lo < len(at) else len(T), at[hi - 1] + 1 if hi > lo else at[lo] if lo < len(at) else len(T))
+    return best
+
+
+def missed(pr, pre, pre0, a, b, post, done, fixed, listed):
+    o, n = plain(a), plain(b)
+    if o == n:
+        return
+    tail = plain(post.split('……')[0])[:10]
+    heads = list(dict.fromkeys(plain(u.split('……')[-1])[-10:] for u in (pre, pre0)))
+    size = len(heads[0] + o + tail)
+    team = [P for P in live if full(P) and (only is None or P.dir in only)]
+    seen = any(P.name in fixed | listed for P in team if P.book)
+    best = (0,)
+
+    def tell(P, y, T, lo, hi):
+        where = f'{P.name}（{refname(y["ref"])}）'
+        if plain(T[lo:hi]) == n:
+            done.append((where, '已經是新的字', show(pre, a, b, post)))
+        else:
+            unsure(P, y, (pre, pre0), b, (post, post), (where, f'前後的字不一樣，沒有改，那邊現在寫的是「{T[max(0, lo - 10):hi + 10]}」', show(pre, a, b, post)))
+
+    for P in team:
+        if P.name in listed:
+            continue
+        for y in P.items:
+            q = pages_of(y)
+            if y['kind'] == 'ref' or pr and not (q and q[0] <= pr[1] and pr[0] <= q[1]) or not pr and not P.book:
+                continue
+            T = vis(P.item_text(y))
+            h = max(locate(T, u, o, tail) for u in heads)
+            if P.book and h[0] > best[0]:
+                best = h + (P, y, T)
+            if h[0] >= 0.7 and (P.name not in fixed or h[0] >= 0.9 and size > 9 and plain(T[h[1]:h[2]]) == o):
+                seen = seen or P.book
+                tell(P, y, T, h[1], h[2])
+    if not seen and team and (only is None or 'yaoshi' in only):
+        if best[0] >= 0.5:
+            tell(best[3], best[4], best[5], best[1], best[2])
+        else:
+            look.append((f'《心經要釋》（課本{pr[0]}–{pr[1]}頁）' if pr else '《心經要釋》', '找不到同一句，沒有改，可能在標題或表格裡，請看一下', show(pre, a, b, post)))
+
+
 def spread(src, x, before, after, done):
     pr = pages_of(x)
     word = swapped(before, after)
     every = ops(before, after, True)
     for whole, (pre0, pre, a, b, post, post2) in [(True, e) for e in every] + [(False, e) for e in ops(before, word, True)]:
+        rows = [len(L) for L in (done, kept, look)]
         for P in live:
             if P.dir != src.dir and only is not None and P.dir not in only:
                 continue
@@ -434,7 +501,7 @@ def spread(src, x, before, after, done):
                     w = near(T, pre, post, len(a))
                     if w is None:
                         w = near(T, pre0, post, len(a))
-                    if w is None and P.dir in ('46',) or w is None and P.book:
+                    if w is None and full(P) and full(src):
                         if (len(pre0[-36:-16]) >= 12 and pre0[-36:-16] in T) or (len(post[16:36]) >= 12 and post[16:36] in T):
                             unsure(P, y, (pre, pre0), b, (post, post2), (where, '前後的字不一樣，找不到確定的位置，沒有改', show(pre, a, b, post)))
                     if w is not None and not full(P) and not (swaps(w, a) and swaps(w, b)):
@@ -444,6 +511,9 @@ def spread(src, x, before, after, done):
                             kept.append((where, f'那邊原本的字不一樣，寫的是「{w}」，沒有改', show(pre, a, b, post)))
                         else:
                             unsure(P, y, (pre, pre0), b, (post, post2), (where, f'那邊原本的字不一樣，寫的是「{w}」，沒有改', show(pre, a, b, post)))
+        if not whole and not full(src):
+            name = lambda L: {t[0].rsplit('（', 1)[0] for t in L if not t[1].startswith('別的頁')}
+            missed(pr, pre, pre0, a, b, post, done, name(done[rows[0]:]), name(kept[rows[1]:] + look[rows[2]:]))
         for P in live:
             if only is not None and P.dir not in only:
                 continue
