@@ -1,4 +1,4 @@
-import datetime, difflib, hashlib, json, pathlib, re, subprocess, sys
+import datetime, difflib, hashlib, json, pathlib, re, subprocess, sys, unicodedata
 
 TOOLS = pathlib.Path(__file__).resolve().parent
 VALUED = ('--only', '--site', '--out')
@@ -230,6 +230,88 @@ def prefix(a, b):
     return k
 
 
+def sort(c):
+    return 1 if c in OPEN + CLOSE else 0 if unicodedata.category(c)[0] in 'LNM' else 2
+
+
+def atoms(o, n):
+    G = []
+    for t, p, q, r, u in difflib.SequenceMatcher(None, o, n, autojunk=False).get_opcodes():
+        if t == 'equal':
+            continue
+        if G and p - G[-1][1] <= 12:
+            G[-1][1], G[-1][3] = q, u
+        else:
+            G.append([p, q, r, u])
+    out = []
+    for p, q, r, u in G:
+        a, b = o[p:q], n[r:u]
+        w, h = len(a) + 1, len(b) + 1
+        C = [[0] * h for _ in range(w)]
+        for i in range(w - 1, -1, -1):
+            for j in range(h - 1, -1, -1):
+                c = []
+                if i < w - 1:
+                    c.append(C[i + 1][j] + 1)
+                if j < h - 1:
+                    c.append(C[i][j + 1] + 1)
+                if i < w - 1 and j < h - 1 and sort(a[i]) == sort(b[j]):
+                    c.append(C[i + 1][j + 1] + (a[i] != b[j]))
+                C[i][j] = min(c) if c else 0
+        i = j = 0
+        g = []
+        while i < w - 1 or j < h - 1:
+            if i < w - 1 and j < h - 1 and sort(a[i]) == sort(b[j]) and C[i][j] == C[i + 1][j + 1] + (a[i] != b[j]):
+                if a[i] != b[j]:
+                    g.append([p + i, a[i], b[j], True])
+                else:
+                    g.append(None)
+                i, j = i + 1, j + 1
+            elif i < w - 1 and C[i][j] == C[i + 1][j] + 1:
+                g.append([p + i, a[i], '', False])
+                i += 1
+            else:
+                g.append([p + i, '', b[j], False])
+                j += 1
+        for k in (0, 2):
+            run = []
+            for e in g + [None]:
+                if e is None:
+                    if any(x[3] for x in run):
+                        for x in run:
+                            x[3] = True
+                    run = []
+                elif sort(e[1] or e[2]) == k:
+                    run.append(e)
+        D = []
+        for e, f in zip([None] + g, g):
+            if f and not f[3]:
+                if e and not e[3] and bool(e[1]) == bool(f[1]) and sort(e[1] or e[2]) == sort(f[1] or f[2]):
+                    D[-1].append(f)
+                else:
+                    D.append([f])
+        for x in D:
+            for y in D:
+                if x[0][1] and y[0][2] and not x[0][3] and not y[0][3] and [e[1] for e in x] == [e[2] for e in y]:
+                    if sort(x[0][1]) == 0 or all(sort(c) for c in o[min(x[0][0], y[0][0]):max(x[-1][0], y[-1][0])]):
+                        for e in x + y:
+                            e[3] = True
+        out += [e for e in g if e]
+    return out
+
+
+def swapped(o, n):
+    out, i = [], 0
+    for p, a, b, y in atoms(o, n):
+        out += [o[i:p], b if y else a]
+        i = p + len(a)
+    return ''.join(out) + o[i:]
+
+
+def swaps(o, n):
+    return any(e[3] for e in atoms(o, n))
+
+
 CTX = 6
 
 
@@ -297,14 +379,20 @@ def unsure(P, y, pres, b, posts, line):
     recheck.setdefault(line, []).append((P, y, pres, b, posts))
 
 
+def full(P):
+    return P.dir == '46' or P.book
+
+
 def spread(src, x, before, after, done):
     pr = pages_of(x)
-    for pre0, pre, a, b, post, post2 in ops(before, after, True):
+    word = swapped(before, after)
+    every = ops(before, after, True)
+    for whole, (pre0, pre, a, b, post, post2) in [(True, e) for e in every] + [(False, e) for e in ops(before, word, True)]:
         for P in live:
             if P.dir != src.dir and only is not None and P.dir not in only:
                 continue
             for y in P.items:
-                if P is src and y is x:
+                if P is src and y is x or whole != (full(src) and full(P) or P is src and y['kind'] == 'ref'):
                     continue
                 r = pages_of(y)
                 over = bool(pr and r and r[0] <= pr[1] and pr[0] <= r[1])
@@ -339,6 +427,8 @@ def spread(src, x, before, after, done):
                         note(P, i, a, b, '本文', refname(y['ref']), T[:p], T[p + len(a):], src.rel)
                         done.append((where, '一起改好', show(T[:p], a, b, T[p + len(a):])))
                 elif len(hit) > 1:
+                    if y['kind'] == 'ref' and not swaps(a, b):
+                        continue
                     unsure(P, y, (pre, pre0), b, (post, post2), (where, f'同一段裡有{len(hit)}個地方一樣，不知道是哪一個', show(pre, a, b, post)))
                 elif y['kind'] != 'ref':
                     w = near(T, pre, post, len(a))
@@ -347,6 +437,8 @@ def spread(src, x, before, after, done):
                     if w is None and P.dir in ('46',) or w is None and P.book:
                         if (len(pre0[-36:-16]) >= 12 and pre0[-36:-16] in T) or (len(post[16:36]) >= 12 and post[16:36] in T):
                             unsure(P, y, (pre, pre0), b, (post, post2), (where, '前後的字不一樣，找不到確定的位置，沒有改', show(pre, a, b, post)))
+                    if w is not None and not full(P) and not (swaps(w, a) and swaps(w, b)):
+                        continue
                     if w is not None:
                         if P.book and guarded(T, T.find(w + post[:CTX]), len(w)):
                             kept.append((where, f'那邊原本的字不一樣，寫的是「{w}」，沒有改', show(pre, a, b, post)))
@@ -354,6 +446,8 @@ def spread(src, x, before, after, done):
                             unsure(P, y, (pre, pre0), b, (post, post2), (where, f'那邊原本的字不一樣，寫的是「{w}」，沒有改', show(pre, a, b, post)))
         for P in live:
             if only is not None and P.dir not in only:
+                continue
+            if whole != (full(src) and full(P)):
                 continue
             for n, t in enumerate(P.d.get('notes') or []):
                 if '要釋' in t and a and find(vis(t), pre, a, post):
