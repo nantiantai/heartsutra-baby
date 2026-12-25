@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='463',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='465',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -130,7 +130,7 @@ for (const b of D.blocks) {
   if (b.t === 'tb') { html += !b.v ? `<div class="tbw" tabindex="0">${b.h}</div>` : `${jzf(b.v[0].T ? b.ex ? `<div class="tw"${b.p ? ` data-p="${b.p}"` : ''}><div class="tt txw"><div class="td"></div><hr class="tdl"><div class="tx">${D.blocks.slice(bi + 1, bi + 1 + b.ex).map(x => `<p class="para">${spans(x.segs)}</p>`).join('')}</div></div></div>` : `<div class="tw"${b.p ? ` data-p="${b.p}"` : ''}><div class="tt td"></div></div>` : b.h).replace('"tw"', `"tw" data-v="${ttV.push([b.v[0].T && b.h.split('\n'), b.v]) - 1}"`)}${b.dl && !b.ex ? '<hr class="tdl">' : ''}${b.cap ? `<p class="tcp">${esc(b.cap)}</p>` : ''}`; if (b._e) html += '</div>'; continue; }
   if (b.t === 'h' && D.book) {
     const id = 'sec' + D.book + '_' + (toc.length + 1), x = b.x; toc.push([id, b.l]);
-    const nx = D.blocks[bi + 1]; html += `${b.g ? '<div class="hk">' : nx && nx.t === 'sig' ? '<div class="hk ttl">' : ''}<h3 class="sec lv${b.lv}${b.pb ? ' pbk' : ''}${/^[甲乙丙丁戊己][初一二三四]：/.test(b.l) ? ' kph' : ''}" id="${id}">${x != null ? jkb(x) : ''}${spans(b.segs)}</h3>`; continue;
+    const nx = D.blocks[bi + 1]; html += `${b.g ? '<div class="hk">' : nx && nx.t === 'sig' ? '<div class="hk ttl">' : ''}<h3 class="sec lv${b.lv}${b.pb ? ' pbk' : ''}${/^[甲乙丙丁戊己][初一二三四]：/.test(b.l) ? ' kph' : ''}${b.ct ? ' ctr' : ''}" id="${id}">${x != null ? jkb(x) : ''}${spans(b.segs)}</h3>`; continue;
   }
   if (D.book) {
     const x = b.x; let id = '';
@@ -2570,7 +2570,7 @@ window.onYouTubeIframeAPIReady = () => {
     body.style.transform = 'translate3d(0,0,0)'; if (refT) rdp(refT.c); if (refT && refT.c === FIRSTP) body.querySelectorAll('.dxt img[loading]').forEach(i => { i.loading = 'eager'; i.removeAttribute('loading'); }); const p = pgOf(refT); num.innerHTML = `${p ? `第${p}頁` : '卷首'}<span class="bk-pt">/198</span>`; pjb.setAttribute('aria-label', `${p ? `書上第 ${p} 頁` : '卷首'}，全書 198 頁。點一下可以跳頁或看目錄`); pjb.title = '跳頁・目錄'; if (!pj.hidden) pjFill(); btn();
     curA = null; curP = refT ? { i: refT.i, o: refT.o } : START; posToast(); nudgeImg(); tend();
   };
-  const refOf = (c, i, o) => { const P = PT[c], g = P.segs[Math.min(i, P.segs.length - 1)] || P.segs[0]; let el = kid(g); if (!el) return null; if (o < 0) { for (let k = EL.indexOf(el) + 1; k < EL.length && EL[k]._c === c; k++) if (EL[k].matches('.tk,.tw')) return fixR({ el: EL[k] }); o = 0; } const mid = o > 0 || el.querySelector('.seg') !== g; if (mid) return { c, i: +g.dataset.i, o: o || 0, g, el, mid: 1 }; let a = EL.indexOf(el); while (a > 0 && EL[a - 1]._c === c && EL[a - 1].matches(KW)) a--; return { c, i: +g.dataset.i, o: 0, g, el: EL[a], mid: 0 }; };
+  const refOf = (c, i, o) => { const P = PT[c], g = P.segs[Math.min(i, P.segs.length - 1)] || P.segs[0]; let el = kid(g); if (!el) return null; if (o < 0) { let n = o; for (let k = EL.indexOf(el) + 1; k < EL.length && EL[k]._c === c; k++) if (EL[k].matches('.tk,.tw') && !++n) return fixR({ el: EL[k] }); o = 0; } const mid = o > 0 || el.querySelector('.seg') !== g; if (mid) return { c, i: +g.dataset.i, o: o || 0, g, el, mid: 1 }; let a = EL.indexOf(el); while (a > 0 && EL[a - 1]._c === c && EL[a - 1].matches(KW)) a--; return { c, i: +g.dataset.i, o: 0, g, el: EL[a], mid: 0 }; };
   const reB = (q, ex) => {
     if (joF) joF(0); pvT = null; bst = []; let p = q && (q.el && q.el.isConnected && !q.mid ? { ...q } : refOf(q.c, q.i, q.o)); if (!p) p = refOf(WIN[0], 0, 0);
     if (p.mid && !ex) { const t = { el: p.el, c: p.c, i: p.i, o: 0, mid: 0 }; fixR(t); let a = EL.indexOf(t.el); while (a > 0 && EL[a - 1]._c === p.c && EL[a - 1].matches(KW)) t.el = EL[--a]; show1(t); for (let k = 0; k < 40 && nxT && !aft(nxT, p); k++) { if (same(nxT, p)) { bst.push(refT); show1(fixR(nxT)); break; } bst.push(refT); show1(fixR(nxT)); } p = refT; } else show1(p);
@@ -2818,30 +2818,30 @@ window.onYouTubeIframeAPIReady = () => {
   }, true);
   const pj = document.createElement('div'); pj.className = 'thm pjm'; pj.hidden = true; pj.setAttribute('role', 'dialog'); pj.setAttribute('aria-label', '跳頁和目錄');
   document.body.appendChild(pj);
-  const PG0 = 1, PG1 = 198; let pjv = 1, pjT = [];
-  const pjSec = n => { let k = -1; pjT.forEach(([, , p], j) => { if (p <= n) k = j; }); return k; };
+  const PG0 = 1, PG1 = 198; let pjv = 1, pjk = -1, pjj = null, pjT = [];
+  const pjSec = n => { if (D.book) return n === pgOf(refT) && pjk >= 0 ? pjk : window.xjBook.pt.of(n); let k = -1; pjT.forEach(([, , p], j) => { if (p <= n) k = j; }); return k; };
   const pjShow = () => {
     const r = pj.querySelector('.pj-s'); if (!r) return; const lo = D.book ? PG0 : 1, hi = D.book ? PG1 : cols;
     r.value = pjv; r.style.setProperty('--p', (hi > lo ? (pjv - lo) / (hi - lo) * 100 : 0) + '%');
     const k = pjSec(pjv), here = D.book ? pjv === pgOf(refT) : Math.floor((pjv - 1) / per) === s;
     pj.querySelector('.pj-n').textContent = `第 ${pjv} 頁`;
-    pj.querySelector('.pj-c').textContent = (D.book ? '全書 198 頁' : `共 ${cols} 頁`) + (k >= 0 ? `・${pjT[k][1]}` : '');
+    pj.querySelector('.pj-c').textContent = D.book ? k >= 0 ? pjT[k][1] : '' : `共 ${cols} 頁` + (k >= 0 ? `・${pjT[k][1]}` : '');
     pj.querySelector('.pj-go').disabled = here;
     pj.querySelector('.pj-m').disabled = pjv <= lo; pj.querySelector('.pj-p').disabled = pjv >= hi;
   };
   const pjFill = () => {
     const B = D.book ? window.xjBook.pt : null; pjT = []; try { pjT = B ? B.L : toc.map(([id, l]) => [$(id), l]).filter(([e]) => e && e.getClientRects().length).map(([e, l]) => [e, l, colOf(e) + 1]); } catch (e) {}
-    const now = B ? pgOf(refT) || PG0 : s * per + 1, k = B ? B.at() : pjSec(now + per - 1), lo = B ? PG0 : 1, hi = B ? PG1 : cols;
-    pjv = now;
-    pj.innerHTML = `<p class="thm-tt">${B ? '跳到書上第幾頁' : '跳到第幾頁'}</p><div class="pj-v"><span class="pj-t"><b class="pj-n"></b><small class="pj-c"></small></span><button type="button" class="pj-go">跳過去</button></div>`
-      + `<div class="pj-r"><button type="button" class="pj-m" aria-label="前一頁">−</button><input type="range" class="pj-s" min="${lo}" max="${hi}" step="1" value="${now}" aria-label="頁數"><button type="button" class="pj-p" aria-label="後一頁">＋</button></div>`
-      + (pjT.length ? `<p class="thm-tt pj-h">目錄</p><div class="pj-l">${pjT.map(([, l, p, v], j) => `<button type="button" data-j="${j}"${v === 2 ? ' class="pj-2"' : ''}${j === k ? ' aria-current="true"' : ''}><span>${esc(l)}</span><small>第 ${p} 頁</small></button>`).join('')}</div>` : '');
+    const now = B ? pgOf(refT) || PG0 : s * per + 1, k = B ? B.at(refT && { c: refT.c, i: refT.i, o: refT.o, p: pgOf(refT), j: pjj && pjj[1] === refT ? pjj[0] : -1 }) : pjSec(now + per - 1), lo = B ? PG0 : 1, hi = B ? PG1 : cols;
+    pjv = now; pjk = k; pj.classList.toggle('pjb', !!B);
+    pj.innerHTML = `${B ? '<div class="pj-top">' : ''}<p class="thm-tt">${B ? '跳到書上第幾頁' : '跳到第幾頁'}</p><div class="pj-v"><span class="pj-t"><b class="pj-n"></b><small class="pj-c"></small></span><button type="button" class="pj-go">跳過去</button></div>`
+      + `<div class="pj-r"><button type="button" class="pj-m" aria-label="前一頁">−</button><input type="range" class="pj-s" min="${lo}" max="${hi}" step="1" value="${now}" aria-label="頁數"><button type="button" class="pj-p" aria-label="後一頁">＋</button></div>${B ? '</div>' : ''}`
+      + (B ? `<div class="pj-l">${B.H(k)}</div>` : pjT.length ? `<p class="thm-tt pj-h">目錄</p><div class="pj-l">${pjT.map(([, l, p, v], j) => `<button type="button" data-j="${j}"${v === 2 ? ' class="pj-2"' : ''}${j === k ? ' aria-current="true"' : ''}><span>${esc(l)}</span><small>第 ${p} 頁</small></button>`).join('')}</div>` : '');
     pjShow();
   };
   const jumpB = (c, i, o, msg, mark) => {
     const q = refT, p = pgOf(q); lastUser = Date.now(); toast(`<span>${msg}</span><button type="button" class="rt-x" id="bkback">回到${p ? `第 ${p} 頁` : '卷首'}</button>`, 8000); const bb = $('bkback');
     bb.onclick = () => { toastEl.hidden = true; if (q && on) openAt(q.c, q.i, q.o, { top: 1, mark: false }); };
-    openAt(c, i, o, { mark, top: 1 });
+    return openAt(c, i, o, { mark, top: 1 });
   };
   const pjClose = () => { pj.hidden = true; pjb.setAttribute('aria-expanded', 'false'); };
   const pjPlace = () => {
@@ -2860,7 +2860,7 @@ window.onYouTubeIframeAPIReady = () => {
     const f = ft.getBoundingClientRect(), m = pj.getBoundingClientRect();
     if (f.top > m.top + 120 && m.bottom > f.top - 6 && m.right > f.left && m.left < f.right) { pj.style.maxHeight = (f.top - 6 - m.top) + 'px'; pj.style.overflowY = 'auto'; }
     const c = pj.querySelector('.pj-l [aria-current]');
-    if (c && pj.scrollHeight > pj.clientHeight) pj.scrollTop = Math.max(0, c.offsetTop - pj.clientHeight / 2);
+    if (c && pj.scrollHeight > pj.clientHeight) { const h = pj.querySelector('.pj-top'); pj.scrollTop = Math.max(0, c.offsetTop - (h && getComputedStyle(h).position === 'sticky' ? h.offsetHeight + (pj.clientHeight - h.offsetHeight) * .4 : pj.clientHeight / 2)); }
   };
   pj._mY = pjPlace;
   pjb.onclick = e => {
@@ -2874,7 +2874,7 @@ window.onYouTubeIframeAPIReady = () => {
   pj.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
     if (t.classList.contains('pj-m') || t.classList.contains('pj-p')) { pjv = Math.max(D.book ? PG0 : 1, Math.min(D.book ? PG1 : cols, pjv + (t.classList.contains('pj-p') ? 1 : -1))); pjShow(); return; }
-    if (D.book) { const B = window.xjBook.pt; if (t.classList.contains('pj-go')) { pjClose(); const [c, i, o] = B.T[pjv - 1]; return jumpB(c, i, o, `已到書上第 ${pjv} 頁`, false); } if (t.dataset.j != null) { const r = B.L[+t.dataset.j]; pjClose(); if (r) jumpB(r[4], r[5], 0, `已到${esc(r[1])}`); return; } }
+    if (D.book) { const B = window.xjBook.pt; if (t.classList.contains('pj-go')) { pjClose(); const [c, i, o] = B.T[pjv - 1]; return jumpB(c, i, o, `已到書上第 ${pjv} 頁`, false); } if (t.dataset.g != null) { const op = t.getAttribute('aria-expanded') !== 'true', g = t.nextElementSibling; t.setAttribute('aria-expanded', op); g.hidden = !op; if (op) { const h = pj.querySelector('.pj-top'), y = t.offsetTop - (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0); if (g.offsetTop + g.offsetHeight > pj.scrollTop + pj.clientHeight) pj.scrollTop = Math.min(y, g.offsetTop + g.offsetHeight - pj.clientHeight); } return; } if (t.dataset.j != null) { const j = +t.dataset.j, r = B.L[j]; pjClose(); if (r) jumpB(r[4], r[5], r[6], `已到${esc(r[1])}`, r[6] < 0 ? false : undefined).then(() => { pjj = [j, refT]; if (!r[6] && D.book === r[4]) B.mark(r[5]); }).catch(() => {}); return; } }
     if (t.classList.contains('pj-go')) { pjClose(); jump(Math.floor((pjv - 1) / per), `已到第 ${pjv} 頁`); return; }
     if (t.dataset.j != null) { const it = pjT[+t.dataset.j]; if (!it) return; pjClose(); jump(Math.floor(colOf(it[0]) / per), `已到${it[1]}`); }
   });

@@ -40,6 +40,12 @@ if (site / 'yaoshi').is_dir():
     if y.returncode not in (0, 1) or y.stderr.strip():
         problems.append('《心經要釋》的檢查沒有跑完：' + y.stderr.strip()[-200:])
 
+sys.path.insert(0, str(TOOLS))
+import bio
+q, same = bio.check(site)
+problems += q
+notes += same
+
 listed = {v['p'] for s in cat['series'] for v in s['vols']}
 for s in cat['series']:
     for d in {pathlib.PurePosixPath(v['p']).parent for v in s['vols']}:
@@ -159,7 +165,6 @@ else:
             problems.append(f'{f} 的 var V= 沒有改到 {new}')
     notes.append(f'版本號已加一（改了 {n} 個檔）')
 
-sys.path.insert(0, str(TOOLS))
 import kai_subset as K
 kcm = K.cmap_map(K.tables((TOOLS / 'TW-Kai.ttf').read_bytes())['cmap'])
 css = (site / 'assets/reader.css').read_text(encoding='utf-8')

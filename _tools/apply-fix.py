@@ -22,6 +22,8 @@ if not (site / 'index.html').exists() or not (site / 'assets/reader.js').exists(
     sys.exit(f'找不到網站：{site}')
 TOOLS = site / '_tools'
 only = set(opt['--only'].split(',')) if '--only' in opt else None
+sys.path.insert(0, str(TOOLS))
+import bio
 raw = pathlib.Path(args[0]).read_text(encoding='utf-8-sig') if args else sys.stdin.read()
 
 DATA = re.compile(r'(<script id="data"[^>]*>)(.*?)(</script>)', re.S)
@@ -68,10 +70,10 @@ class Page:
                 parts = []
             for it, key in parts:
                 if b['t'] == 'ben':
-                    self.items.append({'b': b, 'ref': b['ref'], 'kind': key, 'it': it, 'seg0': len(self.at)})
+                    self.items.append({'b': b, 'ref': b.get('ref') or ['', ''], 'kind': key, 'it': it, 'seg0': len(self.at)})
                 for q in range(len(it['segs']) if key == 'segs' else 1):
                     self.at.append((it, key, q, bi, b['t']))
-            if b['t'] == 'ben':
+            if b['t'] == 'ben' and b.get('ref'):
                 for k in (0, 1):
                     self.items.append({'b': b, 'ref': b['ref'], 'kind': 'ref', 'k': k, 'seg0': None})
 
@@ -360,6 +362,7 @@ def spread(src, x, before, after, done):
 
 def edit(P, pairs, label):
     ok, again, miss, same = {}, {}, 0, 0
+    what = '生平' if P.d.get('bio') else '講解'
     N = len(P.at)
     for i, (old, new) in sorted(pairs.items()):
         if not 0 <= i < N:
@@ -388,10 +391,10 @@ def edit(P, pairs, label):
         pre, post = ''.join(P.get(k) for k in range(lo, r[0])), ''.join(P.get(k) for k in range(r[-1] + 1, hi))
         o, n = ''.join(P.get(k) for k in r), ''.join(ok[k] for k in r)
         for a, b, c, e in ops(vis(o), vis(n)):
-            note(P, r[0], b, c, '講解', '', vis(pre) + a, e + vis(post))
+            note(P, r[0], b, c, what, '', vis(pre) + a, e + vis(post))
         for k in r:
             P.put(k, ok[k])
-        changed.append((P.name, f'講解 第{r[0]}段', [show(vis(pre) + a, b, c, e + vis(post)) for a, b, c, e in ops(vis(o), vis(n))] or ['只是把字移到前後句'], []))
+        changed.append((P.name, f'{what} 第{r[0]}段', [show(vis(pre) + a, b, c, e + vis(post)) for a, b, c, e in ops(vis(o), vis(n))] or ['只是把字移到前後句'], []))
     jobs = []
     for x, before, ks in items.values():
         for k in ks:
@@ -568,6 +571,13 @@ found = inputs(raw)
 if not found:
     sys.exit('貼上的內容裡沒有校正資料。請在校對模式按「匯出」再按「複製」，把整段貼上（開頭是 {"v":）。')
 
+cards = {}
+idx0 = (site / 'index.html').read_text(encoding='utf-8')
+for a, b, n in bio.TWIN:
+    c = bio.card(idx0, a)
+    if a in pages and c:
+        cards[a] = bio.intro(pages[a].d, idx0[c[0]:c[1]])
+
 work = []
 listed = {}
 for o in found:
@@ -619,8 +629,43 @@ for w in work:
     if len(w) > 2:
         structure(w[0], w[2])
 
+for a, b, n in bio.TWIN:
+    if a not in pages or b not in pages:
+        continue
+    use = [P for P in (pages[a], pages[b]) if any(w[0] is P for w in work)] or [P for P in (pages[a], pages[b]) if P.dirty]
+    if not use:
+        continue
+    src = use[0]
+    dst = pages[b] if src.rel == a else pages[a]
+    s, t = bio.cells(src.d), bio.cells(dst.d)
+    if [k for k, _, _ in s] != [k for k, _, _ in t] or len(use) > 1 and bio.texts(src.d) != bio.texts(dst.d):
+        look.append((n, f'{a} 和 {b} 改得不一樣，兩篇要一字不差，請先看過', ''))
+        continue
+    done = []
+    for (k, x, p), (_, y, q) in zip(s, t):
+        new = ''.join(x)
+        if ''.join(y) != new:
+            for u, o, w, v in bio.retext(y, new):
+                note(dst, None, o, w, '生平', '', u, v, src.rel)
+                done.append((dst.name, '一起改好', show(u, o, w, v)))
+            dst.dirty = True
+        if k == '標題':
+            for h, P in ((p, src), (q, dst)):
+                if h.get('l', new) != new:
+                    h['l'], P.dirty = new, True
+    if done:
+        c = next((c for c in changed if c[0] == src.name), None)
+        if not c:
+            c = (src.name, '生平', ['先前已經改好，另一篇補上'], [])
+            changed.append(c)
+        c[3].extend(done)
+
 touched = [P for P in live if P.dirty]
-idx = (site / 'index.html').read_text(encoding='utf-8')
+idx = idx0
+for a, k in cards.items():
+    c = bio.card(idx, a)
+    if k:
+        idx = idx[:c[0]] + ''.join([s for q, s in bio.texts(pages[a].d) if q == '段落'][:k]) + idx[c[1]:]
 cat = json.loads(CAT.search(idx).group(2))
 
 

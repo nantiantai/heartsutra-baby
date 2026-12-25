@@ -88,9 +88,26 @@ for f in files:
                 p = site / k[1:] / f'{v:02d}.html'
                 if not p.exists():
                     bad.append(f'{f.name}「{t["t"]}」連到的 {k[1:]}/{v:02d}.html 不存在')
+f = site / 'assets/book.js'
+s = f.read_text(encoding='utf-8')
+P = [tuple(x) for x in json.loads(re.search(r'PGT = (\[\[.*?\]\])[,;]', s).group(1))]
+C = json.JSONDecoder().raw_decode(s, s.index('TOC = ') + 6)[0]
+key = lambda r: (r[2], r[3], -r[7] * 1e6 if len(r) > 7 else 0)
+leaf = [r for k, r in enumerate(C) if r[1] == 2 or k + 1 == len(C) or C[k + 1][1] == 1]
+for r in C:
+    p = max((k + 1 for k, x in enumerate(P) if (x[0], x[1], 1e9 if x[2] < 0 else x[2]) <= (r[2], r[3], 1e9 if len(r) > 7 else 0)), default=0)
+    if r[5] != p:
+        bad.append(f'目錄「{r[0]}」寫第{r[5]}頁，照位置是第{p}頁')
+if [key(r) for r in C] != sorted(key(r) for r in C):
+    bad.append('目錄的順序跟課文不一樣')
+if leaf[0][5] or leaf[-1][6] != len(P) or any(b[5] - a[6] not in (0, 1) or a[6] < a[5] for a, b in zip(leaf, leaf[1:])):
+    bad.append('目錄的頁碼中間有缺頁')
+names = {r[0] for r in C}
 for x, t in tp.items():
+    if t['t'] in names:
+        continue
     body = NW.sub('', text.get(x, ''))
-    if any(NW.sub('', p) not in body for p in re.split('[、，；：？。]', t['t'])):
+    if any(NW.sub('', p) not in body for p in re.split('[、，；：？。與]', t['t'])):
         bad.append(f'標題「{t["t"]}」裡的字，那一段課文裡已經沒有了（書上第{t["p"]}頁）')
 Z = {}
 for c, n, s in out:
