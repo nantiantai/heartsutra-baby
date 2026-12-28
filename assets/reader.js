@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='492',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='493',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -2110,7 +2110,27 @@ const wake = on => {
   } catch (e) {}
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && playing() && !AUD.on()) wake(true); });
+const PLTAB = Math.random().toString(36).slice(2) + Date.now().toString(36);
+let said = 0, otherAt = 0;
+function sayPlay(on) {
+  if (!on) { said = 0; return; }
+  if (said) return;
+  said = Date.now();
+  try { localStorage.setItem('xj-now', PLTAB + ' ' + said); } catch (e) {}
+}
+addEventListener('storage', e => {
+  if (e.key !== 'xj-now' || !e.newValue) return;
+  const a = e.newValue.split(' ');
+  if (a[0] === PLTAB || (said && +a[1] < said)) return;
+  otherAt = Date.now();
+  if (!ready || !player) return;
+  let st = -1; try { st = player.getPlayerState(); } catch (x) {}
+  if (st !== 1 && st !== 3 && otherAt - starting > 2500) return;
+  try { player.pauseVideo(); } catch (x) {}
+  starting = 0; said = 0;
+});
 function onState(e) {
+  if (e.data === 1) sayPlay(1); else if (e.data === 0 || e.data === 2) sayPlay(0);
   document.body.classList.toggle('xj-pl', e.data === 1);
   const pl = e.data === 1; document.body.classList.toggle('pl', pl); window.__xjPlaying = pl; wake(pl && !AUD.on()); syncRateBtn();
   if (e.data === 1) {
@@ -2138,9 +2158,10 @@ function goNext(nv) {
   if (navigator.onLine === false && !dl) { toast(`<span>這一卷播完了。下一卷沒有下載到這台裝置，連上網路才能接著播。</span><a class="rt-x rt-go" href="${esc(nv.href)}">下一卷 ›</a>`, 600000); return; }
   try { sessionStorage.setItem('xj-cont', JSON.stringify({ p: nv.p, at: Date.now(), sl: sleepAt, go: 1 })); } catch (e) {}
   toast(`<span>接著播下一卷：${esc(nv.name)}</span>`, 5000);
+  const t0 = Date.now();
   if (document.hidden) location.href = nv.href; else setTimeout(() => {
     let s = 0; try { s = player.getPlayerState(); } catch (e) {}
-    if (s !== 0) { try { sessionStorage.removeItem('xj-cont'); } catch (e) {} hideToast(); return; }
+    if (s !== 0 || otherAt > t0) { try { sessionStorage.removeItem('xj-cont'); } catch (e) {} hideToast(); return; }
     location.href = nv.href;
   }, 1200);
 }
@@ -2308,7 +2329,7 @@ const AUD = (() => {
     return true;
   };
   let bf = 0;
-  addEventListener('pagehide', () => { bf = linked && !fg ? aT() : 0; wantPlay = false; });
+  addEventListener('pagehide', () => { bf = linked && !fg ? aT() : 0; wantPlay = false; sayPlay(0); });
   addEventListener('pageshow', e => {
     if (!e.persisted) return;
     starting = 0; hold = null;
