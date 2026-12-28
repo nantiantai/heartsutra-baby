@@ -72,7 +72,7 @@ const jk = (x, b) => {
   const t = D.tp[x], row = (n, h) => `<section class="yr"><h4>${n}</h4>${h}</section>`, no = s => `<p class="no">${s}</p>`, NO = '沒有單獨講這一段', YET = '講到這一段的卷還沒上線';
   sheet(t.t, `書上第 ${t.p} 頁`, '', [
     row('心經38卷', t.a38.length ? tiles('a38', t.a38) : no(NO)),
-    row('心經46卷', t.a46.length || t.b46.length ? (t.a46.length ? tiles('a46', t.a46) : '') + (t.b46.length ? tiles('b46', t.b46, '承上啟下') : '') : no(NO)),
+    row('心經46卷', t.a46.length || t.b46.length ? (t.a46.length ? tiles('a46', t.a46) : '') + (t.b46.length ? tiles('b46', t.b46, '承上起下') : '') : no(NO)),
     row('心經70問答', t.a70.length ? tiles('a70', t.a70) : no(t.n70 ? '從「觀自在菩薩」開始講' : NO)),
     row('心經71卷', t.a71.length ? tiles('a71', t.a71) : no(t.n71 ? YET : NO)),
     row('心經77卷', t.a77.length ? tiles('a77', t.a77) : no(t.n77 ? YET : NO))
