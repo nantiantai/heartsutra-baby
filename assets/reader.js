@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='490',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='491',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -663,6 +663,7 @@ if (D.audioDur > 0) seek.max = Math.round(D.audioDur * 10) / 10;
     new MutationObserver(() => { const c = document.body.classList.contains('calmode'); if (c !== cal) { cal = c; arrange(); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] }); }
   window.__arrangeTl = arrange;
 }
+function seekBy(t) { jumpTo = hold = parked = null; lastUser = 0; player.seekTo(Math.max(0, t), true); if (!playing()) markStop(true); }
 const paint = () => { const m = +seek.max || 1; seek.style.setProperty('--p', (100 * seek.value / m) + '%'); };
 function updSeek(t) { if (dur > 0 && +seek.max !== Math.round(dur * 10) / 10) seek.max = Math.round(dur * 10) / 10; if (!seeking) { seek.value = t; paint(); } }
 seek.addEventListener('input', () => {
@@ -672,9 +673,10 @@ seek.addEventListener('input', () => {
   tip.textContent = `${fmt(v)}　${tx.length > 28 ? tx.slice(0, 28) + '…' : tx}`; tip.hidden = false;
 });
 seek.addEventListener('change', () => {
-  if (ready) { player.seekTo(+seek.value, true); lastUser = 0; parked = null; if (!playing()) markStop(true); }
+  if (ready) seekBy(+seek.value);
   seeking = false; tipT = setTimeout(() => { tip.hidden = true; }, 1500);
 });
+['pointercancel', 'touchcancel'].forEach(ev => seek.addEventListener(ev, () => setTimeout(() => { if (seeking) { seeking = false; tip.hidden = true; } }, 50)));
 {
   const vb = $('vhb'), root = document.documentElement;
   const setVid = () => { root.style.setProperty('--vidh', vidH() + 'px'); root.style.setProperty('--stick', stick() + 'px'); };
@@ -787,10 +789,11 @@ setInterval(() => {
   const d = player.getDuration && player.getDuration();
   if (d && d > 0 && Math.abs(d - (dur || 0)) > 1) { dur = d; compute(); }
   if (jumpTo) {
-    if (!(dur > 0)) return;
-    const target = jumpTo.s != null ? S[jumpTo.s] : jumpTo.t;
-    if (jumpTo.s != null) { hold = { i: jumpTo.s, t: target }; parked = jumpTo.s; }
-    jumpTo = null; lastUser = 0; player.seekTo(Math.max(0, target - PRE), true);
+    const early = !(dur > 0); if (early && !AUD.aimOK()) return;
+    const j = jumpTo, target = j.s != null ? S[j.s] : j.t, to = Math.max(0, target - PRE);
+    if (j.s != null) { hold = { i: j.s, t: target }; parked = playing() ? null : j.s; }
+    jumpTo = null; lastUser = 0; if (early) AUD.aim(to); else player.seekTo(to, true);
+    if (j.s == null) { const i = idxAt(to); setCur(i); follow(segs[head[i] ?? i], true); }
     return;
   }
   const t = lkR ? lkR.t0 : nowT();
@@ -803,7 +806,8 @@ setInterval(() => {
     const h = head[idxAt(t)] ?? idxAt(t), tx = flat(group(h).map(k => segs[k].textContent).join(''));
     store.set('xj-last', JSON.stringify({ p: PAGE, n: `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`, t: Math.floor(t), s: tx.slice(0, 40), at: Date.now() }));
   }
-  $('backb').hidden = !(!lkR && playing() && cur >= 0 && fm() !== 'off' && !inView(segs[cur]));
+  const bb = $('backb'); bb.hidden = !(!lkR && playing() && cur >= 0 && fm() !== 'off' && !inView(segs[cur]));
+  if (!bb.hidden) { const f = book && book.active() && document.querySelector('.bk-ft'), q = f && f.getBoundingClientRect(), v = q && q.height && q.top > 0 && q.top < innerHeight ? Math.round(innerHeight - q.top + 10) + 'px' : ''; if (bb.style.bottom !== v) bb.style.bottom = v; }
 }, 250);
 $('backb').onclick = () => { lastUser = 0; if (cur >= 0) follow(segs[cur], true); };
 
@@ -821,7 +825,7 @@ function tap(el) {
   playFrom(i);
 }
 function playFrom(i) {
-  if (!ready) return false; lkEnd();
+  if (!ready) return false; lkEnd(); jumpTo = null;
   i = head[i] ?? i; while (i < N - 1 && isX(i)) i++;
   let t = S[i]; for (let j = i; !isFinite(t) && j > 0;) t = S[--j]; if (!isFinite(t)) t = 0;
   parked = null; lastUser = 0; hold = { i, t }; player.seekTo(Math.max(0, t - PRE), true); player.playVideo(); setCur(i);
@@ -1417,12 +1421,12 @@ $('back5').onclick = () => { if (ready) player.seekTo(Math.max(0, nowT() - 5), t
     const t = e.target, tag = t && t.tagName;
     if (tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable) || (tag === 'INPUT' && t.type !== 'range' && !(e.key === ' ' && playing()))) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault(); lastUser = 0;
-      player.seekTo(Math.max(0, nowT() + (e.key === 'ArrowRight' ? STEP : -STEP)), true);
+      e.preventDefault(); const t0 = jumpTo ? jumpTo.s != null ? S[jumpTo.s] : jumpTo.t : parked != null && nowT() < 3 ? S[parked] || 0 : nowT();
+      seekBy(t0 + (e.key === 'ArrowRight' ? STEP : -STEP));
     } else if (e.key === ' ' && playing()) {
-      e.preventDefault(); spaceEat = true; player.pauseVideo();
-    } else if (e.key === ' ' && (tag === 'BODY' || tag === 'HTML' || tag === 'IFRAME')) {
-      e.preventDefault(); player.playVideo();
+      e.preventDefault(); spaceEat = true; $('ppb').click();
+    } else if (e.key === ' ' && (tag === 'BODY' || tag === 'HTML' || tag === 'IFRAME' || t === seek)) {
+      e.preventDefault(); $('ppb').click();
     }
   });
   let spaceEat = false;
@@ -1623,7 +1627,7 @@ $('fsp').onclick = () => { fs = FS.find(x => x > fs) ?? FS[FS.length - 1]; apply
 }
 applyFs(); compute();
 let PAGE = location.pathname.split('/').slice(-2).join('/');
-let lastSaved = 0, jumpTo = null;
+let lastSaved = 0, jumpTo = null, parked = null;
 let hitI = -1, hitQs = null, hitT0 = 0, hitStop = false, hitAt = null;
 ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, e => { if (hitI >= 0 && e.isTrusted && Date.now() - hitT0 > 300) hitStop = true; }, { capture: true, passive: true }));
 function hitFind(h, qs) {
@@ -1713,7 +1717,7 @@ function shNote(i, n, c) {
         let qs = null, sn = '', sc = '', sk = ''; try { const P = new URLSearchParams(m[3].slice(1)), q = P.get('q'); if (q) qs = q.split(',').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }).filter(Boolean); sn = shClean(P.get('n')); sc = P.get('c') || ''; sk = (P.get('k') || '').toUpperCase(); } catch (e) {}
         if (sn) try { shNote(i, sn, sc); } catch (e) {}
         else if (shOk(sk) && window.fetch) fetch(SHA + '/n?k=' + sk).then(r => r.ok ? r.json() : null).then(o => { const t = o && typeof o.n === 'string' ? shClean(o.n) : ''; if (t) shNote(i, t, typeof o.nc === 'string' ? o.nc : ''); }).catch(() => {});
-        jumpTo = { s: i }; hitI = i; hitQs = qs; hitT0 = Date.now(); lastUser = hitT0;
+        jumpTo = { s: i }; parked = i; hitI = i; hitQs = qs; hitT0 = Date.now(); lastUser = hitT0;
         const R = document.documentElement; R.classList.add('xj-land');
         let shown = false;
         const reveal = () => { if (shown) return; shown = true; landHit(); R.classList.remove('xj-land'); R.classList.add('xj-in'); setTimeout(() => R.classList.remove('xj-in'), 400); };
@@ -1791,9 +1795,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape') hideToast(); });
 
 const POSK = 'xj-pos';
 const jobj = k => { try { const v = JSON.parse(store.get(k) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } };
-let parked = null, stopAt = null;
+let stopAt = null;
 function markStop(u) { const t = nowT(); stopAt = u || t > 0 ? { i: book && book.active() ? book.startIdx() : -1, u } : stopAt && stopAt.u ? stopAt : null; window.xjStop = t > 1; }
 function canGoOn() {
+  if (jumpTo && jumpTo.t != null) return true;
   if (parked != null || !ready || !player || !player.getPlayerState || player.getPlayerState() === 0) return false;
   if (stopAt && stopAt.i >= 0 && segs[stopAt.i] && (book.inView(segs[stopAt.i]) || book.startIdx() === stopAt.i)) return true;
   if (AUD.fgVol() || !(nowT() > 0)) return false;
@@ -1965,7 +1970,7 @@ const nextOfP = p => { if (!serList) return null; const k = serList.vols.findInd
 
 let rate = +(store.get('xj-rate') || 1); if (!(rate > 0)) rate = 1;
 rate = [0.75, 1, 1.25, 1.5].reduce((a, x) => Math.abs(x - rate) < Math.abs(a - rate) ? x : a, 1);
-let sleepAt = 0, sleepEnd = false, sleepMin = 0, slD = null;
+let sleepAt = 0, sleepEnd = false, sleepMin = 0, slD = null, starting = 0;
 if (CONT && CONT.sl > Date.now()) sleepAt = CONT.sl;
 else if (CONT && CONT.sl > 0) { CONT.go = 0; CONT.end = 1; }
 const applyRate = () => { if (ready && player.setPlaybackRate) try { player.setPlaybackRate(rate); } catch (e) {} };
@@ -1982,7 +1987,6 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
   ($('thb') || $('calb')).after(b);
   const MOON = '<svg class="rt-m" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
   const PLAY = '<svg class="rt-p" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4a.9.9 0 0 0 1.4.75l10.3-6.7a.9.9 0 0 0 0-1.5L9.4 4.55A.9.9 0 0 0 8 5.3z"/></svg>';
-  let starting = 0;
   const going = () => { try { const st = ready && player.getPlayerState(); return st === 1 || st === 3; } catch (e) { return false; } };
   const BKSP = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M17 9.5l-5 5M12 9.5l5 5"/></svg>';
   const PAUSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1"/><rect x="13.8" y="5" width="4.2" height="14" rx="1"/></svg>';
@@ -2091,6 +2095,7 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
   addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); b.focus(); } });
   setInterval(() => {
+    if (ready && Date.now() - starting > 2600) { const g = going(); if (g !== pp.classList.contains('on')) { if (g) show(); else if (player.getPlayerState() === 2) onState({ data: 2 }); } }
     if (!sleepAt || Date.now() < sleepAt) return;
     sleepAt = 0; sleepMin = 0; show();
     if (going()) { player.pauseVideo(); toast('<span>定時到了，已暫停播放</span>', 60000); }
@@ -2133,7 +2138,11 @@ function goNext(nv) {
   if (navigator.onLine === false && !dl) { toast(`<span>這一卷播完了。下一卷沒有下載到這台裝置，連上網路才能接著播。</span><a class="rt-x rt-go" href="${esc(nv.href)}">下一卷 ›</a>`, 600000); return; }
   try { sessionStorage.setItem('xj-cont', JSON.stringify({ p: nv.p, at: Date.now(), sl: sleepAt, go: 1 })); } catch (e) {}
   toast(`<span>接著播下一卷：${esc(nv.name)}</span>`, 5000);
-  if (document.hidden) location.href = nv.href; else setTimeout(() => { location.href = nv.href; }, 1200);
+  if (document.hidden) location.href = nv.href; else setTimeout(() => {
+    let s = 0; try { s = player.getPlayerState(); } catch (e) {}
+    if (s !== 0) { try { sessionStorage.removeItem('xj-cont'); } catch (e) {} hideToast(); return; }
+    location.href = nv.href;
+  }, 1200);
 }
 if (CONT) {
   let tries = 0;
@@ -2184,7 +2193,7 @@ const AUD = (() => {
     : ser === '心經77卷' && vol >= 1 && vol <= 77 ? '心經77_' + String(vol).padStart(2, '0') + '.mp3'
     : ser === '金剛經8卷' && vol >= 1 && vol <= 8 ? '金剛經8_' + String(vol).padStart(2, '0') + '.mp3' : '';
   const name = !D.video ? '' : nameFor(D.series, D.vol, PAGE);
-  const A = { avail: !!name, on: () => false, set: () => {}, ad: null, yt: () => {}, ytReady: () => {}, dlHTML: () => '', dl: () => {}, offt: false, fgVol: () => null, fgNext: () => false, seekA: () => {}, dlOn: () => false, redo: () => {} };
+  const A = { avail: !!name, on: () => false, set: () => {}, ad: null, yt: () => {}, ytReady: () => {}, dlHTML: () => '', dl: () => {}, offt: false, fgVol: () => null, fgNext: () => false, seekA: () => {}, dlOn: () => false, redo: () => {}, aimOK: () => false, aim: () => {} };
   if (!name) return A;
   const urlFor = nm => 'https://heartsutra-baby-audio.nantiantai.workers.dev/' + encodeURIComponent(nm);
   const URLA = urlFor(name);
@@ -2220,39 +2229,45 @@ const AUD = (() => {
   };
   const off = () => { if (D.series !== '心經70問答') return 0; const d = vDur(); return (D.audioDur && d > 0 && d - D.audioDur > 3 && d - D.audioDur < 900) ? d - D.audioDur : 0; };
   const metaOK = () => au.readyState >= 1 && isFinite(au.duration);
-  function ytLoad() { if (OFFT || window.YT || document.querySelector('script[data-yt]')) return; const s2 = document.createElement('script'); s2.src = 'https://www.youtube.com/iframe_api'; s2.dataset.yt = '1'; document.head.appendChild(s2); }
+  function ytLoad() { if (OFFT || window.YT || document.querySelector('script[data-yt]')) return; const s2 = document.createElement('script'); s2.onerror = () => s2.remove(); s2.src = 'https://www.youtube.com/iframe_api'; s2.dataset.yt = '1'; document.head.appendChild(s2); }
   A.ytLoad = ytLoad;
   if (on && D.series === '心經70問答' && !(+store.get(VDK) > 0) && window.fetch) fetch(new URL('../assets/vdur.json', location.href).href).then(r => r.json()).then(j => { if (j && j[D.video] > 0 && !(+store.get(VDK) > 0)) store.set(VDK, String(j[D.video])); }).catch(() => {});
-  const doSeek = t => { const a = Math.max(0, t - off()); if (metaOK()) { try { au.currentTime = Math.min(a, au.duration - 0.2); pend = null; return; } catch (e) {} } pend = t; };
+  let aimA = null, aimN = 0;
+  const aimTo = () => Math.max(0, Math.min(aimA, au.duration - 0.2));
+  const setA = a => { aimA = a; aimN = 0; au.currentTime = aimTo(); };
+  const aimFix = () => { if (aimA == null || au.seeking || !metaOK()) return; const g = aimTo(), no = Math.abs(au.currentTime - g) > 3; if (no && aimN < 5) { aimN++; try { au.currentTime = g; } catch (e) {} } else if (no || (!au.paused && (aimA - g < 3 || au.duration > D.audioDur - 30))) aimA = null; };
+  const doSeek = t => { const a = Math.max(0, t - off()); if (metaOK()) { try { setA(a); pend = null; return; } catch (e) {} } aimA = null; pend = t; };
   const aT = () => pend != null ? pend : pendA != null ? pendA + off() : au.currentTime + off();
-  let bad = false, waitAt = 0;
+  A.aimOK = () => player === ad && !metaOK() && Date.now() - t0 > (!on ? 8000 : D.series === '心經70問答' ? 5000 : 900);
+  A.aim = t => doSeek(t);
+  let bad = false, waitAt = 0, ytOwe = false, ytStop = 0;
   A.redo = () => { bad = true; };
   const reErr = () => { bad = false; const t = fg ? au.currentTime : aT(); try { au.load(); } catch (e) {} pend = null; pendA = null; if (fg) pendA = t; else doSeek(t); };
   const V = f => { if (linked && !on && !fg && ytP && ytReady) try { ytCmd = Date.now(); f(ytP); } catch (e) {} };
-  const vidPlay = () => { if (document.hidden || au.paused) return; V(p => { p.mute(); const t = aT(); if (Math.abs((p.getCurrentTime() || 0) - t) > 0.6) p.seekTo(t, true); try { p.setPlaybackRate(au.playbackRate || 1); } catch (e) {} p.playVideo(); samp = null; }); };
-  const vidPause = () => V(p => { const st = p.getPlayerState(); if (st === 1 || st === 3) p.pauseVideo(); });
-  const vidSeek = t => V(p => { p.seekTo(t, true); samp = null; });
+  const vidPlay = () => { if (document.hidden || au.paused) return; V(p => { p.mute(); const t = aT(); if (Math.abs((p.getCurrentTime() || 0) - t) > 0.6) p.seekTo(t, true); try { p.setPlaybackRate(au.playbackRate || 1); } catch (e) {} p.playVideo(); ytOwe = true; samp = null; }); };
+  const vidPause = () => { ytStop = Date.now(); V(p => { const st = p.getPlayerState(); if (st === 1 || st === 3 || ytOwe) p.pauseVideo(); }); };
+  const vidSeek = t => V(p => { const st = p.getPlayerState(); if (au.paused && st !== 1 && st !== 2) return; p.seekTo(t, true); samp = null; });
   const ytRates = () => { try { const a = ytReady && ytP.getAvailablePlaybackRates(); if (a && a.length) return a; } catch (e) {} return null; };
   const ad = {
     getPlayerState: () => au.ended ? 0 : !au.paused ? (waiting ? 3 : 1) : 2,
-    getCurrentTime: () => fg ? fgT : aT(),
-    seekTo: t => { if (fg) leaveFg(); load(); t = +t || 0; pendA = null; doSeek(t); vidSeek(t); },
+    getCurrentTime: () => { if (fg) return fgT; aimFix(); return aT(); },
+    seekTo: t => { const go = fg && !au.paused; if (fg) leaveFg(); load(); t = +t || 0; pendA = null; doSeek(t); vidSeek(t); if (go) ad.playVideo(); },
     playVideo: () => {
-      load(); au.preload = 'auto'; wantPlay = true;
+      load(); au.preload = 'auto'; wantPlay = true; if (!on) ytLoad();
       if (au.error || bad) reErr();
       const p = au.play();
       if (p && p.then) p.then(() => { unlocked = true; }, () => { wantPlay = false; ev(2); });
       else { unlocked = true; }
     },
-    pauseVideo: () => { if (waiting && Date.now() - waitAt > 8000) bad = true; wantPlay = false; au.pause(); vidPause(); },
+    pauseVideo: () => { starting = 0; if (waiting && Date.now() - waitAt > 8000) bad = true; wantPlay = false; au.pause(); vidPause(); },
     setPlaybackRate: r => { au.playbackRate = r; au.defaultPlaybackRate = r; V(p => p.setPlaybackRate(r)); },
     getAvailablePlaybackRates: () => (!on && linked && ytRates()) || [0.75, 1, 1.25, 1.5],
-    getDuration: () => { const d = vDur(); if (d > 0) return d; if ((Date.now() - t0 < 6000 && !(on && !ytP && D.series !== '心經70問答')) || !metaOK()) return NaN; return au.duration; }
+    getDuration: () => { if (fg) return NaN; const d = vDur(); if (d > 0) return d; if ((Date.now() - t0 < 6000 && !(on && !ytP && D.series !== '心經70問答')) || !metaOK()) return NaN; return au.duration; }
   };
   A.ad = ad;
   const ev = s => { if (player === ad) onState({ data: s }); };
-  au.addEventListener('loadedmetadata', () => { if (endT && !fg) { endT = false; try { au.currentTime = au.duration - 6; } catch (e) {} return; } if (pendA != null) { try { au.currentTime = Math.min(pendA, au.duration - 0.2); } catch (e) {} pendA = null; } else if (pend != null) doSeek(pend); });
-  au.addEventListener('playing', () => { lg('au playing'); waiting = false; bad = false; if (!document.hidden) sysTry = 0; ev(1); ms(); vidPlay(); prep(); if (window.XJPL) window.XJPL(fg ? nameFor(fg.series, fg.n, fg.p) : name, au.src.startsWith('blob:')); });
+  au.addEventListener('loadedmetadata', () => { if (endT && !fg) { endT = false; try { au.currentTime = au.duration - 6; } catch (e) {} return; } if (pendA != null) { try { setA(pendA); } catch (e) {} pendA = null; } else if (pend != null) doSeek(pend); });
+  au.addEventListener('playing', () => { if (!linked) { wantPlay = false; au.pause(); return; } if (!fg) aimFix(); lg('au playing'); waiting = false; bad = false; if (!document.hidden) sysTry = 0; ev(1); ms(); vidPlay(); prep(); if (window.XJPL) window.XJPL(fg ? nameFor(fg.series, fg.n, fg.p) : name, au.src.startsWith('blob:')); });
   au.addEventListener('waiting', () => { if (!waiting) waitAt = Date.now(); waiting = true; ev(3); vidPause(); });
   const pausedNow = () => { if (!au.ended) ev(2); ms(); vidPause(); };
   au.addEventListener('pause', () => {
@@ -2283,7 +2298,7 @@ const AUD = (() => {
     if (!nxt.dl && navigator.onLine === false) return false;
     const n = nxt; nxt = null;
     if (!fg) fgT = aT();
-    fg = n.nv; pend = null; pendA = null;
+    fg = n.nv; pend = null; pendA = null; aimA = null;
     lg('fg next ' + fg.p);
     au.src = n.src; try { au.load(); } catch (e) {}
     wantPlay = true;
@@ -2292,8 +2307,17 @@ const AUD = (() => {
     msSet = false; ms(); fgBar();
     return true;
   };
+  let bf = 0;
+  addEventListener('pagehide', () => { bf = linked && !fg ? aT() : 0; wantPlay = false; });
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    starting = 0; hold = null;
+    const back = () => { if (bf > 3 && linked && !fg && au.paused && aT() < 1) doSeek(bf); };
+    back(); setTimeout(back, 400); setTimeout(() => { bf = 0; }, 1500);
+    if (player === ad && au.paused) { ev(2); vidPause(); }
+  });
   A.fgVol = () => fg;
-  A.seekA = t => { load(); t = Math.max(0, +t || 0); pend = null; if (metaOK()) { try { au.currentTime = Math.min(t, au.duration - 0.2); } catch (e) {} pendA = null; } else pendA = t; };
+  A.seekA = t => { load(); t = Math.max(0, +t || 0); pend = null; if (metaOK()) { try { setA(t); } catch (e) {} pendA = null; } else pendA = t; };
   const fgEl = document.createElement('div'); fgEl.className = 'rtoast fg-bar'; fgEl.hidden = true; fgEl.setAttribute('role', 'status');
   document.body.appendChild(fgEl);
   function fgBar() {
@@ -2302,7 +2326,7 @@ const AUD = (() => {
     fgEl.innerHTML = `<span>現在播的是：${esc(fg.name)}</span><a class="rt-x rt-go" href="${esc(fg.href)}">看這卷逐字幕 ›</a>`;
     fgEl.querySelector('a').onclick = () => { try { sessionStorage.setItem('xj-cont', JSON.stringify({ p: fg.p, at: Date.now(), sl: sleepAt, t: au.currentTime || 0, go: au.paused ? 0 : 1 })); } catch (e) {} };
   }
-  function leaveFg() { fg = null; nxt = null; au.src = dlURL || URLA; try { au.load(); } catch (e) {} msSet = false; fgBar(); }
+  function leaveFg() { fg = null; nxt = null; aimA = null; au.src = dlURL || URLA; try { au.load(); } catch (e) {} msSet = false; fgBar(); }
   au.addEventListener('seeked', () => { ms(); if (!au.paused) V(p => { if (Math.abs((p.getCurrentTime() || 0) - aT()) > 0.6) { p.seekTo(aT(), true); samp = null; } }); });
   au.addEventListener('ratechange', () => { if (player === ad) onRate({ data: au.playbackRate }); });
   au.addEventListener('error', () => {
@@ -2320,7 +2344,7 @@ const AUD = (() => {
       return;
     }
     if (!dlURL && isOff()) { wantPlay = false; ev(2); toast('<span>現在沒有網路。這一卷還沒有下載到這台裝置，要連上網路才能播。</span>', 8000); return; }
-    if (!on && linked) unlink();
+    if (!on && linked && ytReady) unlink();
     else if (player === ad) { wantPlay = false; try { au.pause(); } catch (e) {} ev(2); toast('<span>音檔載入不成功，請檢查網路後再按 ▶。網路正常還是不行，可以按「收聽」改選「看影片」，用影片的聲音聽。</span>', 12000); }
   });
   function unlink() {
@@ -2334,12 +2358,15 @@ const AUD = (() => {
   }
   A.yt = s => {
     lg('yt state ' + s);
+    if (linked && on && ytReady && s === 1) { ytOwe = false; try { ytP.pauseVideo(); } catch (e) {} }
     if (!linked || on || !ytReady) return;
     const self = Date.now() - ytCmd < 1500, vis = !document.hidden && Date.now() - visAt > 2500;
     if (s === 1) {
       try { ytP.mute(); } catch (e) {}
       if (A.covOn && A.covOn()) { clearTimeout(A.cvF); A.cvF = setTimeout(() => A.cover(false), 3000); }
-      if (au.paused && !self && vis) { try { doSeek(ytP.getCurrentTime()); } catch (e) {} ad.playVideo(); }
+      const owe = ytOwe; ytOwe = false;
+      if (au.paused && (owe || Date.now() - ytStop < 5000)) { V(p => p.pauseVideo()); return; }
+      if (au.paused && !self && vis) ad.playVideo();
     } else if (s === 2 && !self && vis && !au.paused) {
       setTimeout(() => {
         if (nearVis()) { lg('yt pause ignored (bg)'); return; }
@@ -2352,7 +2379,7 @@ const AUD = (() => {
     if (A.offUI) A.offUI();
     if (!linked) { player = ytP; ready = true; try { ytP.unMute(); } catch (e) {} applyRate(); return; }
     try { if (!on) ytP.mute(); } catch (e) {}
-    if (!on) { if (!au.paused) vidPlay(); else if (loaded || pend != null) V(p => p.seekTo(aT(), true)); }
+    if (!on) { if (!au.paused) vidPlay(); else if (loaded || pend != null) vidSeek(aT()); }
     syncRateBtn();
   };
   document.addEventListener('visibilitychange', () => { visAt = Date.now(); lg('visibility ' + document.visibilityState); if (!document.hidden && linked && !on && !fg && !au.paused && A.cover) A.cover(true); if (!document.hidden) fgBar(); if (!document.hidden) setTimeout(() => { if (!au.paused && !waiting) vidPlay(); }, 400); });
@@ -2361,17 +2388,16 @@ const AUD = (() => {
     try {
       const st = ytP.getPlayerState(), yt = ytP.getCurrentTime() || 0, now = Date.now();
       if (!ytP.isMuted()) ytP.mute();
-      const prev = samp; samp = { y: yt, at: now };
+      const prev = samp; samp = { y: yt, at: now, ok: Math.abs(yt - aT()) < 2 };
       if (prev && now - ytCmd > 2500) {
         const el = (now - prev.at) / 1000, mv = yt - prev.y;
         if (mv < -1.5 || mv > el * Math.max(au.playbackRate || 1, 1) + 2) {
           lg('yt jump ' + prev.y.toFixed(1) + '→' + yt.toFixed(1));
-          if (Math.abs(yt - aT()) > 1) doSeek(yt);
-          return;
+          if (st === 1 && !au.paused && prev.ok && yt > 3) { doSeek(yt); return; }
         }
       }
       if (au.paused || waiting) {
-        if (st === 1 && now - ytCmd > 1500 && au.paused) { doSeek(yt); ad.playVideo(); }
+        if (st === 1 && now - ytCmd > 1500 && au.paused) { if (now - ytStop < 5000) V(p => p.pauseVideo()); else ad.playVideo(); }
         return;
       }
       if (st !== 1 && st !== 3) { if (now - ytCmd > 2500) vidPlay(); return; }
@@ -2386,13 +2412,14 @@ const AUD = (() => {
     try {
       if (!msSet) {
         msSet = true;
-        MS.metadata = new MediaMetadata({ title: fg ? fg.name : `${D.series} 第${D.vol}卷`, artist: '上開下心法師主講', album: '心經寶寶',
+        MS.metadata = new MediaMetadata({ title: fg ? fg.name : `${D.series} ${D.volName || `第${D.vol}卷`}`, artist: '上開下心法師主講', album: '心經寶寶',
           artwork: [{ src: new URL('../icons/icon-192.png', location.href).href, sizes: '192x192', type: 'image/png' }, { src: new URL('../icons/apple-touch-icon.png', location.href).href, sizes: '180x180', type: 'image/png' }] });
         const h = (a, f) => { try { MS.setActionHandler(a, f); } catch (e) {} };
-        h('play', () => ad.playVideo()); h('pause', () => ad.pauseVideo());
-        h('seekbackward', d => { au.currentTime = Math.max(0, au.currentTime - ((d && d.seekOffset) || 10)); });
-        h('seekforward', d => { au.currentTime = Math.min(au.duration || 1e9, au.currentTime + ((d && d.seekOffset) || 10)); });
-        h('seekto', d => { if (d && isFinite(d.seekTime)) au.currentTime = d.seekTime; });
+        const to = t => { if (!isFinite(t)) return; t = Math.max(0, t); jumpTo = hold = parked = null; if (player === ad) { aimA = null; au.currentTime = Math.min(au.duration || 1e9, t); } else if (ytReady) ytP.seekTo(t + off(), true); }, at = () => player === ad ? au.currentTime : ytReady ? ytP.getCurrentTime() - off() : 0;
+        h('play', () => { if (ready) player.playVideo(); }); h('pause', () => { if (ready) player.pauseVideo(); });
+        h('seekbackward', d => to(at() - ((d && d.seekOffset) || 10)));
+        h('seekforward', d => to(at() + ((d && d.seekOffset) || 10)));
+        h('seekto', d => { if (d) to(d.seekTime); });
       }
       MS.playbackState = au.paused ? 'paused' : 'playing';
       if (MS.setPositionState && metaOK()) MS.setPositionState({ duration: au.duration, playbackRate: au.playbackRate || 1, position: Math.min(au.currentTime, au.duration) });
@@ -2427,13 +2454,13 @@ const AUD = (() => {
     }
     player = ad; ready = true;
     if (v) {
-      if (ytP && ytReady) try { const st = ytP.getPlayerState(); if (st === 1 || st === 3) { ytCmd = Date.now(); ytP.pauseVideo(); } } catch (e) {}
+      if (ytP && ytReady) try { const st = ytP.getPlayerState(); if (st === 1 || st === 3 || ytOwe) { ytCmd = Date.now(); ytP.pauseVideo(); } } catch (e) {}
       wake(false); tapL.hidden = true;
     } else {
       tapL.hidden = false;
       ytLoad();
       const yr = ytRates(); if (yr && !yr.includes(rate)) { rate = yr.reduce((a, x) => Math.abs(x - rate) < Math.abs(a - rate) ? x : a, 1); store.set('xj-rate', rate); applyRate(); }
-      if (!au.paused) { vidPlay(); wake(true); } else V(p => p.seekTo(aT(), true));
+      if (!au.paused) { vidPlay(); wake(true); } else vidSeek(aT());
     }
     if (quiet !== 'init') toast(v ? '<span>已改成只聽聲音：不載入影片，比較省網路流量。換到別卷也一樣，要看影片再選「看影片」。</span>' : '<span>已改回看影片。</span>', v ? 6000 : 2500);
     syncRateBtn();
@@ -2672,8 +2699,8 @@ window.onYouTubeIframeAPIReady = () => {
   };
   const align = () => { const dy = bk.getBoundingClientRect().top - stick() - 8; if (Math.abs(dy) > 2) window.scrollTo(0, Math.max(0, scrollY + dy)); };
   const dropPool = () => { clearTimeout(poolT); if (pool) { if (pool.A) pool.A.remove(); pool.leaf.remove(); } pool = null; };
-  let vhW = 0, vhM = 0;
-  const VH = () => { const h = innerHeight; if (innerWidth !== vhW || !vhM) { vhW = innerWidth; vhM = h; } else if (h < vhM && vhM - h < vhM * .2) vhM = h; return vhM; };
+  let vhW = 0, vhM = 0, vhA = 0;
+  const VH = () => { const h = innerHeight; if (innerWidth !== vhW || !vhM) { if (vhM) { vhA = Date.now(); [300, 900, 1800].forEach(t => setTimeout(sched, t)); } vhW = innerWidth; vhM = h; } else if (Date.now() - vhA < 2500 || h > vhM * 1.25 || (h < vhM && vhM - h < vhM * .2)) vhM = h; return vhM; };
   let EL = [], A = 0, Z = -1, refT = null, nxT = null, ldA = 0, ldZ = 0, tkT = 0, pgB = 0, metricsF = 20, lhF = 40, bst = [], pvT = null, hst = null; const sp = document.createElement('div'); sp.className = 'bk-sp'; sp.setAttribute('aria-hidden', 'true'); const cv = document.createElement('div'); cv.className = 'bk-cv';
   const has = e => e.getClientRects().length > 0, cN = x => Math.max(0, Math.floor((x + 2) / (pw + G)));
   const KW = 'h3,.hk,.jl,.sg0', kw = e => e.matches(KW) || e.matches('.enote') && !!e.nextElementSibling && e.nextElementSibling.matches('.tw');
@@ -2795,7 +2822,7 @@ window.onYouTubeIframeAPIReady = () => {
     per = pp === 2 && !isVt() && inner >= 2 * 16 * fs + G ? 2 : 1; show();
     pw = per === 2 ? Math.floor((inner - G) / 2) : Math.floor(inner);
     IW = per * pw + (per - 1) * G; step = IW + G;
-    const ftH = ft.offsetHeight || 48, room = VH() - stick() - 8 - ftH - 10;
+    const vh = VH(), stk = stick(), ftH = ft.offsetHeight || 48, room = vh - stk - 8 - ftH - 10;
     const avail = room - 2 * P;
     let n = Math.max(3, Math.floor(avail / lh)), k = (avail - 1) / (n * lh);
     if (avail >= 4 * lh) { const k2 = (avail - 1) / ((n + 1) * lh); if (k2 >= 0.95) { n++; k = k2; } }
@@ -2809,14 +2836,14 @@ window.onYouTubeIframeAPIReady = () => {
     if (D.book) { ttFit(body, H, pw); kxF(EL, H, pw); }
     bk.classList.toggle('noind', pw < 20 * fs);
     bk.classList.toggle('two', per === 2);
-    if (D.book) { num.style.minWidth = ''; num.innerHTML = '第888頁<span class="bk-pt">/198</span>'; num.style.minWidth = num.offsetWidth + 'px'; sig = [bk.clientWidth, stick(), VH(), fs, lh, ff, pp].join('|'); dropPool(); return; }
+    if (D.book) { num.style.minWidth = ''; num.innerHTML = '第888頁<span class="bk-pt">/198</span>'; num.style.minWidth = num.offsetWidth + 'px'; sig = [bk.clientWidth, stk, vh, fs, lh, ff, pp].join('|'); dropPool(); return; }
     const b0 = body.getBoundingClientRect(), last = segs.length ? segs[segs.length - 1] : body.lastElementChild;
     let ext = body.scrollWidth;
     if (last) { const rs = last.getClientRects(); if (rs.length) ext = Math.max(ext, xR(rs[rs.length - 1], b0)); }
     cols = Math.max(1, Math.round((ext + G) / (pw + G)));
     spreads = Math.ceil(cols / per);
     { const m = String(cols).replace(/\d/g, '8'); num.style.minWidth = ''; num.innerHTML = (per === 2 ? `${m}–${m}` : m) + ` / ${cols}<span class="bk-pu"> 頁</span>`; num.style.minWidth = num.offsetWidth + 'px'; }
-    sig = [bk.clientWidth, stick(), VH(), fs, lh, ff, pp].join('|');
+    sig = [bk.clientWidth, stk, vh, fs, lh, ff, pp].join('|');
     if (joF) joF(1); dropPool(); poolT = setTimeout(build, 500);
   };
   const mkFace = withText => {
@@ -3194,7 +3221,7 @@ window.onYouTubeIframeAPIReady = () => {
     const h = head[i] ?? i; if (!segs[h]) return; if (D.book && !WIN.includes(D.book)) return void openAt(D.book, h, 0, {});
     if (!calOn() && ready && playing()) tap(segs[h]);
     else {
-      parked = h; lastUser = Date.now(); setCur(h);
+      jumpTo = null; parked = h; lastUser = Date.now(); setCur(h);
       if (book && book.active()) book.show(segs[h], true);
       else { const r = segs[h].getBoundingClientRect(); window.scrollTo({ top: Math.max(0, scrollY + r.top - stick() - Math.min(120, innerHeight * .2)), behavior: reduced ? 'auto' : 'smooth' }); }
     }
@@ -3461,7 +3488,7 @@ const go = n => {
   clearCur(); curG = group(h); curG.forEach(k => segs[k].classList.add('sr-cur'));
   if (!r.x.l && !segs[h].querySelector('mark.xj-hit')) try { markHits([{ parts: parts(h, r.rs) }]); } catch (e) {}
   lastUser = Date.now(); hitStop = true;
-  if (!playing()) { parked = h; setCur(h); }
+  if (!playing()) { jumpTo = null; parked = h; setCur(h); }
   if (book && book.active()) { if (!book.pin(posOf(h, r.rs[0][0]))) book.show(segs[h], true); }
   else {
     const m = curG.map(k => segs[k].querySelector('mark.xj-hit')).find(Boolean) || segs[h], top = stick(), rc = m.getBoundingClientRect();
