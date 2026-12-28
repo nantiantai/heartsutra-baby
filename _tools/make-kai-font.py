@@ -1,4 +1,4 @@
-import glob, os, re, sys, hashlib, collections
+import glob, os, re, struct, sys, zlib, hashlib, collections
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kai_subset as K
@@ -48,11 +48,17 @@ def ur(cs):
         out.append('U+%X' % cps[i] if i == j else 'U+%X-%X' % (cps[i], cps[j])); i = j + 1
     return ','.join(out)
 made = set()
+def raw(b):
+    n = struct.unpack('>H', b[12:14])[0]; D = [struct.unpack('>4sIIII', b[44 + 20 * k:64 + 20 * k]) for k in range(n)]
+    return {t: zlib.decompress(b[o:o + c]) if c < l else b[o:o + c] for t, o, c, l, _ in D}
 def build(cs, sub, stem):
     out, n, N = K.subset(ttf, {ord(c) for c in cs}); w, _ = K.to_woff(out)
     h = hashlib.sha1(w).hexdigest()[:8]; name = f'{stem}-{h}.woff'
     os.makedirs(os.path.join(FD, sub), exist_ok=True)
     p = os.path.join(FD, sub, name)
+    if not os.path.exists(p):
+        for q in glob.glob(os.path.join(FD, sub, stem + '-????????.woff')):
+            if raw(open(q, 'rb').read()) == raw(w): p = q; name = os.path.basename(q); break
     if not os.path.exists(p): open(p, 'wb').write(w)
     made.add(sub + '/' + name); return name, len(w)
 

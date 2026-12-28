@@ -151,13 +151,29 @@ const hs0 = /[#&]s=(\d+)/.exec(location.hash); if (hs0) setTimeout(() => mark(+h
 const link = (c, s) => c ? `${p2(c)}.html#s=${s}` : s;
 const goto = (c, s) => { if (c === D.book) { close(); history.replaceState(null, '', '#s=' + s); X.go(s); mark(s); return true; } if (!c) return false; close(); X.open(c, s).then(ok => { if (ok) mark(s); }); return true; };
 const pp = r => r[5] ? `第 ${r[5]}${r[6] > r[5] ? '–' + r[6] : ''} 頁` : r[1] === 1 ? '' : '卷首';
-const toc = y => {
-  const C = TOC.filter(r => r[1] === 1), now = X.now(); let cur = -1; C.forEach((r, i) => { if (r[2] < D.book || r[2] === D.book && r[3] <= now) cur = i; });
-  const hx = here(), hs = hx === null ? -1 : (idx().ST.find(r => r[1] === String(hx)) || [-1])[0]; if (hs >= 0) C.forEach((r, i) => { if (r[2] < D.book || r[2] === D.book && r[3] <= Math.ceil(hs)) cur = i; });
-  sheet('《心經要釋》目錄', '', '<button type="button" class="kmb"><i class="kmi" aria-hidden="true"></i>科判表</button>', `<ul class="yl">${C.map((r, i) => `<li><a class="a1" href="${link(r[2], r[3])}" data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span>${esc(r[0])}${r[4] ? `<small>${esc(r[4])}</small>` : ''}</span><i>${pp(r)}</i></a></li>`).join('')}</ul>`, tb);
-  sh.querySelector('.kmb').onclick = e => { e.stopPropagation(); kpGo(Math.max(0, kpAt(D.book || 0, X.now())), null, bd.scrollTop); };
-  const bd = sh.querySelector('.ys-bd'), c = bd.querySelector('[aria-current]'); if (y !== undefined) bd.scrollTop = y; else if (c) bd.scrollTop = Math.max(0, c.offsetTop - bd.offsetTop - bd.clientHeight * .35);
-  bd.addEventListener('click', e => { const a = e.target.closest('a'); if (a && goto(C[+a.dataset.i][2], C[+a.dataset.i][3])) e.preventDefault(); });
+const pNow = () => {
+  const h = X.here(); if (h) return h;
+  const S = X.seen(), a = S.length ? S[0] : X.now(), t0 = X.top(), y = t0 + (innerHeight - t0) * .3; let p = 0;
+  PGT.forEach(([c, i, o], k) => { if (c > D.book || c === D.book && i > a && !S.includes(i)) return; if (c === D.book && S.includes(i) && X.yAt(i, o) > y) return; p = k + 1; });
+  return { c: D.book, i: -1, o: 0, p, j: -1 };
+};
+const toc = (y, from) => {
+  const q0 = pNow(), p0 = q0.p, k = X.pt.at(q0), ttl = n => { const j = n === p0 ? k : lfP(n); return j >= 0 ? TOC[j][0] : ''; }, pn = n => n ? `第 ${n} 頁` : '卷首';
+  sheet('《心經要釋》目錄', '', '<div class="yj"><div class="pj-v"><span class="pj-t"><b class="pj-n"></b><small class="pj-c"></small></span><button type="button" class="pj-go">跳過去</button></div><div class="pj-r"><button type="button" class="pj-m" aria-label="前一頁">−</button><input type="range" class="pj-s" min="0" max="198" step="1" aria-label="頁數"><button type="button" class="pj-p" aria-label="後一頁">＋</button></div></div>', `<div class="pj-l">${X.pt.H(k)}</div>`, from || tb);
+  const kb2 = document.createElement('button'); kb2.type = 'button'; kb2.className = 'ys-k ys-kp'; kb2.innerHTML = '<i class="kmi" aria-hidden="true"></i>科判表'; sh.querySelector('.ys-x').before(kb2); sh.classList.add('yt2');
+  const bd = sh.querySelector('.ys-bd'), c = bd.querySelector('[aria-current]'), yj = sh.querySelector('.yj'), q = s => yj.querySelector(s), rg = q('.pj-s'); let v = p0;
+  kb2.onclick = e => { e.stopPropagation(); kpGo(Math.max(0, kpAt(D.book || 0, X.now())), null, bd.scrollTop); };
+  if (y !== undefined) bd.scrollTop = y; else if (c) bd.scrollTop = Math.max(0, c.offsetTop - bd.offsetTop - bd.clientHeight * .4);
+  bd.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.g != null) { const op = t.getAttribute('aria-expanded') !== 'true', g = t.nextElementSibling, b = bd.offsetTop; if (op && !g.firstChild) g.innerHTML = X.pt.kids(+t.dataset.g, k); t.setAttribute('aria-expanded', op); g.hidden = !op; if (op && g.offsetTop + g.offsetHeight > b + bd.scrollTop + bd.clientHeight) bd.scrollTop = Math.min(t.offsetTop - b, g.offsetTop + g.offsetHeight - b - bd.clientHeight); return; }
+    const n = +t.dataset.j, r = TOC[n]; if (!r) return; close(); X.jump(r[2], r[3], r[7] || 0, `已到${esc(r[0])}`, n, r[5]).then(ok => { if (ok && !r[7] && D.book === r[2]) mark(r[3]); });
+  });
+  const show = () => { rg.value = v; rg.setAttribute('aria-valuetext', pn(v)); rg.style.setProperty('--p', v / 198 * 100 + '%'); q('.pj-n').textContent = pn(v); q('.pj-c').textContent = ttl(v); q('.pj-go').disabled = v === p0; q('.pj-m').disabled = v <= 0; q('.pj-p').disabled = v >= 198; };
+  const go = () => { if (v === p0) return; const [c, i, o] = v ? PGT[v - 1] : [-1, 0, 0]; close(); X.jump(c, i, o, `已到${v ? `書上第 ${v} 頁` : '卷首'}`, -1, v); };
+  rg.addEventListener('input', () => { v = +rg.value; show(); }); rg.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  yj.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; if (t.classList.contains('pj-go')) return go(); v = Math.max(0, Math.min(198, v + (t.classList.contains('pj-p') ? 1 : -1))); show(); });
+  show();
 };
 tb.onclick = e => { e.stopPropagation(); if (sh && back === tb) return close(); toc(); };
 const KP = [[1,"甲初：經題","般若波羅密多心經",3,0],[1,"甲二：譯人","唐三藏法師玄奘譯",4,0],[1,"甲三：正文（分二）","",5,0],[2,"乙初：顯說般若（分二）","",5,0],[3,"丙初：總示菩薩修證境界（分四）","",5,0],[4,"丁初：明能觀人","觀自在菩薩",5,22],[4,"丁二：明所修行","行深般若波羅密多時",6,0],[4,"丁三：明所觀境","照見五蘊皆空",7,0],[4,"丁四：明所得益","度一切苦厄。",8,0],[3,"丙二：詳明般若真空實義（分四）","",9,0],[4,"丁初：遣執","舍利子！色不異空，空不異色，色即是空，空即是色；受想行識，亦復如是。",9,1],[4,"丁二：顯性","舍利子！是諸法空相：不生不滅，不垢不淨，不增不減。",10,0],[4,"丁三：破妄（分三）","",10,60],[5,"戊初：破凡夫我相（分三）","",10,60],[6,"己初：對迷心重者破五蘊","是故空中無色，無受想行識。",10,62],[6,"己二：對迷色重者破十二入","無眼耳鼻舌身意；無色聲香味觸法。",10,82],[6,"己三：對心色並迷者破十八界","無眼界，乃至無意識界。",10,162],[5,"戊二：破二乘法相（分二）","",11,0],[6,"己初：破緣覺十二因緣法","無無明，亦無無明盡；乃至無老死，亦無老死盡。",11,1],[6,"己二：破聲聞四諦法","無苦集滅道。",12,0],[5,"戊三：破權教菩薩法相","無智，亦無得。",13,0],[4,"丁四：證果（分二）","",14,0],[5,"戊初：明菩薩得斷果","以無所得故！菩提薩埵，依般若波羅密多故，心無罣礙，無罣礙故，無有恐怖，遠離顛倒、夢想，究竟涅槃。",14,1],[5,"戊二：明諸佛得智果","三世諸佛，依般若波羅密多故，得阿耨多羅三藐三菩提！",15,0],[2,"乙二：密說般若（分二）","",16,0],[3,"丙初：出名嘆益","故知般若波羅密多，是大神咒，是大明咒，是無上咒，是無等等咒。能除一切苦！真實不虛！",16,1],[3,"丙二：正說咒語","故說般若波羅密多咒，即說咒曰：揭諦，揭諦，波羅揭諦，波羅僧揭諦，菩提娑婆訶！",16,71]];
@@ -208,13 +224,15 @@ zb.onclick = e => {
 zb.hidden = D.book !== 20; zpt(); X.zf(zpt); X.on(c => { zb.hidden = c !== 20; zpt(); });
 const CH = [], LF = []; TOC.forEach((r, j) => { if (r[1] === 1) CH.push(j); if (r[1] === 2 || !TOC[j + 1] || TOC[j + 1][1] === 1) LF.push(j); });
 const lfP = p => { const k = LF.find(j => TOC[j][5] === p); return k === undefined ? LF.reduce((a, j) => TOC[j][5] < p ? j : a, -1) : k; };
-X.pt = { T: PGT, L: TOC.map(r => [null, r[0], r[5], r[1], r[2], r[3], r[7] || 0]), of: lfP, mark,
+X.pt = { T: PGT, L: TOC, show: b => { if (sh && back === b) return close(); toc(undefined, b); }, now: () => pNow().p,
   at: q => {
     if (!q) return -1; if (q.j >= 0) return q.j; const p = q.p; let k = LF.find(j => TOC[j][2] === q.c && TOC[j][3] === q.i && !TOC[j][7] && !q.o); if (k !== undefined) return k;
     const w = {}; for (const i of X.seen()) { let b = -1; for (const j of LF) { const r = TOC[j]; if (r[2] < D.book || r[2] === D.book && (r[7] ? r[3] < i : r[3] <= i)) b = j; } w[b] = (w[b] || 0) + X.segs[i].textContent.length; }
     k = -1; for (const j in w) if (k < 0 || w[j] > w[k]) k = +j;
     return k < 0 || TOC[k][5] > p || TOC[k][6] < p ? lfP(p) : k;
   },
-  H: k => { let g = -1, h = ''; for (const j of CH) if (j <= k) g = j; TOC.forEach((r, j) => { const c = j === k ? ' aria-current="true"' : '', t = `<span>${esc(r[0]).replace(/[：，、]/g, '$&<wbr>')}</span><small>${pp(r)}</small></button>`; if (r[1] === 2) { h += `<button type="button" class="pj-2" data-j="${j}"${c}>${t}`; return; } if (j) h += TOC[j - 1][1] === 2 ? '</div>' : ''; h += LF.includes(j) ? `<button type="button" class="pj-1" data-j="${j}"${c}>${t}` : `<button type="button" class="pj-1 pj-g" data-g="${j}" aria-expanded="${j === g}">${t}<div class="pj-k"${j === g ? '' : ' hidden'}>`; }); return h + (TOC[TOC.length - 1][1] === 2 ? '</div>' : ''); } };
+  row: (j, k, g) => { const r = TOC[j]; return `<button type="button" class="${r[1] === 2 ? 'pj-2' : g === undefined ? 'pj-1' : 'pj-1 pj-g'}" ${g === undefined ? `data-j="${j}"` : `data-g="${j}" aria-expanded="${g}"`}${j === k ? ' aria-current="true"' : ''}><span>${esc(r[0]).replace(/[：，、]/g, '$&<wbr>')}${r[4] ? `<em>${esc(r[4])}</em>` : ''}</span><small>${pp(r)}</small></button>`; },
+  kids: (g, k) => { let h = ''; for (let j = g + 1; TOC[j] && TOC[j][1] === 2; j++) h += X.pt.row(j, k); return h; },
+  H: k => { let g = -1; for (const j of CH) if (j <= k) g = j; return CH.map(j => LF.includes(j) ? X.pt.row(j, k) : X.pt.row(j, k, j === g) + `<div class="pj-k"${j === g ? '' : ' hidden'}>${j === g ? X.pt.kids(j, k) : ''}</div>`).join(''); } };
 X.on((c, tap) => { if (tap || !op) return; if (!X.win().some(q => String(op[0]) in (X.rec(q).D.tt || {}))) setG(null); });
 })();
