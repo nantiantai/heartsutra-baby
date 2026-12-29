@@ -41,10 +41,7 @@ const lit = x => {
   for (const [n, a, b] of L) { let m = n; if (a) m = m.splitText(a); if (b - a < m.length) m.splitText(b - a); const k = document.createElement('mark'); k.className = 'jkq'; m.replaceWith(k); k.appendChild(m); }
 };
 let jw = [], jr = null;
-const jfit = () => {
-  const B = $('body'), c = document.createElement('canvas').getContext('2d'); c.font = `100px ${getComputedStyle(B).fontFamily}`; const m = c.measureText('國'), k = m.fontBoundingBoxAscent > 0, h = k ? Math.max(.8, Math.min(2, (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) / 100)) : 1, y = k ? Math.max(0, Math.min(.6, (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) / 100 - .05)) : .09;
-  [['--jc', h.toFixed(3)], ['--jy', y.toFixed(3) + 'em']].forEach(([n, v]) => { if (B.style.getPropertyValue(n) !== v) B.style.setProperty(n, v); });
-};
+const jfit = X.qa.fit;
 const jspot = x => { if (tab(x)) return [idx().P[x][2]]; for (const [n, a, b] of part(x)) { const m = /[\u3400-\u9fff]/.exec(n.data.slice(a, b)); if (m) return [n, a + m.index]; } return null; };
 const joff = () => { jw.forEach(w => { const b = w.querySelector('.jks'), p = w.parentNode; if (b) b.remove(); w.classList.remove('jkn'); if (!w.matches('.jkw') || !p) return; while (w.firstChild) p.insertBefore(w.firstChild, w); w.remove(); p.normalize(); }); jw = []; jr = null; };
 const jput = () => {
@@ -62,9 +59,7 @@ const jput = () => {
   });
 };
 X.after(on => { if (on) { jfit(); jput(); } });
-if (window.ResizeObserver) new ResizeObserver(() => { if (!document.body.classList.contains('bk-on')) jfit(); }).observe($('body'));
-if (document.fonts) { document.fonts.ready.then(jfit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', jfit); }
-jfit();
+X.qa.fits();
 const setG = G => {
   unlit(); joff(); op = G;
   document.querySelectorAll('#body .jk.on').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); });
@@ -126,12 +121,7 @@ const jzPut = () => {
   jp.style.maxHeight = Math.round(Math.min(all, Math.max(all * .55, on ? (low ? r.top - top : fr - r.bottom) - 12 : 0))) + 'px';
   jp.style.top = low ? top + 8 + 'px' : 'auto'; jp.style.bottom = low ? 'auto' : innerHeight - fr + 8 + 'px';
 };
-const HT = '.jks,.qam,.jz,.yz,.ear,.npn button', hit = e => {
-  if (e.xh) return e.xh; const t = e.target; if (!t.closest || !e.clientY || !t.closest('.jks,.qam')) return e.xh = t; let r = t, m = 1e9;
-  for (const n of document.elementsFromPoint(e.clientX, e.clientY)) { const b = n.closest(HT); if (b) for (const c of b.getClientRects()) { const l = b.matches('.yz') ? parseFloat(getComputedStyle(b).paddingBottom) : 0, d = Math.hypot(Math.max(c.left - e.clientX, 0, e.clientX - c.right), Math.max(c.top - e.clientY, 0, e.clientY - c.bottom + l)); if (d < m) { m = d; r = b; } } }
-  if (r.matches('.ear,.npn button')) { e.preventDefault(); e.stopImmediatePropagation(); r.click(); r = document.body; }
-  return e.xh = r;
-};
+const hit = X.qa.hit;
 document.addEventListener('click', e => {
   const t = hit(e), b = t.closest && t.closest('.jk'), z = t.closest && t.closest('.jz,.yz'), y = t.closest && t.closest('.zy');
   if (y) { e.preventDefault(); e.stopPropagation(); const z = +y.href.slice(-1); X.get(20).then(P => { const h = P && zHd(P.D).find(r => r[1] === z); X.open(20, h ? h[0] : 0, 0, { st: { zy: z } }); }); return; }
@@ -251,52 +241,17 @@ X.pt = { T: PGT, L: TOC, show: b => { if (sh && back === b) return close(); toc(
   row: (j, k, g) => { const r = TOC[j]; return `<button type="button" class="${r[1] === 2 ? 'pj-2' : g === undefined ? 'pj-1' : 'pj-1 pj-g'}" ${g === undefined ? `data-j="${j}"` : `data-g="${j}" aria-expanded="${g}"`}${j === k ? ' aria-current="true"' : ''}><span>${esc(r[0]).replace(/[：，、]/g, '$&<wbr>')}${r[4] ? `<em>${esc(r[4])}</em>` : ''}</span><small>${pp(r)}</small></button>`; },
   kids: (g, k) => { let h = ''; for (let j = g + 1; TOC[j] && TOC[j][1] === 2; j++) h += X.pt.row(j, k); return h; },
   H: k => { let g = -1; for (const j of CH) if (j <= k) g = j; return CH.map(j => LF.includes(j) ? X.pt.row(j, k) : X.pt.row(j, k, j === g) + `<div class="pj-k"${j === g ? '' : ' hidden'}>${j === g ? X.pt.kids(j, k) : ''}</div>`).join(''); } };
-const QIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 2.9h9.2a2.4 2.4 0 0 1 2.4 2.4v4.4a2.4 2.4 0 0 1-2.4 2.4H8.4l-3.3 2.8v-2.8h-.5a2.4 2.4 0 0 1-2.4-2.4V5.3a2.4 2.4 0 0 1 2.4-2.4z"/><path d="M19.3 8.6a2.4 2.4 0 0 1 2.5 2.4v4.6a2.4 2.4 0 0 1-2.4 2.4h-.5v2.9L15.5 18h-4.6a2.4 2.4 0 0 1-2.4-2.2"/></svg>', QT = '相關的問答';
-let qp = null, qk = '', qId = 0, qT0 = 0, qMs = 0, qSaw = false, qB = null;
+const qaOff = X.qa.off;
 const qaD = D => { if (D.qa === undefined) { const e = D._qa === undefined && $('qad'); D.qa = D._qa ? JSON.parse(D._qa) : e ? JSON.parse(e.textContent) : []; D._qa = null; } return D.qa; };
 X.part(P => {
   qaD(P.D).forEach((q, k) => {
     let g = P.segs[q.b], n = null, t; if (!g) return;
     if (!g.textContent.trim()) { const h = P.els.findIndex(e => e.contains(g)); for (let i = h; i < P.els.length && i < h + 4 && !n; i++) n = P.els[i].matches('.tcp') ? P.els[i] : P.els[i].querySelector('.tcp'); if (!n) return; g = n; n = null; }
     const w = document.createTreeWalker(g, NodeFilter.SHOW_TEXT); while ((t = w.nextNode())) if (!t.parentNode.closest('.jz') && /[^\s\ue000-\uf8ff]/.test(t.data)) n = t; if (!n) return;
-    const o = document.createElement('span'), s = n.data.replace(/[\s\ue000-\uf8ff]+$/, ''), c = [...s].pop(), a = s.length - c.length, m = a ? n.splitText(a) : n; if (m.length > c.length) m.splitText(c.length); o.className = 'qaw' + (/[。，、」』]/.test(c) ? ' lo' : ''); m.replaceWith(o); o.append(m);
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'qam'; b.dataset.q = P.D.book + ':' + k; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', `${QT}：${q.h}`); b.innerHTML = QIC; o.append(b);
+    X.qa.wrap(n).append(X.qa.btn(P.D.book + ':' + k, q.h));
   });
 });
-const qaSegs = () => { const [c, k] = qk.split(':'), P = X.rec(+c), q = P && qaD(P.D)[k]; return q ? P.segs.slice(q.a, q.b + 1).filter(e => !e.closest('h3')) : []; };
-const qaPut = () => {
-  if (!qp) return; const f = document.body.classList.contains('bk-on') && document.querySelector('.bk-ft'), fr = f && f.getBoundingClientRect(), tc = (f && document.querySelector('.bk-vp') || $('body')).getBoundingClientRect();
-  const L = Math.max(10, tc.left - 20), R = Math.min(innerWidth - 10, tc.right + 20), w = Math.min(680, R - L), x = (L + R) / 2, bot = fr && fr.height && fr.top < innerHeight ? innerHeight - fr.top + 6 : 12;
-  const bar = Math.max(0, ...[...document.querySelectorAll('.bar button,.bar a')].map(e => e.getBoundingClientRect()).filter(r => r.width && r.right > x - w / 2 && r.left < x + w / 2 && r.top < innerHeight / 2).map(r => r.bottom));
-  const set = (k, v) => { if (qp.style[k] !== v) qp.style[k] = v; }; set('width', Math.round(w) + 'px'); set('left', Math.round(x) + 'px'); set('bottom', Math.round(bot) + 'px'); set('maxHeight', Math.max(150, Math.round(Math.min(innerHeight - bot - bar - 10, innerHeight - bot - 8))) + 'px');
-};
-const qaTick = () => {
-  qaPut(); const L = qaSegs(), v = L.some(e => [...e.getClientRects()].some(r => r.width && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight));
-  if (v) { qSaw = true; qMs = 0; } else if (qSaw && L.length && ++qMs > 2) qaOff();
-};
-function qaOff(back) {
-  if (!qp) return; clearInterval(qId); qp.remove(); qp = null; document.querySelectorAll('.qa-on').forEach(e => e.classList.remove('qa-on')); document.querySelectorAll('.qam[aria-expanded=true]').forEach(e => e.setAttribute('aria-expanded', 'false')); if (back && qB && qB.isConnected) qB.focus({ preventScroll: true }); qB = null;
-}
-const qaOpen = (id, from) => {
-  qaOff(); jzClose(); X.closeMenus(); qk = id; const [c, k] = id.split(':'), P = X.rec(+c), q = P && qaD(P.D)[k]; if (!q) return; qB = from; qSaw = false; qMs = 0;
-  qaSegs().forEach(e => e.classList.add('qa-on')); if (from) from.setAttribute('aria-expanded', 'true');
-  const one = q.q.length < 2, CV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  qp = document.createElement('div'); qp.className = 'qap'; qp.tabIndex = -1; qp.setAttribute('role', 'dialog'); qp.setAttribute('aria-label', `${QT}：${q.h}`);
-  qp.innerHTML = `<div class="qap-h">${QIC}<b>${QT}</b><button type="button" class="qap-x" aria-label="關閉">${IX}</button></div><div class="qap-b">` + q.q.map(r => `<div class="qai op">${one ? `<div class="qar q"><b>問</b><span>${esc(r.q)}</span></div>` : `<button type="button" class="qar q" aria-expanded="true"><b>問${CV}</b><span>${esc(r.q)}</span></button>`}<div class="qan">${[[0, r.a], ...r.m || []].map(([q, a]) => (q ? `<div class="qar q nx"><b>問</b><span>${esc(q)}</span></div>` : '') + `<div class="qar a"><b>答</b><span>${esc(a)}</span></div>`).join('')}<a class="qas" href="../${esc(r.u)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>${esc(r.v)}</span><i>去聽</i></a></div></div>`).join('') + '</div>';
-  document.body.appendChild(qp); qaPut(); qp.focus({ preventScroll: true }); qId = setInterval(qaTick, 400); requestAnimationFrame(() => { qT0 = Date.now(); }); qT0 = Date.now();
-  qp.addEventListener('click', e => {
-    const t = e.target; if (t.closest('.qap-x')) return qaOff(true); if (Date.now() - qT0 < 600) return e.preventDefault();
-    const h = t.closest('button.q'), a = t.closest('.qas');
-    if (h) { const o = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', String(o)); h.parentNode.classList.toggle('op', o); qaPut(); if (o) { const b = qp.querySelector('.qap-b'), d = h.parentNode.getBoundingClientRect(), v = b.getBoundingClientRect(); if (d.bottom > v.bottom) b.scrollTop += Math.min(d.bottom - v.bottom, d.top - v.top); } return; }
-    if (a) try { const n = pNow().p; sessionStorage.setItem('xj-qb', JSON.stringify({ p: a.getAttribute('href').slice(3).split('#')[0], u: location.pathname.split('/').pop(), n: n ? `第${n}頁` : '', t: Date.now() })); sessionStorage.setItem('xj-qo', qk); } catch (x) {}
-  });
-};
-addEventListener('resize', () => { if (qp) { qSaw = false; qaPut(); } });
-document.addEventListener('click', e => {
-  const t = hit(e), b = t.closest && t.closest('.qam'); if (b) { e.preventDefault(); e.stopPropagation(); return qp && qk === b.dataset.q ? Date.now() - qT0 < 400 || qaOff() : qaOpen(b.dataset.q, b); }
-  if (!qp || !t.closest || qp.contains(t) || t.closest('#ffb,.ffm')) return; qaOff(); if (t.closest('.txt') && !t.closest('a,button,.tw')) { e.preventDefault(); e.stopPropagation(); }
-}, true);
-try { const n = performance.getEntriesByType('navigation')[0], v = sessionStorage.getItem('xj-qo') || '', y = sessionStorage.getItem('xj-qy'); sessionStorage.removeItem('xj-qo'); sessionStorage.removeItem('xj-qy'); if ((y || n && n.type === 'back_forward') && /^\d+:\d+$/.test(v)) { let k = 0; const f = () => { const b = document.querySelector(`#body .qam[data-q="${v}"]`); if (b) qaOpen(v, b); else if (++k < 12) setTimeout(f, 400); }; setTimeout(f, 400); } } catch (e) {}
-addEventListener('pageshow', e => { if (!e.persisted) return; qSaw = false; qMs = 0; try { sessionStorage.removeItem('xj-qo'); sessionStorage.removeItem('xj-qy'); } catch (x) {} });
+const qaSegs = id => { const [c, k] = id.split(':'), P = X.rec(+c), q = P && qaD(P.D)[k]; return q ? P.segs.slice(q.a, q.b + 1).filter(e => !e.closest('h3')) : []; };
+X.qa.start({ q: id => { const [c, k] = id.split(':'), P = X.rec(+c); return P && qaD(P.D)[k]; }, segs: qaSegs, pre: () => { jzClose(); X.closeMenus(); }, bar: '.bar button,.bar a', free: '#ffb,.ffm', at: () => { const n = pNow().p; return { u: 'yaoshi/' + location.pathname.split('/').pop(), n: '《心經要釋》' + (n ? `第${n}頁` : '') }; } });
 X.on((c, tap) => { if (tap || !op) return; if (!X.win().some(q => String(op[0]) in (X.rec(q).D.tt || {}))) setG(null); });
 })();

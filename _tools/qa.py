@@ -1,4 +1,4 @@
-import difflib, json, pathlib, re, sys
+import bisect, collections, difflib, json, pathlib, re, sys
 
 DATA = re.compile(r'(<script id="data"[^>]*>)(.*?)(</script>)', re.S)
 QAD = re.compile(r'<script id="qad" type="application/json">.*?</script>\n?', re.S)
@@ -6,6 +6,8 @@ MARK = re.compile('\u2028[\u2000-\u2009]+\u2029')
 GAP = '⋯⋯'
 W = re.compile(r'[^\W_]')
 SRC = '_tools/問答.json'
+VOL = '_tools/問答_各卷.json'
+SER = ('38', '46', '70', '71', '77')
 
 
 def rows(d):
@@ -47,6 +49,32 @@ class Page:
                 i = k
         return i
 
+    def spot(self, x, at):
+        if not hasattr(self, 'w'):
+            self.w = [i for i, c in enumerate(self.t) if W.match(c)]
+            self.n = ''.join(self.t[i] for i in self.w)
+        y = ''.join(W.findall(x))
+        hits = lambda z: [m.start() + len(z) for m in re.finditer('(?=' + re.escape(z) + ')', self.n)]
+        a = bisect.bisect_left(self.w, at)
+        h = hits(y) if y else []
+        if h:
+            e = min(h, key=lambda i: abs(i - a))
+        else:
+            n, best = len(y), (0, 0, None)
+            c = collections.Counter()
+            for i in range(max(1, n - 2)):
+                for e in hits(y[i:i + 3]) if len(y) > 5 else []:
+                    c[(e + n - i - 3) // 4] += 1
+            for k, _ in c.most_common(12):
+                for e in range(max(1, k * 4 - 6), min(len(self.n), k * 4 + 10) + 1):
+                    z = self.n[max(0, e - n):e]
+                    q = difflib.SequenceMatcher(None, y, z, False).ratio()
+                    best = max(best, (q + (.02 if z[-2:] == y[-2:] else 0), -abs(e - a), e))
+            if best[0] < .7:
+                return None
+            e = best[2]
+        return self.seg(self.w[e - 1])
+
     def find(self, x, at, lo):
         best, p = None, self.t.find(x, lo)
         while p >= 0:
@@ -77,6 +105,117 @@ class Page:
                     if r > best[0]:
                         best = (r, self.o[u], y)
         return best
+
+
+def fix(V, z, name, notes):
+    lo, at, first, moved = 0, V.o[min(z['第幾句'], len(V.o) - 1)], None, 0
+    err = []
+    for box, key, role in [(z, '問', 'q'), (z, '答', 'a')] + [(t, k, 'qa'[k]) for t in z.get('接', []) for k in (0, 1)]:
+        now = []
+        for x in box[key].split(GAP):
+            if not x:
+                now.append(x)
+                continue
+            p = V.find(x, at, lo)
+            if p is None:
+                q, p, y = V.like(x, at, lo)
+                if q < .85:
+                    return None, 0, [f'{name}：{z["卷"]} 裡找不到這一句，請看課文是不是換了：{x[:40]}']
+                moved += 1
+                same = [o[1:3] + o[3:] for o in difflib.SequenceMatcher(None, x, y, False).get_opcodes() if o[0] != 'equal']
+                notes.append(f'{name}：{z["卷"]} 的字改過，跟著改了：' + '、'.join(f'{x[a:b] or "（無）"}→{y[c:e] or "（無）"}' for a, b, c, e in same[:6]))
+                x = y
+            s = V.seg(p)
+            if first is None:
+                first = s
+            if V.g[s][1] != role:
+                err.append(f'{name}：{z["卷"]} 這一句不是{"問" if role == "q" else "答"}：{x[:30]}')
+            now.append(x)
+            lo = at = p + len(x)
+        box[key] = GAP.join(now)
+    z['第幾句'] = first
+    return first, moved, err
+
+
+def show(V, z):
+    v = V.d.get('volName') or ''
+    v = v if '-' in v else f'第{int(v or V.d["vol"])}卷'
+    return {'u': f'{z["卷"]}.html#s={z["第幾句"]}', 'v': f'{V.d["series"]} {v}', 'q': z['問'], 'a': z['答'], **({'m': z['接']} if z.get('接') else {})}
+
+
+def put(f, G, check, bad, rel):
+    t = f.read_text(encoding='utf-8')
+    u = QAD.sub('', t)
+    if G:
+        tag = '<script id="qad" type="application/json">' + json.dumps(G, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
+        u = DATA.sub(lambda m: m.group(0) + '\n' + tag.rstrip('\n'), u, count=1)
+    if u == t:
+        return
+    if check:
+        bad.append(f'{rel}.html 的「相關的問答」是舊的（要跑 after-upload.py）')
+    elif not bad:
+        f.write_text(u, encoding='utf-8')
+
+
+def vols(site, check, page, bad, notes):
+    src = site / VOL
+    if not src.exists():
+        return
+    raw = src.read_text(encoding='utf-8')
+    try:
+        A = json.loads(raw)
+    except ValueError as e:
+        bad.append(f'{VOL} 的格式壞了：{e}')
+        return
+    B, gone, miss, n = {}, set(), [], 0
+    for k, z in A['問答'].items():
+        V = page(z['卷'])
+        first, m, err = fix(V, z, f'各卷的問答 {k}', notes) if V else (None, 0, [f'各卷的問答 {k}：{z["卷"]}.html 不存在'])
+        if m and check:
+            bad.append(f'各卷的問答 {k} 要跟著課文改（要跑 after-upload.py）')
+        if err or first is None:
+            miss += err
+            gone.add(k)
+        else:
+            B[k] = show(V, z)
+    for ser in SER:
+        for f in sorted((site / ser).glob('*.html')):
+            rel = f'{ser}/{f.stem}'
+            G = {}
+            L = A['卷'].get(rel, [])
+            P = page(rel) if L else None
+            for r in L:
+                x = r['尾']
+                i = P.spot(x, r.get('字', 0) or P.o[min(r['句'], len(P.o) - 1)])
+                if i is None:
+                    miss.append(f'{rel} 找不到這一句，圖示先不放：{x}')
+                    continue
+                r['句'], r['尾'], r['字'] = i, tail(P, i), P.o[i] + len(P.g[i][0].rstrip())
+                if P.g[i][1] not in 'pab':
+                    miss.append(f'{rel} 第 {i} 句不是講解，圖示先不放：{x}')
+                    continue
+                q = [B[k] for k in r['用'] if k not in gone]
+                if q:
+                    g = G.setdefault(i, {'a': i, 'b': i, 'h': re.split('[。？！]', q[0]['q'])[0][:24], 'q': []})
+                    g['q'] += q
+                    n += len(q)
+            put(f, [G[i] for i in sorted(G)], check, bad, rel)
+    for x in miss:
+        notes.append('請看一眼：' + x)
+    new = dumpv(A)
+    if new != raw and not check and not bad:
+        src.write_text(new, encoding='utf-8')
+    notes.append(f'各卷「相關的問答」{sum(1 for v in A["卷"].values() if v)} 卷、{n} 處，都跟原來那一卷一樣')
+
+
+def tail(P, i):
+    e = P.o[i] + len(P.g[i][0].rstrip())
+    return P.t[max(0, e - 30):e]
+
+
+def dumpv(A):
+    s = lambda x: json.dumps(x, ensure_ascii=False)
+    return '{"問答": {\n' + ',\n'.join(f' {s(k)}: {s(v)}' for k, v in A['問答'].items()) + '\n}, "卷": {\n' + ',\n'.join(f' {s(k)}: [\n' + ',\n'.join('  ' + s(r) for r in v) + '\n ]' for k, v in A['卷'].items()) + '\n}}\n'
 
 
 def sync(site, check=False):
@@ -141,70 +280,34 @@ def sync(site, check=False):
             if not z['問'].strip(GAP) or not z['答'].strip(GAP):
                 bad.append(f'問答 {name}：{z["卷"]} 的問或答是空的')
                 continue
-            lo, at, first, ok = 0, V.o[min(z['第幾句'], len(V.o) - 1)], None, True
-            for box, key, role in [(z, '問', 'q'), (z, '答', 'a')] + [(t, k, 'qa'[k]) for t in z.get('接', []) for k in (0, 1)]:
-                now = []
-                for x in box[key].split(GAP):
-                    if not x:
-                        now.append(x)
-                        continue
-                    p = V.find(x, at, lo)
-                    if p is None:
-                        q, p, y = V.like(x, at, lo)
-                        if q < .85:
-                            bad.append(f'問答 {name}：{z["卷"]} 裡找不到這一句，請看課文是不是換了：{x[:40]}')
-                            ok = False
-                            break
-                        moved += 1
-                        same = [o[1:3] + o[3:] for o in difflib.SequenceMatcher(None, x, y, False).get_opcodes() if o[0] != 'equal']
-                        notes.append(f'問答 {name}：{z["卷"]} 的字改過，跟著改了：' + '、'.join(f'{x[a:b] or "（無）"}→{y[c:e] or "（無）"}' for a, b, c, e in same[:6]))
-                        x = y
-                    s = V.seg(p)
-                    if first is None:
-                        first = s
-                    if V.g[s][1] != role:
-                        bad.append(f'問答 {name}：{z["卷"]} 這一句不是{"問" if role == "q" else "答"}：{x[:30]}')
-                    now.append(x)
-                    lo = at = p + len(x)
-                if not ok:
-                    break
-                box[key] = GAP.join(now)
-            if not ok:
+            first, m, err = fix(V, z, f'問答 {name}', notes)
+            moved += m
+            bad += err
+            if first is None:
                 continue
-            z['第幾句'] = first
             k = (z['卷'], first)
             if k in used:
                 bad.append(f'問答 {name} 和 {used[k]} 用了同一則：{z["卷"]} 第 {first} 句')
             used[k] = name
-            v = V.d.get('volName') or ''
-            v = v if '-' in v else f'第{int(v or V.d["vol"])}卷'
-            got.append({'u': f'{z["卷"]}.html#s={first}', 'v': f'{V.d["series"]} {v}', 'q': z['問'], 'a': z['答'], **({'m': z['接']} if z.get('接') else {})})
+            got.append(show(V, z))
             total += 1
         if got:
             out.setdefault(rel, []).append({'a': ends[0], 'b': ends[1], 'h': r['段'], 'q': got})
     for f in files:
         rel = 'yaoshi/' + f.stem
-        t = f.read_text(encoding='utf-8')
         G = sorted(out.get(rel, []), key=lambda x: x['b'])
         for x, y in zip(G, G[1:]):
             if x['b'] == y['b']:
                 bad.append(f'問答「{x["h"]}」和「{y["h"]}」的記號在同一句')
-        u = QAD.sub('', t)
-        if G:
-            tag = '<script id="qad" type="application/json">' + json.dumps(G, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
-            u = DATA.sub(lambda m: m.group(0) + '\n' + tag.rstrip('\n'), u, count=1)
-        if u != t:
-            if check:
-                bad.append(f'{rel}.html 的「相關的問答」是舊的（要跑 after-upload.py）')
-            elif not bad:
-                f.write_text(u, encoding='utf-8')
+        put(f, G, check, bad, rel)
     new = dump(L)
     if new != raw and not check and not bad:
         src.write_text(new, encoding='utf-8')
     if moved and check:
         bad.append(f'有 {moved} 句問答要跟著課文改（要跑 after-upload.py）')
+    vols(site, check, page, bad, notes)
     if not bad:
-        notes.append(f'「相關的問答」{sum(len(x) for x in out.values())} 段、{total} 則，都跟原來那一卷一樣')
+        notes.append(f'《心經要釋》「相關的問答」{sum(len(x) for x in out.values())} 段、{total} 則，都跟原來那一卷一樣')
     return bad, notes
 
 

@@ -4,7 +4,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kai_subset as K
 
 site, ttf = sys.argv[1], sys.argv[2]
+FRESH = '--fresh' in sys.argv
 CORE_SHARE = 0.15
+DRIFT = 0.08
 CHUNK = 50
 FD = os.path.join(site, 'assets', 'fonts')
 ok = lambda c: ord(c) >= 0x20 and not 0xFE00 <= ord(c) <= 0xFE0F and ord(c) != 0xFEFF and c not in '\n\r'
@@ -40,6 +42,34 @@ names = sorted(pages)
 occ = {c: tuple(i for i, n in enumerate(names) if c in pages[n]) for c in allc}
 R = sorted(allc - H - C, key=lambda c: (occ[c], c))
 
+def raw(b):
+    n = struct.unpack('>H', b[12:14])[0]; D = [struct.unpack('>4sIIII', b[44 + 20 * k:64 + 20 * k]) for k in range(n)]
+    return {t: zlib.decompress(b[o:o + c]) if c < l else b[o:o + c] for t, o, c, l, _ in D}
+def chars(p):
+    T = {(k.decode('latin1') if isinstance(k, bytes) else k): v for k, v in raw(open(p, 'rb').read()).items()}
+    return {chr(u) for u in K.cmap_map(T['cmap'])}
+css_p = os.path.join(site, 'assets', 'reader.css'); css = rd(css_p)
+had = {}
+for nm in re.findall(r'src:url\("fonts/kai/([a-z]+\d*-[0-9a-f]{8}\.woff)"\)', css):
+    p = os.path.join(FD, 'kai', nm)
+    if os.path.exists(p): had[nm[:-14]] = (nm, chars(p))
+sets = [('h', H), ('c', C)] + [('r%02d' % (k // CHUNK), R[k:k + CHUNK]) for k in range(0, len(R), CHUNK)]
+if not FRESH and 'h' in had and 'c' in had:
+    h0, c0 = had['h'][1], had['c'][1] - had['h'][1]
+    if len(C ^ (c0 - (H - h0))) <= DRIFT * len(c0) and len(H - h0) <= 60:
+        U = (H - h0) | (ui - h0 - c0)
+        H, C, sets, seen = h0, c0 - U, [('h', h0), ('c', c0 - U)], h0 | c0 | U
+        if U: sets.append(('u', U))
+        for k in sorted(k for k in had if k[0] == 'r'):
+            sets.append((k, had[k][1] - seen)); seen |= had[k][1]
+        new = sorted(allc - seen, key=lambda c: (occ[c], c))
+        if new and len(sets[-1][1]) + len(new) <= CHUNK and sets[-1][0][0] == 'r':
+            sets[-1] = (sets[-1][0], sets[-1][1] | set(new)); new = []
+        n0 = 1 + max([int(k[1:]) for k in had if k[0] == 'r'] or [-1])
+        sets += [('r%02d' % (n0 + k // CHUNK), new[k:k + CHUNK]) for k in range(0, len(new), CHUNK)]
+        sets = [(k, x) for k, x in sets if x]
+        C |= U
+
 def ur(cs):
     cps = sorted(ord(c) for c in cs); out = []; i = 0
     while i < len(cps):
@@ -47,11 +77,13 @@ def ur(cs):
         while j + 1 < len(cps) and cps[j + 1] == cps[j] + 1: j += 1
         out.append('U+%X' % cps[i] if i == j else 'U+%X-%X' % (cps[i], cps[j])); i = j + 1
     return ','.join(out)
-made = set()
-def raw(b):
-    n = struct.unpack('>H', b[12:14])[0]; D = [struct.unpack('>4sIIII', b[44 + 20 * k:64 + 20 * k]) for k in range(n)]
-    return {t: zlib.decompress(b[o:o + c]) if c < l else b[o:o + c] for t, o, c, l, _ in D}
+made = set(); kept = 0
 def build(cs, sub, stem):
+    global kept
+    for q in [] if FRESH else sorted(glob.glob(os.path.join(FD, sub, stem + '-????????.woff'))):
+        x = chars(q)
+        if set(cs) <= x and (stem in ('h', 'c') or len(x) - len(cs) <= max(6, .1 * len(x))):
+            made.add(sub + '/' + os.path.basename(q)); kept += 1; return os.path.basename(q), os.path.getsize(q)
     out, n, N = K.subset(ttf, {ord(c) for c in cs}); w, _ = K.to_woff(out)
     h = hashlib.sha1(w).hexdigest()[:8]; name = f'{stem}-{h}.woff'
     os.makedirs(os.path.join(FD, sub), exist_ok=True)
@@ -63,10 +95,9 @@ def build(cs, sub, stem):
     made.add(sub + '/' + name); return name, len(w)
 
 faces = []; tot = 0
-for stem, cs in [('h', H), ('c', C)] + [('r%02d' % (k // CHUNK), R[k:k + CHUNK]) for k in range(0, len(R), CHUNK)]:
+for stem, cs in sets:
     nm, sz = build(cs, 'kai', stem); tot += sz
     faces.append('@font-face{font-family:"TW-Kai Web";src:url("fonts/kai/%s") format("woff");font-display:block;unicode-range:%s}' % (nm, ur(cs)))
-css_p = os.path.join(site, 'assets', 'reader.css'); css = rd(css_p)
 block = '/* KAI-FONT 由 make-kai-font.py 產生，請勿手改 */\n' + '\n'.join(faces) + '\n/* KAI-FONT-END */'
 if '/* KAI-FONT ' in css:
     css = re.sub(r'/\* KAI-FONT .*?/\* KAI-FONT-END \*/', lambda m: block, css, flags=re.S)
@@ -93,4 +124,4 @@ for sub in ('kai', 'pg'):
         if sub + '/' + os.path.basename(p) not in made: os.remove(p)
 old = os.path.join(FD, 'tw-kai.woff')
 if os.path.exists(old): os.remove(old)
-print(f'全部 {len(allc)} 字；首頁檔 {len(H)} 字、常用字檔 {len(C)} 字、其餘 {len(R)} 字分 {len(faces) - 2} 塊，共 {tot // 1024}K；每卷自己的字檔 {pgn} 個，共 {pgtot // 1024}K')
+print(f'全部 {len(allc)} 字；首頁檔 {len(H)} 字、常用字檔 {len(C)} 字，共 {len(faces)} 個檔 {tot // 1024}K；每卷自己的字檔 {pgn} 個，共 {pgtot // 1024}K；沒有新字的 {kept} 個檔照舊')

@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='500',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='501',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -429,8 +429,25 @@ function applyTexts() {
   }
   refreshNotes(); earPut();
 }
+const QIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 2.9h9.2a2.4 2.4 0 0 1 2.4 2.4v4.4a2.4 2.4 0 0 1-2.4 2.4H8.4l-3.3 2.8v-2.8h-.5a2.4 2.4 0 0 1-2.4-2.4V5.3a2.4 2.4 0 0 1 2.4-2.4z"/><path d="M19.3 8.6a2.4 2.4 0 0 1 2.5 2.4v4.6a2.4 2.4 0 0 1-2.4 2.4h-.5v2.9L15.5 18h-4.6a2.4 2.4 0 0 1-2.4-2.2"/></svg>', QT = '相關的問答'; let qaV = [], qaL = [];
+function qaWrap(t) {
+  const s = t.data.replace(/[\s\ue000-\uf8ff]+$/, ''), c = [...s].pop(), a = s.length - c.length, m = a ? t.splitText(a) : t, o = document.createElement('span');
+  if (m.length > c.length) m.splitText(c.length); o.className = 'qaw' + (/[。，、」』]/.test(c) ? ' lo' : ''); m.replaceWith(o); o.append(m); return o;
+}
+function qaBtn(id, h) { const b = document.createElement('button'); b.type = 'button'; b.className = 'qam'; b.dataset.q = id; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', `${QT}：${h}`); b.innerHTML = QIC; return b; }
+function qaClr() {
+  qaL.forEach(w => { const b = w.querySelector('.qam'), p = w.parentNode; if (b) b.remove(); if (w.matches('.earw')) return w.classList.remove('qaw'); if (!p) return; while (w.firstChild) p.insertBefore(w.firstChild, w); w.remove(); p.normalize(); }); qaL = [];
+}
+function qaMark() {
+  qaV.forEach((q, k) => {
+    const e = segs[q.b]; if (!e || e.matches('.tbl,.gs')) return; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n, t = null;
+    while ((n = w.nextNode())) if (/[^\s\ue000-\uf8ff]/.test(n.data) && !n.parentElement.closest('.fn')) t = n; if (!t) return;
+    let o = t.parentElement.closest('.earw'); if (o) o.classList.add('qaw'); else o = qaWrap(t); o.append(qaBtn('0:' + k, q.h)); qaL.push(o);
+  });
+}
 const EAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10C4.6 5.3 7.7 2.2 12 2.2c4.5 0 7.7 3.2 7.7 7.3 0 3.3-1.8 4.9-3.3 6.5-1.2 1.3-1.3 2.4-1.9 3.7-.6 1.3-1.7 2.1-3.2 2.1-2.2 0-3.5-1.5-3.9-3.7C7 15.9 5.4 13.9 5 10z"/><path d="M15.6 10.3c.3-2.7-1.3-4.3-3.5-4.3-2.3 0-3.8 1.8-3.4 4.2 1.5-.6 3.1.2 3.1 1.8 0 1.4-1 1.9-1 3.2"/></svg>';
-function earPut() {
+function earPut() { qaClr(); earPut0(); qaMark(); }
+function earPut0() {
   const ks = Object.keys(lis); if (!ks.length && !earW.length) return;
   earW.forEach(w => { const b = w.querySelector('.ear'), p = w.parentNode; if (b) b.remove(); if (!p) return; while (w.firstChild) p.insertBefore(w.firstChild, w); w.remove(); p.normalize(); });
   earW = [];
@@ -908,6 +925,61 @@ document.addEventListener('click', e => {
 addEventListener('keydown', e => { if (e.key === 'Escape') earOff(); });
 addEventListener('scroll', earPos, { passive: true });
 addEventListener('resize', earPos);
+const QAW = (() => {
+  let qp = null, qk = '', qId = 0, qT0 = 0, qMs = 0, qSaw = false, qB = null, H = null;
+  const IX = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>', CV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>', PL = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+  const see = () => H.segs(qk).some(e => [...e.getClientRects()].some(r => r.width && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight));
+  const put = () => {
+    if (!qp) return; const f = document.body.classList.contains('bk-on') && document.querySelector('.bk-ft'), fr = f && f.getBoundingClientRect(), tc = (f && document.querySelector('.bk-vp') || $('body')).getBoundingClientRect();
+    const L = Math.max(10, tc.left - 20), R = Math.min(innerWidth - 10, tc.right + 20), w = Math.min(680, R - L), x = (L + R) / 2; let bot = fr && fr.height && fr.top < innerHeight ? innerHeight - fr.top + 6 : 12;
+    const bar = Math.max(0, ...[...document.querySelectorAll(H.bar)].map(e => e.getBoundingClientRect()).filter(r => r.width && r.height && r.right > x - w / 2 && r.left < x + w / 2 && r.bottom > 0 && r.top < innerHeight * (H.below ? .8 : .5)).map(r => r.bottom));
+    const set = (k, v) => { if (qp.style[k] !== v) qp.style[k] = v; }, all = innerHeight - bot - bar - 10, low = !!H.below && all < 170; let mx = Math.min(all, innerHeight - bot - 8); if (low) { bot = 8; mx = innerHeight - 16; } qp.classList.toggle('all', low); set('width', Math.round(w) + 'px');
+    if (H.below && !low) { const m = [...document.querySelectorAll('.qam[aria-expanded=true]')].map(e => e.parentNode.getBoundingClientRect()).find(r => r.width && r.left >= 0 && r.right <= innerWidth && r.top > bar && r.bottom < innerHeight - bot); if (m) { const dn = innerHeight - bot - m.bottom - 10, nd = Math.min(170, qp.firstChild.offsetHeight + qp.lastChild.scrollHeight + 6), tp = Math.min(m.top, ...[...document.querySelectorAll('.qa-on .qam')].map(e => e.getBoundingClientRect()).concat(H.segs(qk).flatMap(e => [...e.getClientRects()])).filter(r => r.width && r.left >= 0 && r.right <= innerWidth && r.bottom > bar).map(r => r.top)), up = tp - bar - 18; if (dn > nd) mx = Math.min(mx, dn); else if (up > nd) { mx = up; bot = innerHeight - tp + 8; } } }
+    set('left', Math.round(x) + 'px'); set('bottom', Math.round(bot) + 'px'); set('maxHeight', Math.max(150, Math.round(mx)) + 'px');
+  };
+  const tick = () => { put(); if (see()) { qSaw = true; qMs = 0; } else if (qSaw && H.segs(qk).length && !(H.keep && H.keep()) && ++qMs > 2) off(); };
+  function off(back) {
+    if (!qp) return; clearInterval(qId); qp.remove(); qp = null; document.querySelectorAll('.qa-on').forEach(e => e.classList.remove('qa-on')); document.querySelectorAll('.qam[aria-expanded=true]').forEach(e => e.setAttribute('aria-expanded', 'false')); if (back && qB && qB.isConnected) qB.focus({ preventScroll: true }); qB = null;
+  }
+  const open = (id, from) => {
+    off(); H.pre(); qk = id; const q = H.q(id); if (!q) return; qB = from; qSaw = false; qMs = 0; H.segs(id).forEach(e => e.classList.add('qa-on')); if (from) from.setAttribute('aria-expanded', 'true');
+    const one = q.q.length < 2; qp = document.createElement('div'); qp.className = 'qap'; qp.tabIndex = -1; qp.setAttribute('role', 'dialog'); qp.setAttribute('aria-label', `${QT}：${q.h}`);
+    qp.innerHTML = `<div class="qap-h">${QIC}<b>${QT}</b><button type="button" class="qap-x" aria-label="關閉">${IX}</button></div><div class="qap-b">` + q.q.map(r => `<div class="qai op">${one ? `<div class="qar q"><b>問</b><span>${esc(r.q)}</span></div>` : `<button type="button" class="qar q" aria-expanded="true"><b>問${CV}</b><span>${esc(r.q)}</span></button>`}<div class="qan">${[[0, r.a], ...r.m || []].map(([s, a]) => (s ? `<div class="qar q nx"><b>問</b><span>${esc(s)}</span></div>` : '') + `<div class="qar a"><b>答</b><span>${esc(a)}</span></div>`).join('')}<a class="qas" href="../${esc(r.u)}">${PL}<span>${esc(r.v)}</span><i>去聽</i></a></div></div>`).join('') + '</div>';
+    document.body.appendChild(qp); put(); qp.focus({ preventScroll: true }); qId = setInterval(tick, 400); requestAnimationFrame(() => { qT0 = Date.now(); }); qT0 = Date.now();
+    qp.addEventListener('click', e => {
+      const t = e.target; if (t.closest('.qap-x')) return off(true); if (Date.now() - qT0 < 600) return e.preventDefault(); const h = t.closest('button.q'), a = t.closest('.qas');
+      if (h) { const o = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', String(o)); h.parentNode.classList.toggle('op', o); put(); if (o) { const b = qp.querySelector('.qap-b'), d = h.parentNode.getBoundingClientRect(), v = b.getBoundingClientRect(); if (d.bottom > v.bottom) b.scrollTop += Math.min(d.bottom - v.bottom, d.top - v.top); } return; }
+      if (a) try { sessionStorage.setItem('xj-qb', JSON.stringify({ p: a.getAttribute('href').slice(3).split('#')[0], ...H.at(), t: Date.now() })); sessionStorage.setItem('xj-qo', H.at().u + '|' + qk); if (H.go) H.go(); } catch (x) {}
+    });
+  };
+  addEventListener('resize', () => { if (qp) { qSaw = false; put(); } }); addEventListener('keydown', e => { if (e.key === 'Escape') off(true); });
+  const HT = '.jks,.qam,.jz,.yz,.ear,.npn button', hit = e => {
+    if (e.xh) return e.xh; const t = e.target; if (!t.closest || !e.clientY || !t.closest('.jks,.qam')) return e.xh = t; let r = t, m = 1e9;
+    for (const n of document.elementsFromPoint(e.clientX, e.clientY)) { const b = n.closest(HT); if (b) for (const c of b.getClientRects()) { const l = b.matches('.yz') ? parseFloat(getComputedStyle(b).paddingBottom) : 0, d = Math.hypot(Math.max(c.left - e.clientX, 0, e.clientX - c.right), Math.max(c.top - e.clientY, 0, e.clientY - c.bottom + l)); if (d < m) { m = d; r = b; } } }
+    if (r.matches('.ear,.npn button')) { e.preventDefault(); e.stopImmediatePropagation(); r.click(); r = document.body; }
+    return e.xh = r;
+  };
+  const start = h => {
+    H = h;
+    document.addEventListener('click', e => {
+      const t = hit(e), b = t.closest && t.closest('.qam'); if (b) { e.preventDefault(); e.stopPropagation(); return qp && qk === b.dataset.q ? Date.now() - qT0 < 400 || off() : open(b.dataset.q, b); }
+      if (!qp || !t.closest || qp.contains(t) || t.closest(H.free)) return; off(); if (t.closest('.txt') && !t.closest('a,button,.tw')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    setTimeout(() => { try { const n = performance.getEntriesByType('navigation')[0], w = (sessionStorage.getItem('xj-qo') || '').split('|'), v = w[1] || '', y = sessionStorage.getItem('xj-qy'); if (w[0] === H.at().u) { sessionStorage.removeItem('xj-qo'); sessionStorage.removeItem('xj-qy'); } if (w[0] === H.at().u && (y || n && n.type === 'back_forward') && /^\d+:\d+$/.test(v)) { let k = 0; const f = () => { const b = document.querySelector(`#body .qam[data-q="${v}"]`); if (b) { if (H.show) H.show(v, b); open(v, b); } else if (++k < 12) setTimeout(f, 400); }; setTimeout(f, 400); } } catch (e) {} }, 0);
+    addEventListener('pageshow', e => { if (!e.persisted) return; qSaw = false; qMs = 0; try { if ((sessionStorage.getItem('xj-qo') || '').split('|')[0] === H.at().u) { sessionStorage.removeItem('xj-qo'); sessionStorage.removeItem('xj-qy'); } } catch (x) {} });
+  };
+  const fit = () => {
+    const B = $('body'), c = document.createElement('canvas').getContext('2d'); c.font = `100px ${getComputedStyle(B).fontFamily}`; const m = c.measureText('國'), k = m.fontBoundingBoxAscent > 0, h = k ? Math.max(.8, Math.min(2, (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) / 100)) : 1, y = k ? Math.max(0, Math.min(.6, (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) / 100 - .05)) : .09;
+    [['--jc', h.toFixed(3)], ['--jy', y.toFixed(3) + 'em']].forEach(([n, v]) => { if (B.style.getPropertyValue(n) !== v) B.style.setProperty(n, v); });
+  };
+  const fits = () => { if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (!document.body.classList.contains('bk-on')) fit(); })).observe($('body')); if (document.fonts) { document.fonts.ready.then(fit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit); } fit(); };
+  return { start, off, open, hit, fit, fits, on: () => !!qp };
+})();
+function qaGo() {
+  if (D.book || qaV.length) return; try { const e = $('qad'); if (e) qaV = JSON.parse(e.textContent); } catch (x) {} if (!qaV.length) return; qaMark();
+  QAW.fits(); QAW.start({ q: id => qaV[+id.split(':')[1]], segs: id => { const q = qaV[+id.split(':')[1]]; return q ? segs.slice(q.a, q.b + 1).filter(e => !e.closest('h3')) : []; }, pre: () => { earOff(); document.querySelectorAll('.thm:not([hidden])').forEach(m => { m.hidden = true; }); document.querySelectorAll('[aria-haspopup=true][aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false')); hideToast(); }, show: (id, b) => { const u = lastUser, f = () => { const e = b.closest('.seg'); if (lastUser !== u || !e || inView(b)) return; if (book && book.active()) book.show(e, true); else e.scrollIntoView({ block: 'center' }); }; f(); [300, 700, 1200, 2000].forEach(t => setTimeout(f, t)); }, go: () => { if (/^#s=/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search); }, keep: () => playing(), below: true, bar: '.side button,.side a,.side input,.side iframe', free: '#ffb,.ffm,#seek,#ppb,.vid', at: () => ({ u: PAGE, n: ` ${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}` }) });
+}
+(document.fonts && document.fonts.ready || Promise.resolve()).then(() => setTimeout(qaGo, 40)); setTimeout(qaGo, 1500);
 function fmt1(t) { if (!isFinite(t)) return ''; t = Math.max(0, Math.round(t * 10) / 10); const m = Math.floor(t / 60), s = (t - m * 60).toFixed(1).padStart(4, '0'); return `${m}:${s}`; }
 const parseT = s => { s = String(s).trim().replace(/：/g, ':').replace(/[^\d:.]/g, ''); if (!s) return NaN; const p = s.split(':').map(Number); if (p.some(x => !isFinite(x))) return NaN; return p.reduce((a, x) => a * 60 + x, 0); };
 const ed = document.createElement('div');
@@ -2233,7 +2305,7 @@ if (CONT) {
 document.addEventListener('click', e => {
   const open = [...document.querySelectorAll('.thm:not([hidden])')];
   if (!open.length || open.some(m => m.contains(e.target))) return;
-  if (open.some(m => m.classList.contains('k4')) && e.target.closest('#body .seg') && !e.target.closest('.ear')) return;
+  if (open.some(m => m.classList.contains('k4')) && e.target.closest('#body .seg') && !e.target.closest('.ear,.qam')) return;
   const op = e.target.closest('[aria-haspopup][aria-expanded]');
   if (op && op.getAttribute('aria-expanded') === 'true') return;
   open.forEach(m => { m.hidden = true; });
@@ -3398,7 +3470,7 @@ window.onYouTubeIframeAPIReady = () => {
     place();
   };
   document.addEventListener('click', e => {
-    if (menu.hidden || menu.contains(e.target) || !e.target.closest) return; const s = e.target.closest('#body .seg'); if (!s || e.target.closest('.ear')) return;
+    if (menu.hidden || menu.contains(e.target) || !e.target.closest) return; const s = e.target.closest('#body .seg'); if (!s || e.target.closest('.ear,.qam')) return;
     e.stopPropagation(); e.preventDefault(); const c = D.book ? cEl(s) : 0; mu(); const f = () => head[+s.dataset.i] ?? +s.dataset.i, i = c && c !== D.book && PT[c] ? window.xjBook.at(c, f) : f(); move(i, c); place();
   }, true);
   let npE = null, npP = null, npT = 0; const npClose = () => { if (!npE) return; npE.remove(); npE = npP = null; clearInterval(npT); };
@@ -3600,18 +3672,19 @@ setTimeout(() => { if (!ytReady && !AUD.on() && $('vmsg')) vErr(); }, 12000);
 }
 if (!D.book) {
   let q = null; try { const w = JSON.parse(sessionStorage.getItem('xj-qb') || 'null'); q = history.state && history.state.qb || null; if (w) sessionStorage.removeItem('xj-qb'); if (w && w.p === PAGE && Date.now() - w.t < 12e4) { q = { u: String(w.u), n: String(w.n) }; history.replaceState({ ...(history.state || {}), qb: q }, ''); } } catch (e) {}
-  if (q && /^\d\d\.html$/.test(q.u)) {
+  if (q && /^\d\d\.html$/.test(q.u)) { q.u = 'yaoshi/' + q.u; q.n = '《心經要釋》' + q.n; }
+  if (q && /^(yaoshi|jg8|qf\w\w|\d\d)\/[\w-]+\.html$/.test(q.u)) {
     const p = document.createElement('div'); p.className = 'qbk';
     p.innerHTML = '<button type="button" class="qbk-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span></span></button><button type="button" class="qbk-x" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>';
-    p.querySelector('span').textContent = '回到《心經要釋》' + q.n; document.body.appendChild(p);
+    p.querySelector('span').textContent = '回到' + q.n; document.body.appendChild(p);
     const put = () => { const f = document.body.classList.contains('bk-on') && document.querySelector('.bk-ft'), r = f && f.getBoundingClientRect(), t = (f && document.querySelector('.bk-vp') || $('body')).getBoundingClientRect(), w = p.offsetWidth, x = Math.max(8 + w / 2, Math.min(innerWidth - 8 - w / 2, (t.left + t.right) / 2)), k = $('backb'), c = k && !k.hidden && k.getBoundingClientRect(); let b = r && r.height && r.top < innerHeight && r.bottom > 0 ? innerHeight - r.top + 8 : 18; if (c && c.height && c.left < x + w / 2 + 8) b = Math.max(b, innerHeight - c.top + 8); const hs = /^#s=(\d+)/.exec(location.hash), sg = r && hs && segs[+hs[1]], y = innerHeight - b; if (sg && segs.slice(+hs[1], +hs[1] + 8).some(e => [...e.getClientRects()].some(z => z.right > x - w / 2 && z.left < x + w / 2 && z.bottom > y - 46 && z.top < y))) b = Math.max(b, innerHeight - t.top - 50); b = Math.round(b) + 'px'; const l = Math.round(x) + 'px'; if (p.style.bottom !== b) p.style.bottom = b; if (p.style.left !== l) p.style.left = l; };
     put(); const id = setInterval(put, 300); addEventListener('resize', put);
     p.querySelector('.qbk-x').onclick = () => { clearInterval(id); removeEventListener('resize', put); p.remove(); try { const { qb, ...o } = history.state || {}; history.replaceState(Object.keys(o).length ? o : null, ''); } catch (e) {} };
-    p.querySelector('.qbk-g').onclick = () => { try { sessionStorage.setItem('xj-qy', '1'); } catch (e) {} const h = '../yaoshi/' + q.u; let left = false; addEventListener('pagehide', () => { left = true; }, { once: true }); addEventListener('popstate', () => { if (!left) history.back(); }); if (history.length > 1) history.back(); setTimeout(() => { if (!left) location.href = h; }, 1500); };
+    p.querySelector('.qbk-g').onclick = () => { try { sessionStorage.setItem('xj-qy', '1'); } catch (e) {} const h = '../' + q.u; let left = false; addEventListener('pagehide', () => { left = true; }, { once: true }); addEventListener('popstate', () => { if (!left) history.back(); }); if (history.length > 1) history.back(); setTimeout(() => { if (!left) location.href = h; }, 1500); };
   }
 }
 
-if (D.book) window.xjBook = { get D() { return D; }, get segs() { return segs; }, on: f => { uH.push(f); }, sync: f => { qH.push(f); }, part: f => { pH.push(f); f(PT[D.book]); }, at, use, rec: c => PT[c], cOf: cEl, win: () => WIN, get: getPart, zf: f => { zH = f; }, open: (c, s, o, w) => openAt(c, s, o || 0, { push: true, ...w }), toast, fresh: () => { if (book && book.active()) book.fresh(); }, after: f => { joF = f; },
+if (D.book) window.xjBook = { qa: { ...QAW, wrap: qaWrap, btn: qaBtn }, get D() { return D; }, get segs() { return segs; }, on: f => { uH.push(f); }, sync: f => { qH.push(f); }, part: f => { pH.push(f); f(PT[D.book]); }, at, use, rec: c => PT[c], cOf: cEl, win: () => WIN, get: getPart, zf: f => { zH = f; }, open: (c, s, o, w) => openAt(c, s, o || 0, { push: true, ...w }), toast, fresh: () => { if (book && book.active()) book.fresh(); }, after: f => { joF = f; },
   go: i => { const h = head[i] ?? i; if (!segs[h]) return; parked = h; lastUser = Date.now(); setCur(h); if (book && book.active()) book.show(segs[h], true); else { let q = segs[h].parentElement; if (q.firstElementChild === segs[h] || q.tagName === 'H3') for (;;) { const j = q.previousElementSibling || (q.parentElement.matches('.hk,.tk') ? q.parentElement.previousElementSibling : null); if (!j || !j.matches('h3,.jl,.ol,.nt,.sg0')) break; q = j; } else q = segs[h]; const r = q.getBoundingClientRect(); window.scrollTo(0, Math.max(0, scrollY + r.top - stick() - 14)); } },
   now: () => { if (book && book.active()) { for (let i = 0; i < N; i++) if (!segs[i].closest('h3') && book.inView(segs[i])) return i; return 0; } const a = topSeg(); return a ? a.i : 0; },
   seen: () => { const o = [], pg = book && book.active(), t = stick(); for (let i = 0; i < N; i++) { if (pg) { if (book.inView(segs[i])) o.push(i); } else { const r = segs[i].getBoundingClientRect(); if (r.bottom > t + 8 && r.top < innerHeight - 8) o.push(i); } } return o; },
