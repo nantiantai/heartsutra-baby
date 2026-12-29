@@ -56,6 +56,11 @@ q, same = lis.sync(site, CHECK)
 problems += q
 notes += same
 
+import qa
+q, same = qa.sync(site, CHECK)
+problems += q
+notes += same
+
 listed = {v['p'] for s in cat['series'] for v in s['vols']}
 for s in cat['series']:
     for d in {pathlib.PurePosixPath(v['p']).parent for v in s['vols']}:

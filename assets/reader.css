@@ -1190,3 +1190,12 @@ body.calmode .npn{display:none}
 }
 @media(max-width:360px){.k4 .k-ft button{font-size:15px;gap:4px}.k4 .bm-nc>span{font-size:14px}}
 @media print{.ear,.earp{display:none!important}}
+.qbk{position:fixed;z-index:28;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;border:1.5px solid var(--acc);border-color:color-mix(in srgb,var(--acc) 60%,var(--bg));border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:0 4px 16px rgb(0 0 0 / .2);font-size:16px}
+.qbk button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;min-height:44px;-webkit-tap-highlight-color:transparent}
+.qbk-g{gap:5px;padding:0 4px 0 10px;white-space:nowrap}
+.qbk svg{width:18px;height:18px;flex:none;color:var(--acc)}
+.qbk .qbk-x{width:40px;justify-content:center}
+.qbk .qbk-x svg{color:var(--mute)}
+.qbk button:focus-visible{outline:2px solid var(--acc);outline-offset:-3px;border-radius:999px}
+body.calmode .qbk{display:none}
+@media print{.qbk{display:none!important}}
