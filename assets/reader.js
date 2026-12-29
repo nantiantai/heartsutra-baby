@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='497',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='498',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -118,9 +118,28 @@ const flat = s => s.replace(/\s*\n\s*/g, ' ');
 const gfmt = s => [...String(s)].map(c => c === ' ' ? '<i class="hs"> </i>' : /[0-9.\-]/.test(c) ? `<i class="hw">${c}</i>` : BXC[c] ? `<i class="bx ${BXC[c]}">${c}</i>` : fn0(c)).join('');
 const spans = list => list.map(s => { W.push(wt(s)); return `<span class="seg" data-i="${n++}"${s ? ' tabindex="0"' : ''}>${sp0(s)}</span>`; }).join('');
 const vbr = (h, hd) => h.replace(/>([^<]+)</g, (m, t) => '>' + (hd ? t.replace(/\s*[:：]\s*/, x => `<span class="hc">${x}</span><span class="hg"></span>`) : t).replace(/[【】]/g, '<span class="vbr">$&</span>') + '<');
-const spansV = list => list.map(s => { W.push(wt(s)); return `<span class="seg" data-i="${n++}" tabindex="0">${s.split(/( +)/).map(x => !x ? '' : x[0] === ' ' ? x : `<span class="vc">${fn(x)}</span>`).join('')}</span>`; }).join('');
+const phV = s => s.split(/ +(?![:：)）]|.$)/), emV = x => [...x].reduce((a, c) => a + (c > '~' ? 1 : .5), 0), brV = (p, y) => p[0][0] === '(' && emV(p[0]) < y.a - 1, lbV = s => /^【[^【】]+】$|[:：]$/.test(s);
+let VY = null;
+const mkVY = B => { const y = { a: 0, b: 0, t: 0, m: 0 }; for (const b of B) { const P = b.segs.map(phV), k = b.y || 'c', put = (p, q) => { y.a = Math.max(y.a, emV(p)); y.b = Math.max(y.b, emV(q)); }; if (k === 'c') { if (P.every(p => p.length < 2)) for (let i = 0; i + 1 < P.length; i += 2) put(P[i][0], P[i + 1][0]); else P.forEach(p => { if (!brV(p, y) && !(p.length % 2 && p.length > 1)) for (let i = 0; i + 1 < p.length; i += 2) put(p[i], p[i + 1]); }); } if (k === 'l') P.forEach(p => { const w = p.reduce((a, x) => a + emV(x) + .8, -.8); y.m = Math.max(y.m, w); if (p.length === 2) y.t = Math.max(y.t, w); }); } return y; };
+const vcV = (x, c, st) => `<span class="vc${c ? ' ' + c : ''}"${st ? ` style="--w:${emV(x)}em;${st}"` : ''}>${fn(x)}</span>`, VG = ' ', VB = '<br class="vb">';
+const segV = (h, c) => `<span class="seg${c ? ' ' + c : ''}" data-i="${n++}" tabindex="0">${h}</span>`;
+const spansV = b => {
+  const k = b.y || 'c', P = b.segs.map(phV), one = k === 'c' && P.length > 1 && P.every(p => p.length < 2);
+  return P.map((p, i) => {
+    W.push(wt(b.segs[i]));
+    if (lbV(b.segs[i])) return segV(vcV(b.segs[i]), 'vl' + (i ? '' : ' v0'));
+    if (one) return (i % 2 ? '' : '<span class="vp">') + segV(fn(p[0]), i % 2 ? 've' : i < P.length - 1 ? 'vo' : '') + (i % 2 || i === P.length - 1 ? '</span>' : '');
+    if (k === 'c' && !brV(p, VY) && !(p.length % 2 && p.length > 1)) { const C = p.map((x, j) => vcV(x, j % 2 ? 've' : j < p.length - 1 ? 'vo' : '')); if (p.length < 3) return segV(C.join(VG)); const Q = []; for (let j = 0; j < C.length; j += 2) Q.push('<span class="vp">' + C.slice(j, j + 2).join(VG) + '</span>'); return segV(Q.join(VG + VB), 'vf'); }
+    if (p.length < 2) return segV(fn(p[0]), 'v1' + ((b.g || []).includes(i) ? ' vgp' : '') + ((b.j || []).includes(i) ? ' vj' : ''));
+    if (k === 's') return segV(p.map(x => vcV(x)).join(VG + VB), (b.g || []).includes(i) ? 'vgp' : '');
+    if (k === 'l') { const w = p.reduce((a, x) => a + emV(x) + .8, -.8); return segV(p.map((x, j) => vcV(x, j < p.length - 1 ? 'vm' : j === 1 && VY.t > w ? 'vq' : '', j && j === p.length - 1 && j === 1 && VY.t > w ? `--p:${(VY.t - w).toFixed(2)}em` : '')).join(VG), (b.j || []).includes(i) ? 'vj' : ''); }
+    if (k === 't' && p.length > 1 && !/【/.test(p[0])) { const h = b.k || 1, H = [p.slice(0, h), p.slice(h)]; return segV(H.map((q, j) => `<span class="vh vh${j}">${q.map((x, m) => vcV(x, (j ? 'q' : 'p') + m)).join(VG)}</span>`).join(VG)); }
+    return segV(p.map((x, j) => vcV(x, j < p.length - 1 ? 'vm' : '')).join(VG));
+  }).join('');
+};
+const vSt = b => { const k = b.y || 'c', z = x => x.toFixed(2).replace(/\.?0+$/, ''); return k === 'c' && VY.b ? ` style="--va:${z(VY.a + .04)}em;--vb:${z(VY.b + .04)}em"` : k === 'l' ? ` style="--vt:${z(VY.m)}em"` : ''; };
 const mkHtml = () => {
-W = []; toc = []; html = ''; n = nb = 0; qaDone = inPoem = false;
+VY = null; W = []; toc = []; html = ''; n = nb = 0; qaDone = inPoem = false;
 if (D.book) D.blocks.forEach((b, i, B) => { if (!/^(tb|img)$/.test(b.t)) return; let a = i; while (a && (B[a - 1].t === 'note' || B[a - 1].ct || b.t === 'tb' && B[a - 1].t === 'h') && !B[a - 1].ge) a--; if (a < i || b.m) { B[a]._g = 1; B[a]._p = b.p; b._e = 1; } });
 let bi = -1;
 for (const b of D.blocks) {
@@ -150,7 +169,7 @@ for (const b of D.blocks) {
   if (D.book && b.segs && !b.top && /^(tb|img)$/.test(b.t)) html += `<p class="sg0">${spans(b.segs)}</p>`;
   if (b.t === 'sig') { html += `<p class="sig${b.pb ? ' pbk' : ''}">${b.lines.map(x => `<span>${esc(x)}</span>`).join('')}</p>${D.book && bi && D.blocks[bi - 1].t === 'h' ? '</div>' : ''}`; continue; }
   if (b.t === 'img') { html += `<figure class="dx${b.top ? ' dxt' : ''}">${b.top ? `<i class="sg1">${spans(b.segs)}</i>` : ''}<img${b.top ? ' loading="lazy"' : ''} src="${esc(b.src)}" alt="${esc(b.alt || '')}" decoding="sync"${b.w ? ` width="${b.w}" height="${b.h}"` : ''}>${b.cap ? `<figcaption>${esc(b.cap).replace(/\^(.)\^/g, '<sup>$1</sup>')}</figcaption>` : ''}</figure>`; if (b._e) html += '</div>'; continue; }
-  if (b.t === 'v') { html += `<p class="para verse${b.sp ? ' vsp' : ''}">${b.sp ? (D.vt ? vbr(spansV(b.segs)) : spansV(b.segs)) : spans(b.segs)}</p>`; continue; }
+  if (b.t === 'v') { html += b.sp ? `<p class="para vsp vy-${b.y || 'c'}${b.k ? ' vk' + b.k : ''}"${vSt(b)}>${vbr(spansV(b))}</p>` : `<p class="para verse">${spans(b.segs)}</p>`; continue; }
   if (b.t === 'note') { html += `<p class="enote${b.k ? ' tth' + b.k : ''}"><span>${esc(b.text)}</span></p>`; continue; }
   if (b.t === 'tb') { html += !b.v ? `<div class="tbw" tabindex="0">${b.h}</div>` : `${jzf(b.v[0].T ? b.ex ? `<div class="tw"${b.p ? ` data-p="${b.p}"` : ''}><div class="tt txw"><div class="td"></div><hr class="tdl"><div class="tx">${D.blocks.slice(bi + 1, bi + 1 + b.ex).map(x => `<p class="para">${spans(x.segs)}</p>`).join('')}</div></div></div>` : `<div class="tw"${b.p ? ` data-p="${b.p}"` : ''}><div class="tt td"></div></div>` : b.h).replace('"tw"', `"tw" data-v="${ttV.push([b.v[0].T && b.h.split('\n'), b.v]) - 1}"`)}${b.dl && !b.ex ? '<hr class="tdl">' : ''}${b.cap ? `<p class="tcp">${esc(b.cap)}</p>` : ''}`; if (b._e) html += '</div>'; continue; }
   if (b.t === 'h' && D.book) {
@@ -166,7 +185,7 @@ for (const b of D.blocks) {
     const id = 'sec' + (toc.length + 1); toc.push([id, b.segs.join('').replace(/[【】]/g, '')]);
     if (D.vt) { if (inPoem) html += '</div></div>'; html += '<div class="poem">'; }
     html += `<h3 class="sec" id="${id}">${D.vt ? vbr(spans(b.segs), 1) : spans(b.segs)}</h3>`;
-    if (D.vt) { html += '<div class="pb">'; inPoem = true; }
+    if (D.vt) { html += '<div class="pb">'; inPoem = true; const L = []; for (let j = bi + 1; j < D.blocks.length && D.blocks[j].t !== 'h'; j++) if (D.blocks[j].t === 'v') L.push(D.blocks[j]); VY = mkVY(L); }
     continue;
   }
   const segs = spans(b.segs);
@@ -238,7 +257,7 @@ N = segs.length;
 cum = [0]; for (let i = 0; i < N; i++) cum.push(cum[i] + W[i]);
 PARAS = kids.flatMap(el => el.matches('.tk') ? [...el.querySelectorAll('.tx>.para')] : [el]).filter(el => el.matches('p.para, p.q, p.a')).map(el => {
   const box = el.matches('.para') ? el : el.querySelector(':scope > span');
-  const at = [...box.querySelectorAll(':scope > .seg')].map(e => +e.dataset.i);
+  const at = [...box.querySelectorAll(VT ? '.seg' : ':scope > .seg')].map(e => +e.dataset.i);
   return { el, box, type: el.matches('.para') ? 'p' : el.matches('.q') ? 'q' : 'a', at, first: at[0] };
 }).filter(P => P.at.length);
 PARAS.forEach((P, n) => { P.n = n; P.adj = n > 0 && P.el.previousElementSibling === PARAS[n - 1].el; });
@@ -252,7 +271,7 @@ const canMerge = k => { const P = PARA_OF[k]; return !!P && P.first === k && P.t
 const linked = x => !!PARA_OF[x] && !!PARA_OF[x + 1] && (PARA_OF[x] === PARA_OF[x + 1] || PARA_OF[x + 1].adj);
 function applyMerges() {
   let tgt = null;
-  for (const P of PARAS) {
+  if (!VT || pm.size || ps.size || vMv) for (const P of PARAS) { if (VT) vMv = 1;
     if (tgt && pm.has(P.first) && canMerge(P.first)) { P.at.forEach(k => tgt.box.appendChild(segs[k])); P.el.style.display = 'none'; }
     else { P.at.forEach(k => P.box.appendChild(segs[k])); P.el.style.display = ''; tgt = P; }
   }
@@ -265,7 +284,7 @@ function applyMerges() {
   }
   try { if (book && book.active() && !pAdd) book.relayout(); } catch (e) {}
 }
-let pAdd = false;
+let pAdd = false, vMv = 0;
 
 let KEY = 'xj-sync-' + (D.video || `nov-${D.series}-${D.volName || D.vol}`) + (D.segVer ? '-v' + D.segVer : '');
 let anchors = Object.assign({}, D.sync || {});
@@ -1756,25 +1775,29 @@ function topSeg() {
   return r < 0 ? null : { i: r, el: segs[r] };
 }
 function fixVt() {
-  if (!VT) return;
-  document.querySelectorAll('.para.vsp .seg.full').forEach(x => x.classList.remove('full'));
-  if (!isVt()) { document.querySelectorAll('.poem').forEach(p => { p.style.width = ''; }); return; }
+  if (!VT || !fixVt.on && !isVt()) return; fixVt.on = 1;
+  document.querySelectorAll('.para.vsp .seg.full').forEach(x => x.classList.remove('full')); document.querySelectorAll('.vsp .lw').forEach(x => x.classList.remove('lw'));
+  const pr = [...document.querySelectorAll('.vy-c')].filter(q => q.querySelector('.seg.vo'));
+  if (!isVt()) { document.querySelectorAll('.poem').forEach(p => { p.style.width = ''; }); pr.forEach(q => q.classList.remove('pr')); return; }
+  pr.map(q => { const c = getComputedStyle(q), g = q.querySelector('.seg'), em = parseFloat(c.fontSize), o = q.closest('.poem'), h = o.querySelector('h3'), u = o.parentElement, k = getComputedStyle(u); return (parseFloat(q.style.getPropertyValue('--va')) + parseFloat(q.style.getPropertyValue('--vb')) + 1.2) * em <= parseFloat(getComputedStyle(g).maxHeight) && (q.querySelectorAll('.seg').length / 2 * (parseFloat(c.lineHeight) + .3 * em) + 4.4 * em + (h ? h.getBoundingClientRect().width : 0)) <= (parseFloat(k.columnWidth) || u.clientWidth); }).forEach((ok, i) => pr[i].classList.toggle('pr', ok));
   const over = [...document.querySelectorAll('.para.vsp .seg')].filter(x => x.scrollHeight > x.clientHeight + 2);
   over.forEach(x => x.classList.add('full'));
+  over.flatMap(x => { const h = x.clientHeight + 1; const V = x.querySelectorAll('.vc'); return V.length ? [...V].filter(v => v.getBoundingClientRect().height > h) : x.scrollHeight > h ? [x] : []; }).forEach(v => v.classList.add('lw'));
   const ps = [...document.querySelectorAll('.poem')];
-  ps.forEach(p => { p.style.width = ''; });
+  ps.forEach(p => { p.style.width = ''; p.classList.remove('wd'); });
   const ws = ps.map(p => {
     if (p.classList.contains('big')) return 0;
     const em = parseFloat(getComputedStyle(p).fontSize) || 16, h = p.querySelector('h3'), par = p.parentElement, pcs = getComputedStyle(par);
     const bw = x => x.getBoundingClientRect().width;
     let need = (h ? bw(h) : 0) + 0.9 * em + 6;
-    p.querySelectorAll('.para.vsp').forEach(q => { need += 0.9 * em; q.querySelectorAll('.seg').forEach(x => { need += bw(x) + 0.15 * em + 0.5; }); });
+    p.querySelectorAll('.para.vsp').forEach(q => { need += 0.9 * em; if (q.classList.contains('pr')) { need += bw(q); return; } q.querySelectorAll('.seg').forEach(x => { need += bw(x) + 0.15 * em + 0.5; }); });
     const cw = parseFloat(pcs.columnWidth), avail = (par.classList.contains('bk-body') && cw > 0 ? cw : par.clientWidth - (parseFloat(pcs.paddingLeft) || 0) - (parseFloat(pcs.paddingRight) || 0)) - 2 * em;
-    return Math.max(0, Math.ceil(Math.min(need, avail)));
+    const m = (h ? bw(h) : 0) + 1.8 * em + 6 + Math.max(...[...p.querySelectorAll('.para.vsp.pr,.para.vsp:not(.pr) .seg')].map(bw)); p.classList.toggle('wd', m > avail);
+    return Math.max(0, Math.ceil(m > avail ? Math.max(avail, Math.min(m - em, avail + 2 * em)) : Math.min(need, avail)));
   });
   ps.forEach((p, i) => { if (ws[i]) p.style.width = ws[i] + 'px'; });
 }
-if (VT) { let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fixVt, 120); }); if (document.fonts) document.fonts.ready.then(fixVt); requestAnimationFrame(fixVt); }
+if (VT) { let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fixVt, 120); }); if (document.fonts) document.fonts.ready.then(() => { fixVt(); if (isVt()) [60, 300, 900].forEach(d => setTimeout(() => { if (!(book && book.active())) fixVt(); }, d)); }); requestAnimationFrame(fixVt); }
 function keepPlace(fn) {
   if (book && book.active()) { fn(); fixVt(); book.relayout(); return; }
   const a = scrollY > 40 ? topSeg() : null, y0 = a ? a.el.getBoundingClientRect().top : 0;
@@ -3247,7 +3270,7 @@ window.onYouTubeIframeAPIReady = () => {
     rowsOf(L || list(), xList('n'), xList('u')).forEach(b => {
       const G = group(b.i).filter(k => segs[k]); if (!G.length) return;
       G.forEach(k => { const e = segs[k]; if (b.b) { e.classList.add('bm'); if (b.c !== 'gold') e.dataset.bc = b.c; } if (b.u) { e.classList.add('ul'); e.dataset.uc = b.c; } });
-      if (b.n) { const e = segs[G[G.length - 1]], a = document.createElement('span'); a.className = 'npn'; a.dataset.nc = b.c; a.innerHTML = `<button type="button" data-np="${b.i}"${D.book ? ` data-nk="${D.book}"` : ''} aria-label="看這一句的筆記">${PEN}</button>`; e.classList.add('np'); e._np = a; e.after(a); }
+      if (b.n) { const e = segs[G[G.length - 1]], a = document.createElement('span'); a.className = 'npn'; a.dataset.nc = b.c; a.innerHTML = `<button type="button" data-np="${b.i}"${D.book ? ` data-nk="${D.book}"` : ''} aria-label="看這一句的筆記">${PEN}</button>`; e.classList.add('np'); e._np = a; const vq = VT && e.querySelectorAll('.vc'); if (vq && vq.length) vq[vq.length - 1].append(a); else if (e.closest('.vsp')) e.append(a); else e.after(a); }
     });
     if (book && book.active() && !D.book) book.fresh();
   };

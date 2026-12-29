@@ -734,8 +734,35 @@ body.bio .vid,body.bio #flb,body.bio #layb,body.bio .ft{display:none!important}
 .sig span{display:block}
 .para.verse{padding-inline-start:clamp(0px,calc(100% - 8.6em),2em)}
 .para.verse .seg{display:block}
-.para.vsp .seg{text-align:start;word-spacing:.3em;padding-inline-start:1.5em;text-indent:-1.5em}
-.para.vsp .vc{display:inline-block;max-width:100%;word-spacing:normal;text-indent:0}
+.para.vsp{--vg:.8em;word-spacing:.3em;text-align:start;text-align-last:start}
+.para.vsp .seg{display:block}
+.para.vsp .vc{display:inline-block;max-width:100%;vertical-align:top;word-spacing:normal}
+.vsp .vb{display:none}
+.vsp .vp{display:block;break-inside:avoid;-webkit-column-break-inside:avoid}
+.para.vy-s .vc{display:block}
+.vy-c{--vs:calc(var(--va) + var(--vb) + var(--vg));max-width:calc(var(--vs) + .3em)}
+.vy-c .vo{width:min(100%,var(--va))}
+.vy-c .ve{width:min(100%,var(--vb));margin-bottom:clamp(0px,calc((var(--vs) - 100% - .5px)*999),.45em)}
+.para.vy-c .seg.vo,.para.vy-c .seg.ve{display:inline-block;max-width:100%;vertical-align:top}
+.vy-c .seg.vo{margin-inline-end:clamp(0px,calc(100% - var(--va) - 1px),var(--vg))}
+.vy-l>.seg:not(:last-child){margin-bottom:clamp(0px,calc((var(--vt) - 100% - .5px)*999),.45em)}
+.vy-l>.seg.vj{margin-bottom:0}
+.vsp .vq{margin-inline-end:clamp(0px,calc(100% - var(--w) - 2px),var(--p))}
+.vsp>.seg.vl{margin-bottom:0}
+.vsp>.seg.vl:not(.v0),.vsp>.seg.vgp{margin-top:.6em}
+.vy-t .vh{display:inline-block;max-width:100%;vertical-align:top}
+.vy-t{--w0:4.04em;--w1:14.9em}
+.vy-t.vk2{--w0:11.9em}
+.vy-t .vh0{width:var(--w0)}
+.vy-t .vh1{width:min(100%,var(--w1))}
+.vy-t .p0{min-width:min(100%,4em)}
+.vy-t.vk2 .q0{min-width:min(100%,3em)}
+.vy-t.vk1 .q0{min-width:min(100%,7em)}
+.vy-t>.seg:not(:last-child){margin-bottom:clamp(0px,calc((var(--w0) + var(--w1) + var(--vg) - 100% - .5px)*999),.45em)}
+.para.vy-n>.seg{display:inline-block;vertical-align:top;max-width:100%;width:clamp(4.4em,calc((100% - 21.6em)*999),100%)}
+.vy-n .vc{min-width:3.5em}
+.vsp .seg.ul.ul.ul.ul:not(.v1):not(.vo):not(.ve){text-decoration-line:none}
+.vsp .seg.ul .vc{text-decoration:underline solid var(--ulk) .075em}
 .rare{font-family:'Noto Serif TC',serif}
 .yin{font-size:.8em;opacity:.8;letter-spacing:0}
 .sig+.sec,.bio .txt>.sig:first-child{margin-top:.4em}
@@ -975,18 +1002,22 @@ body.calmode .seg.nx::before{border-style:dotted}
 .vt .poem.big{display:block;position:relative;max-width:none}
 .vt .poem.big>h3.sec{position:absolute;top:0;right:0}
 .vt .poem.big>.pb{padding-right:var(--hw,2.2em)}
-.vt .pb>.para.vsp{display:inline;margin:0 0 0 .9em;padding:0}
-.vt .para.vsp .seg{box-sizing:border-box;direction:ltr;writing-mode:vertical-rl;display:inline-block;vertical-align:top;height:max-content;max-height:var(--vh);margin:0 0 1.2em .15em}
+.vt .pb>.para.vsp{display:inline;max-width:none;margin:0 0 0 .9em;padding:0}
+.vt .para.vsp .seg{box-sizing:border-box;direction:ltr;writing-mode:vertical-rl;display:inline-block;vertical-align:top;height:max-content;max-width:none;max-height:var(--vh);margin:0 0 1.2em .15em!important;min-width:0;width:auto}
 .vt .para.vsp .seg.full{height:var(--vh)}
-.vt .para.vsp .vc{display:inline;max-width:none;white-space:nowrap}
+.vt .para.vsp .vc,.vt .para.vsp .vh,.vt .para.vsp .vp{display:inline;width:auto;max-width:none;min-width:0;white-space:nowrap;margin:0!important}
+.vt .para.vsp .v1,.vt .para.vsp .seg.vo,.vt .para.vsp .seg.ve{white-space:nowrap}
+.vt .para.vsp .vh,.vt .para.vsp .vp,.vt .para.vsp .vc.lw,.vt .para.vsp .seg.lw.lw.lw{white-space:normal}
+.vt .vsp .vb{display:inline}
+.vt .pb>.para.vsp.pr{display:inline-grid;grid-auto-flow:column;grid-template-rows:auto auto;row-gap:.8em;direction:rtl;vertical-align:top;margin-bottom:1.2em}
+.vt .poem.wd{margin-left:0;max-width:100%}.vt .poem.wd>h3.sec,.vt .poem.wd>.pb>.para.vsp{margin-left:.4em}
+.vt .para.vsp.pr .seg{margin-bottom:0!important;min-width:auto}.vt .para.vsp.pr>.vp{display:contents}
 html:not(.vt) .poem+.poem>h3.sec{margin-top:2.2em}
 .bk-body>.poem{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid}
 .bk-body>.poem.tall{break-inside:auto;-webkit-column-break-inside:auto;page-break-inside:auto}
-.bk-body>.poem.tall .para.vsp>.seg{break-inside:avoid}.bk-body>.poem.tall .para.vsp>.seg:first-child{break-after:avoid}
+.bk-body>.poem.tall .para.vsp>.seg{break-inside:avoid}.bk-body>.poem.tall .para.vsp>.seg.vf{break-inside:auto}.bk-body>.poem.tall .para.vsp:not(.vy-c)>.seg:first-child,.bk-body>.poem.tall .para.vsp>.seg.vl{break-after:avoid}
 html:not(.vt) .bk-body>.poem:first-of-type>h3.sec{margin-top:0}
 html:not(.vt) .poem>h3.sec{line-break:strict;word-break:normal}
-@media (max-width:600px),(max-height:600px){.para.vsp{padding-inline-start:0}}
-.book.noind .para.vsp{padding-inline-start:0}
 .lym .ly-dir{padding:0 0 6px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .lym .dir-g{display:flex;gap:4px;padding:0 4px}
 .lym .dir-g button{flex:1 1 0;min-height:38px;justify-content:center;text-align:center;padding:0 8px;white-space:nowrap}
