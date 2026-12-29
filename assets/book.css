@@ -198,6 +198,7 @@ mark.jkq,.tw.jkt,.tbw.jkt,.dx.jkt{background:color-mix(in srgb,var(--ink) 11%,tr
 .qam svg{display:block;width:100%;height:100%;stroke-width:2.3}
 .bk-body .qam{--qm:.3em;--qk:.07em}
 .qaw.lo .qam{--ey:calc(var(--jy,.09em) + .16em)}
+.yz .qaw.lo .qam{left:38%;--ey:calc(var(--jy,.09em) - .02em)}
 .seg.np .qam{left:-62%;--ey:calc(var(--jy,.09em) - .02em)}
 .qam:focus-visible{outline:2px solid var(--acc);outline-offset:1px;border-radius:5px;color:var(--acc)}
 .qam[aria-expanded=true]{--qx:color-mix(in srgb,var(--acc) 24%,transparent);color:var(--acc);background:var(--qx);box-shadow:0 0 0 .14em var(--qx);border-radius:2px}
@@ -217,6 +218,7 @@ button.qar{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .qar[aria-expanded=true] svg{transform:rotate(180deg)}
 .qar b{color:var(--mute);font-weight:700}.qar.a b{color:var(--acc)}
 .qar.a{margin-top:4px}
+.qar.q.nx{margin-top:9px}
 .qar span{text-align:justify;overflow-wrap:anywhere}
 .qas{display:flex;width:max-content;max-width:100%;margin:8px 0 4px auto;box-sizing:border-box;align-items:center;gap:7px;min-height:44px;padding:4px 15px 4px 11px;border:1.5px solid var(--acc);border-color:color-mix(in srgb,var(--acc) 60%,var(--bg));border-radius:999px;font-size:16px;line-height:1.35;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .qas svg{width:17px;height:17px;color:var(--acc);flex:none}

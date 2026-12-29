@@ -142,9 +142,9 @@ def sync(site, check=False):
                 bad.append(f'問答 {name}：{z["卷"]} 的問或答是空的')
                 continue
             lo, at, first, ok = 0, V.o[min(z['第幾句'], len(V.o) - 1)], None, True
-            for key, role in (('問', 'q'), ('答', 'a')):
+            for box, key, role in [(z, '問', 'q'), (z, '答', 'a')] + [(t, k, 'qa'[k]) for t in z.get('接', []) for k in (0, 1)]:
                 now = []
-                for x in z[key].split(GAP):
+                for x in box[key].split(GAP):
                     if not x:
                         now.append(x)
                         continue
@@ -163,12 +163,12 @@ def sync(site, check=False):
                     if first is None:
                         first = s
                     if V.g[s][1] != role:
-                        bad.append(f'問答 {name}：{z["卷"]} 這一句不是{key}：{x[:30]}')
+                        bad.append(f'問答 {name}：{z["卷"]} 這一句不是{"問" if role == "q" else "答"}：{x[:30]}')
                     now.append(x)
                     lo = at = p + len(x)
                 if not ok:
                     break
-                z[key] = GAP.join(now)
+                box[key] = GAP.join(now)
             if not ok:
                 continue
             z['第幾句'] = first
@@ -178,7 +178,7 @@ def sync(site, check=False):
             used[k] = name
             v = V.d.get('volName') or ''
             v = v if '-' in v else f'第{int(v or V.d["vol"])}卷'
-            got.append({'u': f'{z["卷"]}.html#s={first}', 'v': f'{V.d["series"]} {v}', 'q': z['問'], 'a': z['答']})
+            got.append({'u': f'{z["卷"]}.html#s={first}', 'v': f'{V.d["series"]} {v}', 'q': z['問'], 'a': z['答'], **({'m': z['接']} if z.get('接') else {})})
             total += 1
         if got:
             out.setdefault(rel, []).append({'a': ends[0], 'b': ends[1], 'h': r['段'], 'q': got})
