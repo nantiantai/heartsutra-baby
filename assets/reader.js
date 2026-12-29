@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='494',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='495',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -33,7 +33,7 @@ function mY(btn, menu) {
   let top;
   if (h <= below) top = b.bottom + 6;
   else if (sr && sr.left - 16 >= w) {
-    menu.style.left = (sr.left - w - 8) + 'px';
+    menu.style.left = '8px'; menu.style.left = Math.max(8, sr.left - menu.offsetWidth - 8) + 'px';
     if (h > innerHeight - 16) lim(innerHeight - 16);
     top = Math.max(8, Math.min(b.bottom, innerHeight - 8) - Math.min(h, innerHeight - 16));
   }
@@ -45,6 +45,19 @@ function mY(btn, menu) {
   if (menu.style.maxHeight && menu.classList.contains('lym') && !menu.querySelector('.ly-dir')) { const c = menu.querySelector('.lh-g [aria-checked="true"]'); menu.scrollTop = c ? Math.max(0, c.offsetTop - (menu.clientHeight - c.offsetHeight) / 2) : 0; }
   menu._mY = () => mY(btn, menu);
 }
+function mP(btn, menu, rt) {
+  menu.style.left = '8px'; const r = btn.getBoundingClientRect(), w = menu.offsetWidth;
+  menu.style.left = mX(rt ? r.right - w : r.left, w) + 'px';
+  mY(btn, menu); menu._mY = () => mP(btn, menu, rt); menu._bt = () => btn.getBoundingClientRect().top; menu._by = menu._bt();
+  menu._re = () => { if (!btn.offsetWidth) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); return; } const y = menu.scrollTop; if (menu._bd) menu._bd(); mP(btn, menu, rt); menu.scrollTop = y; const q = menu.getBoundingClientRect(); if (q.top < -1 || q.bottom > innerHeight + 1) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } };
+}
+let mrT = 0, mrW = innerWidth;
+addEventListener('resize', () => {
+  const rot = innerWidth !== mrW, go = () => document.querySelectorAll('.thm:not([hidden])').forEach(m => { if (m._re) m._re(rot); });
+  clearTimeout(mrT); requestAnimationFrame(go); mrT = setTimeout(() => { go(); mrT = setTimeout(() => { mrW = innerWidth; go(); }, 800); }, 320);
+});
+let msR = 0; const THM = document.getElementsByClassName('thm'), thmOn = () => { for (let i = 0; i < THM.length; i++) if (!THM[i].hidden) return true; return false; };
+addEventListener('scroll', () => { if (msR || !thmOn()) return; msR = requestAnimationFrame(() => { msR = 0; document.querySelectorAll('.thm:not([hidden])').forEach(m => { const q = m._bt && m._bt(); if (q == null || Math.abs(q - m._by) < 2) return; const y = m.scrollTop; m._by = q; if (m._mY) m._mY(); else if (m._re) m._re(false); m.scrollTop = y; }); }); }, { passive: true });
 function qTip(menu, head) {
   const tip = menu.querySelector(':scope > .thm-tip'); if (!tip || !head || head.querySelector('.qt-b')) return;
   tip.classList.add('t2-help'); tip.hidden = true;
@@ -77,7 +90,7 @@ let joF = null;
 const ttV = [];
 const jkb = x => `<button type="button" class="jk" data-x="${x}" aria-label="講解：${esc(D.tt[x])}"></button>`;
 const fmt = t => { if (!isFinite(t)) return '--:--'; t = Math.max(0, Math.floor(t)); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), s = String(t%60).padStart(2,'0'); return h ? `${h}:${String(m).padStart(2,'0')}:${s}` : `${m}:${s}`; };
-const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); return true; } catch(e) { return false; } } };
+const store = { m: {}, get(k){ if (k in store.m) return store.m[k]; try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); delete store.m[k]; return true; } catch(e) { if (/^xj-(imm|vhide|vsmall|vt|layout|lh2?|tw.*|page|pp|fs|font|follow|hlc|ulc|focus|theme|contrast|aud2|rate|open|bmfold|rlg-open)$/.test(k)) store.m[k] = String(v); return false; } } };
 if (location.hash === '#edit') store.set('xj-edit', '1');
 if (location.hash === '#noedit') store.set('xj-edit', '0');
 const isOwn = () => store.get('xj-own') === '1' && store.get('xj-edit') !== '0';
@@ -415,7 +428,8 @@ function earPut() {
   }
 }
 applyTexts(); applyMerges();
-let head = [], ord = []; let dur = NaN, S = [], cur = -1, player = null, ready = false, lastUser = 0, hist = [];
+let head = [], ord = []; let dur = NaN, S = [], cur = -1, player = null, ready = false, lastUser = 0, flwT = 0, hist = [];
+const usrScr = () => Date.now() - flwT > 1200 || Date.now() - lastUser < 1200;
 const estDur = () => isFinite(dur) && dur > 0 ? dur : cum[N] / 3.2;
 function compute() {
   for (let i = 0; i < N; i++) head[i] = (i > 0 && joins.has(i)) ? head[i-1] : i;
@@ -531,7 +545,7 @@ const dtUse = () => { if (dtOn && !dtStick && !calOn()) { dtOn = false; dtShow()
 let book = null;
 document.body.dataset.follow = fmodeR;
 function inView(el) { if (book && book.active()) return book.inView(el); const r = el.getBoundingClientRect(), top = stick(); return r.bottom > top + 8 && r.top < innerHeight - 8; }
-function follow(el, force) {
+function follow(el, force, now) {
   if (!force && (!SCROLLS(fm()) || Date.now() - lastUser < 6000)) return;
   const h = head[+el.dataset.i] ?? +el.dataset.i;
   let rt = Infinity, rb = -Infinity;
@@ -544,7 +558,8 @@ function follow(el, force) {
   if (want < top + 12) want = top + 12;
   const dy = rt - want;
   if (!force && Math.abs(dy) < 24) return;
-  window.scrollTo({ top: scrollY + dy, behavior: reduced ? 'auto' : 'smooth' });
+  flwT = Date.now();
+  window.scrollTo({ top: scrollY + dy, behavior: now || reduced ? 'auto' : 'smooth' });
 }
 function group(h) { const g = [h]; while (g[g.length-1] + 1 < N && head[g[g.length-1] + 1] === h) g.push(g[g.length-1] + 1); return g; }
 function setCur(i) {
@@ -606,9 +621,7 @@ if (D.audioDur > 0) seek.max = Math.round(D.audioDur * 10) / 10;
     e.stopPropagation();
     if (!menu.hidden) return close();
     show(); menu.hidden = false; fb.setAttribute('aria-expanded', 'true');
-    const r = fb.getBoundingClientRect(), w = menu.offsetWidth;
-    menu.style.left = mX(r.right - w, w) + 'px';
-    mY(fb, menu);
+    mP(fb, menu, 1);
   };
   menu.onclick = e => {
     const hb = e.target.closest('[data-h]');
@@ -619,7 +632,7 @@ if (D.audioDur > 0) seek.max = Math.round(D.audioDur * 10) / 10;
     const b = e.target.closest('button[data-f]'); if (!b) return;
     const was = M2F[fm()], fl = 'shu'.split('').filter(x => x === b.dataset.f ? !was.includes(x) : was.includes(x)).join(''), k = F2M[fl];
     fmodeR = k; store.set('xj-follow', fmodeR);
-    show();
+    show(); if (menu._mY) { const y = menu.scrollTop; menu._mY(); menu.scrollTop = y; }
     if (SCROLLS(fm()) && cur >= 0) { lastUser = 0; follow(segs[cur], true); }
   };
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && e.target !== fb) close(); });
@@ -688,7 +701,7 @@ seek.addEventListener('change', () => {
                       : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>收影';
     vb.setAttribute('aria-pressed', on ? 'true' : 'false'); vb.setAttribute('aria-label', on ? '顯示影片' : '收起影片');   syncAll(); setVid();
   };
-  vb.onclick = () => { store.set('xj-vhide', store.get('xj-vhide') === '1' ? '0' : '1'); applyV(); if (cur >= 0 && !(book && book.active() && !playing())) setTimeout(() => { lastUser = 0; follow(segs[cur], true); }, 200); };
+  vb.onclick = () => { store.set('xj-vhide', store.get('xj-vhide') === '1' ? '0' : '1'); layKeep(applyV, 200); };
   applyV();
 }
 {
@@ -710,7 +723,7 @@ seek.addEventListener('change', () => {
   ib.onclick = () => setImm(true);
   hb.onclick = e => { e.preventDefault(); e.stopPropagation(); setImm(false); };
   ab.onclick = e => { e.preventDefault(); e.stopPropagation(); setImm(false); };
-  addEventListener('keydown', e => { if (e.key === 'Escape' && isImm() && !document.querySelector('.thm:not([hidden])')) setImm(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && isImm() && ![...document.querySelectorAll('.thm:not([hidden]),.ys,.zt,.npop,.jzp:not([hidden]),.earp:not([hidden])')].some(x => x.getClientRects().length)) setImm(false); }, true);
   applyI();
 }
 let twApi = null;
@@ -747,7 +760,6 @@ let twApi = null;
     lb.innerHTML = L[3]; lb.setAttribute('aria-label', '排版：' + L[1]); lb.title = '排版：' + L[1] + '（' + L[2] + '）';
     cb.innerHTML = VS(small); const cl = small ? '放大影片' : '縮小影片'; cb.setAttribute('aria-label', cl); cb.title = cl;
     document.documentElement.style.setProperty('--stick', stick() + 'px');
-    if (cur >= 0 && !(book && book.active() && !playing())) setTimeout(() => { lastUser = 0; follow(segs[cur], true); }, 350);
   };
   {
     const lm = document.createElement('div'); lm.className = 'thm laym'; lm.hidden = true; lm.setAttribute('role', 'menu'); lm.setAttribute('aria-label', '排版');
@@ -759,16 +771,14 @@ let twApi = null;
       if (!lm.hidden) return lclose();
       lm.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-checked', b.dataset.l === lay()));
       lm.hidden = false; lb.setAttribute('aria-expanded', 'true');
-      const r = lb.getBoundingClientRect(), w = lm.offsetWidth;
-      lm.style.left = mX(r.left, w) + 'px';
-      mY(lb, lm);
+      mP(lb, lm);
     };
-    lm.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; store.set('xj-layout', b.dataset.l); lclose(); apply(); };
+    lm.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; store.set('xj-layout', b.dataset.l); lclose(); layKeep(apply, 350); };
     document.addEventListener('click', e => { if (!lm.hidden && !lm.contains(e.target) && !lb.contains(e.target)) lclose(); });
-    addEventListener('scroll', () => { if (!lm.hidden) lclose(); }, { passive: true });
+    addEventListener('scroll', () => { if (!lm.hidden && usrScr()) lclose(); }, { passive: true });
     addEventListener('keydown', e => { if (e.key === 'Escape' && !lm.hidden) { lclose(); lb.focus(); } });
   }
-  cb.onclick = () => { store.set('xj-vsmall', store.get('xj-vsmall') === '1' ? '0' : '1'); apply(); };
+  cb.onclick = () => { store.set('xj-vsmall', store.get('xj-vsmall') === '1' ? '0' : '1'); layKeep(apply, 350); };
   const narrow = matchMedia('(max-width:599px)');
   twApi = {
     ok: () => !narrow.matches && TW.some(v => v < room() - 20),
@@ -778,9 +788,9 @@ let twApi = null;
       return '<div class="ly-r" role="group" aria-label="欄寬"><p class="thm-tt">欄寬' + (d === FULL || opts.includes(d) ? `<span class="dfl">預設 ${dk}</span>` : '') + '</p>' + opts.map((v, k) => `<button role="menuitemradio" data-w="${v}" aria-checked="${v === cur0}" aria-label="欄寬第 ${k + 1} 級，約畫面的 ${Math.round(v / max * 100)}%${v === d ? '（預設）' : ''}"><span class="tw-n${v === d ? ' is-d' : ''}">${k + 1}</span><i class="tw-bar" style="width:${Math.max(14, Math.round(v / max * 96))}px"></i></button>`).join('')
         + `<button role="menuitemradio" data-w="0" aria-checked="${cur0 === FULL || (cur0 >= max - 20)}" aria-label="欄寬填滿畫面${d === FULL ? '（預設）' : ''}"><span class="tw-n${d === FULL ? ' is-d' : ''}">全</span><i class="tw-bar" style="width:96px"></i></button></div>`;
     },
-    pick: v => { store.set(key(), v); keepPlace(apply); }
+    pick: v => { store.set(key(), v); layKeep(apply, 350); }
   };
-  (wide.addEventListener ? wide.addEventListener('change', () => keepPlace(apply)) : wide.addListener(() => keepPlace(apply)));
+  (wide.addEventListener ? wide.addEventListener('change', () => { apply(); fixVt(); }) : wide.addListener(() => { apply(); fixVt(); }));
   apply();
 }
 let lkR = null;
@@ -1489,9 +1499,7 @@ function lhSet(n) { keepPlace(() => { lh = Math.max(1, Math.min(LH.length, n)); 
     e.stopPropagation();
     if (!menu.hidden) return close();
     build(); menu.hidden = false; lb.setAttribute('aria-expanded', 'true');
-    const r = lb.getBoundingClientRect(), w = menu.offsetWidth;
-    menu.style.left = mX(r.left, w) + 'px';
-    mY(lb, menu);
+    menu._bd = build; mP(lb, menu);
   };
   menu.onclick = e => {
     const d = e.target.closest('[data-d]'); if (d) { const v = d.dataset.d === 'v'; close(); if (v !== document.documentElement.classList.contains('vt')) keepPlace(() => { document.documentElement.classList.toggle('vt', v); store.set('xj-vt', v ? '1' : '0'); }); return; }
@@ -1499,7 +1507,7 @@ function lhSet(n) { keepPlace(() => { lh = Math.max(1, Math.min(LH.length, n)); 
     const b = e.target.closest('[data-n]'); if (!b) return; lhSet(+b.dataset.n); close();
   };
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !lb.contains(e.target)) close(); });
-  addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
+  addEventListener('scroll', () => { if (!menu.hidden && usrScr()) close(); }, { passive: true });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); lb.focus(); } });
 }
 {
@@ -1533,16 +1541,14 @@ function lhSet(n) { keepPlace(() => { lh = Math.max(1, Math.min(LH.length, n)); 
     if (!menu.hidden) return close();
     setTimeout(() => FONTS.forEach(load), 80);
     mark(); fsViews.forEach(f => f()); menu.hidden = false; fb.setAttribute('aria-expanded', 'true');
-    const r = fb.getBoundingClientRect(), w = menu.offsetWidth;
-    menu.style.left = mX(r.left, w) + 'px';
-    mY(fb, menu);
+    mP(fb, menu);
   };
   menu.onclick = e => {
     const z = e.target.closest('[data-z]'); if (z) { fs = +z.dataset.z; applyFs(); close(); return; }
     const b = e.target.closest('[data-f]'); if (!b) return; cur = b.dataset.f; store.set('xj-font', cur); keepPlace(apply); mark(); close();
   };
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !fb.contains(e.target)) close(); });
-  addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
+  addEventListener('scroll', () => { if (!menu.hidden && usrScr()) close(); }, { passive: true });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); fb.focus(); } });
 }
 if (D.video) {
@@ -1595,12 +1601,10 @@ $('fsp').onclick = () => { fs = FS.find(x => x > fs) ?? FS[FS.length - 1]; apply
     e.stopPropagation();
     if (!menu.hidden) return close();
     mark(); menu.hidden = false; tb.setAttribute('aria-expanded', 'true');
-    const r = tb.getBoundingClientRect(), w = menu.offsetWidth;
-    menu.style.left = mX(r.right - w, w) + 'px';
-    mY(tb, menu);
+    mP(tb, menu, 1);
   };
   menu.onclick = e => {
-    if (window.xjEye && xjEye.click(menu, e.target)) return;
+    if (window.xjEye && xjEye.click(menu, e.target)) { if (e.target.closest('.t2-q') && menu._mY) menu._mY(); return; }
     const b = e.target.closest('button'); if (!b) return;
     if (b === ct) { const on = de.dataset.contrast !== 'hi'; if (on) de.dataset.contrast = 'hi'; else delete de.dataset.contrast; store.set('xj-contrast', on ? 'hi' : ''); ct.setAttribute('aria-checked', on); return; }
     const k = b.dataset.k;
@@ -1608,7 +1612,8 @@ $('fsp').onclick = () => { fs = FS.find(x => x > fs) ?? FS[FS.length - 1]; apply
     store.set('xj-theme', k); close();
   };
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) close(); });
-  addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); tb.focus(); } });
+  addEventListener('scroll', () => { if (!menu.hidden && usrScr()) close(); }, { passive: true });
 }
 {
   const de = document.documentElement;
@@ -1776,6 +1781,19 @@ function keepPlace(fn) {
   const fix = () => { const dy = a.el.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) window.scrollTo(0, scrollY + dy); };
   fix(); requestAnimationFrame(fix);
 }
+let anc = null, ancW = document.documentElement.clientWidth, ancR = 0, ancT = 0, ancU = 0;
+const ancOff = () => !!(book && book.active()) || document.body.classList.contains('calmode');
+const ancSet = () => { if (Date.now() < ancR || document.documentElement.clientWidth !== ancW) return; const a = !ancOff() && scrollY > 40 ? topSeg() : null; if (!a) { anc = null; return; } const r = a.el.getBoundingClientRect(), g = r.top - stick() - 8; anc = { el: a.el, f: g < 0 && r.height ? Math.min(.95, -g / r.height) : 0, g: Math.max(0, g) }; };
+const ancFix = () => { if (!anc || !anc.el.isConnected || ancOff()) return; const r = anc.el.getBoundingClientRect(); if (!r.height) return; const y = r.top + anc.f * r.height - stick() - 8 - Math.min(anc.g, innerHeight * .2); if (Math.abs(y) > 2) { flwT = Date.now(); window.scrollTo(0, Math.max(0, scrollY + y)); } };
+const ancGo = f => { const u = ancU = lastUser; ancR = Date.now() + 1500; f(); requestAnimationFrame(f); [120, 350, 800, 1300].forEach(t => setTimeout(() => { if (lastUser === u) f(); }, t)); clearTimeout(ancT); ancT = setTimeout(() => { ancW = document.documentElement.clientWidth; ancR = 0; ancSet(); }, 1560); };
+const onCur = () => cur >= 0 && !!segs[cur] && playing() && SCROLLS(fm()) && Date.now() - lastUser >= 6000;
+const layKeep = (fn, ms) => {
+  if (book && book.active()) { keepPlace(fn); if (cur >= 0 && playing()) setTimeout(() => { lastUser = 0; follow(segs[cur], true); }, ms); return; }
+  if (onCur() || playing() && cur >= 0 && segs[cur] && inView(segs[cur])) { fn(); fixVt(); setTimeout(() => { lastUser = 0; follow(segs[cur], true); }, ms); return; }
+  ancR = 0; ancW = document.documentElement.clientWidth; ancSet(); fn(); fixVt(); ancGo(ancFix);
+};
+addEventListener('scroll', () => { if (Date.now() < ancR) { if (lastUser === ancU) return; ancR = 0; } clearTimeout(ancT); ancT = setTimeout(ancSet, 160); }, { passive: true });
+addEventListener('resize', () => { const w = document.documentElement.clientWidth; if (w === ancW || ancOff()) return; ancW = w; const c = onCur(); ancGo(() => { if (!c) return ancFix(); if (segs[cur] && playing()) { follow(segs[cur], true, true); } }); });
 const toastEl = document.createElement('div'); toastEl.className = 'rtoast'; toastEl.hidden = true; toastEl.setAttribute('role', 'status');
 document.body.appendChild(toastEl);
 let toastT = 0;
@@ -1867,7 +1885,7 @@ function saveLast(i, reading) {
     requestAnimationFrame(go);
     if (document.fonts) document.fonts.ready.then(() => { if (lastUser <= t0) go(); });
     toast(`<span>已回到上次讀到的地方</span><button type="button" class="rt-x" id="rtop">從頭開始</button>`, 7000);
-    $('rtop').onclick = () => { if (D.book) { parked = null; toastEl.hidden = true; return openAt(1, 0, 0, { mark: false }); } parked = null; savePos(0); toastEl.hidden = true; if (book && book.active()) book.go(0); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); cur = -1; setCur(0); };
+    $('rtop').onclick = () => { if (D.book) { parked = null; toastEl.hidden = true; return openAt(1, 0, 0, { mark: false }); } parked = null; savePos(0); toastEl.hidden = true; if (book && book.active()) book.go(0); else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); cur = -1; setCur(0); };
   }
 }
 
@@ -1898,7 +1916,7 @@ const freeP = () => { for (const k of Object.keys(PT)) if (+k !== D.book && !WIN
 const winSet = c => { const b = $('body'); for (const q of WIN) if (q !== c) PT[q].els.forEach(e => e.remove()); if (!WIN.includes(c)) b.append(...PT[c].els); WIN = [c]; };
 const midH = () => { document.documentElement.classList.toggle('bkm', WIN[0] > FIRSTP); };
 const topPart = () => { const t = stick() + Math.round(innerHeight * .2); let r = WIN[0]; for (const c of WIN) { const e = PT[c].els.find(e => e.offsetHeight); if (e && e.getBoundingClientRect().top <= t) r = c; } return r; };
-const slide = f => { const t = stick(), L = WIN.flatMap(c => PT[c].els), a = L.find(e => e.getBoundingClientRect().bottom > t + 1 && e.offsetHeight), y = a ? a.getBoundingClientRect().top : 0; f(); if (!a || !a.isConnected) return; const fix = () => { const d = a.getBoundingClientRect().top - y; if (Math.abs(d) > .5) window.scrollTo(0, scrollY + d); }; fix(); const y1 = scrollY; requestAnimationFrame(() => { if (Math.abs(scrollY - y1) < 2 || Math.abs(a.getBoundingClientRect().top - y) > 40) fix(); }); };
+const slide = f => { const t = stick(), L = WIN.flatMap(c => PT[c].els), a = L.find(e => e.getBoundingClientRect().bottom > t + 1 && e.offsetHeight), y = a ? a.getBoundingClientRect().top : 0; f(); if (!a || !a.isConnected) return; const fix = () => { const d = a.getBoundingClientRect().top - y; if (Math.abs(d) > .5) { flwT = Date.now(); window.scrollTo(0, scrollY + d); } }; fix(); const y1 = scrollY; requestAnimationFrame(() => { if (Math.abs(scrollY - y1) < 2 || Math.abs(a.getBoundingClientRect().top - y) > 40) fix(); }); };
 let scT = 0, scB = 0, scL = 0, tch = 0; const flow = () => D.book && !(book && book.active()) && !calOn(); var flowOK = 1;
 const scTend = ms => { clearTimeout(scT); scT = setTimeout(scTick, ms || 260); };
 const scTick = () => {
@@ -2031,9 +2049,7 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
     e.stopPropagation();
     if (!menu.hidden) return close();
     paint(); menu.hidden = false; b.setAttribute('aria-expanded', 'true');
-    const r = b.getBoundingClientRect(), w = menu.offsetWidth;
-    menu.style.left = mX(r.right - w, w) + 'px';
-    mY(b, menu);
+    mP(b, menu, 1);
   };
   pp.onclick = e => {
     e.stopPropagation(); close();
@@ -2092,7 +2108,7 @@ const onRate = e => { const r = +e.data; if (r > 0 && Math.abs(r - rate) > 0.001
   };
   menu.addEventListener('keydown', e => { if (slD == null) return; const k = e.key === 'Backspace' ? 'b' : e.key === 'Enter' ? 'ok' : /^\d$/.test(e.key) ? e.key : ''; if (k) { e.preventDefault(); slKey(k); } });
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !b.contains(e.target)) close(); });
-  addEventListener('scroll', () => { if (!menu.hidden) close(); }, { passive: true });
+  addEventListener('scroll', () => { if (!menu.hidden && usrScr()) close(); }, { passive: true });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); b.focus(); } });
   setInterval(() => {
     if (ready && Date.now() - starting > 2600) { const g = going(); if (g !== pp.classList.contains('on')) { if (g) show(); else if (player.getPlayerState() === 2) onState({ data: 2 }); } }
@@ -2372,7 +2388,7 @@ const AUD = (() => {
     const t = aT(), go = wantPlay;
     linked = false; wantPlay = false; try { au.pause(); } catch (e) {}
     player = ytP; ready = ytReady;
-    if (ytReady) try { ytP.unMute(); ytP.seekTo(t, true); if (go) ytP.playVideo(); applyRate(); } catch (e) {}
+    if (ytReady) try { if (go) { ytP.unMute(); ytP.seekTo(t, true); ytP.playVideo(); } else { const z = ytP.getPlayerState(); ytP.seekTo(t, true); if (z !== 2) ytP.pauseVideo(); setTimeout(() => { try { if (!linked && player === ytP) ytP.unMute(); } catch (e) {} }, 600); } applyRate(); } catch (e) {}
     if (MS) try { MS.playbackState = 'none'; } catch (e) {}
     toast('<span>音檔載入不成功，先改用影片的聲音播放（這時關掉螢幕，聲音會停）。</span>', 7000);
     syncRateBtn();
@@ -2975,13 +2991,13 @@ window.onYouTubeIframeAPIReady = () => {
     layout(); s = a && a.i > 0 ? Math.min(spreads - 1, Math.floor(colOf(a.el) / per)) : 0; place(); align();
   };
   const disable = () => {
-    const a = D.book ? refT && { i: refT.i, el: refT.o || !refT.el ? refT.g : refT.el } : (curA && curA.el.isConnected) ? curA : first(); cancelAnim(); if (D.book) { clearTimeout(tkT); if (joF) joF(0); dsp(0, EL.length - 1, 0); EL.forEach(e => e.classList.remove('fz')); sp.remove(); midH(); } dropPool(); on = false; curA = null; curP = null; pin = null;
+    const a = D.book ? refT && { i: refT.i, el: refT.o || !refT.el ? refT.g : refT.el } : (curA && curA.el.isConnected) ? curA : first(), rf = D.book && refT && refT.mid ? { c: refT.c, i: refT.i, o: refT.o } : null; cancelAnim(); if (D.book) { clearTimeout(tkT); if (joF) joF(0); dsp(0, EL.length - 1, 0); EL.forEach(e => e.classList.remove('fz')); sp.remove(); midH(); } dropPool(); on = false; curA = null; curP = null; pin = null;
     pjClose(); bk.before(body); bk.remove(); ft.remove(); body.classList.remove('bk-body'); body.style.transform = '';
     document.body.classList.remove('bk-on');
-    if (a && a.el) window.scrollTo(0, Math.max(0, scrollY + a.el.getBoundingClientRect().top - stick() - 12)); if (D.book) { if (joF) joF(1); scTend(300); }
+    if (a && a.el) window.scrollTo(0, Math.max(0, scrollY + (rf && WIN.includes(rf.c) ? at(rf.c, () => yOf(rf.i, rf.o)) : a.el.getBoundingClientRect().top) - stick() - 12)); ancR = 0; ancW = document.documentElement.clientWidth; ancSet(); if (D.book) { if (joF) joF(1); scTend(300); }
   };
   const sync = () => { const w = want(); if (w && !on) enable(); else if (!w && on) disable(); syncRateBtn(); };
-  const sched = () => { if (!on || rq) return; rq = requestAnimationFrame(() => { rq = 0; if (!on) return; const { fs, lh, ff } = metrics(); if ([bk.clientWidth, stick(), VH(), fs, lh, ff, pp].join('|') !== sig) relayout(); }); };
+  const sched = () => { if (!on || rq) return; rq = requestAnimationFrame(() => { rq = 0; if (!on) return; const { fs, lh, ff } = metrics(); if ([bk.clientWidth, stick(), VH(), fs, lh, ff, pp].join('|') !== sig) relayout(); else if (Date.now() - vhA < 2500) align(); }); };
   book = {
     active: () => on,
     first,
@@ -3006,12 +3022,12 @@ window.onYouTubeIframeAPIReady = () => {
     e.stopPropagation();
     if (!pm.hidden) return pclose();
     if (!fits2()) { const was = pageOn; pmSet(was ? 'off' : String(pp), true); return; }
+    pm._bd = () => {
     const f2 = fits2(), c0 = cur0() === '2' && !f2 ? '1' : cur0();
     pm.innerHTML = '<p class="thm-tt">閱讀方式</p>' + PGS.filter(([k]) => k !== '2' || f2).map(([k, n, d, ic]) => `<button role="menuitemradio" data-p="${k}" aria-checked="${k === c0}">${ic}<span>${n}<small>${d}</small></span></button>`).join('');
-    pm.hidden = false; b.setAttribute('aria-expanded', 'true');
-    const r = b.getBoundingClientRect(), w = pm.offsetWidth;
-    pm.style.left = mX(r.left, w) + 'px';
-    mY(b, pm);
+    };
+    pm._bd(); pm.hidden = false; b.setAttribute('aria-expanded', 'true');
+    mP(b, pm);
   };
   const pmSet = (k, quick) => {
     const was = pageOn;
@@ -3024,7 +3040,7 @@ window.onYouTubeIframeAPIReady = () => {
     const c = e.target.closest('[data-p]'); if (!c) return;
     pclose(); pmSet(c.dataset.p);
   };
-  addEventListener('scroll', () => { if (!pm.hidden) pclose(); }, { passive: true });
+  addEventListener('scroll', () => { if (!pm.hidden && usrScr()) pclose(); }, { passive: true });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !pm.hidden) { pclose(); b.focus(); } });
   const jump = (n, msg) => {
     if (!on) return; n = Math.max(0, Math.min(spreads - 1, n)); if (n === s) return; lastUser = Date.now();
@@ -3085,7 +3101,7 @@ window.onYouTubeIframeAPIReady = () => {
     const c = pj.querySelector('.pj-l [aria-current]');
     if (c && pj.scrollHeight > pj.clientHeight) pj.scrollTop = Math.max(0, c.offsetTop - pj.clientHeight / 2);
   };
-  pj._mY = pjPlace;
+  pj._mY = pjPlace; pj._bt = () => b.getBoundingClientRect().top + ft.getBoundingClientRect().top; pj._re = () => { pjFill(); pjPlace(); const m = pj.getBoundingClientRect(); if (!on || m.height < 60 || m.top < -1 || m.bottom > innerHeight + 1) pjClose(); };
   pjb.onclick = e => {
     e.stopPropagation();
     if (D.book) return window.xjBook.pt.show(pjb);
@@ -3323,7 +3339,7 @@ window.onYouTubeIframeAPIReady = () => {
   const place = typing => {
     if (phoneW()) {
       menu.style.maxHeight = ''; menu.style.overflowY = ''; menu.style.left = Math.round((innerWidth - menu.offsetWidth) / 2) + 'px';
-      const h = menu.offsetHeight, lim = innerHeight - h - 12, low = () => { menu.style.top = Math.max(8, innerHeight - h - 8) + 'px'; menu._mY = () => place(); };
+      const h = menu.offsetHeight, lim = innerHeight - h - 12, low = () => { const q = b.closest('.bar'), t = Math.max(8, innerHeight - h - 8); if (q && q.offsetHeight && !isImm() && t < q.getBoundingClientRect().bottom) mY(b, menu); else menu.style.top = t + 'px'; menu._mY = () => place(); };
       const rs = group(at).flatMap(k => segs[k] && inPg(segs[k]) ? [...segs[k].getClientRects()] : []).filter(r => r.width && r.right > 0 && r.left < innerWidth && r.bottom > stick() && r.top < innerHeight);
       const T = Math.min(...rs.map(r => r.top)), B = Math.max(...rs.map(r => r.bottom)), up = typing || allOn || document.activeElement === ta;
       if (up || rs.length && B > lim) { mY(b, menu); menu._mY = () => place(); if (!up) { const m = menu.getBoundingClientRect(), over = Math.max(0, Math.min(B, m.bottom) - Math.max(T, m.top)); if (over > B - Math.max(T, lim)) low(); } } else low();
@@ -3392,7 +3408,7 @@ window.onYouTubeIframeAPIReady = () => {
   };
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !b.contains(e.target)) close(); });
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (npE) return npClose(); if (!menu.hidden) { close(); b.focus(); } });
-  addEventListener('resize', () => { if (!menu.hidden && document.activeElement !== ta) place(); npPos(); });
+  menu._re = rot => { if (rot || document.activeElement !== ta) place(); }; menu._bt = () => b.getBoundingClientRect().top; addEventListener('resize', npPos);
   marks(); if (D.book) pH.push(() => { redo(); marks(); });
 }
 {
@@ -3476,8 +3492,9 @@ const place = () => {
     const rt = sr.left > innerWidth / 2, room = rt ? sr.left - 24 : innerWidth - sr.right - 24;
     if (room >= 320) { w = Math.min(520, room); x = rt ? sr.left - w - 12 : sr.right + 12; top = 12; }
   }
-  const mh = Math.max(150, innerHeight - top - 8);
+  let mh = Math.max(150, innerHeight - top - 8); const st = Math.min(r.top, tlEl.offsetHeight ? tlEl.getBoundingClientRect().top : r.top), up = innerHeight - r.bottom < 156 && st > innerHeight - r.bottom && top > 12;
   menu.style.width = w + 'px'; menu.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px';
+  if (up) { mh = st - 14; menu.classList.toggle('sr-sm', mh < 360); menu.style.maxHeight = mh + 'px'; top = Math.max(8, st - 6 - menu.offsetHeight); }
   menu.style.top = top + 'px'; menu.style.maxHeight = mh + 'px'; menu.classList.toggle('sr-sm', mh < 360);
 };
 const open = () => {
@@ -3541,7 +3558,7 @@ bar.addEventListener('click', e => {
   if (t.closest('.sr-x')) end();
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); sb.focus(); } });
-addEventListener('resize', () => { if (!menu.hidden) place(); placeBar(); });
+menu._re = place; menu._bt = () => sb.getBoundingClientRect().top; addEventListener('resize', placeBar);
 if ($('calb')) $('calb').addEventListener('click', () => { close(); end(); IX = null; });
 const fit = () => { tlEl.classList.remove('tl-n1', 'tl-n2'); const s = $('seek'); if (!tlEl.offsetHeight) return; if (s.offsetWidth < 72) { tlEl.classList.add('tl-n1'); if (s.offsetWidth < 56) tlEl.classList.add('tl-n2'); } };
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => fit()); [tlEl, $('now'), $('vhb'), tlEl.querySelector('.imm-x')].forEach(e => e && ro.observe(e)); }
