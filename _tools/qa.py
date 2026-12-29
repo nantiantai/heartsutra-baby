@@ -27,35 +27,6 @@ def caps(d):
     return out
 
 
-def times(d, n):
-    b = list(d.get('auto') or [])
-    if len(b) != n:
-        return None
-    y = {int(k): v for k, v in (d.get('sync') or {}).items() if 0 <= int(k) < n}
-    ks = sorted(y)
-    s = b[:]
-    if ks:
-        a, z = ks[0], ks[-1]
-        for k in range(a):
-            s[k] = b[k] + y[a] - b[a]
-        for p, q in zip(ks, ks[1:]):
-            w = (b[q] - b[p]) or 1
-            for k in range(p, q):
-                s[k] = y[p] + (y[q] - y[p]) * (b[k] - b[p]) / w
-        for k in range(z, n):
-            s[k] = b[k] + y[z] - b[z]
-    j = set(d.get('joins') or [])
-    for i in range(1, n):
-        if i in j:
-            s[i] = s[i - 1]
-    return s
-
-
-def clock(t):
-    t = max(0, int(t))
-    return f'{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}' if t >= 3600 else f'{t // 60}:{t % 60:02d}'
-
-
 class Page:
     def __init__(self, site, rel):
         self.f = site / (rel + '.html')
@@ -66,7 +37,6 @@ class Page:
             self.o.append(len(t))
             t += x
         self.t = t
-        self.s = times(self.d, len(self.g))
 
     def seg(self, p):
         i = 0
@@ -208,7 +178,7 @@ def sync(site, check=False):
             used[k] = name
             v = V.d.get('volName') or ''
             v = v if '-' in v else f'第{int(v or V.d["vol"])}卷'
-            got.append({'u': f'{z["卷"]}.html#s={first}', 'v': f'{V.d["series"]} {v}', 't': clock(V.s[first]) if V.s else '', 'q': z['問'], 'a': z['答']})
+            got.append({'u': f'{z["卷"]}.html#s={first}', 'v': f'{V.d["series"]} {v}', 'q': z['問'], 'a': z['答']})
             total += 1
         if got:
             out.setdefault(rel, []).append({'a': ends[0], 'b': ends[1], 'h': r['段'], 'q': got})
