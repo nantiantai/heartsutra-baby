@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='513',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='514',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -1781,12 +1781,18 @@ function landHit() {
   window.scrollTo(0, Math.max(0, scrollY + r.top - want));
 }
 const SHA = 'https://heartsutra-baby-sync.nantiantai.workers.dev', shOk = k => /^[A-HJKMNP-Z2-9]{8}$/.test(k || ''), shClean = s => String(s || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 600);
+let shMine = null, shUp = null;
 function shNote(i, n, c) {
   const el = document.createElement('div'); el.className = 'shn'; el.setAttribute('role', 'note'); el.setAttribute('aria-label', '分享者的筆記');
-  el.innerHTML = '<div class="shn-h"><span>分享者的筆記</span><button type="button" class="shn-x" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="bm-nt shn-t"></div>';
+  el.innerHTML = '<div class="shn-h"><span>分享者的筆記</span><button type="button" class="shn-a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V20.5l-6-4.6-6 4.6V4.5a1 1 0 0 1 1-1z"/></svg><b>加入我的書籤</b></button><button type="button" class="shn-x" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="bm-nt shn-t"></div>';
   const t = el.querySelector('.shn-t'); t.textContent = n;
   if (/^(amber|pink|green|teal|blue|lav)$/.test(c || '')) t.dataset.nc = c;
   document.body.appendChild(el);
+  const ab = el.querySelector('.shn-a'), bc = D.book || 0;
+  const own = add => shMine ? bc && bc !== D.book ? window.xjBook.at(bc, () => shMine(i, n, c, add)) : shMine(i, n, c, add) : false;
+  shUp = () => { const on = !!own(false); ab.classList.toggle('on', on); ab.disabled = on; ab.querySelector('b').textContent = on ? '已加入' : '加入我的書籤'; };
+  ab.onclick = () => { own(true); shUp(); };
+  setTimeout(() => { if (shUp) shUp(); }, 0);
   const mark = on => group(i).forEach(k => segs[k] && segs[k].classList.toggle('shn-s', on));
   const st = el.style, vid = document.querySelector('.vid');
   const pos = () => {
@@ -1805,7 +1811,7 @@ function shNote(i, n, c) {
   const ro = window.ResizeObserver && vid ? new ResizeObserver(req) : null; if (ro) { ro.observe(vid); const sd = document.querySelector('.side'); if (sd) ro.observe(sd); }
   addEventListener('transitionend', req, true);
   addEventListener('resize', req); addEventListener('scroll', req, { passive: true, capture: true }); [0, 600, 1600].forEach(ms => setTimeout(req, ms));
-  el.querySelector('.shn-x').onclick = () => { el.remove(); mark(false); mo.disconnect(); if (ro) ro.disconnect(); removeEventListener('resize', req); removeEventListener('scroll', req, { capture: true }); removeEventListener('transitionend', req, true); cancelAnimationFrame(raf); };
+  el.querySelector('.shn-x').onclick = () => { el.remove(); shUp = null; mark(false); mo.disconnect(); if (ro) ro.disconnect(); removeEventListener('resize', req); removeEventListener('scroll', req, { capture: true }); removeEventListener('transitionend', req, true); cancelAnimationFrame(raf); };
   mark(true);
 }
 {
@@ -3353,6 +3359,7 @@ window.onYouTubeIframeAPIReady = () => {
       if (b.n) { const e = segs[G[G.length - 1]], a = document.createElement('span'); a.className = 'npn'; a.dataset.nc = b.c; a.innerHTML = `<button type="button" data-np="${b.i}"${D.book ? ` data-nk="${D.book}"` : ''} aria-label="看這一句的筆記">${PEN}</button>`; e.classList.add('np'); e._np = a; const vq = VT && e.querySelectorAll('.vc'); if (vq && vq.length) vq[vq.length - 1].append(a); else if (e.closest('.vsp')) e.append(a); else e.after(a); }
     });
     if (book && book.active() && !D.book) book.fresh();
+    if (shUp) setTimeout(() => { if (shUp) shUp(); }, 0);
   };
   const redo = () => {
     try { const L0 = mine(); if (L0.length) { const L = list(); if (L.length === L0.length && L0.some(b => b.v !== (D.segVer || 0) || (b.s || '') !== txt(fix(b)).slice(0, 200) || fix(b) !== +b.i)) save(L); } } catch (e) {}
@@ -3360,6 +3367,14 @@ window.onYouTubeIframeAPIReady = () => {
     try { knit(); } catch (e) {}
   };
   redo();
+  shMine = (i, n, c, add) => {
+    const m = list().find(b => b.i === i), o = noteOf(i), had = o ? o.n : '', has = had.includes(n);
+    if (!add) return !!m && has;
+    const cc = colOf(i) || ncOk(c), ok = bmSet(i, true, cc) && (has || noteSet(i, had ? had + '\n' + n : n, cc));
+    if (!menu.hidden) show();
+    toast(!ok ? FULL : had && !has ? '已加入書籤，這則筆記接在你原來的筆記後面' : '已加入書籤和筆記，首頁也會列出來', ok ? 3500 : 9000);
+    return ok;
+  };
   const vis = el => { if (!el) return false; if (book && book.active()) return book.inView(el); const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > stick() && r.top < innerHeight; };
   const pick = () => { if (cur >= 0 && segs[cur] && (playing() || vis(segs[cur]))) return head[cur] ?? cur; const a = topSeg(); return a ? (head[a.i] ?? a.i) : 0; };
   const go = i => {
@@ -3441,7 +3456,7 @@ window.onYouTubeIframeAPIReady = () => {
     const w = D.book ? '這本書' : '這一卷', nn = [['書籤', A.filter(x => x.b).length], ['筆記', A.filter(x => x.n).length], ['劃線', rows.filter(x => x.u).length]].filter(x => x[1]);
     menu.querySelector('.bm-lt').textContent = rows.length ? `${w}：${nn.map(x => x.join(' ')).join('　')}` : `${w}還沒有劃線、筆記和書籤`;
     let bn = 0;
-    menu.querySelector('.bm-l').innerHTML = rows.map(x => `<li><button type="button" data-i="${x.i}"${x.k ? ` data-k="${x.k}"` : ''}${x.i <= at && at <= x.z && (!x.k || x.k === D.book) ? ' aria-current="true"' : ''}>${x.k ? `<small class="bm-pg">第${bkP(x.k, x.i)}頁</small>` : ''}<span class="bm-s${x.u ? ' ul' : ''}"${x.u ? ` data-uc="${x.c}"` : ''}${x.b ? ` data-bc="${x.c}"` : ''}>${x.b ? ++bn + '.' : ''}${esc(snip(x.t, 30))}</span>${x.n ? `<span class="bm-nt" data-nc="${x.c}">${esc(snip(x.n, 40))}</span>` : ''}</button></li>`).join('');
+    menu.querySelector('.bm-l').innerHTML = rows.map(x => `<li><button type="button" data-i="${x.i}"${x.k ? ` data-k="${x.k}"` : ''}${x.i <= at && at <= x.z && (!x.k || x.k === D.book) ? ' aria-current="true"' : ''}>${x.k ? `<small class="bm-pg">第${bkP(x.k, x.i)}頁</small>` : ''}<span class="bm-s${x.u ? ' ul' : ''}"${x.u ? ` data-uc="${x.c}"` : ''}${x.b ? ` data-bc="${x.c}"` : ''}>${x.b ? `(${++bn})` : ''}${esc(snip(x.t, 30))}</span>${x.n ? `<span class="bm-nt" data-nc="${x.c}">${esc(snip(x.n, 40))}</span>` : ''}</button></li>`).join('');
     kLs.hidden = !allOn; kAll.setAttribute('aria-expanded', String(allOn)); kAll.innerHTML = `${w}全部 ${rows.length}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${allOn ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'}"/></svg>`;
     pk();
   };
