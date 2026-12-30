@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='510',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='512',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -1040,6 +1040,7 @@ function openEd(i) {
   $('edt').value = fmt1(S[i]); $('edall').checked = store.get('xj-shiftall') === '1'; $('edd').hidden = !(i in anchors);
   $('edtxa').hidden = true; fnClose(); lfClose(); fnList(i); $('edtr').hidden = !group(i).some(k => k in edits);
   const len = g.map(k => segs[k].textContent).join('').length, last = g[g.length - 1];
+  ['edd', 'edjp', 'edjn', 'edmh', 'edmt', 'edtx', 'edfn'].forEach(k => { $(k).inert = false; });
   $('edmh').hidden = !(i > 0 && linked(i - 1) && len >= 2);
   $('edmt').hidden = !(last + 1 < N && linked(last) && len >= 2);
   $('edun').hidden = !g.some(k => pm.has(k));
@@ -1055,7 +1056,7 @@ function keepVisible() {
 }
 function placeEd() {
   const side = $('side'), txt = $('txt');
-  const two = innerWidth >= 900 && !document.body.classList.contains('lay-top') && side && txt;
+  const two = innerWidth >= 900 && !document.body.classList.contains('lay-top') && side && txt && side.getBoundingClientRect().width < innerWidth * .7;
   ed.classList.toggle('ed-r', !!two);
   const rs = two && document.body.classList.contains('lay-rs'), sr = two ? side.getBoundingClientRect() : null;
   ed.style.left = two ? (rs ? '0px' : Math.max(0, sr.right + 12) + 'px') : '';
@@ -1459,7 +1460,7 @@ if (EDIT) {
   const row1 = $('edt').closest('.ed-row'), row2 = $('edd').closest('.ed-row'), top = document.createElement('div');
   top.className = 'ed-top'; row1.classList.add('r1'); row2.classList.add('r2');
   const tr = $('edtr'); tr.className = 'btn';
-  row1.before(top); top.before($('edcf'), $('edcut'), $('edfl'), $('edlf')); nb.className = 'btn'; cb.className = 'btn'; const xs = $('edxs'), psb = $('edps'); xs.className = 'btn'; psb.className = 'btn'; top.append(row1, cb, nb, row2, ck, ub, xs, psb, tr);
+  row1.before(top); top.before($('edcf'), $('edcut'), $('edfl'), $('edlf')); nb.className = 'btn'; cb.className = 'btn'; const xs = $('edxs'), psb = $('edps'); xs.className = 'btn'; psb.className = 'btn'; const mg = document.createElement('div'); mg.className = 'ed-m'; mg.append($('edfv'), $('edlk')); top.append(row1, cb, nb, mg, row2, ck, ub, xs, psb, tr);
   const jb = $('jumpb'); jb.className = 'btn sm'; $('eds').after(jb);
   const kb = document.createElement('button'); kb.className = 'btn sm'; kb.id = 'cutb'; kb.type = 'button'; kb.title = '拆開這一句（顯示可拆的位置）'; kb.setAttribute('aria-label', kb.title);
   kb.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg>';
@@ -1472,33 +1473,34 @@ if (EDIT) {
   const layTop = () => {
     top.style.gridTemplateColumns = row2.style.minHeight = ''; row2.classList.remove('tt');
     if (!top.offsetWidth) return;
-    const nar = !wide.matches || top.clientWidth < 640; top.classList.toggle('nar', nar);
-    const kids = [...row2.children], was = kids.map(e => e.hidden), trWas = tr.hidden;
+    let nar = !wide.matches || top.clientWidth < 640; top.classList.toggle('nar', nar);
+    const kids = [...row2.children].filter(e => e.id !== 'edun'), was = kids.map(e => e.hidden || e.inert);
     const w = (r, k) => { lab(r).forEach(e => e.textContent = e.dataset[k]); return r.getBoundingClientRect().width; };
     try {
-      kids.forEach(e => e.hidden = false); tr.hidden = false;
+      kids.forEach(e => e.hidden = false);
       if (!nar) {
         top.style.gridTemplateColumns = 'max-content max-content max-content max-content max-content max-content';
         row1.style.width = row2.style.width = 'max-content';
         const r1 = w(row1, 'l'), r1s = w(row1, 's'), r2 = w(row2, 'l'), r2s = w(row2, 's');
         row2.classList.add('tt'); const r2t = w(row2, 's');
         const gap = parseFloat(getComputedStyle(top).columnGap) || 0;
-        const rest = top.clientWidth - Math.max(cb.offsetWidth, ck.offsetWidth) - Math.max(nb.offsetWidth, ub.offsetWidth) - tr.offsetWidth - xs.offsetWidth - psb.offsetWidth - 5 * gap;
+        const rest = top.clientWidth - Math.max(cb.offsetWidth, ck.offsetWidth) - Math.max(nb.offsetWidth, ub.offsetWidth) - Math.max(mg.offsetWidth, xs.offsetWidth + psb.offsetWidth + tr.offsetWidth + (tr.offsetWidth ? 2 : 1) * gap) - 3 * gap;
         const col = [Math.max(r1, r2), Math.max(r1, r2s), Math.max(r1, r2t), Math.max(r1s, r2t)].find(x => x <= rest) ?? rest;
         top.style.gridTemplateColumns = `${Math.max(0, Math.ceil(col))}px max-content max-content max-content max-content max-content`;
         row1.style.width = row2.style.width = '';
       }
       w(row2, 's'); if (lines(row2) > 1) row2.classList.remove('tt');
-      row2.style.minHeight = row2.offsetHeight + 'px';
+      if (!nar && (lines(row1) > 1 || lines(row2) > 1)) { nar = true; top.classList.add('nar'); top.style.gridTemplateColumns = ''; }
     } finally {
       row1.style.width = row2.style.width = ''; row2.classList.remove('tt');
-      kids.forEach((e, n) => e.hidden = was[n]); tr.hidden = trWas;
+      kids.forEach((e, n) => { e.hidden = !nar && was[n]; e.inert = was[n]; });
     }
   };
   if (window.ResizeObserver) { let lw = 0; new ResizeObserver(() => { if (top.offsetWidth && top.offsetWidth !== lw) { lw = top.offsetWidth; fitR2(); } }).observe(top); }
   if (document.fonts) document.fonts.ready.then(() => { if (!ed.hidden) fitR2(); });
   fitR2 = () => {
     layTop();
+    if (top.classList.contains('nar')) return [row1, row2].forEach(r => lab(r).forEach(e => e.textContent = e.dataset.s));
     for (const row of [row1, row2]) {
       const bs = [...row.children].filter(e => e.dataset.l);
       bs.forEach(e => e.textContent = e.dataset.l);
