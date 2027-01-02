@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='525',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='526',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -519,8 +519,8 @@ function compute() {
   $('cnt').textContent = `已校對 ${c} / ${ord[N-1]} 句` + (ne ? `，改字 ${ne} 句` : '');
 }
 const editsOut = () => Object.fromEntries(Object.entries(edits).map(([i, t]) => [i, [orig[i], t]]));
-function save() { if (!EDIT) return; const o = { v: D.video, base: BASE, a: anchors, j: [...joins].sort((a,b) => a - b), t: editsOut() }; if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (Object.keys(mv).length) o.mv = mv; if (excl.size) o.x = [...excl].sort((a,b) => a - b); else if (D.excl && D.excl.length) o.x = []; if (ps.size) o.ps = [...ps].sort((a,b) => a - b); else if (D.ps && D.ps.length) o.ps = []; if (o.x && D.excl) o.xb = D.excl; if (o.ps && D.ps) o.psb = D.ps; if (Object.keys(nts).length) { o.n = nts; o.nb = Object.fromEntries(Object.keys(nts).map(c => [c, NB[c] || ''])); } if (Object.keys(rfs).length) { o.r = rfs; o.rb = Object.fromEntries(Object.keys(rfs).map(k => [k, refBase(k)])); } const lo = lsOut(); if (lo) { o.l = lo.l; o.lb = lo.lb; } const js = JSON.stringify(o); let pv = null; try { pv = JSON.parse(store.get(KEY) || 'null'); } catch (e) {} if (pv && typeof pv === 'object') { delete pv.at; if (JSON.stringify(pv) === js) return; } o.at = Date.now(); store.set(KEY, JSON.stringify(o)); try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {} }
-function snap() { return JSON.stringify({ a: anchors, j: [...joins], e: edits, pm: [...pm], mv, x: [...excl], ps: [...ps], n: nts, r: rfs, l: lis }); }
+function save() { if (!EDIT) return; const o = { v: D.video, base: BASE, a: anchors, j: [...joins].sort((a,b) => a - b), t: editsOut() }; if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (Object.keys(mv).length) o.mv = mv; if (excl.size) o.x = [...excl].sort((a,b) => a - b); else if (D.excl && D.excl.length) o.x = []; if (ps.size) o.ps = [...ps].sort((a,b) => a - b); else if (D.ps && D.ps.length) o.ps = []; if (o.x && D.excl) o.xb = D.excl; if (o.ps && D.ps) o.psb = D.ps; if (Object.keys(nts).length) { o.n = nts; o.nb = Object.fromEntries(Object.keys(nts).map(c => [c, NB[c] || ''])); } if (Object.keys(rfs).length) { o.r = rfs; o.rb = Object.fromEntries(Object.keys(rfs).map(k => [k, refBase(k)])); } const lo = lsOut(); if (lo) { o.l = lo.l; o.lb = lo.lb; } const js = JSON.stringify(o); let pv = null; try { pv = JSON.parse(store.get(KEY) || 'null'); } catch (e) {} if (pv && typeof pv === 'object') { delete pv.at; if (JSON.stringify(pv) === js) return; } o.at = Date.now(); if (!store.set(KEY, JSON.stringify(o))) setTimeout(() => flash('這台裝置的空間滿了，剛才改的沒有存進去。請先按「匯出時間表」把內容複製下來'), 0); try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {} }
+function snap() { const q = s => [...s].sort((a, b) => a - b); return JSON.stringify({ a: anchors, j: q(joins), e: edits, pm: q(pm), mv, x: q(excl), ps: q(ps), n: nts, r: rfs, l: lis }); }
 function fromStored(s) {
   const o = { a: {}, j: [...(D.joins || [])], e: {}, pm: [], mv: {}, x: [...(D.excl || [])], ps: [...(D.ps || [])], n: {}, r: {}, l: lsBase() };
   if (!s || typeof s !== 'object') { o.a = Object.assign({}, D.sync || {}); return o; }
@@ -558,9 +558,9 @@ addEventListener('xj-cs-applied', e => {
 function restore(s) { const o = JSON.parse(s); const a = o.a; anchors = Object.fromEntries(Object.entries(a || {}).map(([k,v]) => [+k, +v])); joins = new Set((o.j || []).map(Number)); edits = o.e || {}; pm = new Set((o.pm || []).map(Number)); mv = o.mv || {}; excl = new Set((o.x || []).map(Number)); ps = new Set((o.ps || []).map(Number)); nts = o.n || {}; rfs = o.r || {}; lis = o.l || {}; applyRefs(); applyTexts(); applyMerges(); }
 function setAnchor(i, t) {
   hist.push(snap()); if (hist.length > 200) hist.shift();
-  t = Math.max(0, Math.round(t * 10) / 10);
-  for (const k of Object.keys(anchors).map(Number)) if ((k < i && anchors[k] >= t) || (k > i && anchors[k] <= t)) delete anchors[k];
-  anchors[i] = t; compute(); save(); cur = -1;
+  let n = 0; t = Math.max(0, Math.round(t * 10) / 10);
+  for (const k of Object.keys(anchors).map(Number)) if ((k < i && anchors[k] >= t) || (k > i && anchors[k] <= t)) { delete anchors[k]; n++; }
+  anchors[i] = t; compute(); save(); cur = -1; return n;
 }
 function idxAt(t) { let lo = 0, hi = N - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (S[m] <= t + 0.15) { r = m; lo = m + 1; } else hi = m - 1; } while (r > 0 && isX(r)) r--; return r; }
 
@@ -769,7 +769,7 @@ seek.addEventListener('change', () => {
     document.body.classList.toggle('imm', on); hb.hidden = !on; syncAll();
     document.documentElement.style.setProperty('--stick', stick() + 'px');
   };
-  const setImm = v => { keepPlace(() => { store.set('xj-imm', v ? '1' : '0'); applyI(); }); if (v && !calOn() && +(store.get('xj-imm-tip2') || 0) < 2) setTimeout(() => { if (isImm()) { store.set('xj-imm-tip2', String(+(store.get('xj-imm-tip2') || 0) + 1)); toast('<span>' + (allOff() ? '已收起影片和工具列。要用工具時，點畫面右上角圓形向下的鍵' : D.video ? '已收起工具列，影片和進度列照常顯示。要用工具時，點進度列最右邊向下的雙箭頭' : '已收起工具列。要用工具時，點畫面右上角向下的雙箭頭') + (book && book.active() ? '，或點書頁正中間' : '') + (allOff() ? '；要看影片，再按「顯影」' : '') + '。</span>', 5000); } }, 60); else if (!v) setTimeout(() => $('immb').focus({ preventScroll: true }), 60); else setTimeout(() => (allOff() ? ab : hb).focus({ preventScroll: true }), 60); };
+  const setImm = v => { keepPlace(() => { store.set('xj-imm', v ? '1' : '0'); applyI(); }); if (calOn()) requestAnimationFrame(() => requestAnimationFrame(keepVisible)); if (v && !calOn() && +(store.get('xj-imm-tip2') || 0) < 2) setTimeout(() => { if (isImm()) { store.set('xj-imm-tip2', String(+(store.get('xj-imm-tip2') || 0) + 1)); toast('<span>' + (allOff() ? '已收起影片和工具列。要用工具時，點畫面右上角圓形向下的鍵' : D.video ? '已收起工具列，影片和進度列照常顯示。要用工具時，點進度列最右邊向下的雙箭頭' : '已收起工具列。要用工具時，點畫面右上角向下的雙箭頭') + (book && book.active() ? '，或點書頁正中間' : '') + (allOff() ? '；要看影片，再按「顯影」' : '') + '。</span>', 5000); } }, 60); else if (!v) setTimeout(() => $('immb').focus({ preventScroll: true }), 60); else setTimeout(() => (allOff() ? ab : hb).focus({ preventScroll: true }), 60); };
   window.__imm = setImm;
   ib.onclick = () => setImm(true);
   hb.onclick = e => { e.preventDefault(); e.stopPropagation(); setImm(false); };
@@ -884,6 +884,7 @@ function tap(el) {
   const i = head[+el.dataset.i] ?? +el.dataset.i;
   if (!calOn() && isX(i)) return;
   if (calOn()) {
+    if (Date.now() - edShut < 350) return;
     if (isX(i)) { openEd(i); return; }
     if (ready && playing()) applyTime(i, nowT() - 0.4, store.get('xj-shiftall') === '1');
     openEd(i); return;
@@ -1042,9 +1043,29 @@ ed.innerHTML = `<div class="ed-in">
 </div>`;
 document.body.appendChild(ed);
 let edI = -1;
-let fitR2 = () => {}, cutOpen = false, cutI = -1, fnOpen = false;
+let fitR2 = () => {}, cutOpen = false, cutI = -1, fnOpen = false, edShut = 0;
+const DF = {}; let df0 = null, dfK = '', dfB = '';
+const dfF = k => (k === 'lf' ? ['edlb', 'edl0', 'edl1'] : k === 'tx' ? ['edta'] : ['edfw', 'edfx', 'edfs', 'edta']).map(x => $(x));
+const dfV = () => JSON.stringify(dfF(dfK).map(e => e.value)), dfTx = i => group(i).map(curT).join('');
+function dfOpen(k) {
+  dfK = k; dfB = dfTx(edI); df0 = dfV(); const d = (DF[edI] || {})[k];
+  if (d && (d.b === dfB || k !== 'tx' && k !== 'fn')) { dfF(k).forEach((e, n) => { e.value = d.v[n]; }); if (k === 'fn') { fnSel = d.s; fnAuto = d.u; } if (k !== 'lf' && k !== 'tx') fnPv(); }
+}
+function dfTake() {
+  if (df0 === null || edI < 0) return false;
+  const v = dfV(), on = v !== df0, o = DF[edI] || (DF[edI] = { k: '' });
+  if (on) { o[dfK] = { v: JSON.parse(v), b: dfB, s: fnSel, u: fnAuto }; o.k = dfK; } else { delete o[dfK]; if (o.k === dfK) o.k = ''; }
+  df0 = null; dfK = ''; return on;
+}
+function dfEnd() { const o = DF[edI]; if (o) { delete o[dfK]; if (o.k === dfK) o.k = ''; } df0 = null; dfK = ''; }
+function dfBack(i) {
+  const k = (DF[i] || {}).k, d = k && DF[i][k]; if (!d || (k === 'tx' || k === 'fn') && d.b !== dfTx(i)) return;
+  if (k === 'tx') txOpen(); else if (k === 'fn') fnAdd(); else if (k === 'lf') lfOpen(); else if (group(i).some(x => curT(x).includes(k.slice(2)))) fnForm(k.slice(2));
+}
+const dfSay = i => setTimeout(() => flash(`第 ${ord[i]} 句寫到一半的字還在，點回那一句就能接著寫`), 0);
 function openEd(i) {
   if (!EDIT) return;
+  i = head[i] ?? i; const was = edI, half = dfTake();
   document.querySelectorAll('.seg.sel').forEach(e => e.classList.remove('sel'));
   edI = i; const g = group(i); g.forEach(k => segs[k].classList.add('sel'));
   const cut = $('edcut'), can = g.length >= 2; if (i !== cutI) cutOpen = fnOpen = false; cutI = i;
@@ -1063,15 +1084,16 @@ function openEd(i) {
   $('edmt').hidden = !(last + 1 < N && linked(last) && len >= 2);
   $('edun').hidden = !g.some(k => pm.has(k));
   $('edmv').hidden = true; $('edcf').hidden = true;
-  ed.hidden = false; fitR2(); edRoom(); keepVisible();
+  ed.hidden = false; dfBack(i); fitR2(); edRoom(); keepVisible(); if (half && was !== i) dfSay(was);
 }
 function edRoom() { document.body.style.paddingBottom = ed.hidden ? '' : (ed.offsetHeight + 16) + 'px'; }
 function keepVisible() {
-  const el = document.querySelector('.seg.sel'); if (!el || ed.hidden) return;
-  const last = [...document.querySelectorAll('.seg.sel')].pop().getBoundingClientRect();
-  const limit = innerHeight - ed.offsetHeight - 12;
-  if (last.bottom > limit) window.scrollBy({ top: last.bottom - limit, behavior: 'auto' });
+  const L = [...document.querySelectorAll('.seg.sel')]; if (!L.length || ed.hidden) return;
+  const a = L[0].getBoundingClientRect().top, b = L[L.length - 1].getBoundingClientRect().bottom, top = stick() + 8, lim = innerHeight - ed.offsetHeight - 12;
+  const d = b > lim ? Math.max(0, Math.min(b - lim, Math.max(a - top, lim - top < 60 ? b - lim : 0))) : b < top + 16 ? a - top : 0;
+  if (Math.abs(d) > 1) { flwT = Date.now(); window.scrollBy({ top: d, behavior: 'auto' }); }
 }
+const selSeg = () => { if (!calOn() || ed.hidden) return null; const e = document.querySelector('.seg.sel'); if (!e) return null; const r = e.getBoundingClientRect(); return r.height && r.bottom > stick() && r.top < innerHeight - ed.offsetHeight ? { i: +e.dataset.i, el: e } : null; };
 function placeEd() {
   const side = $('side'), txt = $('txt');
   const two = innerWidth >= 900 && !document.body.classList.contains('lay-top') && side && txt && side.getBoundingClientRect().width < innerWidth * .7;
@@ -1084,7 +1106,7 @@ addEventListener('resize', placeEd);
 if (window.ResizeObserver) { new ResizeObserver(edRoom).observe(ed); const ro = new ResizeObserver(placeEd); ['side', 'txt'].forEach(id => $(id) && ro.observe($(id))); }
 new MutationObserver(placeEd).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 placeEd();
-function closeEd() { ed.hidden = true; fnOpen = false; edRoom(); document.querySelectorAll('.seg.sel').forEach(e => e.classList.remove('sel')); edI = -1; }
+function closeEd() { const w = edI; if (dfTake()) dfSay(w); edShut = Date.now(); ed.hidden = true; fnOpen = false; edRoom(); document.querySelectorAll('.seg.sel').forEach(e => e.classList.remove('sel')); edI = -1; }
 const sameP = (a, b) => segs[a].parentElement === segs[b].parentElement;
 function afterJoin(h, msg) { compute(); save(); cur = -1; flash(msg); openEd(h); }
 const bump = d => { const v = parseT($('edt').value); $('edt').value = fmt1(Math.max(0, Math.round(((isFinite(v) ? v : S[edI]) + d) * 10) / 10)); };
@@ -1093,22 +1115,24 @@ $('edm').onclick = () => bump(-0.4);
 $('edp').onclick = () => bump(0.4);
 $('edc').onclick = () => { if (!ready || edI < 0) return; applyTime(edI, nowT() - (playing() ? 0.4 : 0), $('edall').checked); openEd(edI); };
 $('edplay').onclick = () => { const v = parseT($('edt').value); if (ready && isFinite(v)) { player.seekTo(Math.max(0, v - PRE), true); player.playVideo(); } };
+const cutN = n => n ? `。前後有 ${n} 個校對點跟這個時間衝突，已拿掉；不對就按「復原」` : '';
 function applyTime(i, v, all) {
   if (isX(i)) { flash('這句已移出逐字幕，要先按「回幕」才能校時間'); return; }
+  v = Math.max(0, v);
   if (all) {
     const d = Math.round((v - S[i]) * 10) / 10;
     hist.push(snap());
     const next = {};
     for (const [k, t] of Object.entries(anchors)) { const j = +k; if (j < i) next[j] = t; else if (j > i) next[j] = Math.max(0, Math.round((t + d) * 10) / 10); }
-    for (const k of Object.keys(next).map(Number)) if (k < i && next[k] >= v) delete next[k];
+    let n = 0; for (const k of Object.keys(next).map(Number)) if (k < i && next[k] >= v) { delete next[k]; n++; }
     next[i] = Math.round(v * 10) / 10;
     anchors = next; compute(); save(); cur = -1;
-    flash(`第 ${ord[i]} 句改為 ${fmt1(v)}，之後全部${d >= 0 ? '延後' : '提前'} ${Math.abs(d)} 秒`);
-  } else { setAnchor(i, v); flash(`第 ${ord[i]} 句改為 ${fmt1(v)}`); }
+    flash(`第 ${ord[i]} 句改為 ${fmt1(v)}，之後全部${d >= 0 ? '延後' : '提前'} ${Math.abs(d)} 秒${cutN(n)}`);
+  } else { const n = setAnchor(i, v); flash(`第 ${ord[i]} 句改為 ${fmt1(v)}${cutN(n)}`); }
 }
 $('edall').onchange = () => store.set('xj-shiftall', $('edall').checked ? '1' : '0');
 $('eds').onclick = () => {
-  const v = parseT($('edt').value);
+  if (edI < 0) return; const v = parseT($('edt').value);
   if (!isFinite(v)) return flash('時間格式看不懂，請輸入像 12:34.5');
   applyTime(edI, v, $('edall').checked);
   closeEd();
@@ -1164,7 +1188,7 @@ function openMove(mode) {
   else { let r = -1; for (let x = 0; x <= L - 2; x++) if (mvPunct.test(mvCh[x])) { r = x; break; } mvCut = r >= 0 && r <= 40 ? r : Math.min(L - 2, 9); }
   $('edmvh').textContent = mode === 'tail' ? '點一下要從哪個字開始搬：那個字和後面的字（紅底）會移到下一句的開頭。' : '點一下要搬到哪個字為止：那個字和前面的字（紅底）會移到上一句的結尾。';
   $('edmvt').innerHTML = mvCh.map((c, n) => `<span data-n="${n}">${esc(c)}</span>`).join('');
-  $('edcf').hidden = true; $('edtxa').hidden = true; $('edcut').hidden = true; $('edmv').hidden = false; mvPaint(); edRoom();
+  dfTake(); lfClose(); fnClose(); $('edcf').hidden = true; $('edtxa').hidden = true; $('edcut').hidden = true; $('edmv').hidden = false; mvPaint(); edRoom(); keepVisible();
   const on = $('edmvt').querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
 }
 function mvPaint() {
@@ -1230,16 +1254,16 @@ const lfOf = () => { const g = edI < 0 ? [] : group(edI); return Object.values(l
 function lfClose() { $('edlf').hidden = true; const b = $('edlk'), o = lfOf(); b.setAttribute('aria-pressed', 'false'); b.textContent = o ? '改聽解' : '加聽解'; b.title = o ? '修改或刪除這一句的另一種聽解' : '加上這一句另一種聽到的意思'; b.disabled = edI < 0 || group(edI).some(k => segs[k].matches('.tbl,.gs')); }
 function lfOpen() {
   if (edI < 0) return;
-  fnClose(); $('edtxa').hidden = true; $('edmv').hidden = true; $('edcf').hidden = true;
+  dfTake(); fnClose(); $('edtxa').hidden = true; $('edmv').hidden = true; $('edcf').hidden = true;
   const o = lfOf(), g = group(edI), nx = g[g.length - 1] + 1;
   $('edlb').value = o ? o.b : '';
   const t = o ? o.t : edI in anchors && (nx >= N || nx in anchors) && nx < N ? [S[edI], S[nx]] : null;
   $('edl0').value = t ? fmt1(t[0]) : ''; $('edl1').value = t ? fmt1(t[1]) : ''; $('edld').hidden = !o;
-  $('edlf').hidden = false; $('edlk').setAttribute('aria-pressed', 'true'); edRoom(); keepVisible();
+  $('edlf').hidden = false; $('edlk').setAttribute('aria-pressed', 'true'); dfOpen('lf'); edRoom(); keepVisible();
 }
 const lfT = () => { const a = $('edl0').value.trim(), b = $('edl1').value.trim(); if (!a && !b) return null; const t = [parseT(a), parseT(b)].map(x => Math.round(x * 10) / 10); if (!t.every(isFinite)) return '要有開始和結束兩個時間，像 12:34.5'; if (t[1] <= t[0]) return '結束的時間要在開始之後'; if (t[1] - t[0] > 300) return '這一段超過5分鐘，請看看時間對不對'; return t; };
-$('edlk').onclick = () => { if ($('edlf').hidden) lfOpen(); else { lfClose(); edRoom(); } };
-$('edlc').onclick = () => { lfClose(); edRoom(); };
+$('edlk').onclick = () => { if ($('edlf').hidden) lfOpen(); else { dfTake(); lfClose(); edRoom(); } };
+$('edlc').onclick = () => { dfEnd(); lfClose(); edRoom(); };
 $('edl0n').onclick = () => { if (!ready) return flash('影片還沒載入'); $('edl0').value = fmt1(Math.max(0, nowT() - (playing() ? 0.4 : 0))); };
 $('edl1n').onclick = () => { if (!ready) return flash('影片還沒載入'); $('edl1').value = fmt1(nowT()); };
 $('edlp').onclick = () => { const t = lfT(); if (!Array.isArray(t)) return flash(t || '請先按開始和結束的時間'); lkPlay(t); };
@@ -1250,15 +1274,19 @@ $('edls').onclick = () => {
   if (lsN(b) === lsTx(i, j, edits)) return flash('這跟課文這一句一樣');
   if (typeof t === 'string') return flash(t);
   const o = lfOf(); hist.push(snap()); if (o) delete lis[o.i];
-  lis[i] = { i, j, b, t }; earPut(); save(); lfClose(); edRoom(); flash(t ? '聽解已儲存（匯出時會一起帶出）' : '聽解已儲存，沒有填時間，所以不會有「再聽這一句」');
+  lis[i] = { i, j, b, t }; earPut(); save(); dfEnd(); lfClose(); edRoom(); flash(t ? '聽解已儲存（匯出時會一起帶出）' : '聽解已儲存，沒有填時間，所以不會有「再聽這一句」');
 };
-$('edld').onclick = () => { const o = lfOf(); if (!o || !confirm('要刪除這一句的另一種聽解嗎？（之後可按「復原」）')) return; hist.push(snap()); delete lis[o.i]; earPut(); save(); lfClose(); edRoom(); flash('聽解已刪除（可按復原）'); };
+$('edld').onclick = () => { const o = lfOf(); if (!o || !confirm('要刪除這一句的另一種聽解嗎？（之後可按「復原」）')) return; hist.push(snap()); delete lis[o.i]; earPut(); save(); dfEnd(); lfClose(); edRoom(); flash('聽解已刪除（可按復原）'); };
+function txOpen() {
+  dfTake(); lfClose(); fnClose(); $('edmv').hidden = true; $('edcf').hidden = true; const g = group(edI); $('edta').value = g.map(k => segs[k].textContent).join('');
+  $('edtxa').hidden = false; dfOpen('tx'); edRoom(); keepVisible(); edTo();
+}
+const edTo = () => { if (ed.scrollHeight > ed.clientHeight + 1) ed.scrollTop += $('edtxa').getBoundingClientRect().top - ed.getBoundingClientRect().top - 6; };
 $('edtx').onclick = () => {
-  lfClose(); fnClose(); const g = group(edI); $('edta').value = g.map(k => segs[k].textContent).join('');
-  $('edtxa').hidden = false; $('edta').focus();
+  txOpen(); $('edta').focus({ preventScroll: true });
   if (ready && playing() && player.pauseVideo) player.pauseVideo();
 };
-$('edtc').onclick = () => { $('edtxa').hidden = true; };
+$('edtc').onclick = () => { dfEnd(); $('edtxa').hidden = true; edRoom(); };
 let fnMode = '', fnC = '', fnSel = null, fnAuto = '';
 const curT = k => k in edits ? edits[k] : orig[k];
 const fnAt = c => { for (let i = 0; i < N; i++) if (curT(i).includes(c)) return i; return -1; };
@@ -1296,28 +1324,33 @@ const fnTrack = () => { if (fnMode !== 'add') return; const ta = $('edta'); fnSe
 ['select', 'keyup', 'mouseup', 'touchend', 'click', 'input'].forEach(ev => $('edta').addEventListener(ev, () => setTimeout(fnTrack, 0)));
 document.addEventListener('selectionchange', () => { if (fnMode === 'add' && document.activeElement === $('edta')) fnTrack(); });
 ['edfw', 'edfx', 'edfs'].forEach(id => $(id).addEventListener('input', fnPv));
-$('edfn').onclick = () => {
-  if (edI < 0) return; lfClose();
+function fnAdd() {
+  if (edI < 0) return; dfTake(); lfClose(); $('edmv').hidden = true; $('edcf').hidden = true;
   const g = group(edI); $('edta').value = g.map(k => segs[k].textContent).join('');
   $('edtxa').hidden = false; $('edts').parentElement.hidden = true;
   fnMode = 'add'; fnC = ''; fnSel = null; fnAuto = '';
   $('edfw').value = ''; $('edfx').value = ''; $('edfs').value = '';
   $('edfh').textContent = '先在上面的文字裡點一下要加附註的地方（或選取要註解的詞），再填下面的說明。';
-  $('edfa').hidden = false; fnPv(); edRoom();
+  $('edfa').hidden = false; fnPv(); dfOpen('fn'); edRoom(); keepVisible(); edTo();
+}
+$('edfn').onclick = () => {
+  if (edI < 0) return; fnAdd();
   if (ready && playing() && player.pauseVideo) player.pauseVideo();
 };
 $('edfv').onclick = () => { if (edI < 0) return; fnOpen = !fnOpen; fnList(edI); edRoom(); keepVisible(); };
-$('edfc').onclick = () => { const was = fnMode; fnClose(); if (was === 'add') $('edtxa').hidden = true; edRoom(); };
+$('edfc').onclick = () => { const was = fnMode; dfEnd(); fnClose(); if (was === 'add') $('edtxa').hidden = true; edRoom(); };
 function fnEdit(c) {
   if (!EDIT) return;
   const k = fnAt(c); if (k < 0) return;
   if (!calOn()) $('calb').click();
-  openEd(head[k] ?? k);
-  fnMode = 'edit'; fnC = c;
+  openEd(head[k] ?? k); fnForm(c);
+}
+function fnForm(c) {
+  dfTake(); lfClose(); $('edtxa').hidden = true; $('edmv').hidden = true; $('edcf').hidden = true; fnMode = 'edit'; fnC = c;
   const b = noteBody(c), sm = /（出處[：:]([^）]*)）$/.exec(b), rest = sm ? b.slice(0, sm.index) : b, wm = /^「([^」]+)」[：:]/.exec(rest);
   $('edfw').value = wm ? wm[1] : ''; $('edfx').value = wm ? rest.slice(wm[0].length) : rest; $('edfs').value = sm ? sm[1] : '';
   $('edfh').textContent = `修改附註${MKS[(NUM[c] || 1) - 1]}`;
-  $('edfa').hidden = false; fnPv(); edRoom(); keepVisible();
+  $('edfa').hidden = false; fnPv(); dfOpen('ne' + c); edRoom(); keepVisible(); if (ed.scrollHeight > ed.clientHeight + 1) ed.scrollTop = ed.scrollHeight;
 }
 function fnDel(c) {
   if (!EDIT) return;
@@ -1340,7 +1373,7 @@ $('edfok').onclick = () => {
   if (fnMode === 'edit') {
     const c = fnC; hist.push(snap());
     if (c in NB && NB[c] === body) delete nts[c]; else nts[c] = body;
-    refreshNotes(); save(); const h = edI; fnClose(); flash(`附註${MKS[(NUM[c] || 1) - 1]}已修改（匯出時會一起帶出）`); if (h >= 0) openEd(h); return;
+    refreshNotes(); save(); const h = edI; dfEnd(); fnClose(); flash(`附註${MKS[(NUM[c] || 1) - 1]}已修改（匯出時會一起帶出）`); if (h >= 0) openEd(h); return;
   }
   const p = fnPos(); if (p < 0) return flash('請先在上面的文字裡點一下要加附註的位置');
   const c = fnNew(); if (!c) return flash('這一卷的附註已經太多，沒辦法再加了');
@@ -1348,7 +1381,7 @@ $('edfok').onclick = () => {
   let v = raw.slice(0, p) + c + raw.slice(p); if (!isTbl && !g.some(k => /\n/.test(orig[k]))) v = v.replace(/\r?\n/g, '');
   hist.push(snap()); nts[c] = body;
   splitEdit(g, v).forEach((t, n) => { const k = g[n]; if (t === orig[k]) delete edits[k]; else edits[k] = t; });
-  applyTexts(); compute(); save(); cur = -1; fnClose();
+  applyTexts(); compute(); save(); cur = -1; dfEnd(); fnClose();
   flash(`已加上附註${MKS[(NUM[c] || 1) - 1]}，其他附註的編號已自動調整（匯出時會一起帶出）`); openEd(h);
 };
 function splitEdit(g, newG) {
@@ -1370,8 +1403,8 @@ $('edts').onclick = () => {
   let v = $('edta').value; if (!isTbl && !g.some(k => /\n/.test(orig[k]))) v = v.replace(/\r?\n/g, '');
   if (!v.trim()) return flash('不能把整句刪空；要刪除整句請告訴心經寶寶');
   const cur0 = g.map(k => segs[k].textContent).join('');
-  if (v === cur0) { $('edtxa').hidden = true; return; }
-  hist.push(snap());
+  if (v === cur0) { dfEnd(); $('edtxa').hidden = true; edRoom(); return; }
+  dfEnd(); hist.push(snap());
   splitEdit(g, v).forEach((t, n) => { const k = g[n]; if (t === orig[k]) delete edits[k]; else edits[k] = t; });
   applyTexts(); compute(); save(); cur = -1;
   flash(`第 ${ord[h]} 句的文字已修改（匯出時會一起帶出）`); openEd(h);
@@ -1431,7 +1464,14 @@ document.querySelectorAll('.toc').forEach(t => t.addEventListener('click', e => 
 }));
 
 let msgT = 0;
-function flash(s) { $('msg').textContent = s; clearTimeout(msgT); msgT = setTimeout(() => $('msg').textContent = '', 3500); }
+const msB = document.createElement('div'); msB.className = 'cal-ms'; msB.hidden = true; document.body.appendChild(msB);
+function flash(s) {
+  const m = $('msg'), c = m.parentElement, ms = Math.max(3500, s.length * 130); m.textContent = s; clearTimeout(msgT); msB.hidden = true;
+  msgT = setTimeout(() => { m.textContent = ''; msB.hidden = true; }, ms); if (!s || !calOn()) return;
+  const r = c.getBoundingClientRect(), e = ed.hidden ? null : ed.getBoundingClientRect(), y = r.top + r.height / 2;
+  if (c.scrollWidth <= c.clientWidth + 1 && r.height && y > 0 && y < innerHeight && !(e && y > e.top - 4 && r.left < e.right && r.right > e.left)) return;
+  msB.textContent = s; msB.hidden = false; const h = msB.offsetHeight, t = e ? e.top - h - 10 : innerHeight - h - 24; msB.style.left = e ? Math.round((e.left + e.right) / 2) + 'px' : '50%'; msB.style.top = t > stick() + 4 ? Math.round(t) + 'px' : '';
+}
 if (!EDIT) { $('calb').hidden = true; $('cal').hidden = true; $('calx').hidden = true; }
 if ($('calx')) { const fp = $('calx').querySelector('p'); if (fp) { const x = document.createElement('p'); x.innerHTML = '<b>加註：</b>點一句，按「加註」，在文字裡點要加附註的位置（或選取那個詞），填好說明再按「儲存附註」；編號會照出現的先後自動排。<b>修註：</b>這一句有附註時，按「修註」就會列出來，可以「修改」或「刪除」，再按一次收起來。最下面的附註區也可以「修改」或「刪除」。'; fp.after(x); const z = document.createElement('p'); z.innerHTML = '<b>加聽解：</b>同一句聽到兩種意思時，點那一句，按「加聽解」，寫下另一種句子。播放到那一句，開始時按一下「用現在時間」，講完再按一下，試聽沒問題就儲存。課文照舊，句尾會多一個小耳朵。要拿掉就按「改聽解」再按「刪除」。'; x.after(z);  const y = document.createElement('p'); y.innerHTML = '<b>改本文頁碼行號：</b>點本文框上方的頁碼（例如「125頁15行–126頁7行」），改好按「儲存」。'; x.after(y); } }
 if (D.doc && $('calx')) {
@@ -1448,8 +1488,10 @@ if (D.doc && $('calx')) {
 $('calb').textContent = '校'; $('calb').setAttribute('aria-label', '校對');
 $('calb').onclick = () => { if (!EDIT) return; const on = !calOn(); if (!on) closeEd(); if (on) unmarkHits(); earOff(); lkEnd(); document.body.classList.toggle('calmode', on); $('cal').hidden = !on; $('calx').hidden = !on; $('calb').setAttribute('aria-pressed', on); followShow();
   if (on && ed.hidden) { const c = cur >= 0 ? (head[cur] ?? cur) : 0; openEd(c); } };
+let nxT = 0;
 $('nextb').onclick = () => {
   if (!ready) return flash('影片還沒載入');
+  if (Date.now() - nxT < 350) return; nxT = Date.now();
   const t = nowT() - (playing() ? 0.4 : 0);
   const done = Object.keys(anchors).map(Number).filter(k => anchors[k] <= t);
   let i = done.length ? Math.max(...done) + 1 : 0;
@@ -1562,19 +1604,19 @@ $('back5').onclick = () => { if (ready) player.seekTo(Math.max(0, nowT() - 5), t
   let spaceEat = false;
   addEventListener('keyup', e => { if (e.key === ' ' && spaceEat) { e.preventDefault(); spaceEat = false; } }, true);
 }
-$('undo').onclick = () => { if (!hist.length) return flash('沒有可以復原的步驟'); restore(hist.pop()); compute(); save(); cur = -1; flash('已復原'); if (!ed.hidden && edI >= 0) openEd(edI); };
+$('undo').onclick = () => { const s0 = snap(); let s = hist.pop(); while (s === s0) s = hist.pop(); if (!s) return flash('沒有可以復原的步驟'); restore(s); compute(); save(); cur = -1; flash('已復原'); if (!ed.hidden && edI >= 0) openEd(edI); };
 const exportText = () => { const o = { v: D.video, a: anchors, j: [...joins].sort((a,b) => a - b) }; if (Object.keys(edits).length) o.t = editsOut(); if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (excl.size) o.x = [...excl].sort((a,b) => a - b); if (ps.size) o.ps = [...ps].sort((a,b) => a - b); const nn = fnLive(); if (Object.keys(nn).length) o.n = nn; if (Object.keys(rfs).length) o.r = rfs; const lo = lsOut(); if (lo) o.l = lo.l; return JSON.stringify(o); };
 $('exp').onclick = () => { $('io').hidden = false; $('iot').value = exportText(); flash('時間表在下面，可以按「複製」傳給心經寶寶'); };
 $('imp').onclick = () => { $('io').hidden = false; $('iot').value = ''; $('iot').focus(); flash('把時間表貼進框裡，再按「套用」'); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('iot').value); flash('已複製'); } catch(e) { $('iot').select(); flash('請長按框內文字手動複製'); } };
 $('apply').onclick = () => {
-  try { const o = JSON.parse($('iot').value); if (!o || typeof o.a !== 'object') throw 0; hist.push(snap()); if (Array.isArray(o.j)) joins = new Set(o.j.map(Number)); if (o.t) { edits = validEdits(o.t); applyTexts(); } if (Array.isArray(o.pm)) { pm = new Set(o.pm.map(Number).filter(canMerge)); applyMerges(); } if (Array.isArray(o.x)) excl = new Set(o.x.map(Number).filter(k => k >= 0 && k < N)); if (Array.isArray(o.ps)) { ps = new Set(o.ps.map(Number).filter(k => k > 0 && k < N)); applyMerges(); } if (o.n && typeof o.n === 'object') { nts = validNotes(o.n, true); refreshNotes(); } if (o.r && typeof o.r === 'object') { rfs = validRefs(o.r, true); applyRefs(); } if (o.l) { lis = lsMap(o.l, true, edits); earPut(); } anchors = Object.fromEntries(Object.entries(o.a).map(([k,v]) => [+k, +v]).filter(([k,v]) => k >= 0 && k < N && isFinite(v))); compute(); save(); cur = -1; flash(`已套用 ${Object.keys(anchors).length} 段`); }
+  try { const o = JSON.parse($('iot').value); if (!o || !o.a || typeof o.a !== 'object') throw 0; if (o.v && D.video && o.v !== D.video) return flash('這是別卷的時間表，沒有套用'); hist.push(snap()); if (Array.isArray(o.j)) joins = new Set(o.j.map(Number)); if (o.t) { edits = validEdits(o.t); applyTexts(); } if (Array.isArray(o.pm)) { pm = new Set(o.pm.map(Number).filter(canMerge)); applyMerges(); } if (Array.isArray(o.x)) excl = new Set(o.x.map(Number).filter(k => k >= 0 && k < N)); if (Array.isArray(o.ps)) { ps = new Set(o.ps.map(Number).filter(k => k > 0 && k < N)); applyMerges(); } if (o.n && typeof o.n === 'object') { nts = validNotes(o.n, true); refreshNotes(); } if (o.r && typeof o.r === 'object') { rfs = validRefs(o.r, true); applyRefs(); } if (o.l) { lis = lsMap(o.l, true, edits); earPut(); } anchors = Object.fromEntries(Object.entries(o.a).map(([k,v]) => [+k, +v]).filter(([k,v]) => k >= 0 && k < N && isFinite(v))); compute(); save(); cur = -1; flash(`已套用 ${Object.keys(anchors).length} 段`); if (!ed.hidden && edI >= 0) openEd(edI); }
   catch(e) { flash('格式不對，請貼上完整的時間表'); }
 };
 let clrArm = 0;
 $('clr').onclick = () => {
   if (Date.now() - clrArm > 3000) { clrArm = Date.now(); $('clr').textContent = '再按一次確認'; setTimeout(() => $('clr').textContent = '全部清除', 3000); return; }
-  hist.push(snap()); anchors = Object.assign({}, D.sync || {}); compute(); save(); cur = -1; $('clr').textContent = '全部清除'; flash('已清除（可按復原）');
+  hist.push(snap()); anchors = Object.assign({}, D.sync || {}); compute(); save(); cur = -1; $('clr').textContent = '全部清除'; flash('已清除（可按復原）'); if (!ed.hidden && edI >= 0) openEd(edI);
 };
 
 const FS = [16, 18, 20, 22, 24, 26, 28, 30, 32, 35, 38, 42, 46, 50];
@@ -1915,14 +1957,14 @@ let anc = null, ancW = document.documentElement.clientWidth, ancR = 0, ancT = 0,
 let jt = null;
 function jmp(el, g) { jt = { el, g, at: Date.now() }; }
 ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, e => { if (!e.key || /^(Arrow|Page|Home|End| )/.test(e.key)) jt = null; }, { passive: true }));
-const ancOff = () => !!(book && book.active()) || document.body.classList.contains('calmode');
-const ancSet = () => { if (Date.now() < ancR || document.documentElement.clientWidth !== ancW) return; const a = !ancOff() && scrollY > 40 ? topSeg() : null; if (!a) { anc = null; return; } const r = a.el.getBoundingClientRect(), g = r.top - stick() - 8; anc = { el: a.el, f: g < 0 && r.height ? Math.min(.95, -g / r.height) : 0, g: Math.max(0, g) }; };
-const ancFix = () => { if (!anc || !anc.el.isConnected || ancOff()) return; const r = anc.el.getBoundingClientRect(); if (!r.height) return; const y = r.top + anc.f * r.height - stick() - 8 - Math.min(anc.g, innerHeight * .2); if (Math.abs(y) > 2) { flwT = Date.now(); window.scrollTo(0, Math.max(0, scrollY + y)); } };
+const ancOff = () => !!(book && book.active());
+const ancSet = () => { if (Date.now() < ancR || document.documentElement.clientWidth !== ancW) return; const a = !ancOff() && scrollY > 40 ? selSeg() || topSeg() : null; if (!a) { anc = null; return; } const r = a.el.getBoundingClientRect(), g = r.top - stick() - 8; anc = { el: a.el, f: g < 0 && r.height ? Math.min(.95, -g / r.height) : 0, g: Math.max(0, g) }; };
+const ancFix = () => { if (!anc || !anc.el.isConnected || ancOff()) return; const r = anc.el.getBoundingClientRect(); if (!r.height) return; const y = r.top + anc.f * r.height - stick() - 8 - Math.min(anc.g, innerHeight * .2); if (Math.abs(y) > 2) { flwT = Date.now(); window.scrollTo(0, Math.max(0, scrollY + y)); } if (calOn()) keepVisible(); };
 const ancGo = f => { const u = ancU = lastUser; ancR = Date.now() + 1500; f(); requestAnimationFrame(f); [120, 350, 800, 1300].forEach(t => setTimeout(() => { if (lastUser === u) f(); }, t)); clearTimeout(ancT); ancT = setTimeout(() => { ancW = document.documentElement.clientWidth; ancR = 0; ancSet(); }, 1560); };
 const onCur = () => cur >= 0 && !!segs[cur] && playing() && SCROLLS(fm()) && Date.now() - lastUser >= 6000;
 const layKeep = (fn, ms) => {
-  if (book && book.active()) { keepPlace(fn); if (cur >= 0 && playing()) setTimeout(() => { lastUser = 0; follow(segs[cur], true); }, ms); return; }
-  if (onCur() || playing() && cur >= 0 && segs[cur] && inView(segs[cur])) { fn(); fixVt(); setTimeout(() => { lastUser = 0; follow(segs[cur], true); }, ms); return; }
+  if (book && book.active()) { keepPlace(fn); if (cur >= 0 && playing()) setTimeout(() => { lastUser = 0; if (cur >= 0) follow(segs[cur], true); }, ms); return; }
+  if (onCur() || playing() && cur >= 0 && segs[cur] && inView(segs[cur])) { fn(); fixVt(); setTimeout(() => { lastUser = 0; if (cur >= 0) follow(segs[cur], true); }, ms); return; }
   ancR = 0; ancW = document.documentElement.clientWidth; ancSet(); fn(); fixVt(); ancGo(ancFix);
 };
 addEventListener('scroll', () => { if (Date.now() < ancR) { if (lastUser === ancU) return; ancR = 0; } clearTimeout(ancT); ancT = setTimeout(ancSet, 160); }, { passive: true });

@@ -157,6 +157,8 @@ body.calmode .seg.anc::before{color:var(--bg);background:var(--acc);border:1px s
 .ft a{color:var(--acc)}
 .ed{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:2px solid var(--acc);box-shadow:0 -6px 20px rgb(0 0 0 / .2);padding:8px max(4vw,12px) calc(8px + env(safe-area-inset-bottom,0px))}
 .ed[hidden]{display:none}
+.ed{box-sizing:border-box;max-height:100vh;max-height:calc(100dvh - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
+.cal-ms{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:60;box-sizing:border-box;width:max-content;max-width:min(92vw,520px);padding:9px 14px;border-radius:12px;background:var(--band);color:var(--bandink);font-size:16px;line-height:1.5;box-shadow:0 4px 14px rgb(0 0 0 / .25);pointer-events:none}
 .ed-in{max-width:740px;margin:0 auto}
 .ed-h{display:flex;align-items:center;gap:8px;font-size:16px}
 .ed-h b{flex:none}
@@ -196,7 +198,7 @@ html:not(.cal-own) :is(#calb,#cal,#calx,.ed,.nt-ops,.rf-f){display:none!importan
 .ed-top .r2{align-content:flex-start}
 .ed-top .r2.tt{gap:2px}
 .ed-top .r2.tt .btn.sm{padding:0 3px}
-.ed-top input#edt{width:4.9em}
+.ed-top input#edt{width:4.9em;padding:0 2px;letter-spacing:-.04em;text-align:center}
 .ed-top{display:grid;grid-template-columns:minmax(0,max-content) max-content max-content max-content max-content max-content;column-gap:5px;align-items:start;justify-content:start}
 .ed-top>.r1{grid-column:1;grid-row:1}
 .ed-top>.r2{grid-column:1;grid-row:2}
@@ -224,7 +226,7 @@ html:not(.cal-own) :is(#calb,#cal,#calx,.ed,.nt-ops,.rf-f){display:none!importan
 .ed-top.nar{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
 .ed-top.nar>:is(.r1,.r2,.ed-m){display:contents}
 .ed-top.nar :is(.btn,.btn.sm,.ed-chk,input#edt){flex:1 1 auto;margin:0;min-width:0;padding:0 5px;font-size:14px;white-space:nowrap}
-.ed-top.nar input#edt{flex:0 1 4.9em;font-size:16px}
+.ed-top.nar input#edt{flex:0 0 4.9em;padding:0 2px;font-size:16px}
 .ed-top.nar .r1 :is(#cutb,#edplay){min-width:36px}
 .ed-top.nar .r1 #edplay{font-size:18px}
 .ed-top.nar>#nextb{flex-grow:4;font-size:16px;letter-spacing:.02em}
@@ -289,7 +291,7 @@ html:not(.cal-own) :is(#calb,#cal,#calx,.ed,.nt-ops,.rf-f){display:none!importan
 }
 .ed-txt{margin-top:8px}
 .ed-txt[hidden]{display:none}
-.ed-txt textarea{width:100%;min-height:4.5em;max-height:30vh;font:18px/1.6 inherit;font-family:inherit;padding:8px 10px;border:1px solid var(--acc);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.ed-txt textarea{width:100%;min-height:4.5em;max-height:30vh;font-size:18px;line-height:1.6;font-family:inherit;padding:8px 10px;border:1px solid var(--acc);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
 body.calmode .seg.edt{text-decoration:underline dotted var(--acc);text-decoration-thickness:2px;text-underline-offset:.28em}
 .docp{margin:0 0 10px;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px dashed var(--line);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
 .docp a{color:var(--acc);white-space:nowrap}
