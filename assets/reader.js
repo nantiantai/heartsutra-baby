@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='521',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='522',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -7,6 +7,19 @@
   Promise.all([F.load('17px "TW-Kai Pg"',u),F.load('17px "TW-Kai Web"',u)]).then(kai,function(){});
 })();
 (function(){
+const LIFE = (() => {
+  const obs = [], offs = [], W = window;
+  const keep = K => K && class extends K { constructor(...a) { super(...a); obs.push(this); } };
+  const own = t => { t.addEventListener = (n, f, o) => { EventTarget.prototype.addEventListener.call(t, n, f, o); offs.push(() => t.removeEventListener(n, f, o)); }; return t; };
+  const end = () => {
+    obs.forEach(o => { try { o.disconnect(); } catch (e) {} });
+    offs.forEach(f => { try { f(); } catch (e) {} });
+    for (let n = setTimeout(() => {}, 0); n > 0; n--) { clearTimeout(n); clearInterval(n); }
+    for (let n = requestAnimationFrame(() => {}), k = 0; n > 0 && k < 5000; n--, k++) cancelAnimationFrame(n);
+  };
+  return { own, end, RO: keep(W.ResizeObserver), MO: keep(W.MutationObserver), mm: q => { const m = W.matchMedia(q); return m.addEventListener ? own(m) : m; } };
+})();
+const ResizeObserver = LIFE.RO, MutationObserver = LIFE.MO, matchMedia = LIFE.mm;
 let D = JSON.parse(document.getElementById('data').textContent);
 const unD = D => { const un = s => s.replace(/\u2028([\u2000-\u2009]+)\u2029/g, (m, d) => '\ue000' + [...d].map(c => c.charCodeAt(0) - 8192).join('') + '\ue001'); D.blocks = D.blocks.flatMap(b => b.t === 'ben' ? b.items.map(i => ({ ...i, t: i.k, segs: i.segs.map(un) })) : b.segs ? { ...b, segs: b.segs.map(un) } : b); return D; }; if (D.book) unD(D);
 if (D.book) (() => {
@@ -836,6 +849,11 @@ setInterval(() => {
   if (!ready) return;
   const d = player.getDuration && player.getDuration();
   if (d && d > 0 && Math.abs(d - (dur || 0)) > 1) { dur = d; compute(); }
+  if (jumpTo && jumpTo.at) {
+    jumpTo = null; lastUser = 0;
+    const i = idxAt(nowT()); setCur(i); follow(segs[head[i] ?? i], true, true);
+    return;
+  }
   if (jumpTo) {
     const early = !(dur > 0); if (early && !AUD.aimOK()) return;
     const j = jumpTo, target = j.s != null ? S[j.s] : j.t, to = Math.max(0, target - PRE);
@@ -979,7 +997,7 @@ const QAW = (() => {
     const B = $('body'), c = document.createElement('canvas').getContext('2d'); c.font = `100px ${getComputedStyle(B).fontFamily}`; const m = c.measureText('國'), k = m.fontBoundingBoxAscent > 0, h = k ? Math.max(.8, Math.min(2, (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) / 100)) : 1, y = k ? Math.max(0, Math.min(.6, (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) / 100 - .05)) : .09;
     [['--jc', h.toFixed(3)], ['--jy', y.toFixed(3) + 'em']].forEach(([n, v]) => { if (B.style.getPropertyValue(n) !== v) B.style.setProperty(n, v); });
   };
-  const fits = () => { if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (!document.body.classList.contains('bk-on')) fit(); })).observe($('body')); if (document.fonts) { document.fonts.ready.then(fit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit); } fit(); };
+  const fits = () => { if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (!document.body.classList.contains('bk-on')) fit(); })).observe($('body')); if (document.fonts) { document.fonts.ready.then(fit); if (document.fonts.addEventListener) LIFE.own(document.fonts).addEventListener('loadingdone', fit); } fit(); };
   return { start, off, open, hit, fit, fits, on: () => !!qp };
 })();
 function qaGo() {
@@ -1938,7 +1956,14 @@ function canGoOn() {
   const i = idxAt(nowT()), h = head[i] ?? i;
   return !!segs[h] && book.inView(segs[h]);
 }
-const CONT = (() => { try { const o = JSON.parse(sessionStorage.getItem('xj-cont') || 'null'); sessionStorage.removeItem('xj-cont'); return o && o.p === PAGE && Date.now() - o.at < 600000 ? o : null; } catch (e) { return null; } })();
+const HAND = (() => {
+  const h = window.xjHand; window.xjHand = null;
+  if (!h || !h.au) return null;
+  if (h.p === PAGE && D.video) return h;
+  try { h.au.pause(); } catch (e) {}
+  return null;
+})();
+const CONT = HAND ? { p: PAGE, sl: HAND.sl > 0 ? Math.max(HAND.sl, Date.now() + 1500) : 0, hand: 1 } : (() => { try { const o = JSON.parse(sessionStorage.getItem('xj-cont') || 'null'); sessionStorage.removeItem('xj-cont'); return o && o.p === PAGE && Date.now() - o.at < 600000 ? o : null; } catch (e) { return null; } })();
 function savePos(i, o) {
   try {
     const m = jobj(POSK);
@@ -2103,7 +2128,7 @@ const nextOfP = p => { if (!serList) return null; const k = serList.vols.findInd
 
 let rate = +(store.get('xj-rate') || 1); if (!(rate > 0)) rate = 1;
 rate = [0.75, 1, 1.25, 1.5].reduce((a, x) => Math.abs(x - rate) < Math.abs(a - rate) ? x : a, 1);
-let sleepAt = 0, sleepEnd = false, sleepMin = 0, slD = null, starting = 0;
+let sleepAt = 0, sleepEnd = !!(HAND && HAND.se), sleepMin = 0, slD = null, starting = 0;
 if (CONT && CONT.sl > Date.now()) sleepAt = CONT.sl;
 else if (CONT && CONT.sl > 0) { CONT.go = 0; CONT.end = 1; }
 const applyRate = () => { if (ready && player.setPlaybackRate) try { player.setPlaybackRate(rate); } catch (e) {} };
@@ -2296,7 +2321,8 @@ function goNext(nv) {
     location.href = nv.href;
   }, 1200);
 }
-if (CONT) {
+if (HAND) { jumpTo = { at: 1, t: 1 }; setTimeout(() => { if (AUD.hand) AUD.hand(); }, 0); }
+if (CONT && !CONT.hand) {
   let tries = 0;
   const vn = `${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}`;
   let waits = 0;
@@ -2356,9 +2382,9 @@ const AUD = (() => {
   A.offt = OFFT;
   const VDK = 'xj-vd-' + D.video;
   let dlURL = '', dlSize = 0, dlBusy = null;
-  const au = document.createElement('audio'); au.preload = 'none'; au.setAttribute('playsinline', ''); au.setAttribute('webkit-playsinline', '');
+  const au = LIFE.own(HAND ? HAND.au : document.createElement('audio')); if (!HAND) { au.preload = 'none'; au.setAttribute('playsinline', ''); au.setAttribute('webkit-playsinline', ''); }
   if (store.get('xj-aud') === '1') store.set('xj-aud', '0');
-  let on = store.get('xj-aud2') === '1', linked = true, loaded = false, waiting = false, pend = null, wantPlay = false, unlocked = false;
+  let on = store.get('xj-aud2') === '1', linked = true, loaded = !!HAND, waiting = !!HAND && !au.paused && au.readyState < 3, pend = null, wantPlay = !!HAND && !au.paused, unlocked = !!HAND;
   let ytCmd = 0, visAt = 0, sysTry = 0, samp = null;
   let fg = null, fgT = 0, nxt = null, pendA = null;
   let endT = /[?&]endtest/.test(location.search); const BGT = /[?&]bgtest/.test(location.search);
@@ -2456,9 +2482,46 @@ const AUD = (() => {
     wantPlay = true;
     const p = au.play();
     if (p && p.then) p.then(() => {}, () => { lg('fg play fail'); wantPlay = false; try { sessionStorage.setItem('xj-cont', JSON.stringify({ p: fg.p, at: Date.now(), sl: sleepAt, go: 1 })); } catch (e) {} location.href = fg.href; });
-    msSet = false; ms(); fgBar();
+    msSet = false; ms(); fgBar(); fgGet(n.nv);
     return true;
   };
+  let fgH = null, fgBusy = false, fgTry = 0;
+  const fgGet = v => {
+    if (fgH && fgH.p === v.p) return fgH.q;
+    const me = fgH = { p: v.p, q: null };
+    return me.q = fetch(v.href, { credentials: 'same-origin' }).then(r => r.ok ? r.text() : '').then(t => /<script id="data"/.test(t) && /assets\/reader\.js/.test(t) && /<\/html>\s*$/.test(t) ? t : '').catch(() => '').then(t => { if (!t && fgH === me) fgH = null; return t; });
+  };
+  const fgHeld = () => document.hidden || !fg || player !== ad || calOn() || !!(window.xjHold && window.xjHold());
+  async function fgShow() {
+    if (fgBusy || fgHeld() || Date.now() - fgTry < 4000) return;
+    fgBusy = true; fgTry = Date.now();
+    try {
+      const v = fg, t = await fgGet(v);
+      if (t && fg === v && !fgHeld()) fgSwap(v, t);
+    } catch (e) { lg('fg show ' + e); }
+    fgBusy = false;
+  }
+  function fgSwap(v, t) {
+    lg('fg show ' + v.p);
+    const V = (document.querySelector('script[src*="assets/reader.js"]') || { src: '' }).src.match(/v=(\d+)/);
+    if (V && navigator.onLine === false) t = t.replace(/((?:src|href)="[^"]*?\?v=)\d+"/g, (m, a) => /assets\//.test(a) ? a + V[1] + '"' : m);
+    try { dispatchEvent(new Event('pagehide')); } catch (e) {}
+    wake(false); LIFE.end(); delete au.addEventListener;
+    window.xjHand = { p: v.p, au, sl: sleepAt, se: sleepEnd };
+    Object.getOwnPropertyNames(window).forEach(k => { if (/^(XJ[A-Z]+|xj[A-Z]\w*|__xj\w*|__imm|__arrangeTl|YT|YTConfig|onYTReady|onYouTube\w+)$/.test(k) && k !== 'xjHand') try { window[k] = undefined; } catch (e) {} });
+    history.replaceState(null, '', v.href);
+    document.open(); document.write(t); document.close();
+    setTimeout(() => {
+      if (!window.xjHand) return;
+      try { sessionStorage.setItem('xj-cont', JSON.stringify({ p: v.p, at: Date.now(), sl: sleepAt, t: au.currentTime || 0, go: au.paused ? 0 : 1 })); } catch (e) {}
+      location.reload();
+    }, 8000);
+  }
+  A.hand = () => {
+    msSet = false;
+    if (au.ended) ev(0); else if (au.error) { wantPlay = false; ev(2); } else if (au.paused) { ev(2); ms(); } else { ev(waiting ? 3 : 1); ms(); prep(); }
+  };
+  setInterval(() => { if (fg && !document.hidden) fgShow(); }, 1000);
   let bf = 0;
   addEventListener('pagehide', () => { bf = linked && !fg ? aT() : 0; wantPlay = false; sayPlay(0); });
   addEventListener('pageshow', e => {
@@ -2534,7 +2597,7 @@ const AUD = (() => {
     if (!on) { if (!au.paused) vidPlay(); else if (loaded || pend != null) vidSeek(aT()); }
     syncRateBtn();
   };
-  document.addEventListener('visibilitychange', () => { visAt = Date.now(); lg('visibility ' + document.visibilityState); if (!document.hidden && linked && !on && !fg && !au.paused && A.cover) A.cover(true); if (!document.hidden) fgBar(); if (!document.hidden) setTimeout(() => { if (!au.paused && !waiting) vidPlay(); }, 400); });
+  document.addEventListener('visibilitychange', () => { visAt = Date.now(); lg('visibility ' + document.visibilityState); if (!document.hidden && fg) { fgTry = 0; fgShow(); } if (!document.hidden && linked && !on && !fg && !au.paused && A.cover) A.cover(true); if (!document.hidden) fgBar(); if (!document.hidden) setTimeout(() => { if (!au.paused && !waiting) vidPlay(); }, 400); });
   setInterval(() => {
     if (!linked || on || fg || document.hidden || !ytReady || player !== ad) { samp = null; return; }
     try {
