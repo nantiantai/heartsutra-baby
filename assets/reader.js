@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='528',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='529',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -1089,7 +1089,7 @@ function openEd(i) {
   { const pb = $('edps'), on = ps.has(i); pb.textContent = on ? '合段' : '分段'; pb.title = on ? '取消分段：這一句和上一段合回同一段' : '從這一句前面分成新的一段（兩段中間空一行）'; pb.setAttribute('aria-label', pb.title); pb.classList.toggle('on', on); }
   { const xb = $('edxs'), x = isX(i); xb.textContent = x ? '回幕' : '刪幕'; xb.title = x ? '把這句加回逐字幕' : '把這句移出逐字幕（沒有時間、不反白、不能點讀）'; xb.setAttribute('aria-label', xb.title); xb.classList.toggle('on', x); }
   const tx = group(i).map(k => segs[k].textContent).join(''); $('edq').textContent = tx;
-  $('edt').value = fmt1(S[i]); $('edall').checked = store.get('xj-shiftall') === '1'; $('edd').hidden = !(i in anchors);
+  $('edt').value = fmt1(S[i]); edFit(); $('edall').checked = store.get('xj-shiftall') === '1'; $('edd').hidden = !(i in anchors);
   $('edtxa').hidden = true; fnClose(); lfClose(); fnList(i); $('edtr').hidden = !group(i).some(k => k in edits);
   const len = g.map(k => segs[k].textContent).join('').length, last = g[g.length - 1];
   ['edd', 'edjp', 'edjn', 'edmh', 'edmt', 'edtx', 'edfn'].forEach(k => { $(k).inert = false; });
@@ -1122,7 +1122,9 @@ placeEd();
 function closeEd() { const w = edI; if (dfTake()) dfSay(w); edShut = Date.now(); ed.hidden = true; fnOpen = false; edRoom(); document.querySelectorAll('.seg.sel').forEach(e => e.classList.remove('sel')); edI = -1; }
 const sameP = (a, b) => segs[a].parentElement === segs[b].parentElement;
 function afterJoin(h, msg) { compute(); save(); cur = -1; flash(msg); openEd(h); }
-const bump = d => { const v = parseT($('edt').value); $('edt').value = fmt1(Math.max(0, Math.round(((isFinite(v) ? v : S[edI]) + d) * 10) / 10)); };
+function edFit() { const e = $('edt'); e.classList.toggle('lg', e.value.length > 7); }
+  $('edt').addEventListener('input', edFit);
+  const bump = d => { const v = parseT($('edt').value); $('edt').value = fmt1(Math.max(0, Math.round(((isFinite(v) ? v : S[edI]) + d) * 10) / 10)); edFit(); };
 $('edx').onclick = closeEd;
 $('edm').onclick = () => bump(-0.4);
 $('edp').onclick = () => bump(0.4);
@@ -1225,7 +1227,7 @@ $('edmt').onclick = () => openMove('tail');
 function putEdit(k, t, tag) { if (t === orig[k]) delete edits[k]; else edits[k] = t; (mv[k] = mv[k] || []).push(tag); }
 function finishMove(h, est, msg) {
   $('edmv').hidden = true; compute(); save(); cur = -1; openEd(h);
-  if (isFinite(est)) $('edt').value = fmt1(Math.max(0, est));
+  if (isFinite(est)) $('edt').value = fmt1(Math.max(0, est)); edFit();
   flash(msg);
 }
 $('edmvs').onclick = () => {

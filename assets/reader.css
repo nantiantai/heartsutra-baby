@@ -227,6 +227,7 @@ html:not(.cal-own) :is(#calb,#cal,#calx,.ed,.nt-ops,.rf-f){display:none!importan
 .ed-top.nar>:is(.r1,.r2,.ed-m){display:contents}
 .ed-top.nar :is(.btn,.btn.sm,.ed-chk,input#edt){flex:1 1 auto;margin:0;min-width:0;padding:0 5px;font-size:14px;white-space:nowrap}
 .ed-top.nar input#edt{flex:0 0 4.9em;padding:0 2px;font-size:16px}
+.ed-top input#edt.lg,.ed-top.nar input#edt.lg{padding:0;letter-spacing:-.11em}
 .ed-top.nar .r1 :is(#cutb,#edplay){min-width:36px}
 .ed-top.nar .r1 #edplay{font-size:18px}
 .ed-top.nar>#nextb{flex-grow:4;font-size:16px;letter-spacing:.02em}
