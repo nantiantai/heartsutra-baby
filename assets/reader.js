@@ -1,4 +1,4 @@
-(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='526',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
+(function(){var XJU;try{XJU=new URL('../version.txt',document.currentScript&&document.currentScript.src||location.href)}catch(e){return}var V='528',k=0;XJU.search='?p='+V;function hold(){var c=document.body.classList;return c.contains('calmode')||c.contains('xj-pl')||!!window.xjStop||!!(window.xjHold&&window.xjHold())}function bar(){if(document.getElementById('xjupd'))return;var b=document.createElement('button');b.id='xjupd';b.type='button';b.textContent='有新內容，點此更新';b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:2147483000;padding:10px 20px;border:0;border-radius:999px;background:#2742c4;color:#fff;font:inherit;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';b.onclick=function(){location.reload()};document.body.appendChild(b)}if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||!e.data.xjupd)return;var g='xj-upd-'+e.data.xjupd;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(x){}if(hold())bar();else location.reload()});function ck(f){if(document.hidden||!window.fetch)return;var n=Date.now();if(n-k<3e5)return;k=n;fetch(XJU,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V||document.documentElement.hasAttribute('data-xj-saved'))return;if(f||hold())return bar();var g='xj-upd-'+t;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,'1')}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}).catch(function(){})}addEventListener('pageshow',function(e){if(e.persisted)k=0;ck()});document.addEventListener('visibilitychange',function(){if(!document.hidden){k=0;ck()}});setInterval(function(){ck(1)},3e5)})();
 (function(){var de=document.documentElement,F=document.fonts;
   if(de.hasAttribute('data-xj-kf')){de.classList.add('kai');return;}
   var kai=function(){requestAnimationFrame(function(){de.classList.add('kai');});};
@@ -282,7 +282,9 @@ let ps = new Set(D.ps || []);
 const canSplit = k => { const P = PARA_OF[k]; return !!P && P.type === 'p' && segs[k].parentElement && segs[k].parentElement.firstElementChild !== segs[k]; };
 const canMerge = k => { const P = PARA_OF[k]; return !!P && P.first === k && P.type === 'p' && P.adj; };
 const linked = x => !!PARA_OF[x] && !!PARA_OF[x + 1] && (PARA_OF[x] === PARA_OF[x + 1] || PARA_OF[x + 1].adj);
+let npRe = null, npOff = false;
 function applyMerges() {
+  if (npRe) { document.querySelectorAll('#body .npn').forEach(e => e.remove()); npOff = true; }
   let tgt = null;
   if (!VT || pm.size || ps.size || vMv) for (const P of PARAS) { if (VT) vMv = 1;
     if (tgt && pm.has(P.first) && canMerge(P.first)) { P.at.forEach(k => tgt.box.appendChild(segs[k])); P.el.style.display = 'none'; }
@@ -453,7 +455,7 @@ function qaClr() {
 }
 function qaMark() {
   qaV.forEach((q, k) => {
-    const e = segs[q.b]; if (!e || e.matches('.tbl,.gs')) return; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n, t = null;
+    let j = q.b; while (j > 0 && q.b - j < 40 && segs[j] && !segs[j].textContent.trim()) j--; const e = segs[j]; if (!e || e.matches('.tbl,.gs')) return; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n, t = null;
     while ((n = w.nextNode())) if (/[^\s\ue000-\uf8ff]/.test(n.data) && !n.parentElement.closest('.fn')) t = n; if (!t) return;
     let o = t.parentElement.closest('.earw'); if (o) o.classList.add('qaw'); else o = qaWrap(t); o.append(qaBtn('0:' + k, q.h)); qaL.push(o);
   });
@@ -517,6 +519,7 @@ function compute() {
   const c = Object.keys(anchors).length;
   const ne = new Set(Object.keys(edits).map(k => head[+k] ?? +k)).size;
   $('cnt').textContent = `已校對 ${c} / ${ord[N-1]} 句` + (ne ? `，改字 ${ne} 句` : '');
+  if (npRe && (npOff || calOn())) { npOff = false; npRe(); }
 }
 const editsOut = () => Object.fromEntries(Object.entries(edits).map(([i, t]) => [i, [orig[i], t]]));
 function save() { if (!EDIT) return; const o = { v: D.video, base: BASE, a: anchors, j: [...joins].sort((a,b) => a - b), t: editsOut() }; if (pm.size) o.pm = [...pm].sort((a,b) => a - b); if (Object.keys(mv).length) o.mv = mv; if (excl.size) o.x = [...excl].sort((a,b) => a - b); else if (D.excl && D.excl.length) o.x = []; if (ps.size) o.ps = [...ps].sort((a,b) => a - b); else if (D.ps && D.ps.length) o.ps = []; if (o.x && D.excl) o.xb = D.excl; if (o.ps && D.ps) o.psb = D.ps; if (Object.keys(nts).length) { o.n = nts; o.nb = Object.fromEntries(Object.keys(nts).map(c => [c, NB[c] || ''])); } if (Object.keys(rfs).length) { o.r = rfs; o.rb = Object.fromEntries(Object.keys(rfs).map(k => [k, refBase(k)])); } const lo = lsOut(); if (lo) { o.l = lo.l; o.lb = lo.lb; } const js = JSON.stringify(o); let pv = null; try { pv = JSON.parse(store.get(KEY) || 'null'); } catch (e) {} if (pv && typeof pv === 'object') { delete pv.at; if (JSON.stringify(pv) === js) return; } o.at = Date.now(); if (!store.set(KEY, JSON.stringify(o))) setTimeout(() => flash('這台裝置的空間滿了，剛才改的沒有存進去。請先按「匯出時間表」把內容複製下來'), 0); try { dispatchEvent(new Event('xj-cs-soon')); } catch (e) {} }
@@ -989,7 +992,7 @@ const QAW = (() => {
     H = h;
     document.addEventListener('click', e => {
       const t = hit(e), b = t.closest && t.closest('.qam'); if (b) { e.preventDefault(); e.stopPropagation(); return qp && qk === b.dataset.q ? Date.now() - qT0 < 400 || off() : open(b.dataset.q, b); }
-      if (!qp || !t.closest || qp.contains(t) || t.closest(H.free)) return; off(); if (t.closest('.txt') && !t.closest('a,button,.tw')) { e.preventDefault(); e.stopPropagation(); }
+      if (!qp || !t.closest || qp.contains(t) || t.closest(H.free)) return; off(); if (t.closest('.txt') && !t.closest('a,button,.tw') || t.closest('.ed')) { e.preventDefault(); e.stopPropagation(); }
     }, true);
     setTimeout(() => { try { const n = performance.getEntriesByType('navigation')[0], w = (sessionStorage.getItem('xj-qo') || '').split('|'), v = w[1] || '', y = sessionStorage.getItem('xj-qy'); if (w[0] === H.at().u) { sessionStorage.removeItem('xj-qo'); sessionStorage.removeItem('xj-qy'); } if (w[0] === H.at().u && (y || n && n.type === 'back_forward') && /^\d+:\d+$/.test(v)) { let k = 0; const f = () => { const b = document.querySelector(`#body .qam[data-q="${v}"]`); if (b) { if (H.show) H.show(v, b); open(v, b); } else if (++k < 12) setTimeout(f, 400); }; setTimeout(f, 400); } } catch (e) {} }, 0);
     addEventListener('pageshow', e => { if (!e.persisted) return; try { if ((sessionStorage.getItem('xj-qo') || '').split('|')[0] === H.at().u) { sessionStorage.removeItem('xj-qo'); sessionStorage.removeItem('xj-qy'); } } catch (x) {} });
@@ -1003,7 +1006,7 @@ const QAW = (() => {
 })();
 function qaGo() {
   if (D.book || qaV.length) return; try { const e = $('qad'); if (e) qaV = JSON.parse(e.textContent); } catch (x) {} if (!qaV.length) return; qaMark();
-  QAW.fits(); QAW.start({ q: id => qaV[+id.split(':')[1]], segs: id => { const q = qaV[+id.split(':')[1]]; return q ? segs.slice(q.a, q.b + 1).filter(e => !e.closest('h3')) : []; }, pre: () => { earOff(); document.querySelectorAll('.thm:not([hidden])').forEach(m => { m.hidden = true; }); document.querySelectorAll('[aria-haspopup=true][aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false')); hideToast(); }, show: (id, b) => { const u = lastUser, f = () => { const e = b.closest('.seg'); if (lastUser !== u || !e || inView(b)) return; if (book && book.active()) book.show(e, true); else e.scrollIntoView({ block: 'center' }); }; f(); [300, 700, 1200, 2000].forEach(t => setTimeout(f, t)); }, go: () => { if (/^#s=/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search); }, keep: () => playing(), bar: '.side button,.side a,.side input,.side iframe', free: '#ffb,.ffm,#seek,#ppb,.vid', at: () => ({ u: PAGE, n: ` ${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}` }) });
+  QAW.fits(); QAW.start({ q: id => qaV[+id.split(':')[1]], segs: id => { const q = qaV[+id.split(':')[1]]; return q ? segs.slice(q.a, q.b + 1).filter(e => !e.closest('h3')) : []; }, pre: () => { earOff(); document.querySelectorAll('.thm:not([hidden])').forEach(m => { m.hidden = true; }); document.querySelectorAll('[aria-haspopup=true][aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false')); hideToast(); }, show: (id, b) => { const u = lastUser, f = () => { const e = b.closest('.seg'); if (lastUser !== u || !e || inView(b)) return; if (book && book.active()) book.show(e, true); else e.scrollIntoView({ block: 'center' }); }; f(); [300, 700, 1200, 2000].forEach(t => setTimeout(f, t)); }, go: () => { if (calOn()) { dfGo = true; dfKeep(true); } if (/^#s=/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search); }, keep: () => playing(), bar: '.side button,.side a,.side input,.side iframe', free: '#ffb,.ffm,#seek,#ppb,.vid', at: () => ({ u: PAGE, n: ` ${D.series || ''} ${D.volName || `第${D.vol || ''}卷`}` }) });
 }
 (document.fonts && document.fonts.ready || Promise.resolve()).then(() => setTimeout(qaGo, 40)); setTimeout(qaGo, 1500);
 function fmt1(t) { if (!isFinite(t)) return ''; t = Math.max(0, Math.round(t * 10) / 10); const m = Math.floor(t / 60), s = (t - m * 60).toFixed(1).padStart(4, '0'); return `${m}:${s}`; }
@@ -1061,6 +1064,16 @@ function dfEnd() { const o = DF[edI]; if (o) { delete o[dfK]; if (o.k === dfK) o
 function dfBack(i) {
   const k = (DF[i] || {}).k, d = k && DF[i][k]; if (!d || (k === 'tx' || k === 'fn') && d.b !== dfTx(i)) return;
   if (k === 'tx') txOpen(); else if (k === 'fn') fnAdd(); else if (k === 'lf') lfOpen(); else if (group(i).some(x => curT(x).includes(k.slice(2)))) fnForm(k.slice(2));
+}
+const CK = () => 'xj-calback:' + PAGE, dfKeep = go => {
+  if (!EDIT) return; const i = edI, half = df0 !== null, sel = calOn() && !ed.hidden ? i : -1; if (half) { const k = dfK, a = df0, b = dfB; dfTake(); dfK = k; df0 = a; dfB = b; }
+  const o = Object.fromEntries(Object.entries(DF).filter(([, d]) => Object.keys(d).length > 1));
+  try { if (sel < 0 && !Object.keys(o).length) sessionStorage.removeItem(CK()); else sessionStorage.setItem(CK(), JSON.stringify({ i: sel, d: o, go: !!go })); } catch (e) {}
+};
+function dfLoad() {
+  if (!EDIT) return; let o = null; try { o = JSON.parse(sessionStorage.getItem(CK()) || 'null'); } catch (e) {} if (!o) return;
+  Object.assign(DF, o.d || {}); let bf = false; try { const n = performance.getEntriesByType('navigation')[0]; bf = !!n && n.type === 'back_forward' || sessionStorage.getItem('xj-qy') === '1'; } catch (e) {}
+  if (o.go && bf && o.i >= 0 && o.i < N) { if (!calOn()) $('calb').click(); openEd(o.i); }
 }
 const dfSay = i => setTimeout(() => flash(`第 ${ord[i]} 句寫到一半的字還在，點回那一句就能接著寫`), 0);
 function openEd(i) {
@@ -1453,6 +1466,24 @@ $('body').addEventListener('click', e => {
   });
   const i0 = f.querySelector('input'); if (i0) i0.focus({ preventScroll: true });
 }, true);
+let fpE = null, fpA = null, fpT = 0;
+function fpOff() { if (!fpE) return; fpE.remove(); fpE = fpA = null; clearInterval(fpT); }
+function fpPos() {
+  if (!fpE) return; const r = fpA.isConnected && fpA.getBoundingClientRect(); if (!r || !r.width || r.bottom < stick() - 4 || r.top > innerHeight) return fpOff();
+  const w = fpE.offsetWidth, h = fpE.offsetHeight, dn = r.bottom + 12; fpE.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; fpE.style.top = (dn + h <= innerHeight - 8 ? dn : r.top - h - 8 >= 8 ? r.top - h - 8 : Math.max(8, innerHeight - h - 8)) + 'px';
+}
+if (EDIT) {
+  document.addEventListener('click', e => {
+    const t = e.target; if (!t.closest) return; const a = calOn() && t.closest('#body a.fn');
+    if (!a) { if (fpE && !fpE.contains(t)) { fpOff(); if (t.closest('.txt,.ed') && !t.closest('.txt a,.txt button')) { e.stopPropagation(); e.preventDefault(); } } return; }
+    e.stopPropagation(); e.preventDefault(); const was = fpA; fpOff(); if (was === a) return;
+    const q = a.querySelector('.fni'), c = (q || a).textContent.trim(); if (!isMk(c)) return;
+    fpE = document.createElement('div'); fpA = a; fpE.className = 'npop fnpop'; fpE.setAttribute('role', 'dialog'); fpE.setAttribute('aria-label', '附註');
+    fpE.innerHTML = `<div class="shn-h"><span>附註${MKS[(NUM[c] || 1) - 1]}</span><button type="button" class="shn-x" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="fnp-t">${nLk(c, esc(noteBody(c)))}</div>`;
+    document.body.appendChild(fpE); fpE.querySelector('.shn-x').onclick = fpOff; fpPos(); fpT = setInterval(fpPos, 400);
+  }, true);
+  addEventListener('scroll', fpPos, { passive: true }); addEventListener('resize', fpPos); addEventListener('keydown', e => { if (e.key === 'Escape') fpOff(); });
+}
 $('body').addEventListener('click', e => { if (e.target.closest('a')) return; const el = e.target.closest('.seg'); if (el && (dtOn || calOn())) { tap(el); dtUse(); } });
 $('body').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('seg') && (dtOn || calOn())) { e.preventDefault(); tap(e.target); dtUse(); } });
 document.querySelectorAll('.toc').forEach(t => t.addEventListener('click', e => {
@@ -1463,14 +1494,15 @@ document.querySelectorAll('.toc').forEach(t => t.addEventListener('click', e => 
   jmp(el, 4); window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - top - 12, behavior: reduced ? 'auto' : 'smooth' });
 }));
 
-let msgT = 0;
+let msgT = 0, dfGo = false;
+if (EDIT) { addEventListener('pagehide', () => dfKeep(dfGo)); addEventListener('pageshow', e => { if (e.persisted) dfGo = false; }); setTimeout(dfLoad, 0); }
 const msB = document.createElement('div'); msB.className = 'cal-ms'; msB.hidden = true; document.body.appendChild(msB);
 function flash(s) {
-  const m = $('msg'), c = m.parentElement, ms = Math.max(3500, s.length * 130); m.textContent = s; clearTimeout(msgT); msB.hidden = true;
+  const m = $('msg'), c = m.parentElement, ms = Math.max(3500, s.length * 130); m.textContent = s; m.style.visibility = ''; clearTimeout(msgT); msB.hidden = true;
   msgT = setTimeout(() => { m.textContent = ''; msB.hidden = true; }, ms); if (!s || !calOn()) return;
   const r = c.getBoundingClientRect(), e = ed.hidden ? null : ed.getBoundingClientRect(), y = r.top + r.height / 2;
   if (c.scrollWidth <= c.clientWidth + 1 && r.height && y > 0 && y < innerHeight && !(e && y > e.top - 4 && r.left < e.right && r.right > e.left)) return;
-  msB.textContent = s; msB.hidden = false; const h = msB.offsetHeight, t = e ? e.top - h - 10 : innerHeight - h - 24; msB.style.left = e ? Math.round((e.left + e.right) / 2) + 'px' : '50%'; msB.style.top = t > stick() + 4 ? Math.round(t) + 'px' : '';
+  m.style.visibility = 'hidden'; msB.textContent = s; msB.hidden = false; const h = msB.offsetHeight, t = e ? e.top - h - 10 : innerHeight - h - 24; msB.style.left = e ? Math.round((e.left + e.right) / 2) + 'px' : '50%'; msB.style.top = t > stick() + 4 ? Math.round(t) + 'px' : '';
 }
 if (!EDIT) { $('calb').hidden = true; $('cal').hidden = true; $('calx').hidden = true; }
 if ($('calx')) { const fp = $('calx').querySelector('p'); if (fp) { const x = document.createElement('p'); x.innerHTML = '<b>加註：</b>點一句，按「加註」，在文字裡點要加附註的位置（或選取那個詞），填好說明再按「儲存附註」；編號會照出現的先後自動排。<b>修註：</b>這一句有附註時，按「修註」就會列出來，可以「修改」或「刪除」，再按一次收起來。最下面的附註區也可以「修改」或「刪除」。'; fp.after(x); const z = document.createElement('p'); z.innerHTML = '<b>加聽解：</b>同一句聽到兩種意思時，點那一句，按「加聽解」，寫下另一種句子。播放到那一句，開始時按一下「用現在時間」，講完再按一下，試聽沒問題就儲存。課文照舊，句尾會多一個小耳朵。要拿掉就按「改聽解」再按「刪除」。'; x.after(z);  const y = document.createElement('p'); y.innerHTML = '<b>改本文頁碼行號：</b>點本文框上方的頁碼（例如「125頁15行–126頁7行」），改好按「儲存」。'; x.after(y); } }
@@ -3645,7 +3677,7 @@ window.onYouTubeIframeAPIReady = () => {
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !b.contains(e.target)) close(); });
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (npE) return npClose(); if (!menu.hidden) { close(); b.focus(); } });
   menu._re = rot => { if (rot || document.activeElement !== ta) place(); }; menu._bt = () => b.getBoundingClientRect().top; addEventListener('resize', npPos);
-  marks(); if (D.book) pH.push(() => { redo(); marks(); });
+  marks(); npRe = () => marks(); if (D.book) pH.push(() => { redo(); marks(); });
 }
 {
 const tlEl = document.querySelector('.tl');
